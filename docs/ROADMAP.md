@@ -18,7 +18,11 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
 - [ ] Polish left from the independent review of Dec 1, 2026 (drawings inside the projects' maps and charts, for their
   chats): place names cut at the edge of Planetary Maps' map; names piling up at the solar system map's starting view
   (Mars and Psyche; Earth, Webb and OSIRIS-APEX); the "0 °C, water freezes" label over the data on Mars Data's daily
-  highs and lows; Space Weather's flare and storm keys sharing one brass dot.
+  highs and lows; Space Weather's flare and storm keys sharing one brass dot; on the spacecraft map at 375 px, "Voyager 2"
+  touching the full-screen button; Space Weather's Kp axis dates touching at 375 px. Site-wide, from the second review:
+  the trail naming the page ("The tracker") while the tab bar marks a view ("Search"); the Mars Data overview's and
+  charts' badges naming the instruments differently; the control room's "could not be read" table message off-centre;
+  the divider under Exoplanets' "Like the Sun / Red dwarf" choice touching it.
 
 ## 1. Asteroid Tracker (version 1 live Nov 8, 2026)
 
