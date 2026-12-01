@@ -54,8 +54,8 @@ const SECTIONS = [
 ];
 // `added` (YYYY-MM-DD): the day a page was published; the menu marks its part of the site with a small dot for visitors
 // who were last here before that day (newDots below). Give each new page its date when it is published.
-const LEGAL = [['Legal', 'legal/'], ['Privacy', 'privacy/'], ['Terms', 'terms/'], ['Credits', 'credits/'],
-  ['MIT licence', REPO + '/blob/main/LICENSE.md', { external: true }], ['Source code', REPO, { external: true }]];
+// the bottom row (Dec 1, 2026): Legal holds Privacy, Terms, Credits and the licence, so they are not repeated here
+const LEGAL = [['Legal', 'legal/'], ['Source code', REPO, { external: true }]];
 // the site's version, from this file's version tag (?v=YYYYMMDDNN, raised with every change of the shared files), linked
 // to the repository's history of changes (Nov 19, 2026): "Version 2026.11.19.01"
 const TAG = new URL(import.meta.url).searchParams.get('v') || '';
@@ -115,6 +115,19 @@ function buildFooter() {
   home.insertAdjacentHTML('beforeend', '<span class="fname">NASA and ESA Data Projects<small>NEDAP</small></span>');
   brand.append(home, Object.assign(document.createElement('p'), {
     className: 'ftag', textContent: 'Learning and exploring with open data from NASA and ESA.' }));
+  // what the site holds, counted from SECTIONS and PAGES, and where its data comes from (Dec 1, 2026); the live status
+  // line below says how fresh the data is
+  const [, , , watch, more] = SECTIONS;
+  const tools = 3 + watch[1].filter(([l]) => l !== 'Overview').length + more[1].filter(([l]) => /Sky Finder|Spacecraft map/.test(l)).length;
+  const pageCount = Object.keys(PAGES).filter((k) => k !== '404.html').length;
+  const facts = document.createElement('ul');
+  facts.className = 'ffacts';
+  facts.innerHTML = `<li><strong>${tools}</strong> projects and tools</li><li><strong>${pageCount}</strong> pages</li>`;
+  const src = document.createElement('p');
+  src.className = 'fsrc';
+  src.append('Open data from NASA, ESA, NOAA and others. ', link('Sources and credits', 'credits/'));
+  src.lastChild.className = 'fsrclink';
+  brand.append(facts, src);
 
   // each section is a <details>: open on wider screens; on phones folded, except the one holding this page
   const cols = Object.assign(document.createElement('nav'), { className: 'fcols' });
@@ -159,9 +172,6 @@ function buildFooter() {
   map.after(legal);
 }
 
-// A "‹ Back" button (<a class="backlink" id="back" href="<home>">Home</a>; the arrow is drawn by shared/theme.css) above
-// the heading. When the previous page in this tab is a page of this site, it is named for that page and uses the browser's own Back, so that page returns
-// where it was left; otherwise it keeps its fallback, the home page.
 // Every page: its name in the trail of links above its heading, and the page above it (Dec 1, 2026: the trail
 // replaced the Back button, so the place of every page in the site is shown the same way). A new page is added here
 // in the same change as the page; dev/check_docs.py refuses a page of SECTIONS that is missing.
@@ -221,6 +231,17 @@ function fades(el) {
   el.classList.toggle('hs-l', more > 2 && el.scrollLeft > 2);
   el.classList.toggle('hs-r', more > 2 && el.scrollLeft < more - 2);
 }
+// the selected item of a sideways row is scrolled into the middle only when it is not already fully in view (measured
+// against the row itself: offsetLeft counts from the nearest positioned parent, which scrolled rows whose first item was
+// chosen)
+function centre(el) {
+  const sel = el.querySelector('[aria-current="page"], [aria-current="location"], [aria-selected="true"], [aria-pressed="true"]');
+  if (sel && el.scrollWidth > el.clientWidth) {
+    const r = el.getBoundingClientRect(), q = sel.getBoundingClientRect(), x = q.left - r.left + el.scrollLeft;
+    if (q.left < r.left || q.right > r.right) el.scrollLeft = Math.max(0, x - (el.clientWidth - q.width) / 2);
+  }
+  fades(el);
+}
 function wireScrollRows() {
   const ro = 'ResizeObserver' in window ? new ResizeObserver((es) => es.forEach((e) => fades(e.target))) : null;
   const init = (el) => {
@@ -229,14 +250,9 @@ function wireScrollRows() {
     el.classList.add('hscroll');
     el.addEventListener('scroll', () => fades(el), { passive: true });
     if (ro) ro.observe(el);
-    const sel = el.querySelector('[aria-current="page"], [aria-selected="true"], [aria-pressed="true"]');
-    // the selected item is scrolled into the middle only when it is not already fully in view (measured against the
-    // row itself: offsetLeft counts from the nearest positioned parent, which scrolled rows whose first item was chosen)
-    if (sel && el.scrollWidth > el.clientWidth) {
-      const r = el.getBoundingClientRect(), q = sel.getBoundingClientRect(), x = q.left - r.left + el.scrollLeft;
-      if (q.left < r.left || q.right > r.right) el.scrollLeft = Math.max(0, x - (el.clientWidth - q.width) / 2);
-    }
-    fades(el);
+    // when a view switches inside the page (a tab bar's aria-current moves), the newly chosen tab is brought into view
+    new MutationObserver(() => requestAnimationFrame(() => centre(el))).observe(el, { subtree: true, attributeFilter: ['aria-current', 'aria-selected', 'aria-pressed'] });
+    centre(el);
   };
   const scan = () => document.querySelectorAll(HSCROLL).forEach(init);
   const all = () => document.querySelectorAll('.hscroll').forEach(fades);
@@ -354,23 +370,35 @@ function creditFolds() {
 const ICON_SUN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
 const ICON_MOON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>';
 const ICON_MENU = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
-const theme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
-export function setTheme(t) {
+// Three settings (Dec 1, 2026): dark (the default), light, and "device", which follows the light or dark setting of the
+// visitor's phone or computer and changes with it. The top bar's button steps through them; the phone menu shows all three.
+const ICON_AUTO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>';
+const MODES = { dark: ['Dark', ICON_MOON], light: ['Light', ICON_SUN], auto: ['Device', ICON_AUTO] };
+const NEXT = { dark: 'light', light: 'auto', auto: 'dark' };
+const prefersLight = matchMedia('(prefers-color-scheme: light)');
+const setting = () => { try { const t = localStorage.getItem('nedap-theme'); return t in MODES ? t : 'dark'; } catch { return 'dark'; } };
+const shown = (t) => (t === 'light' || (t === 'auto' && prefersLight.matches) ? 'light' : 'dark');
+function applyTheme(t, soft) {
   const html = document.documentElement;
-  html.classList.add('theming');                      // every colour changes together, softly
-  if (t === 'light') html.dataset.theme = 'light'; else delete html.dataset.theme;
-  try { localStorage.setItem('nedap-theme', t); } catch { /* kept for this visit only */ }
-  document.querySelectorAll('.themebtn').forEach(paintThemeButton);
+  if (soft) html.classList.add('theming');                 // every colour changes together, softly
+  if (shown(t) === 'light') html.dataset.theme = 'light'; else delete html.dataset.theme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = t === 'light' ? '#F3EEE3' : '#141B26';
-  dispatchEvent(new CustomEvent('nedap-theme', { detail: t }));
-  setTimeout(() => html.classList.remove('theming'), 450);
+  if (meta) meta.content = shown(t) === 'light' ? '#F3EEE3' : '#141B26';
+  document.querySelectorAll('.themebtn').forEach(paintThemeButton);
+  document.querySelectorAll('.md-theme button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === t)));
+  dispatchEvent(new CustomEvent('nedap-theme', { detail: shown(t) }));
+  if (soft) setTimeout(() => html.classList.remove('theming'), 450);
 }
+export function setTheme(t) {
+  try { localStorage.setItem('nedap-theme', t); } catch { /* kept for this visit only */ }
+  applyTheme(t, true);
+}
+prefersLight.addEventListener('change', () => { if (setting() === 'auto') applyTheme('auto', true); });
 function paintThemeButton(b) {
-  const light = theme() === 'light';
-  b.innerHTML = (light ? ICON_MOON : ICON_SUN) + '<span class="t">' + (light ? 'Dark' : 'Light') + '</span>';
-  b.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
-  b.title = light ? 'Dark mode' : 'Light mode';
+  const t = setting(), [name, icon] = MODES[t], [next] = MODES[NEXT[t]];
+  b.innerHTML = icon + '<span class="t">' + name + '</span>';
+  b.setAttribute('aria-label', `Colours: ${name.toLowerCase()}${t === 'auto' ? ', following this device' : ''}. Switch to ${next.toLowerCase()}`);
+  b.title = `${t === 'auto' ? 'Following this device\'s setting' : name + ' mode'} · click for ${next === 'Device' ? 'the device\'s setting' : next.toLowerCase()}`;
 }
 const isHere = (href) => { const u = new URL(href, root); return norm(u.pathname) === norm(location.pathname) && (!u.hash || u.hash === location.hash); };
 function pageList(items, cls) {
@@ -456,13 +484,22 @@ function openDrawer(btn) {
     const sb = Object.assign(document.createElement('button'), { type: 'button', className: 'md-search' });
     sb.innerHTML = ICON_SEARCH + '<span>Search the site</span>';
     sb.addEventListener('click', () => { drawer.close(); openSearch(); });
-    const tb = Object.assign(document.createElement('button'), { type: 'button', className: 'themebtn wide' });
-    paintThemeButton(tb);
-    tb.addEventListener('click', () => setTheme(theme() === 'light' ? 'dark' : 'light'));
-    tools.append(sb, tb);
+    tools.append(sb);
+    const modes = document.createElement('div');
+    modes.className = 'seg md-theme';
+    modes.setAttribute('role', 'group');
+    modes.setAttribute('aria-label', 'Colours');
+    for (const m of ['dark', 'light', 'auto']) {
+      const b = Object.assign(document.createElement('button'), { type: 'button' });
+      b.dataset.mode = m;
+      b.innerHTML = MODES[m][1] + '<span>' + MODES[m][0] + '</span>';
+      b.setAttribute('aria-pressed', String(setting() === m));
+      b.addEventListener('click', () => setTheme(m));
+      modes.append(b);
+    }
     const home = Object.assign(document.createElement('a'), { className: 'md-home', href: root.href, textContent: 'Home' });
     if (norm(location.pathname) === norm(root.pathname)) home.setAttribute('aria-current', 'page');
-    body.append(tools, home);
+    body.append(tools, modes, home);
     for (const [name, items] of SECTIONS) {
       const sec = document.createElement('section');
       sec.className = 'md-sec';
@@ -486,12 +523,13 @@ function siteNav() {
   const navEl = wrap && wrap.querySelector('.nav');
   if (!wrap || wrap.dataset.sitenav) return;
   wrap.dataset.sitenav = '1';
+  applyTheme(setting(), false);             // the line in <head> chose the colours; this marks the buttons and follows the device
   if (navEl) try { menuPanels(navEl); } catch { /* the plain menu still works */ }
   const end = document.createElement('div');
   end.className = 'topend';
   const tb = Object.assign(document.createElement('button'), { type: 'button', className: 'themebtn' });
   paintThemeButton(tb);
-  tb.addEventListener('click', () => setTheme(theme() === 'light' ? 'dark' : 'light'));
+  tb.addEventListener('click', () => setTheme(NEXT[setting()]));
   const mb = Object.assign(document.createElement('button'), { type: 'button', className: 'menubtn' });
   mb.innerHTML = ICON_MENU + '<span>Menu</span>';
   mb.setAttribute('aria-haspopup', 'dialog');

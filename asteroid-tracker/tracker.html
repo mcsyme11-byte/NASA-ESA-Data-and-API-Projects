@@ -19,16 +19,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- /preview card -->
   <meta name="theme-color" content="#141B26">
-  <script>try{if(localStorage.getItem("nedap-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("nedap-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
   <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120101">
-  <script type="module" src="../shared/footer.js?v=2026120101"></script>
-  <link rel="stylesheet" href="tracker.css?v=2026120101">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120102">
+  <script type="module" src="../shared/footer.js?v=2026120102"></script>
+  <link rel="stylesheet" href="tracker.css?v=2026120102">
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -48,14 +48,6 @@
 
   <main class="wrap">
     <a class="backlink" id="back" href="./">Asteroid Tracker</a>
-    <header class="pagehead compact">
-      <div class="kicker"><a href="./">Project 1 · Asteroid Tracker</a></div>
-      <h1>The tracker</h1>
-      <p class="lede">Every near-Earth object passing us, sorted by size and distance, with graphs you can explore.</p>
-      <p class="meta"><span class="small">NASA and ESA data, copied twice a day</span>
-        <button class="reload" type="button" id="reloadAll">Reload the data in the open view</button></p>
-    </header>
-
     <nav class="tabs bar" aria-label="Asteroid Tracker">
       <a href="./">Overview</a>
       <button aria-pressed="true" data-view="week">This week</button>
@@ -66,6 +58,12 @@
       <a href="map.html">Map</a>
       <button aria-pressed="false" data-view="search">Search</button>
     </nav>
+    <header class="pagehead compact">
+      <h1>The tracker</h1>
+      <p class="lede">Every near-Earth object passing us, sorted by size and distance, with graphs you can explore.</p>
+      <p class="meta"><span class="small">NASA and ESA data, copied twice a day</span>
+        <button class="reload" type="button" id="reloadAll">Reload the data in the open view</button></p>
+    </header>
 
     <!-- ===================== THIS WEEK ===================== -->
     <section id="view-week">

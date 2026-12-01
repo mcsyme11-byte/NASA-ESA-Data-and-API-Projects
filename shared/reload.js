@@ -9,15 +9,14 @@
 //   reloadPart(document.querySelector('#reloadSdo'), () => loadSdo());     // one panel
 //   reloadPage(document.querySelector('#reloadAll'), () => refresh());     // the whole page
 //
-// The button's text becomes its screen-reader label (and tooltip); the icon and the note are added here. The load
+// The button's text becomes its screen-reader label (and tooltip); the icon is drawn by shared/theme.css from the first
+// frame, and the note is added here. The load
 // function returns a promise: it counts as failed if it rejects or resolves to false. While it runs the icon spins and
 // the button is disabled; afterwards the note says "Updated hh:mm" (the visitor's own clock, fading after 6 seconds) or
 // "Couldn't reload, try again". To spare NASA's, ESA's and NOAA's servers, a button ignores clicks for 30 seconds after
 // a reload (10 after a failure). A page reload spins every panel button with it and starts their wait too.
 // markUpdated(button) records a reload made some other way (the page's own timer), so the wait starts from it.
 
-const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-  + 'stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>';
 const WAIT_OK = 30e3, WAIT_FAIL = 10e3, FADE = 6e3, MIN_SPIN = 600;
 const parts = new Set();
 const made = new WeakMap();
@@ -26,8 +25,7 @@ const hhmm = (d) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit
 function build(btn) {
   if (made.has(btn)) return made.get(btn);
   const label = btn.textContent.trim() || 'Reload';
-  btn.textContent = '';
-  btn.insertAdjacentHTML('beforeend', ICON);
+  btn.textContent = '';                     // the icon is drawn by shared/theme.css (.reload::after)
   const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = label; btn.append(sr);
   btn.title = label;
   let wrap = btn.parentElement.classList.contains('reloader') ? btn.parentElement : null;

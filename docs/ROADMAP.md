@@ -18,9 +18,7 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
 - [ ] Polish left from the independent review of Dec 1, 2026 (drawings inside the projects' maps and charts, for their
   chats): place names cut at the edge of Planetary Maps' map; names piling up at the solar system map's starting view
   (Mars and Psyche; Earth, Webb and OSIRIS-APEX); the "0 °C, water freezes" label over the data on Mars Data's daily
-  highs and lows; Space Weather's flare and storm keys sharing one brass dot. Site-wide: the round reload button that
-  drops to a line of its own on phones, figures in a strip whose labels wrap to two lines losing a shared baseline, and
-  the space under the map where Planetary Maps' and the spacecraft map's side columns run longer than the map.
+  highs and lows; Space Weather's flare and storm keys sharing one brass dot.
 
 ## 1. Asteroid Tracker (version 1 live Nov 8, 2026)
 

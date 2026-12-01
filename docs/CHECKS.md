@@ -282,3 +282,18 @@ rule; the page check enforces the ones marked (auto).
     list's "Starlight (Earth = 1)" ran into its value on phones.)
 15. Four figures in a strip sit in one row of four from 761 px, never three and one; a row of narrow cards puts every
     "Open" on its own line, so the feet line up.
+
+## Rules learned from the page-frame review of Dec 1, 2026
+
+The developer found that moving between the tabs of a project moved the page about. Each rule below is now enforced.
+
+1. Every page of a project has one frame: the trail, then the project's tab bar, then the page head; the tab bar never
+   follows the head, so it stays in the same place on every tab (auto: `dev/check_styles.py`).
+2. Every page head has the same parts and sizes: a 40 px title (30 px on phones), a lede that keeps the room of two
+   lines, and one line of sources with its reload button; no kicker above the title (auto: `dev/check_styles.py`).
+3. An icon that a control shows from the start is drawn by the style sheet, never added by a script afterwards (the
+   reload button's icon arrived a moment after each page opened, so the button flickered).
+4. A side column next to a map is never much taller than the map: a long card goes under the map, across its width,
+   and a long list in the column is capped (Planetary Maps' place card; the spacecraft list).
+5. The footer's bottom row holds only Legal, Source code and the version; the Legal page links Privacy, Terms, Credits
+   and the licence, and the footer links the Credits page from its sources line.

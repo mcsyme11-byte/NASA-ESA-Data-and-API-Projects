@@ -134,7 +134,7 @@ h4 { font-size: 17px; line-height: 1.35; }
 .pagehead .medal { display: block; width: 150px; height: 150px; margin: 0 auto var(--sp4); }
 @media (max-width: 760px) { .pagehead .medal { width: 120px; height: 120px; } }
 .pagehead.compact { padding-bottom: var(--sp5); }
-.pagehead.compact h1 { font-size: 38px; }
+.pagehead.compact h1 { font-size: 40px; }
 .pagehead.compact .lede { font-size: 18px; }
 @media (max-width: 760px) { .pagehead.compact h1 { font-size: 30px; } .pagehead, .phead { padding: var(--sp5) 0; } }
 
@@ -175,6 +175,15 @@ h4 { font-size: 17px; line-height: 1.35; }
   .stat:nth-child(n+3), .tile:nth-child(n+3) { border-top: 1px solid var(--line); }
   .stat:last-child:nth-child(odd), .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+/* a strip of four that sits two and two on a computer (narrower than 760 px) takes the phone's borders (Dec 1, 2026) */
+:is(.stats, .tiles):has(> :nth-child(4):last-child) { container: stats / inline-size; }
+@media (min-width: 761px) { @container stats (max-width: 759px) {
+  :is(.stat, .tile):nth-child(odd) { padding-left: 0; border-left: 0; }
+  :is(.stat, .tile):nth-child(n+3) { border-top: 1px solid var(--line); }
+} }
+/* on phones, where labels often take two lines, every label keeps room for two and sits at the bottom of it, so the
+   numbers of a row keep one baseline (Dec 1, 2026) */
+@media (max-width: 760px) { :is(.stat, .tile) > .label { display: flex; align-items: flex-end; min-height: 2.8em; } }
 /* the smallest phones (320 px): one figure to a row, so a figure and its note are never squeezed (Nov 20, 2026) */
 @media (max-width: 340px) {
   .stats, .tiles { grid-template-columns: minmax(0, 1fr); }
@@ -228,7 +237,8 @@ figure.panel { margin: 0; }
    two panels, and a panel and the text after it, touched) */
 :where(section, div, article, main) > :is(.panel, .tablewrap, .panels) + :is(.panel, .tablewrap, .panels, .split, .notice) { margin-top: var(--sp5); }
 :is(.panels, .grid2, .split, .maplayout, .mapside, .cards, .grid, .two, .row) > .panel + .panel { margin-top: 0; }
-:where(section, div, article, main) > :is(.panel, .tablewrap, .panels) + :is(p, h3) { margin-top: var(--sp5); }
+:where(section, div, article, main) > :is(.panel, .tablewrap, .panels, .grid2) + :is(p, h3) { margin-top: var(--sp5); }
+:where(section, div, article, main) > :is(.stats, .tiles) + :is(.panel, .mapcard) { margin-top: var(--sp5); }
 .frame { overflow: hidden; }
 .panel > .ph { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--sp1) var(--sp4);
   padding: var(--sp4) var(--sp5) 0; }
@@ -287,14 +297,18 @@ details.howto b { color: var(--ink); font-weight: 400; }
    the "Updated hh:mm" or "Couldn't reload" note and the 30-second wait between reloads. */
 .reloader { display: inline-flex; align-items: center; gap: var(--sp2); vertical-align: middle; min-width: 0; }
 .reload { position: relative; flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0;
-  border: 1px solid var(--line2); border-radius: 50%; background: transparent; color: var(--brass); cursor: pointer; }
-.reload svg { width: 15px; height: 15px; }
+  border: 1px solid var(--line2); border-radius: 50%; background: transparent; color: var(--brass); cursor: pointer;
+  font-size: 0; }   /* the words are its label for screen readers (shared/reload.js) */
+/* the icon is drawn by the style sheet, so it is there from the first frame, before any script runs (Dec 1, 2026: the
+   button showed empty, then gained its icon a moment later, on every page that was opened) */
+.reload::after { content: ""; width: 15px; height: 15px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E") center / contain no-repeat; }
 .reload:hover { border-color: var(--brass); color: var(--brass-bright); background: rgba(192, 160, 98, .08); }
 .reload:disabled { cursor: default; color: var(--brass-dim); border-color: var(--line); background: transparent; transform: none; }
 .reload[aria-busy="true"] { color: var(--brass); }
-.reload[aria-busy="true"] svg { animation: spin .9s linear infinite; }
+.reload[aria-busy="true"]::after { animation: spin .9s linear infinite; }
 .reload.small { width: 26px; height: 26px; border-color: var(--line); }
-.reload.small svg { width: 13px; height: 13px; }
+.reload.small::after { width: 13px; height: 13px; }
 .reload::before { content: ""; position: absolute; inset: -5px; }                 /* a 40 px tap target */
 .reload.small::before { inset: -7px; }
 .reloader .rnote { font-size: 13px; color: var(--muted); white-space: nowrap; transition: opacity .5s var(--ease); }
@@ -547,6 +561,8 @@ table.credits td:first-child { color: var(--ink); }
     letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
   .table.stack.wide td:first-child{ font-size: 17px; margin-bottom: 4px; }
   .table.stack.wide .r { text-align: left; }
+  .table.stack.wide tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp6); }   /* the width of a tablet used in two columns */
+  .table.stack.wide td:first-child { grid-column: 1 / -1; }
 }
 
 /* ============================================================== writing: lists, facts, terms, sources */
@@ -692,6 +708,15 @@ details.howto.sourcefold > .sources .s { padding-left: var(--sp5); padding-right
 .fbrand .fname { font-size: 17px; line-height: 1.3; }
 .fbrand .fname small { display: block; margin-top: 2px; font-size: 11px; letter-spacing: .24em; color: var(--brass); }
 .fbrand .ftag { margin: var(--sp3) 0 var(--sp2); font-size: 14px; font-style: italic; color: var(--muted); max-width: 26ch; }
+/* what the site holds, and where its data comes from (Dec 1, 2026) */
+.ffacts { display: flex; flex-wrap: wrap; gap: var(--sp2) var(--sp5); list-style: none; margin: var(--sp4) 0 0; padding: var(--sp3) 0 0;
+  border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.ffacts li { display: flex; flex-direction: column; gap: 2px; }
+.ffacts strong { font-weight: 400; font-size: 19px; color: var(--ink); line-height: 1.1; }
+.fsrc { margin: var(--sp3) 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); max-width: 34ch; }
+.fsrc a.fsrclink { color: var(--brass); white-space: nowrap; }
+.fsrc a.fsrclink::after { content: " →"; }
+.fsrc a.fsrclink:hover { color: var(--brass-bright); }
 .fcols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp5) var(--sp4); }
 .fhead { display: block; margin: 0 0 var(--sp3); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--brass);
   line-height: 1.4; white-space: nowrap; list-style: none; }
@@ -1079,7 +1104,6 @@ img.medal.egg-turn { animation: egg-turn 1.2s var(--ease); }
 .themebtn:hover, .menubtn:hover { color: var(--brass-bright); border-color: var(--brass-dim); }
 .themebtn svg, .menubtn svg { width: 17px; height: 17px; flex: none; }
 .themebtn .t { display: none; }
-.themebtn.wide .t { display: inline; }
 .menubtn { display: none; padding: 0 14px 0 12px; }
 @media (max-width: 900px) { .nav { display: none; } .menubtn { display: inline-flex; } }
 .navitem { position: relative; display: flex; }
@@ -1117,7 +1141,9 @@ dialog.dlg.menudlg .sbody { padding: var(--sp3) var(--sp4) var(--sp6); }
   background: none; border: 1px solid var(--line2); border-radius: 999px; color: var(--ink2); font: inherit; font-size: 15px; cursor: pointer; }
 .md-search svg { width: 16px; height: 16px; }
 .md-search:hover { color: var(--ink); border-color: var(--brass-dim); }
-.md-tools .themebtn { min-height: 44px; padding: 0 var(--sp4); font-size: 15px; }
+.md-theme { display: flex; width: 100%; margin: 0 0 var(--sp3); }
+.md-theme button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; }
+.md-theme svg { width: 16px; height: 16px; flex: none; }
 .md-home { display: block; padding: 10px var(--sp3); margin: var(--sp2) 0 0; font-size: 17px; color: var(--ink); border-radius: var(--r-sm); }
 .md-home[aria-current] { color: var(--brass); box-shadow: inset 2px 0 0 var(--brass); }
 .md-sec { margin-top: var(--sp4); padding-top: var(--sp3); border-top: 1px solid var(--line); }
@@ -1133,6 +1159,19 @@ dialog.dlg.menudlg .sbody { padding: var(--sp3) var(--sp4) var(--sp6); }
 .crumbs .here { color: var(--muted); }
 @media (max-width: 760px) { .crumbs .here, .crumbs .sep:nth-last-child(2) { display: none; } .crumbs a:first-child::before { content: "‹"; margin-right: 6px; font-size: 20px; line-height: 1; color: var(--brass); } }
 .crumbs + .pagehead, .crumbs + .phead, .backlink + .pagehead { padding-top: var(--sp3); }   /* the same before and after the trail replaces the link, so nothing moves */
+/* One frame for every page (Dec 1, 2026): the trail, then the project's tab bar (on a page of a project with more than
+   one page), then the page head: its title, a lede of up to two lines, and one line of sources and the reload button.
+   Every page of a project starts the same way, so switching tabs moves nothing but the words. */
+:is(.crumbs, .backlink) + .tabs.bar { margin: var(--sp2) calc(-1 * var(--gutter)) 0; }
+.tabs.bar + .pagehead { padding-top: var(--sp6); }
+.pagehead.compact .meta { min-height: 32px; }
+@media (min-width: 761px) { .pagehead.compact .lede { min-height: 3em; max-width: 52em; } }
+/* a line of sources with its reload button: the button follows the last word, like text, instead of dropping to a line
+   of its own when the sentence wraps (Dec 1, 2026) */
+.pagehead .meta:not(.badges):not(.stack) { display: block; }
+.pagehead .meta:not(.badges):not(.stack) :is(.reloader, .reload) { vertical-align: middle; }   /* the same line height before and after the script wraps the button */
+.pagehead .meta.badges > .small:has(+ :is(.reload, .reloader)) { flex: 0 1 auto; min-width: 0; }   /* the text and its button share the last row */
+.pagehead .meta:not(.badges):not(.stack) > * + * { margin-left: var(--sp3); }   /* a badge, the text and the button keep their gaps */
 .crumbs + .phead .eyebrow { margin-top: var(--sp4); }
 
 /* a key on the keyboard */

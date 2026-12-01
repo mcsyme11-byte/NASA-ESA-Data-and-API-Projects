@@ -20,15 +20,15 @@
   <!-- /preview card -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#141B26">
-  <script>try{if(localStorage.getItem("nedap-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("nedap-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
   <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120101">
-  <script type="module" src="../shared/footer.js?v=2026120101"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120102">
+  <script type="module" src="../shared/footer.js?v=2026120102"></script>
 </head>
 <body>
   <header class="topbar">
@@ -47,8 +47,7 @@
 
   <main class="wrap">
     <a class="backlink" id="back" href="../">Home</a>
-    <header class="pagehead">
-      <div class="kicker">For building pages</div>
+    <header class="pagehead compact">
       <h1>Components</h1>
       <p class="lede">Every shared component of the site, drawn from the real style sheet (<code>shared/theme.css</code>). Pages use only these; the rules are in <code>docs/DESIGN.md</code>.</p>
       <p class="meta"><span class="badge">Version 2</span><span class="badge">Nov 13, 2026</span></p>
@@ -100,7 +99,6 @@
           <div class="ph"><h3>Compact page head</h3><span class="aside">.pagehead.compact</span></div>
           <div class="pb">
             <header class="pagehead compact">
-              <div class="kicker">Asteroid Tracker</div>
               <p class="lede">Tool pages use the compact head so the tool starts high on the screen.</p>
             </header>
           </div>
@@ -377,12 +375,11 @@
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Updated" data-demo-icon></button><span class="rnote ok">Updated 13:05</span></span> ·
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Failed" data-demo-icon></button><span class="rnote fail">Couldn’t reload, try again</span></span></p>
       <script type="module">
-        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026120101';
+        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026120102';
         const demo = () => new Promise((ok) => setTimeout(() => ok(true), 1000));
         for (const b of document.querySelectorAll('[data-demo-part]')) reloadPart(b, demo);
         reloadPage(document.getElementById('demoReloadAll'), demo);
-        const icon = document.querySelector('#demoReloadAll svg').outerHTML;
-        for (const b of document.querySelectorAll('[data-demo-icon]')) b.innerHTML = icon;
+        // the icon of every reload button, these examples included, is drawn by shared/theme.css
       </script>
     </section>
 
@@ -441,8 +438,8 @@
   </main>
   <script type="module">
     // the example button opens the real site search
-    import { openSearch } from '../shared/footer.js?v=2026120101';
-    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026120101';
+    import { openSearch } from '../shared/footer.js?v=2026120102';
+    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026120102';
     document.getElementById('demoSearch').addEventListener('click', () => openSearch());
     // the example map gets the same controls as every map of the site
     const demo = document.getElementById('demoMap');

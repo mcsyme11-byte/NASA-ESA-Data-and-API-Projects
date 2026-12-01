@@ -2,6 +2,33 @@
 
 # Change log
 
+## December 1, 2026 (later) — One page frame, a fuller footer, and a device setting for light and dark
+
+- **The same frame on every page:** the trail, then the project's tab bar, then the page head, on every page of every
+  project, so switching tabs moves nothing but the words. One title size on every page, a lede that keeps the room of
+  two lines, and one line of sources with the reload button; the kicker above titles was removed (the trail shows
+  where a page is). Orbit Watch's tracker gained a lede and Close calls a sources line; the spacecraft map's head now
+  matches the rest.
+- **The reload button no longer flickers:** its icon is drawn by the style sheet from the first frame, instead of being
+  added a moment after each page opened.
+- **Footer:** the bottom row is Legal, Source code and the version (Legal holds Privacy, Terms, Credits and the
+  licence). Under the site's name the footer now shows what the site holds (projects and tools, pages, daily updates)
+  and where its data comes from, with a link to the Credits page.
+- **Light and dark:** the colours button now steps through dark, light and the device's own setting, which follows the
+  phone's or computer's light or dark mode as it changes; the phone menu shows the three side by side. Privacy page
+  updated.
+- **Fixes from the review:** the reload button follows the last word of its line instead of dropping to a line of its
+  own; on phones the figures of a row keep one baseline when a label takes two lines; Planetary Maps' place card moved
+  under the map, across its width, and the spacecraft list is shorter, so the column beside each map is no longer
+  twice its height.
+- **Second independent review:** the badge and text of a source line keep their gap; the reload button stays beside its
+  text on overview pages; Cleaning up and How the data is made gained source lines; Space Weather's section bar moved
+  into the tab bar's place; a phone's tab bar brings the chosen tab into view when a view switches; four figures shown
+  two and two on a tablet get the right dividers; a figure strip keeps its gap above a map card; wide tables stacked on a
+  tablet use two columns; the footer's figures are the two counted ones.
+- **Checks:** `dev/check_styles.py` refuses a tab bar after the page head and a kicker above a title; `docs/CHECKS.md`
+  "Rules learned from the page-frame review of Dec 1, 2026".
+
 ## December 1, 2026 — Easier navigation, a light mode, and maps the page scrolls past
 
 - **The menu:** every part of the site in the top menu opens a panel listing its pages with a line on each, and a new

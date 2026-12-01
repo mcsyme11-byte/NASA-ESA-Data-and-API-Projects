@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- /preview card -->
   <meta name="theme-color" content="#141B26">
-  <script>try{if(localStorage.getItem("nedap-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("nedap-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
   <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
@@ -34,8 +34,8 @@
     toTracker();
     addEventListener('hashchange', toTracker);
   </script>
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120101">
-  <script type="module" src="../shared/footer.js?v=2026120101"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120102">
+  <script type="module" src="../shared/footer.js?v=2026120102"></script>
 </head>
 <body>
   <header class="topbar">
@@ -54,14 +54,6 @@
 
   <main class="wrap">
     <a class="backlink" id="back" href="../">Home</a>
-    <header class="pagehead">
-      <div class="kicker">Project 1</div>
-      <h1>Asteroid Tracker</h1>
-      <p class="lede">The asteroids passing Earth: which ones, how big, how close, whether any could ever hit, and which you can see from your own backyard, from NASA's and ESA's open data.</p>
-      <div class="meta badges"><span class="badge nasa">NASA</span><span class="badge nasa">NASA/JPL</span><span class="badge esa">ESA</span><span class="badge live">Updated twice a day</span>
-        <button class="reload" type="button" id="reloadAll">Reload the numbers on this page</button></div>
-    </header>
-
     <nav class="tabs bar" aria-label="Asteroid Tracker">
       <a href="./" aria-current="page">Overview</a>
       <a href="tracker.html">This week</a>
@@ -72,6 +64,12 @@
       <a href="map.html">Map</a>
       <a href="tracker.html#search">Search</a>
     </nav>
+    <header class="pagehead compact">
+      <h1>Asteroid Tracker</h1>
+      <p class="lede">The asteroids passing Earth: which ones, how big, how close, whether any could ever hit, and which you can see from your own backyard, from NASA's and ESA's open data.</p>
+      <div class="meta badges"><span class="badge nasa">NASA</span><span class="badge nasa">NASA/JPL</span><span class="badge esa">ESA</span><span class="badge live">Updated twice a day</span>
+        <button class="reload" type="button" id="reloadAll">Reload the numbers on this page</button></div>
+    </header>
 
     <div class="stats" id="tiles">
       <div class="stat"><div class="label">Potentially hazardous</div><div class="value" id="tNeos">–</div><div class="note">known, all on the map</div></div>
@@ -186,7 +184,7 @@
 
   <script type="module">
     // NASA and ESA Data Projects · the headline numbers, from the tracker's own data files · © 2026 Malcolm Syme · mcsyme11@gmail.com
-    import { reloadPage } from '../shared/reload.js?v=2026120101';
+    import { reloadPage } from '../shared/reload.js?v=2026120102';
     const $ = (id) => document.getElementById(id);
     const fmt = (v, d = 0) => v.toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d });
     const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));

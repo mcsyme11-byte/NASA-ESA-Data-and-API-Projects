@@ -70,6 +70,9 @@ def tabs_problems(pages, read):
             if not m:
                 out.append(f'{f}: missing the project tab bar <nav class="tabs bar" aria-label="{label}">')
                 continue
+            # (Dec 1, 2026) one frame for every page of a project: the trail, then the tab bar, then the page head
+            if not re.search(r'id="back"[^\n]*\n\s*<nav class="tabs bar" aria-label="' + re.escape(label) + r'">', s):
+                out.append(f'{f}: the project tab bar must come straight after the trail (<a class="backlink" id="back">), before the page head')
             base = posixpath.dirname(f)
             have = set()
             for h in re.findall(r'<a\s[^>]*href="([^"#]*)', m.group(1)):
@@ -115,6 +118,9 @@ def main():
             problems.append(f'{f}: missing the site\'s app icon and short name (apple-touch-icon, site.webmanifest, NEDAP)')
         if not f.startswith('sky-finder/') and 'shared/icons/favicon.svg' not in s:
             problems.append(f'{f}: missing the NEDAP browser-tab icon (shared/icons/favicon.svg; see docs/DESIGN.md, "Logo and icons")')
+        # (Dec 1, 2026) the page head is the same on every page: no kicker above the title (the trail shows where the page is)
+        if re.search(r'<header class="pagehead(?! center)[^"]*">\s*\n\s*<div class="kicker">', s):
+            problems.append(f'{f}: a kicker above the page title (since Dec 1, 2026 the trail shows where the page is; docs/DESIGN.md, "Page head")')
         # (Dec 1, 2026) the light/dark choice is applied in <head>, before the page is drawn (Sky Finder stays dark)
         if not f.startswith('sky-finder/') and 'localStorage.getItem("nedap-theme")' not in s.split('</head>')[0]:
             problems.append(f'{f}: missing the light/dark line in <head> (copy it from any page; docs/DESIGN.md, "Light mode")')

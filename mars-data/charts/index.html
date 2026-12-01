@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Charts · Mars Data · NASA and ESA Data Projects</title>
   <meta name="theme-color" content="#141B26">
-  <script>try{if(localStorage.getItem("nedap-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("nedap-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
   <meta name="description" content="The weather on Mars measured by NASA's Curiosity rover since 2012, with Perseverance at Jezero Crater: pressure, temperature, humidity and ultraviolet by season and time of day.">
   <!-- preview card for shared links (dev/build_social.py) -->
   <meta property="og:type" content="website">
@@ -27,9 +27,9 @@
   <link rel="manifest" href="../../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../../shared/theme.css?v=2026120101">
-  <script type="module" src="../../shared/footer.js?v=2026120101"></script>
-  <link rel="stylesheet" href="../mars.css?v=2026120101">
+  <link rel="stylesheet" href="../../shared/theme.css?v=2026120102">
+  <script type="module" src="../../shared/footer.js?v=2026120102"></script>
+  <link rel="stylesheet" href="../mars.css?v=2026120102">
 </head>
 <body>
   <header class="topbar">
@@ -48,20 +48,18 @@
 
   <main class="wrap">
     <a class="backlink" id="back" href="../">Mars Data</a>
+    <nav class="tabs bar" aria-label="Mars Data">
+      <a href="../">Overview</a>
+      <a href="./" aria-current="page">Charts</a>
+      <a href="../method/">How the data is made</a>
+    </nav>
     <header class="pagehead compact">
-      <div class="kicker"><a href="../">Project 3 · Mars Data</a></div>
       <h1>Charts</h1>
       <p class="lede">The weather on Mars, measured second by second by NASA's Curiosity rover since 2012 and Perseverance since 2021: cleaned, organised by season and time of day, and charted.</p>
       <p class="meta badges"><span class="badge nasa">NASA</span><span class="badge">Curiosity · Gale Crater</span><span class="badge">Perseverance · Jezero Crater</span>
         <span class="small" id="status">Data up to sol –⁠,⁠–⁠–⁠– (⁠–⁠–⁠–⁠–⁠‑⁠–⁠–⁠‑⁠–⁠–⁠) · –⁠,⁠–⁠–⁠– sols with data · cleaning rules –⁠.⁠– · NASA's archive checked –⁠–⁠–⁠–⁠‑⁠–⁠–⁠‑⁠–⁠–</span>
         <button class="reload" type="button" id="reloadAll">Reload all the Mars data on this page</button></p>
     </header>
-
-    <nav class="tabs bar" aria-label="Mars Data">
-      <a href="../">Overview</a>
-      <a href="./" aria-current="page">Charts</a>
-      <a href="../method/">How the data is made</a>
-    </nav>
 
     <div id="pageNotice"></div>
     <p class="caption words">New to sol, Ls and Mars Year? <a href="../#words">The four words used on every chart</a> are on the Mars Data home page.</p>
@@ -255,7 +253,6 @@
       </figure>
     </div>
 
-
     <!-- ===================== THE 2018 DUST STORM ===================== -->
     <!-- Mars Year 34 against the same season in Curiosity's other Mars Years. Dates of the storm: NASA (first seen
          May 30, 2018; planet-encircling by June 20). Arrival at Gale and the figures in the captions: from the data. -->
@@ -367,7 +364,7 @@
     const main = document.querySelector("main");
     // the reload button is made at once (its icon, not its words, while the data loads); it works once the charts are drawn
     let reloadNow = null;
-    import("../../shared/reload.js?v=2026120101").then(({ reloadPage }) => reloadPage(document.getElementById("reloadAll"), () => reloadNow ? reloadNow() : Promise.resolve(false))).catch(() => { document.getElementById("reloadAll").hidden = true; });
+    import("../../shared/reload.js?v=2026120102").then(({ reloadPage }) => reloadPage(document.getElementById("reloadAll"), () => reloadNow ? reloadNow() : Promise.resolve(false))).catch(() => { document.getElementById("reloadAll").hidden = true; });
     main.setAttribute("aria-busy", "true");          // not the class "loading": that is the shared placeholder (it drew lines above the page head)
     let M;
     try {
@@ -485,7 +482,6 @@
     const fullP = rows.filter(r => r.pressure_full), fullT = rows.filter(r => r.air_temp_full);
     let cold = fullT.reduce((a, r) => r.air_temp_min < a.air_temp_min ? r : a), warm = fullT.reduce((a, r) => r.air_temp_max > a.air_temp_max ? r : a);
     const years = [...new Set(rows.map(r => r.mars_year))];
-
 
     // ---- 1. pressure through the year ----
     let corrected = false;
@@ -739,7 +735,6 @@
       document.getElementById("twoLegend").innerHTML = '<span><i style="background:var(--ink2)"></i>Gale (Curiosity)</span><span><i class="dash" style="border-color:var(--ink2)"></i>Jezero (Perseverance)</span>' + ys.map(y => `<span><i style="background:${S[years.indexOf(y) % S.length]}"></i>Mars Year ${y}</span>`).join("");
       document.getElementById("twoNote").textContent = `Full sols only. Perseverance: sols ${MD.meta.first_sol}–${fmt(MD.meta.last_sol)} (${MD.meta.first_date} to ${MD.meta.last_date}). Sources: NASA Planetary Data System, Curiosity REMS and Perseverance MEDA (cleaned).`;
     }
-
 
     // ---- above the surface: ESA Mars Express profiles (data/mex/, written by analysis/run_mex.py) ----
     // MEX_LIVE stays false until the first real profiles have been read and checked (CLEANING-MEX.md), including

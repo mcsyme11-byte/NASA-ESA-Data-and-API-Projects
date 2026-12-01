@@ -107,9 +107,9 @@ inside its own folder.
   title or description changes, gets its preview card for shared links by running `python3 dev/build_social.py`
   (`dev/check_docs.py` refuses a page without it); the site search finds new pages by itself. Every page's menu is Home, Asteroids, Mars, Images,
   Space Watch (copy it from any page). **Since Nov 18, 2026** every page of a project with more than one page carries
-  the project's tab bar (`nav.tabs.bar`) straight after the page head (Overview first, then every page; `docs/DESIGN.md`,
+  the project's tab bar (`nav.tabs.bar`), since Dec 1, 2026 straight after the page trail and before the page head (Overview first, then every page; `docs/DESIGN.md`,
   "Project tab bar"): a new page is added to the bar on every page of its project in the same change, and a new project folder to
-  `TAB_PROJECTS` in `dev/check_styles.py`. The kicker follows DESIGN.md ("Page head"). Pages with live or updated data
+  `TAB_PROJECTS` in `dev/check_styles.py`. Every page head has the same frame and sizes, with no kicker (DESIGN.md, "Page head"). Pages with live or updated data
   get the reload buttons (`shared/reload.js`, DESIGN.md "Reload buttons"). Each page's
   detailed data credits sit above the footer in `<p class="srcline">` lines, never in the footer. A new data source or library is added to `CREDITS.md` and the Credits
   page (`credits/index.html`) in the same change; anything new the site stores or sends is added to the Privacy page
@@ -131,8 +131,8 @@ inside its own folder.
   the formatting review of Nov 20, 2026").
 - **Navigation and light mode (decided Dec 1, 2026):** the top menu opens a panel of each part of the site's pages
   (from `SECTIONS`), with "More" for the rest; up to 900 px one Menu button opens it all. A page has one tab bar at
-  most. The trail above each page heading (`PAGES` in `shared/footer.js`) replaced the Back link. The sun and moon
-  button switches the site between dark (the default) and light; colours come only from the tokens in
+  most. The trail above each page heading (`PAGES` in `shared/footer.js`) replaced the Back link. The colours
+  button steps through dark (the default), light and the device's own setting; colours come only from the tokens in
   `shared/theme.css`, so both modes follow by themselves, and maps and charts keep dark panels in both
   (`docs/DESIGN.md`, "Light mode"). Every new page carries the light/dark line in its `<head>` (copy it from any page),
   and the page check runs every page in both modes.

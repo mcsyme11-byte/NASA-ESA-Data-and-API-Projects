@@ -19,15 +19,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- /preview card -->
   <meta name="theme-color" content="#141B26">
-  <script>try{if(localStorage.getItem("nedap-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("nedap-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
   <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120101">
-  <script type="module" src="../shared/footer.js?v=2026120101"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120102">
+  <script type="module" src="../shared/footer.js?v=2026120102"></script>
 </head>
 <body>
   <header class="topbar">
@@ -46,8 +46,7 @@
 
   <main class="wrap">
     <a class="backlink" id="back" href="../legal/">Legal</a>
-    <header class="pagehead">
-      <div class="kicker">About this site</div>
+    <header class="pagehead compact">
       <h1>Privacy</h1>
       <p class="updated">Last updated December 1, 2026</p>
     </header>
@@ -86,9 +85,10 @@
         <li><strong>The date of your last visit</strong> (a day, such as 2026-11-19), so the menu can mark with a small dot
           the parts of the site that have a new tool since then. Local storage, on your device only; nothing is marked on
           a first visit.</li>
-        <li><strong>Light or dark:</strong> the choice made with the sun and moon button in the top bar (the word "light"
-          or "dark"), so every page opens the way you left it. Local storage, on your device only; with nothing saved the
-          site is dark.</li>
+        <li><strong>Light, dark or your device's setting:</strong> the choice made with the colours button in the top bar
+          (one word: "dark", "light" or "auto"), so every page opens the way you left it. With "auto" the page reads your
+          device's own light or dark setting, in your browser; nothing is sent. Local storage, on your device only; with
+          nothing saved the site is dark.</li>
         <li><strong>The site search</strong> runs in your browser: what you type is never sent anywhere. The list of pages
           it searches is a file of the site itself.</li>
       </ul>

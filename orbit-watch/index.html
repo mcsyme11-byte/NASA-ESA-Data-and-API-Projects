@@ -19,16 +19,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- /preview card -->
   <meta name="theme-color" content="#141B26">
-  <script>try{if(localStorage.getItem("nedap-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("nedap-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
   <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120101">
-  <link rel="stylesheet" href="orbit.css?v=2026120101">
-  <script type="module" src="../shared/footer.js?v=2026120101"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120102">
+  <link rel="stylesheet" href="orbit.css?v=2026120102">
+  <script type="module" src="../shared/footer.js?v=2026120102"></script>
 </head>
 <body>
   <header class="topbar">
@@ -47,19 +47,17 @@
 
   <main class="wrap">
     <a class="backlink" id="back" href="../space-watch/">Space Watch</a>
-    <header class="pagehead">
-      <div class="kicker"><a href="../space-watch/">Orbit &amp; Space Watch</a></div>
-      <h1>Orbit Watch</h1>
-      <p class="lede">Everything people have left circling the Earth: the working satellites, the dead ones, the empty rocket stages and the pieces of broken spacecraft. Where they are, why one crash can make thousands more, and how orbit could be cleaned up.</p>
-      <div class="meta badges"><span class="badge nasa">NASA</span><span class="badge esa">ESA</span><span class="badge">CelesTrak</span></div>
-    </header>
-
     <nav class="tabs bar" aria-label="Orbit Watch">
       <a href="./" aria-current="page">Overview</a>
       <a href="tracker.html">What's in orbit</a>
       <a href="collisions.html">Close calls and collisions</a>
       <a href="cleanup.html">Cleaning up</a>
     </nav>
+    <header class="pagehead compact">
+      <h1>Orbit Watch</h1>
+      <p class="lede">Everything people have left circling the Earth: the working satellites, the dead ones, the empty rocket stages and the pieces of broken spacecraft. Where they are, why one crash can make thousands more, and how orbit could be cleaned up.</p>
+      <div class="meta badges"><span class="badge nasa">NASA</span><span class="badge esa">ESA</span><span class="badge">CelesTrak</span></div>
+    </header>
 
     <div class="stats" id="owStats">
       <div class="stat"><div class="label">Catalogued in orbit</div><div class="value" data-f="nasaTotal">–</div><div class="note" data-f="nasaNote">NASA</div></div>
