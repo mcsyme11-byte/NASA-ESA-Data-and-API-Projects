@@ -1172,6 +1172,9 @@ dialog.dlg.menudlg .sbody { padding: var(--sp3) var(--sp4) var(--sp6); }
 .pagehead .meta:not(.badges):not(.stack) :is(.reloader, .reload) { vertical-align: middle; }   /* the same line height before and after the script wraps the button */
 .pagehead .meta.badges > .small:has(+ :is(.reload, .reloader)) { flex: 0 1 auto; min-width: 0; }   /* the text and its button share the last row */
 .pagehead .meta:not(.badges):not(.stack) > * + * { margin-left: var(--sp3); }   /* a badge, the text and the button keep their gaps */
+/* a live status line, filled in by a script with a sentence of one or two lines: on phones it keeps the room of two, so
+   the page does not move when it arrives (Dec 1, 2026: How the data is collected jumped 46 px on GitHub's check) */
+@media (max-width: 760px) { .pagehead .meta > .badge.live + .small { display: inline-block; vertical-align: top; min-height: 3em; max-width: calc(100% - 90px); } }
 .crumbs + .phead .eyebrow { margin-top: var(--sp4); }
 
 /* a key on the keyboard */

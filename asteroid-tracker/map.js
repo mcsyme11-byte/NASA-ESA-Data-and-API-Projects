@@ -7,8 +7,8 @@ import { SolarMap, wrap180, Asteroids, CLASSES, COL, spacecraftAt, classOf, COME
 import { planetPosition, jdFromMs, msFromJd, dist, LD_AU, AU_KM } from './orbit.js';
 import { fmt, sizeText, sizePicture, diameterM, LD_KM } from './format.js';
 import { loadMapData, loadExtras } from './mapdata.js';
-import { reloadPage } from '../shared/reload.js?v=2026120102';
-import { mapFrame } from '../shared/mapframe.js?v=2026120102';
+import { reloadPage } from '../shared/reload.js?v=2026120103';
+import { mapFrame } from '../shared/mapframe.js?v=2026120103';
 let mapUi = null;                     // the map's controls (shared/mapframe.js), set up below
 import { searchNames, neowsId, decodeName } from './search.js';
 import { placeKeeper, scrollBack } from './back.js';

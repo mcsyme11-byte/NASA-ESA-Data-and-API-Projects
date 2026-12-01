@@ -26,6 +26,8 @@
   into the tab bar's place; a phone's tab bar brings the chosen tab into view when a view switches; four figures shown
   two and two on a tablet get the right dividers; a figure strip keeps its gap above a map card; wide tables stacked on a
   tablet use two columns; the footer's figures are the two counted ones.
+- **Live status lines** on How the data is collected and the control room keep the room of two lines on phones, so the
+  pages do not move when the status arrives (GitHub's check found a 46 px jump).
 - **Checks:** `dev/check_styles.py` refuses a tab bar after the page head and a kicker above a title; `docs/CHECKS.md`
   "Rules learned from the page-frame review of Dec 1, 2026".
 
