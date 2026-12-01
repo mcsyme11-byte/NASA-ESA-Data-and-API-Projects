@@ -234,3 +234,51 @@ rule; the page check enforces the ones marked (auto).
     (The tracker's search hint sat squeezed in the first column.)
 11. A card's "Open" link stays at the right of its foot when the badges take a line of their own.
 12. Six or more words never sit in a column under eight letters wide (auto: squeezed).
+
+## Rules learned from the navigation and light-mode review of Dec 1, 2026
+
+The developer found the site hard to move around and asked for a light mode. Each finding below is fixed and is now a
+rule; the page check enforces the ones marked (auto).
+
+**Moving around**
+1. A page has one tab bar at most: the project's tab bar, or an "On this page" bar on a page with no project bar.
+   (Five pages stacked a second bar under the project's.)
+2. Every page but the home page shows where it is with the trail above its heading ("Home / Space Watch / Orbit
+   Watch / …", `PAGES` in `shared/footer.js`); a new page is added to `PAGES` in the same change (auto:
+   `dev/check_docs.py`).
+3. Every page of the site is reachable from the top menu in two steps: its part of the site's panel, or the Menu
+   button on phones and tablets (from `SECTIONS`).
+4. A line drawn by a script never sits on another line: the reading-progress line keeps to the top edge of the top bar
+   (auto: topline). (It doubled the menu's underline.)
+5. An element added by a script above the page's content uses padding, not a top margin, for its space; a margin
+   passes through to the page and moves it once the script runs (auto: layout-shift). (The trail moved every page
+   down 16 px.)
+
+**Maps**
+6. The page scrolls past every map: the wheel zooms a map only with Ctrl or ⌘ (or a trackpad pinch), one finger on a
+   touch screen scrolls the page, two move the map; full screen gives the map every gesture. Every map gets this from
+   `shared/mapframe.js` and adds nothing of its own.
+7. The column beside a map never scrolls inside itself; its controls come before long content such as a place card,
+   and a long list in it has its own `.scrollbox`.
+
+**Light mode**
+8. Colours come only from the tokens in `shared/theme.css` (`--ink`, `--muted`, `--brass`, `--line` and so on); a colour
+   written into a page or project style sheet for text or a border needs its light-mode value beside it in
+   `shared/theme.css`. (The "what you need to see it" tags were near-invisible on the light page.)
+9. Maps, globes, charts and diagrams drawn by scripts keep their dark panels in both modes; such a drawing sits in a
+   `.panel` (or a map card), never straight on the page.
+10. Every page is checked in light mode at 375 and 1280 px, and all text in both modes is at least 4.5:1 against what
+    is behind it, 3:1 when large (auto: contrast).
+11. Every page carries the light/dark line in its `<head>`, so it opens in the chosen mode with no flash (auto:
+    `dev/check_styles.py`).
+12. A project's tab bar stays on one row at every width and scrolls sideways when it does not fit; text a script
+    fills in at the top of a view (a week's dates, an update line) starts in the HTML at its final length (auto:
+    layout-shift). (On tablets the Asteroid Tracker's bar took two rows and the week's dates pushed the page.)
+13. Boxes that follow one another down a page keep a gap (`shared/theme.css` gives one to a panel, table or set of
+    panels followed by another box or by text); in a grid or flex row the gap comes from the row. (Two panels on Orbit
+    Watch's tracker, and the "Make a transit" box on Exoplanets, touched the panel above.)
+14. A table of many columns uses `table.stack.wide`, which stacks it into labelled rows up to 1024 px instead of
+    squeezing its columns on a tablet; a stacked row's label keeps to its own column even on two lines. (The planet
+    list's "Starlight (Earth = 1)" ran into its value on phones.)
+15. Four figures in a strip sit in one row of four from 761 px, never three and one; a row of narrow cards puts every
+    "Open" on its own line, so the feet line up.

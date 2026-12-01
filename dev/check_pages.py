@@ -27,6 +27,9 @@
 #   map        a map outside a map card, or a map frame under 60 % of the window's height (50 % on a phone)
 #   longlist   a table of more than 15 rows taller than 900 px that is not in a scroll box (.scrollbox)
 #   segcut     on a computer (1024 px and wider), a row of up to five choices (.seg) cut off and scrolling sideways
+#   (Dec 1, 2026; every page is also checked in light mode, at 375 and 1280 px)
+#   contrast   text under 4.5:1 against what is behind it (3:1 for large text), in either mode
+#   topline    the reading-progress line away from the top edge of the top bar (it doubled the menu's underline)
 #   msgnarrow  a message in a grid of cards held in one column instead of across the grid
 #   srcopen    a credit line (p.srcline) left open instead of folded into "Credits" (the GIBS acknowledgement stays open)
 # Requests to other sites are blocked, so every page is also seen in its "NASA out of reach" state; with
@@ -47,6 +50,8 @@ from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHANGED = False
 WIDTHS = [320, 375, 390, 768, 1024, 1280, 1440]
+LIGHT_WIDTHS = (375, 1280)          # light mode (Dec 1, 2026) is checked at a phone and a computer width
+THEMES = "both"
 # budgets (Nov 18, 2026): layout shift as a page loads (Google's "good" limit is 0.1), and what a page loads on
 # arrival; the tools that are big by nature have their own budget, and nothing else may grow past the general one
 CLS_MAX = 0.1
@@ -266,6 +271,28 @@ JS = r"""
     const g = m.parentElement; if (!vis(m) || !g || getComputedStyle(g).display !== 'grid') continue;
     if (getComputedStyle(g).gridTemplateColumns.split(' ').length > 1 && m.getBoundingClientRect().width < g.getBoundingClientRect().width * .6)
       (out.msgnarrow = out.msgnarrow || []).push(desc(m).slice(0, 60)); }
+  // (Dec 1, 2026) text readable against what is behind it, in both light and dark: at least 4.5:1, or 3:1 for large text
+  // (24 px, or 18.7 px bold); faded-out, disabled and placeholder text, and text over pictures, maps and charts, are left out
+  { const rgb = (c) => { const m = c.match(/[\d.]+/g); return m ? m.map(Number) : null; };
+    const L = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+    const under = (e) => { for (let a = e; a; a = a.parentElement) { const cs = getComputedStyle(a);
+        if (cs.backgroundImage !== 'none' && !/gradient/.test(cs.backgroundImage)) return null;
+        const c = rgb(cs.backgroundColor); if (c && (c.length < 4 || c[3] >= .85)) return c.slice(0, 3); }
+      return rgb(getComputedStyle(document.body).backgroundColor).slice(0, 3); };
+    const low = [];
+    for (const e of leaves) {
+      if (e.closest('svg, canvas, .mapframe, .media, figure img, [disabled], .faint, .skel, .sr, .tip, .ovl, .starfield, .hero-art, picture, .sep, .ext, [aria-hidden="true"]') || !vis(e)) continue;
+      let op = 1; for (let a = e; a; a = a.parentElement) op *= parseFloat(getComputedStyle(a).opacity); if (op < .95) continue;
+      const cs = getComputedStyle(e), fg = rgb(cs.color); if (!fg || (fg.length > 3 && fg[3] < .95)) continue;
+      const bg = under(e); if (!bg) continue;
+      const r1 = L(fg), r2 = L(bg), ratio = (Math.max(r1, r2) + .05) / (Math.min(r1, r2) + .05);
+      const fs = parseFloat(cs.fontSize), big = fs >= 24 || (fs >= 18.6 && +cs.fontWeight >= 600);
+      if (ratio < (big ? 3 : 4.5)) low.push(desc(e).slice(0, 50) + ` (${ratio.toFixed(1)}:1)`);
+    }
+    if (low.length) out.contrast = [...new Set(low)]; }
+  // (Dec 1, 2026) the reading-progress line keeps to the top edge of the top bar, clear of the menu's underline
+  { const rb = document.querySelector('.topbar .readbar'), tb = document.querySelector('.topbar');
+    if (rb && tb && Math.abs(rb.getBoundingClientRect().top - tb.getBoundingClientRect().top) > 1) out.topline = ['the reading line is not at the top edge of the top bar']; }
   // (Nov 20, 2026) the detailed credit lines fold into "Credits" (shared/footer.js); the GIBS acknowledgement stays open
   for (const p of document.querySelectorAll('main p.srcline')) if (vis(p) && !p.closest('details') && !/Global Imagery Browse Services/.test(p.textContent))
     (out.srcopen = out.srcopen || []).push(desc(p).slice(0, 60));
@@ -294,13 +321,18 @@ async def run(outdir, widths, only):
         return 0
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        for w in widths:
+        views = [(w, 'dark') for w in widths] + [(w, 'light') for w in widths if w in LIGHT_WIDTHS and THEMES != 'dark']
+        if THEMES == 'light':
+            views = [(w, 'light') for w in widths]
+        for w, theme in views:
             # reduced motion: sections that rise into view when scrolled to would otherwise stay invisible below the first
             # screen, in the screenshots and in every check above (found Nov 18, 2026)
             ctx = await b.new_context(viewport={'width': w, 'height': 900}, service_workers='block', device_scale_factor=1,
                                       reduced_motion='reduce')
             # layout shift as the page loads (Nov 18, 2026: tiles and stats drawn only by script pushed pages down)
             await ctx.add_init_script("window.__cls=0;window.__clsWhat=[];new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput){window.__cls+=e.value;if(e.value>0.02)for(const s of (e.sources||[]).slice(0,3)){const n=s.node;window.__clsWhat.push((n&&n.nodeType===1?n.tagName.toLowerCase()+(n.id?'#'+n.id:'')+(n.className&&n.className.baseVal===undefined?'.'+String(n.className).trim().split(/\\s+/)[0]:''):'text')+' moved '+Math.round(s.currentRect.y-s.previousRect.y)+'px, height '+Math.round(s.previousRect.height)+' to '+Math.round(s.currentRect.height)+' at '+Math.round(e.startTime)+' ms')}}}).observe({type:'layout-shift',buffered:true});")
+            if theme == 'light':
+                await ctx.add_init_script("try{localStorage.setItem('nedap-theme','light')}catch(e){}")
             pg = await ctx.new_page()
             errs, bad = [], []
             pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)[:160]))
@@ -345,9 +377,9 @@ async def run(outdir, widths, only):
                     pass
                 res['errors'] = [e for e in errs if 'ERR_FAILED' not in e and 'Failed to load resource' not in e]
                 res['bad'] = list(dict.fromkeys(bad))
-                report[f'{w} {u or "/"}'] = res
+                report[f'{w}{"-light" if theme == "light" else ""} {u or "/"}'] = res
                 name = re.sub(r'[^a-z0-9]+', '_', (u or 'home').lower()).strip('_')
-                await pg.screenshot(path=f'{outdir}/{name}__{w}.png', full_page=True)
+                await pg.screenshot(path=f'{outdir}/{name}__{w}{"_light" if theme == "light" else ""}.png', full_page=True)
                 # (Nov 20, 2026) every link of an "On this page" bar leads to a section of this same page
                 try:
                     links = await pg.evaluate("[...document.querySelectorAll('nav[data-spy] a[href]')].map((a) => a.getAttribute('href'))")
@@ -363,7 +395,7 @@ async def run(outdir, widths, only):
                             jump.append(f'{h}: leaves the page for {await pg.evaluate("location.pathname")}')
                             break
                     if jump:
-                        report[f'{w} {u or "/"}']['jumplink'] = jump
+                        report[f'{w}{"-light" if theme == "light" else ""} {u or "/"}']['jumplink'] = jump
                 except Exception:
                     pass
             await ctx.close()
@@ -377,7 +409,7 @@ async def run(outdir, widths, only):
         issues = {x: r.get(x) for x in ('clip', 'svgclip', 'nofade', 'offscreen', 'overlap', 'tap', 'tiny', 'noname', 'noalt',
                                         'dupid', 'nolabel', 'errors', 'bad') if r.get(x)}
         for x in ('headings', 'nolabelcell', 'plainlink', 'scrolled', 'aria', 'staleview', 'brokenimg', 'jumplink', 'cramped',
-                  'squeezed', 'map', 'longlist', 'srcopen', 'segcut', 'msgnarrow'):
+                  'squeezed', 'map', 'longlist', 'srcopen', 'segcut', 'msgnarrow', 'contrast', 'topline'):
             if r.get(x):
                 issues[x] = r[x]
         if r.get('cls', 0) > CLS_MAX:
@@ -416,5 +448,6 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
     CHANGED = '--changed' in a
+    THEMES = opt('--theme', 'both')          # dark, light or both (light at LIGHT_WIDTHS only)
     widths = [int(x) for x in opt('--widths', '375,1280' if CHANGED else ','.join(map(str, WIDTHS))).split(',')]
     sys.exit(1 if asyncio.run(run(opt('--out', '/tmp/nedap-pages'), widths, opt('--only'))) else 0)

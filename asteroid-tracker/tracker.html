@@ -19,15 +19,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- /preview card -->
   <meta name="theme-color" content="#141B26">
+  <script>try{if(localStorage.getItem("nedap-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
   <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026111908">
-  <script type="module" src="../shared/footer.js?v=2026111908"></script>
-  <link rel="stylesheet" href="tracker.css?v=2026111908">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120101">
+  <script type="module" src="../shared/footer.js?v=2026120101"></script>
+  <link rel="stylesheet" href="tracker.css?v=2026120101">
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -75,7 +76,7 @@
           <button id="thisWeek" aria-pressed="true">This week</button>
           <button id="nextWeek" data-key="next" aria-label="Next week">Next ›</button>
         </div>
-        <div class="period" aria-live="polite"><span class="lbl">Week of</span><strong id="weekLabel"></strong></div>
+        <div class="period" aria-live="polite"><span class="lbl">Week of</span><strong id="weekLabel">Nov 29 – Dec 5, 2026</strong></div>
         <div class="grow"></div>
         <button class="btn outline small" id="shareWeek" title="A link that opens this week, with these filters and the open row">Share this week</button>
         <span class="sharemsg" id="shareWeekMsg" role="status" aria-live="polite" hidden></span>
@@ -253,7 +254,7 @@
     <section id="view-search" hidden aria-label="Search every near-Earth asteroid">    <div class="searchhead">
       <label class="bigsearch"><span class="sr">Search every near-Earth asteroid and comet</span>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <input type="search" id="q" placeholder="A name or code, like 2024 YR4" autocomplete="off" spellcheck="false" autocapitalize="off">
+        <input type="search" id="q" placeholder="Bennu or 2024 YR4" autocomplete="off" spellcheck="false" autocapitalize="off">
         <button type="button" class="qclear" id="qclear" aria-label="Clear the search" hidden>Clear</button>
       </label>
       <p class="note" id="qnote">Searching every known near-Earth asteroid and comet<span id="qcount"> (…)</span>. Results appear as you type.</p>

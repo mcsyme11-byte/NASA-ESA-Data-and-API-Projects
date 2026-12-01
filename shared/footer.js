@@ -12,7 +12,7 @@
 // The copyright line and the credit line stay in the page itself (they read without this script); everything else is
 // added here, once. A page is listed by adding it to SECTIONS below; a page that is not live yet is left out with
 // `soon: true` until it is published.
-// It also loads shared/motion.js (reading progress, back to top, gliding tabs, rising sections), sets up the "‹ Back" button on pages that have one (see wireBack below), the soft edge fade on rows that
+// It also loads shared/motion.js (reading progress, back to top, gliding tabs, rising sections), replaces the "‹ Back" link with the trail of pages above this one (crumbs below), adds the menu's panels, the phone menu and the light and dark switch (siteNav below), the soft edge fade on rows that
 // scroll sideways (wireScrollRows), and the live data status (addLiveStatus, since Nov 14, 2026): a light and one line
 // saying whether the site's data is up to date, updating now, late or failed, linked to the data-collection page.
 // Since Nov 19, 2026 it also adds the site tools (siteTools below): the search button in the top bar and "Search the
@@ -29,17 +29,28 @@ const pageFooter = () => [...document.querySelectorAll('footer.footer')].pop() |
 
 // [label, address from the site's top folder, options]; `soon: true` keeps a page out until it is live
 const SECTIONS = [
-  ['Asteroid Tracker', [['Overview', 'asteroid-tracker/'], ['This week', 'asteroid-tracker/tracker.html'],
-    ['Impact risk', 'asteroid-tracker/tracker.html#risk'], ['Visible from here', 'asteroid-tracker/tracker.html#visible'],
-    ['Within reach', 'asteroid-tracker/mining.html', { added: '2026-11-17' }], ['Solar system map', 'asteroid-tracker/map.html']]],
-  ['Image Explorer', [['Overview', 'image-explorer/'], ['Earth map', 'image-explorer/explore.html#earth'],
-    ['Globe', 'image-explorer/explore.html#globe'], ['Picture library', 'image-explorer/explore.html#library']]],
-  ['Mars Data', [['Overview', 'mars-data/'], ['Charts', 'mars-data/charts/'], ['How the data is made', 'mars-data/method/']]],
-  ['Space Watch', [['Overview', 'space-watch/', { added: '2026-11-17' }], ['Orbit Watch', 'orbit-watch/', { added: '2026-11-17' }],
-    ['Space Weather', 'space-weather/', { added: '2026-11-17' }], ['Exoplanets', 'exoplanets/', { added: '2026-11-17' }],
-    ['Planetary Maps', 'planet-maps/', { added: '2026-11-17' }]]],
-  ['More', [['Sky Finder', 'sky-finder/'], ['Spacecraft map', 'spacecraft/'], ['How the data is collected', 'data-collection/'],
-    ['About', 'about/'], ['Contact', 'contact/']]],
+  ['Asteroid Tracker', [['Overview', 'asteroid-tracker/', { d: 'The project at a glance, and every part of it' }],
+    ['This week', 'asteroid-tracker/tracker.html', { d: 'Every asteroid passing Earth in the next seven days' }],
+    ['Impact risk', 'asteroid-tracker/tracker.html#risk', { d: 'NASA\'s and ESA\'s risk lists, side by side' }],
+    ['Visible from here', 'asteroid-tracker/tracker.html#visible', { d: 'Passes you could see from your own sky' }],
+    ['Within reach', 'asteroid-tracker/mining.html', { added: '2026-11-17', d: 'What a spacecraft could reach, and what it is made of' }],
+    ['Solar system map', 'asteroid-tracker/map.html', { d: 'Every known near-Earth object among the planets' }]]],
+  ['Image Explorer', [['Overview', 'image-explorer/', { d: 'The project at a glance, and every part of it' }],
+    ['Earth map', 'image-explorer/explore.html#earth', { d: 'Any day\'s satellite picture of the whole Earth' }],
+    ['Globe', 'image-explorer/explore.html#globe', { d: 'The Earth turning, with storms, fires and volcanoes' }],
+    ['Picture library', 'image-explorer/explore.html#library', { d: 'NASA\'s and ESA\'s pictures, by name, place or mission' }]]],
+  ['Mars Data', [['Overview', 'mars-data/', { d: 'Weather on Mars from two rovers, in figures' }],
+    ['Charts', 'mars-data/charts/', { d: 'Temperature, pressure, wind and dust, sol by sol' }],
+    ['How the data is made', 'mars-data/method/', { d: 'From the rovers\' files to clean tables' }]]],
+  ['Space Watch', [['Overview', 'space-watch/', { added: '2026-11-17', d: 'Four tools on the space around Earth and beyond' }],
+    ['Orbit Watch', 'orbit-watch/', { added: '2026-11-17', d: 'Satellites and space junk, live on a globe' }],
+    ['Space Weather', 'space-weather/', { added: '2026-11-17', d: 'The Sun now: flares, storms and the aurora' }],
+    ['Exoplanets', 'exoplanets/', { added: '2026-11-17', d: 'Planets around other stars, and how they are found' }],
+    ['Planetary Maps', 'planet-maps/', { added: '2026-11-17', d: 'The Moon and Mars, with landing sites and routes' }]]],
+  ['More', [['Sky Finder', 'sky-finder/', { d: 'Point your phone at tonight\'s passing asteroid' }],
+    ['Spacecraft map', 'spacecraft/', { d: 'Where the active spacecraft are right now' }],
+    ['How the data is collected', 'data-collection/', { d: 'The automatic jobs that keep the data fresh' }],
+    ['About', 'about/', { d: 'What this project is and who made it' }], ['Contact', 'contact/', { d: 'Questions, ideas and corrections' }]]],
 ];
 // `added` (YYYY-MM-DD): the day a page was published; the menu marks its part of the site with a small dot for visitors
 // who were last here before that day (newDots below). Give each new page its date when it is published.
@@ -151,27 +162,54 @@ function buildFooter() {
 // A "‹ Back" button (<a class="backlink" id="back" href="<home>">Home</a>; the arrow is drawn by shared/theme.css) above
 // the heading. When the previous page in this tab is a page of this site, it is named for that page and uses the browser's own Back, so that page returns
 // where it was left; otherwise it keeps its fallback, the home page.
-const NAMES = [
-  [/\/asteroid-tracker\/map\.html$/, 'the map'], [/\/asteroid-tracker\/mining\.html$/, 'Within reach'], [/\/asteroid-tracker\/object\.html$/, 'the asteroid'],
-  [/\/asteroid-tracker\/tracker\.html$/, 'the Asteroid Tracker'], [/\/asteroid-tracker\/(index\.html)?$/, 'the Asteroid Tracker home page'], [/\/image-explorer\/explore\.html$/, 'the Image Explorer'],
-  [/\/image-explorer\/(index\.html)?$/, 'the Image Explorer home page'], [/\/mars-data\/charts\//, 'the Mars charts'],
-  [/\/mars-data\/method\//, 'How the data is made'], [/\/mars-data\//, 'Mars Data'], [/\/about\//, 'About'], [/\/privacy\//, 'Privacy'], [/\/terms\//, 'Terms'],
-  [/\/credits\//, 'Credits'], [/\/data-collection\//, 'How the data is collected'], [/\/control-room\//, 'the control room'], [/\/contact\//, 'Contact'], [/\/legal\//, 'Legal'], [/\/sky-finder\/how-to\.html$/, 'How to use Sky Finder'], [/\/sky-finder\//, 'Sky Finder'], [/\/spacecraft\//, 'the spacecraft map'], [/\/exoplanets\/methods\.html$/, 'How planets are found'], [/\/exoplanets\/explorer\.html$/, 'Every planet'], [/\/exoplanets\//, 'Exoplanets'], [/\/space-weather\//, 'Space Weather'], [/\/space-watch\//, 'Space Watch'], [/\/orbit-watch\/tracker\.html$/, 'What\'s in orbit'], [/\/orbit-watch\/collisions\.html$/, 'Close calls and collisions'], [/\/orbit-watch\/cleanup\.html$/, 'Cleaning up'], [/\/orbit-watch\//, 'Orbit Watch'], [/\/planet-maps\//, 'Planetary Maps'], [/\/design\//, 'Components'],
-];
-function wireBack() {
+// Every page: its name in the trail of links above its heading, and the page above it (Dec 1, 2026: the trail
+// replaced the Back button, so the place of every page in the site is shown the same way). A new page is added here
+// in the same change as the page; dev/check_docs.py refuses a page of SECTIONS that is missing.
+const PAGES = {
+  '': ['Home'],
+  'asteroid-tracker/': ['Asteroid Tracker', ''], 'asteroid-tracker/tracker.html': ['The tracker', 'asteroid-tracker/'],
+  'asteroid-tracker/mining.html': ['Within reach', 'asteroid-tracker/'], 'asteroid-tracker/map.html': ['Solar system map', 'asteroid-tracker/'],
+  'asteroid-tracker/object.html': ['Asteroid', 'asteroid-tracker/'],
+  'image-explorer/': ['Image Explorer', ''], 'image-explorer/explore.html': ['The explorer', 'image-explorer/'],
+  'mars-data/': ['Mars Data', ''], 'mars-data/charts/': ['Charts', 'mars-data/'], 'mars-data/method/': ['How the data is made', 'mars-data/'],
+  'space-watch/': ['Space Watch', ''],
+  'orbit-watch/': ['Orbit Watch', 'space-watch/'], 'orbit-watch/tracker.html': ['What\'s in orbit', 'orbit-watch/'],
+  'orbit-watch/collisions.html': ['Close calls and collisions', 'orbit-watch/'], 'orbit-watch/cleanup.html': ['Cleaning up', 'orbit-watch/'],
+  'space-weather/': ['Space Weather', 'space-watch/'],
+  'exoplanets/': ['Exoplanets', 'space-watch/'], 'exoplanets/methods.html': ['How planets are found', 'exoplanets/'],
+  'exoplanets/explorer.html': ['Every planet', 'exoplanets/'],
+  'planet-maps/': ['Planetary Maps', 'space-watch/'],
+  'sky-finder/': ['Sky Finder', ''], 'sky-finder/how-to.html': ['How to use Sky Finder', 'sky-finder/'],
+  'spacecraft/': ['Spacecraft map', ''],
+  'data-collection/': ['How the data is collected', ''], 'control-room/': ['Control room', 'data-collection/'],
+  'about/': ['About', ''], 'contact/': ['Contact', ''], 'legal/': ['Legal', ''], 'privacy/': ['Privacy', 'legal/'],
+  'terms/': ['Terms of use', 'legal/'], 'credits/': ['Credits', 'legal/'], 'design/': ['Components', ''],
+  '404.html': ['Lost in space', ''],
+};
+const here = () => norm(location.pathname.slice(root.pathname.length));
+function crumbs() {
   const el = document.getElementById('back');
   if (!el || !el.classList.contains('backlink')) return;
-  let ref = null;
-  try { ref = new URL(document.referrer); } catch { /* no referrer */ }
-  if (!ref || ref.origin !== location.origin || ref.pathname === location.pathname) return;
-  const p = ref.pathname;
-  const hit = NAMES.find(([rx]) => rx.test(p));
-  const name = hit ? hit[1] : (p === root.pathname || p === root.pathname + 'index.html' ? 'the home page' : null);
-  el.textContent = name ? 'Back to ' + name : 'Back';   // the arrow is drawn by the style sheet
-  el.href = ref.href;
-  el.addEventListener('click', (e) => {
-    if (history.length > 1 && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); history.back(); }
+  let key = here();
+  if (!(key in PAGES)) key = document.title.startsWith('Lost in space') ? '404.html' : null;
+  if (!key) return;
+  const trail = [];
+  for (let k = key, n = 0; k !== undefined && n < 6; n++) { trail.unshift([k, PAGES[k][0]]); k = PAGES[k][1]; }
+  const nav = document.createElement('nav');
+  nav.className = 'crumbs';
+  nav.id = 'back';
+  nav.setAttribute('aria-label', 'Where this page is');
+  trail.forEach(([k, label], i) => {
+    if (i) nav.append(Object.assign(document.createElement('span'), { className: 'sep', textContent: '/' }));
+    if (i === trail.length - 1) {
+      nav.append(Object.assign(document.createElement('span'), { className: 'here', textContent: label }));
+      nav.lastChild.setAttribute('aria-current', 'page');
+    } else {
+      const a = Object.assign(document.createElement('a'), { href: new URL(k, root).href, textContent: label });
+      nav.append(a);
+    }
   });
+  el.replaceWith(nav);
 }
 
 // Rows that scroll sideways (segmented controls and chip rows that don't fit a small screen): a soft fade on the side
@@ -306,6 +344,163 @@ function creditFolds() {
   }
 }
 
+
+// ============================================================== the menu, the phone menu, light and dark (Dec 1, 2026)
+// On a computer each part of the site in the top menu opens a panel listing its pages with a line on each (hover or
+// keyboard focus; "More" opens on click too). Up to 900 px wide the menu's labels give way to one "Menu" button that
+// opens every part of the site at once. The sun and moon button switches the whole site between dark (the default)
+// and light; the choice is kept in this browser only (Privacy page) and applied before the page is drawn by the line
+// in each page's <head>.
+const ICON_SUN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+const ICON_MOON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>';
+const ICON_MENU = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+const theme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+export function setTheme(t) {
+  const html = document.documentElement;
+  html.classList.add('theming');                      // every colour changes together, softly
+  if (t === 'light') html.dataset.theme = 'light'; else delete html.dataset.theme;
+  try { localStorage.setItem('nedap-theme', t); } catch { /* kept for this visit only */ }
+  document.querySelectorAll('.themebtn').forEach(paintThemeButton);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = t === 'light' ? '#F3EEE3' : '#141B26';
+  dispatchEvent(new CustomEvent('nedap-theme', { detail: t }));
+  setTimeout(() => html.classList.remove('theming'), 450);
+}
+function paintThemeButton(b) {
+  const light = theme() === 'light';
+  b.innerHTML = (light ? ICON_MOON : ICON_SUN) + '<span class="t">' + (light ? 'Dark' : 'Light') + '</span>';
+  b.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+  b.title = light ? 'Dark mode' : 'Light mode';
+}
+const isHere = (href) => { const u = new URL(href, root); return norm(u.pathname) === norm(location.pathname) && (!u.hash || u.hash === location.hash); };
+function pageList(items, cls) {
+  const ul = document.createElement('ul');
+  ul.className = cls;
+  for (const [label, href, o = {}] of items) {
+    if (o.soon) continue;
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.className = 'pl';                       // a link of the menu, not a link in running text (no underline)
+    a.href = new URL(href, root).href;
+    a.innerHTML = '<strong></strong>' + (o.d ? '<span></span>' : '');
+    a.firstChild.textContent = label;
+    if (o.d) a.lastChild.textContent = o.d;
+    if (isHere(href)) a.setAttribute('aria-current', 'page');
+    li.append(a); ul.append(li);
+  }
+  return ul;
+}
+function menuPanels(navEl) {
+  const folder = (href) => new URL(href, root).pathname.slice(root.pathname.length).split('/')[0];
+  const bySection = new Map(SECTIONS.map(([name, items]) => [folder(items[0][1]), [name, items]]));
+  let n = 0;
+  const panel = (name, items) => {
+    const d = document.createElement('div');
+    d.className = 'menupanel';
+    d.id = 'mp' + (++n);
+    const head = document.createElement('p');
+    head.className = 'mp-head';
+    head.textContent = name;
+    d.append(head, pageList(items, 'mp-list'));
+    return d;
+  };
+  for (const a of [...navEl.querySelectorAll(':scope > a')]) {
+    const hit = bySection.get(folder(a.getAttribute('href')));
+    if (!hit) continue;
+    const item = document.createElement('div');
+    item.className = 'navitem';
+    a.before(item);
+    item.append(a, panel(...hit));
+  }
+  const more = SECTIONS.find(([name]) => name === 'More');
+  if (more) {
+    const item = document.createElement('div');
+    item.className = 'navitem';
+    const b = Object.assign(document.createElement('button'), { type: 'button', className: 'navmore', textContent: 'More' });
+    const p = panel('More', more[1]);
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-controls', p.id);
+    if (more[1].some(([, h]) => isHere(h))) b.classList.add('on');
+    b.addEventListener('click', () => { const open = !item.classList.contains('open'); item.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); });
+    item.append(b, p);
+    navEl.append(item);
+  }
+  // a panel closes with Escape, and when a click or the keyboard leaves it
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = navEl.querySelector('.navitem:focus-within, .navitem.open');
+    if (!open) return;
+    open.classList.remove('open');
+    open.querySelector('.navmore')?.setAttribute('aria-expanded', 'false');
+    open.querySelector(':scope > a, :scope > button').focus();
+    open.classList.add('shut');                   // stays shut until the pointer or the keyboard leaves it
+    const reopen = (ev) => { if (ev.type === 'mouseleave' || !open.contains(ev.relatedTarget)) { open.classList.remove('shut');
+      open.removeEventListener('focusout', reopen); open.removeEventListener('mouseleave', reopen); } };
+    open.addEventListener('focusout', reopen); open.addEventListener('mouseleave', reopen);
+  });
+  addEventListener('click', (e) => {
+    for (const it of navEl.querySelectorAll('.navitem.open')) if (!it.contains(e.target)) {
+      it.classList.remove('open'); it.querySelector('.navmore')?.setAttribute('aria-expanded', 'false'); }
+  });
+}
+let drawer = null;
+function openDrawer(btn) {
+  if (!drawer) {
+    drawer = document.createElement('dialog');
+    drawer.className = 'dlg menudlg';
+    drawer.setAttribute('aria-label', 'Menu');
+    drawer.innerHTML = '<div class="shead2"><h2>Menu</h2><button class="close" type="button" aria-label="Close the menu">×</button></div><div class="sbody"></div>';
+    const body = drawer.querySelector('.sbody');
+    const tools = document.createElement('div');
+    tools.className = 'md-tools';
+    const sb = Object.assign(document.createElement('button'), { type: 'button', className: 'md-search' });
+    sb.innerHTML = ICON_SEARCH + '<span>Search the site</span>';
+    sb.addEventListener('click', () => { drawer.close(); openSearch(); });
+    const tb = Object.assign(document.createElement('button'), { type: 'button', className: 'themebtn wide' });
+    paintThemeButton(tb);
+    tb.addEventListener('click', () => setTheme(theme() === 'light' ? 'dark' : 'light'));
+    tools.append(sb, tb);
+    const home = Object.assign(document.createElement('a'), { className: 'md-home', href: root.href, textContent: 'Home' });
+    if (norm(location.pathname) === norm(root.pathname)) home.setAttribute('aria-current', 'page');
+    body.append(tools, home);
+    for (const [name, items] of SECTIONS) {
+      const sec = document.createElement('section');
+      sec.className = 'md-sec';
+      const h = document.createElement('h3');
+      h.textContent = name;
+      sec.append(h, pageList(items, 'md-list'));
+      body.append(sec);
+    }
+    drawer.querySelector('.close').addEventListener('click', () => drawer.close());
+    drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.close(); });
+    drawer.addEventListener('close', () => { document.body.classList.remove('noscroll'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); });
+    document.body.append(drawer);
+  }
+  drawer.showModal();
+  document.body.classList.add('noscroll');
+  btn.setAttribute('aria-expanded', 'true');
+  drawer.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'center' });
+}
+function siteNav() {
+  const wrap = document.querySelector('.topbar .wrap');
+  const navEl = wrap && wrap.querySelector('.nav');
+  if (!wrap || wrap.dataset.sitenav) return;
+  wrap.dataset.sitenav = '1';
+  if (navEl) try { menuPanels(navEl); } catch { /* the plain menu still works */ }
+  const end = document.createElement('div');
+  end.className = 'topend';
+  const tb = Object.assign(document.createElement('button'), { type: 'button', className: 'themebtn' });
+  paintThemeButton(tb);
+  tb.addEventListener('click', () => setTheme(theme() === 'light' ? 'dark' : 'light'));
+  const mb = Object.assign(document.createElement('button'), { type: 'button', className: 'menubtn' });
+  mb.innerHTML = ICON_MENU + '<span>Menu</span>';
+  mb.setAttribute('aria-haspopup', 'dialog');
+  mb.setAttribute('aria-expanded', 'false');
+  mb.addEventListener('click', () => openDrawer(mb));
+  end.append(tb, mb);
+  wrap.append(end);
+}
+
 // ============================================================== site tools (Nov 19, 2026)
 const VER = new URL(import.meta.url).search;
 const shared = (f) => new URL(f + VER, import.meta.url).href;
@@ -349,7 +544,8 @@ function searchButtons() {
     b.innerHTML = ICON_SEARCH + '<span class="t">Search</span><kbd>/</kbd>';
     b.setAttribute('aria-label', 'Search the site');
     b.addEventListener('click', () => openSearch());
-    wrap.append(b);
+    const end = wrap.querySelector('.topend');
+    if (end) end.prepend(b); else wrap.append(b);
   }
   const brandBlock = document.querySelector('footer.footer .fbrand');
   if (brandBlock && !brandBlock.querySelector('.fsearch')) {
@@ -422,6 +618,6 @@ function siteTools() {
   try { searchButtons(); shortcuts(); sectionLinks(); newDots(); spy(); } catch { /* the page works without them */ }
 }
 
-function start() { try { creditFolds(); } catch { document.documentElement.classList.add('folded'); } buildFooter(); wireBack(); wireScrollRows(); addLiveStatus(); addMotion(); failedEarly(); siteTools(); }
+function start() { try { creditFolds(); } catch { document.documentElement.classList.add('folded'); } buildFooter(); crumbs(); siteNav(); wireScrollRows(); addLiveStatus(); addMotion(); failedEarly(); siteTools(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
 else start();

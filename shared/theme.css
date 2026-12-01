@@ -108,24 +108,17 @@ h4 { font-size: 17px; line-height: 1.35; }
 /* the NEDAP mark (the small version of the mission patch, shared/emblem.svg) */
 .brand .emblem { width: 32px; height: 32px; flex: none; }
 .nav { display: flex; gap: var(--sp1); }
-.nav a { display: flex; align-items: center; min-height: 60px; padding: 0 var(--sp3); border-bottom: 2px solid transparent;
+.nav > a, .nav > .navitem > a { display: flex; align-items: center; min-height: 60px; padding: 0 var(--sp3); border-bottom: 2px solid transparent;
   font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink2); white-space: nowrap; }
-.nav a:hover { color: var(--ink); }
-.nav a[aria-current] { color: var(--brass); border-bottom-color: var(--brass); }
-/* Every menu label stays on one line at every width (decided Nov 17, 2026): the site's name beside the mark shows from
-   881 px; below 761 px the Home link is hidden, as the mark is the way home; small phones close the letters up. */
-@media (max-width: 880px) { .brand .bname { display: none; } }
-@media (max-width: 760px) { .nav a:first-child { display: none; } }
-@media (max-width: 640px) {
-  .nav { gap: 0; }
-  .nav a { padding: 0 var(--sp2); letter-spacing: .1em; }
-}
-@media (max-width: 420px) { .nav a { padding: 0 6px; letter-spacing: .06em; font-size: 10.5px; } }
-@media (max-width: 340px) { .nav a { padding: 0 4px; letter-spacing: .02em; } }
+.nav > a:hover, .nav > .navitem > a:hover { color: var(--ink); }
+.nav > a[aria-current], .nav > .navitem > a[aria-current] { color: var(--brass); border-bottom-color: var(--brass); }
+/* Every menu label stays on one line (decided Nov 17, 2026): the site's name beside the mark shows from 1121 px; up to
+   900 px the labels give way to the Menu button (Dec 1, 2026). */
+@media (max-width: 1120px) { .brand .bname { display: none; } }
 
 /* ============================================================== page header: one pattern for every page */
 .pagehead, .phead { padding: var(--sp6) 0 var(--sp6); }
-.pagehead .kicker, .phead .eyebrow { display: block; margin: 0 0 var(--sp3); }
+.pagehead .kicker, .phead .eyebrow { display: block; margin: 0 0 var(--sp3); text-wrap: balance; }   /* no word left alone on a second line */
 .pagehead .back + .kicker, .backlink + .phead .eyebrow { margin-top: var(--sp4); }
 .pagehead h1 + .lede, .phead h1 + .lede { margin-top: var(--sp4); }
 .pagehead .meta { margin-top: var(--sp4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp2) var(--sp4); }
@@ -170,9 +163,11 @@ h4 { font-size: 17px; line-height: 1.35; }
 .stat + .stat, .tile + .tile { padding-left: var(--sp5); border-left: 1px solid var(--line); }
 .stat .label, .tile .label { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); }
 .stat .value, .tile .value { font-size: 34px; font-size: clamp(19px, 16cqi, 36px); line-height: 1.1; margin: var(--sp2) 0 var(--sp1); white-space: nowrap; }
-.stat .value small, .tile .value small, .tile .value .u { font-size: .5em; color: var(--ink2); margin-left: 3px; letter-spacing: .02em; }
+.stat .value small, .tile .value small, .tile .value .u { font-size: max(.5em, 11px); color: var(--ink2); margin-left: 3px; letter-spacing: .02em; }
 .stat .value.warn, .tile .value.warn, .tile .value.bad { color: var(--red); }
 .stat .note, .tile .note, .tile .sub { font-size: 14px; font-style: italic; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
+/* four figures sit four in a row, or two and two where the strip is under 760 px wide, never three and one (Dec 1, 2026) */
+@media (min-width: 761px) { :is(.stats, .tiles):has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(clamp(25%, (760px - 100%) * 999, 50%), 1fr)); } }
 @media (max-width: 760px) {
   .stats, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat, .tile, .stat + .stat, .tile + .tile { padding: var(--sp4) var(--sp3) var(--sp4) 0; border-left: 0; }
@@ -206,6 +201,10 @@ a.card:active { transform: translateY(0); }
 .card .go { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); white-space: nowrap; margin-left: auto; }   /* stays at the right when the badges take a line of their own */
 .card .go::after { content: " →"; letter-spacing: 0; }
 .card .go.ext::after { content: " ↗"; }
+/* in a narrow card (four across) "Open" takes a line of its own under the badges in every card, so the feet line up
+   whether the badges fit one line or not (Dec 1, 2026) */
+.cards > .card { container: card / inline-size; }
+@container card (max-width: 300px) { .card .go { flex-basis: 100%; text-align: right; } }
 a.card:hover .go { color: var(--brass-bright); }
 .card.muted { background: transparent; border-style: dashed; }
 .card.muted h3, .card.muted > p { color: var(--muted); }
@@ -225,6 +224,11 @@ a.card:hover .go { color: var(--brass-bright); }
 /* ============================================================== panels: one chart, map or table */
 figure.panel { margin: 0; }
 .panel, .frame { background: var(--deep); border: 1px solid var(--line); border-radius: var(--r); min-width: 0; }
+/* boxes that follow one another down the page keep a gap; in a grid or flex row the gap comes from the row (Dec 1, 2026:
+   two panels, and a panel and the text after it, touched) */
+:where(section, div, article, main) > :is(.panel, .tablewrap, .panels) + :is(.panel, .tablewrap, .panels, .split, .notice) { margin-top: var(--sp5); }
+:is(.panels, .grid2, .split, .maplayout, .mapside, .cards, .grid, .two, .row) > .panel + .panel { margin-top: 0; }
+:where(section, div, article, main) > :is(.panel, .tablewrap, .panels) + :is(p, h3) { margin-top: var(--sp5); }
 .frame { overflow: hidden; }
 .panel > .ph { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--sp1) var(--sp4);
   padding: var(--sp4) var(--sp5) 0; }
@@ -343,7 +347,7 @@ details.howto b { color: var(--ink); font-weight: 400; }
    asteroid-tracker/tracker.css on Nov 17, 2026, unchanged: used by the Asteroid Tracker and the Image Explorer. */
 .searchopts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp3) var(--sp5); margin-top: var(--sp3); }
 .popular { display: flex; flex-wrap: wrap; gap: var(--sp2); align-items: center; }
-.searchopts .popular { flex: 1; min-width: 0; }
+.searchopts .popular { flex: 1 1 520px; min-width: 0; }   /* too narrow for one row of picks beside the other options: a row of its own (Dec 1, 2026) */
 .popular > .barlbl { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
 @media (max-width: 760px) { .popular { flex-wrap: nowrap; } .popular .chip { flex: none; } }
 @media (max-width: 760px) { .chip { min-height: 40px; } }
@@ -361,11 +365,11 @@ details.howto b { color: var(--ink); font-weight: 400; }
    phones it is one row that scrolls sideways with the edge fade and keeps the current tab in view (shared/footer.js) */
 .tabs.bar, .tabs.bar.glides { position: sticky; top: 61px; z-index: 40; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter);
   background: rgba(15, 21, 32, .95); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-@media (max-width: 760px) {
-  .tabs.bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .tabs.bar::-webkit-scrollbar { display: none; }
-  .tabs.bar > a, .tabs.bar > button { flex: none; white-space: nowrap; }
-}
+/* one row at every width (Dec 1, 2026: on tablets it wrapped to a second row, a 95 px bar that followed the page); a row
+   that does not fit scrolls sideways with the edge fade */
+.tabs.bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.tabs.bar::-webkit-scrollbar { display: none; }
+.tabs.bar > a, .tabs.bar > button { flex: none; white-space: nowrap; }
 /* a section reached by a link stops below the top bar and the tab bar */
 html:has(.tabs.bar) [id] { scroll-margin-top: 124px; }
 
@@ -498,7 +502,7 @@ table.credits td { color: var(--ink2); }
 table.credits td:first-child { color: var(--ink); }
 /* Scroll box (Nov 20, 2026): a long list of rows (more than about a screenful) scrolls inside its own box, so it never
    takes the whole page. The heading row stays in view; a soft shade at the top and bottom edges shows there is more. */
-.scrollbox { max-height: min(640px, 70svh); overflow: auto; scrollbar-gutter: stable; scrollbar-width: thin;
+.scrollbox { max-height: min(640px, 70svh); overflow: auto; scrollbar-width: thin;
   scrollbar-color: rgba(192, 160, 98, .45) transparent;
   background:
     linear-gradient(var(--deep) 40%, rgba(12, 17, 25, 0)) center top / 100% 36px no-repeat local,
@@ -509,6 +513,7 @@ table.credits td:first-child { color: var(--ink); }
 .scrollbox:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .scrollbox thead th { position: sticky; top: 0; z-index: 2; background: var(--deep); box-shadow: inset 0 -1px 0 var(--line); }
 @media (max-width: 760px) { .scrollbox { max-height: 72svh; } }
+@media (min-width: 761px) { .table td code { white-space: nowrap; } }   /* a job or file name is not broken at its hyphens */
 .tablewrap { overflow-x: auto; margin: 0 0 var(--sp5); background: var(--deep); border: 1px solid var(--line); border-radius: var(--r); }
 @media (max-width: 760px) {
   .table.stack thead, table.credits thead { display: none; }
@@ -517,14 +522,31 @@ table.credits td:first-child { color: var(--ink); }
   .table.stack tr, table.credits tr { padding: var(--sp3) var(--sp4); border-bottom: 1px solid var(--line); }
   .table.stack tr:last-child, table.credits tr:last-child { border-bottom: 0; }
   .table.stack td, table.credits td { border: 0; padding: 2px 0; }
-  /* label on the left, value on the right; a value that runs to a second line stays in its column (hanging indent) */
+  /* label on the left, value on the right; a value that runs to a second line stays in its column (hanging indent), and
+     a label of two lines keeps to its own column beside the value's first line (Dec 1, 2026) */
   .table.stack td[data-l] { padding-left: 8.4rem; text-indent: -8.4rem; }
   .table.stack td[data-l] > * { text-indent: 0; }
   .table.stack td[data-l]::before { content: attr(data-l); display: inline-block; width: 8.4rem; padding-right: var(--sp2);
-    box-sizing: border-box; text-indent: 0; vertical-align: baseline; font-size: 11px;
+    box-sizing: border-box; text-indent: 0; vertical-align: top; line-height: 1.5; white-space: normal; font-size: 11px;
     letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
   .table.stack td:first-child, table.credits td:first-child { font-size: 17px; margin-bottom: 4px; }
   .table.stack .r { text-align: left; }
+}
+/* .table.stack.wide: a table of many columns that stacks up to 1024 px, where its columns would be squeezed (Dec 1, 2026) */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .table.stack.wide thead { display: none; }
+  .table.stack.wide, .table.stack.wide tbody, .table.stack.wide tr, .table.stack.wide td { display: block; width: auto; }
+  .table.stack.wide tr { padding: var(--sp3) var(--sp4); border-bottom: 1px solid var(--line); }
+  .table.stack.wide tr:last-child{ border-bottom: 0; }
+  .table.stack.wide td { border: 0; padding: 2px 0; }
+  /* label on the left, value on the right; a value that runs to a second line stays in its column (hanging indent) */
+  .table.stack.wide td[data-l] { padding-left: 8.4rem; text-indent: -8.4rem; }
+  .table.stack.wide td[data-l] > * { text-indent: 0; }
+  .table.stack.wide td[data-l]::before { content: attr(data-l); display: inline-block; width: 8.4rem; padding-right: var(--sp2);
+    box-sizing: border-box; text-indent: 0; vertical-align: top; line-height: 1.5; white-space: normal; font-size: 11px;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .table.stack.wide td:first-child{ font-size: 17px; margin-bottom: 4px; }
+  .table.stack.wide .r { text-align: left; }
 }
 
 /* ============================================================== writing: lists, facts, terms, sources */
@@ -816,14 +838,15 @@ img.img-failed, figure:has(img.img-failed):not(:has(img:not(.img-failed))) { dis
    right), .ovl-scale (bottom left), and the controls added by shared/mapframe.js: .ovl-zoom (bottom right: + − reset
    full screen), .ovl-pad (the arrows, left of it) and .ovl-hint. .mapframe.space: a near-black frame for space.
    The map's own drawing (dots, keys, labels) stays in the project's style sheet. */
-.mapcard { --maph: clamp(520px, calc(100vh - 170px), 1040px); --maph: clamp(520px, calc(100svh - 170px), 1040px);
+.mapcard { --maph: clamp(500px, calc(100vh - 230px), 980px); --maph: clamp(500px, calc(100svh - 230px), 980px);
   position: relative; width: min(calc(100vw - 48px), 1760px); margin-left: calc(50% - min(50vw - 24px, 880px)); padding: var(--sp4); }
 .maplayout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp4); align-items: start; }
 /* a map card with a panel head (a title bar): the head and the body keep the panel's own padding */
 .mapcard:has(> .ph) { padding: 0; }
 .mapmain, .mapside { min-width: 0; }
 .mapframe { scroll-margin-top: 72px; position: relative; background: var(--deep); border: 1px solid var(--line); border-radius: var(--r-sm);
-  overflow: hidden; height: var(--maph, min(74vh, 760px)); min-height: 360px; touch-action: none; }
+  overflow: hidden; height: var(--maph, min(64vh, 760px)); min-height: 360px; touch-action: pan-y; }
+.mapframe.is-full { touch-action: none; }
 .mapframe > .mapsurface, .mapframe > canvas:first-child, .mapframe > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mapframe.space, .mapframe.space .loading { background: #05080D; }
 .mapframe:fullscreen { height: 100vh; border-radius: 0; border: 0; }
@@ -868,6 +891,14 @@ body.noscroll { overflow: hidden; }
   background: rgba(12, 17, 25, .88); padding: 5px 12px; border-radius: var(--r-sm); transition: opacity .6s; }
 .mapframe:has(.ovl-scale) .ovl-hint, .mapframe:has(.ol-scale-line) .ovl-hint { bottom: 50px; }
 .ovl-hint.gone { opacity: 0; }
+/* "Hold Ctrl and scroll to zoom the map" / "Use two fingers": shown for a moment when a gesture scrolls the page
+   instead of moving the map (shared/mapframe.js, Dec 1, 2026) */
+.ovl-coop { inset: 0; display: grid; place-items: center; padding: var(--sp5); text-align: center; font-size: 17px;
+  color: #EDE6D3; background: rgba(8, 11, 17, .5); opacity: 0; pointer-events: none; transition: opacity .25s var(--ease); z-index: 5; }
+.ovl-coop.on { opacity: 1; }
+.mapframe.is-full .ovl-coop { display: none; }
+/* one finger scrolls the page past a map; the map's own gestures need two (shared/mapframe.js) */
+.mapframe:not(.is-full) :is(canvas, .ol-viewport, .mapsurface, svg) { touch-action: pan-y !important; }
 /* a map library's own scale bar and attribution, in the site's colours, at the bottom left */
 .mapframe .ol-scale-line { left: 14px; bottom: 12px; background: rgba(12, 17, 25, .85); border-radius: var(--r-sm); padding: 3px 6px; }
 .mapframe .ol-scale-line-inner { border-color: var(--ink2); color: var(--ink2); font: 11.5px var(--font); }
@@ -893,21 +924,15 @@ body.noscroll { overflow: hidden; }
 .mapside .split, .mapside .grid2 { grid-template-columns: minmax(0, 1fr); gap: var(--sp3); }
 .mapside .btn { height: auto; min-height: 40px; padding-block: 8px; line-height: 1.3; white-space: normal; text-align: center; }
 .mapside > .panel > .ph, .mapside > .panel > .pb { padding-left: var(--sp4); padding-right: var(--sp4); }
-@media (min-width: 1101px) {
-  /* the side column is as tall as the map with its rows of controls (it adds no height of its own: contain size), and
-     scrolls only when it holds more (Nov 20, 2026; it was cut at the frame's height while the column beside it ran on) */
-  .maplayout { align-items: stretch; }
-  .mapside { contain: size; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; padding-right: 2px; }
-  .mapside[data-more~="below"] { -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
-  .mapside[data-more~="above"] { -webkit-mask-image: linear-gradient(transparent, #000 48px); mask-image: linear-gradient(transparent, #000 48px); }
-  .mapside[data-more="above below"] { -webkit-mask-image: linear-gradient(transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(transparent, #000 48px, #000 calc(100% - 48px), transparent); }
-}
+/* the side column runs with the page (Dec 1, 2026: it no longer scrolls inside itself); a long list in it scrolls in its
+   own .scrollbox */
+.maplayout { align-items: start; }
 @media (max-width: 1100px) {
   .maplayout { grid-template-columns: minmax(0, 1fr); }
   .mapside { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start; }
 }
 @media (max-width: 760px) {
-  .mapcard { --maph: 74vh; --maph: 74svh; width: calc(100vw - 16px); margin-left: calc(50% - 50vw + 8px); padding: 8px; }
+  .mapcard { --maph: 64vh; --maph: 64svh; width: calc(100vw - 16px); margin-left: calc(50% - 50vw + 8px); padding: 8px; }
   .mapframe { min-height: 360px; }
   .ovl-find { left: 10px; right: 10px; top: 10px; width: auto; }
   .ovl-date, .ovl-title { max-width: calc(100% - 20px); padding: 6px 10px; }
@@ -957,7 +982,7 @@ a, button, .btn, .chip, .badge, input, select, summary, .backlink, .back, .nav a
 /* Reading progress, back to top, gliding tabs, rising sections (added Nov 18, 2026; set up by shared/motion.js, which
    footer.js loads on every page). Replaces nothing: no earlier component showed how far down a page the reader is,
    or offered a way back up. */
-.readbar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
+.readbar { position: absolute; left: 0; right: 0; top: 0; height: 2px; pointer-events: none; }   /* the top edge, clear of the menu's underline (Dec 1, 2026) */
 .readbar > i { display: block; height: 100%; transform: scaleX(0); transform-origin: 0 50%;
   background: linear-gradient(90deg, var(--brass-dim), var(--brass) 70%, var(--brass-bright));
   box-shadow: 0 0 10px color-mix(in srgb, var(--brass) 55%, transparent); }
@@ -1042,6 +1067,74 @@ img.medal.egg-turn { animation: egg-turn 1.2s var(--ease); }
 .fsearch:hover { color: var(--ink); border-color: var(--brass-dim); }
 .fsearch svg { width: 15px; height: 15px; }
 
+/* ============================================================== the menu, the phone menu and light/dark (Dec 1, 2026)
+   Added by shared/footer.js (siteNav). Each part of the site in the menu opens a panel of its pages (.menupanel);
+   "More" holds the rest. Up to 900 px the menu's labels give way to one Menu button and its panel (.menudlg). The
+   trail above every page heading (.crumbs) replaced the Back link. */
+.topend { display: flex; align-items: center; gap: var(--sp2); margin-left: var(--sp2); }
+.topend .navsearch { margin-left: 0; }
+.themebtn, .menubtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 40px;
+  padding: 0 11px; background: none; border: 1px solid var(--line2); border-radius: 999px; color: var(--ink2); font: inherit;
+  font-size: 13px; cursor: pointer; }
+.themebtn:hover, .menubtn:hover { color: var(--brass-bright); border-color: var(--brass-dim); }
+.themebtn svg, .menubtn svg { width: 17px; height: 17px; flex: none; }
+.themebtn .t { display: none; }
+.themebtn.wide .t { display: inline; }
+.menubtn { display: none; padding: 0 14px 0 12px; }
+@media (max-width: 900px) { .nav { display: none; } .menubtn { display: inline-flex; } }
+.navitem { position: relative; display: flex; }
+.navmore { display: flex; align-items: center; min-height: 60px; padding: 0 var(--sp3); background: none; border: 0;
+  border-bottom: 2px solid transparent; font: inherit; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--ink2); cursor: pointer; white-space: nowrap; }
+.navmore::after { content: ""; width: 5px; height: 5px; margin: -3px 0 0 8px; border: solid currentColor; border-width: 0 1.2px 1.2px 0; transform: rotate(45deg); opacity: .7; }
+.navmore:hover, .navitem.open .navmore { color: var(--ink); }
+.navmore.on { color: var(--brass); border-bottom-color: var(--brass); }
+.menupanel { position: absolute; top: 100%; left: 50%; z-index: 60; width: 360px; margin-top: 1px; padding: var(--sp3);
+  background: var(--bg2); border: 1px solid var(--line2); border-top: 2px solid var(--brass); border-radius: 0 0 var(--r) var(--r);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .35); opacity: 0; visibility: hidden; transform: translate(-50%, -6px);
+  transition: opacity .16s var(--ease), transform .16s var(--ease), visibility 0s linear .16s; }
+.navitem:last-child .menupanel { left: auto; right: 0; transform: translateY(-6px); }
+@media (hover: hover) { .navitem:not(.shut):hover .menupanel { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: .12s, .12s, 0s; } }
+.navitem:not(.shut):focus-within .menupanel, .navitem.open .menupanel { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+.navitem:last-child:not(.shut):is(:focus-within, .open) .menupanel { transform: none; }
+@media (hover: hover) { .navitem:last-child:not(.shut):hover .menupanel { transform: none; } }
+.mp-head { margin: var(--sp1) var(--sp3) var(--sp2); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); }
+.mp-list, .md-list { list-style: none; margin: 0; padding: 0; }
+.mp-list a, .md-list a { display: block; text-decoration: none; padding: 9px var(--sp3); border-radius: var(--r-sm); color: var(--ink); }
+.mp-list a strong, .md-list a strong { display: block; font-weight: 400; font-size: 15.5px; }
+.mp-list a span, .md-list a span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.mp-list a:hover, .md-list a:hover { background: rgba(192, 160, 98, .09); }
+.mp-list a:hover strong, .md-list a:hover strong { color: var(--brass-bright); }
+.mp-list a[aria-current] strong, .md-list a[aria-current] strong { color: var(--brass); }
+.mp-list a[aria-current], .md-list a[aria-current] { box-shadow: inset 2px 0 0 var(--brass); }
+/* the phone menu: every part of the site, with search and light/dark at the top */
+dialog.dlg.menudlg { margin: 0 0 0 auto; width: min(420px, 100vw); height: 100dvh; max-height: 100dvh; border-radius: 0;
+  border-width: 0 0 0 1px; }
+dialog.dlg.menudlg .sbody { padding: var(--sp3) var(--sp4) var(--sp6); }
+.menudlg a { text-decoration: none; }
+.md-tools { display: flex; gap: var(--sp2); margin-bottom: var(--sp3); }
+.md-search { flex: 1; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 var(--sp4);
+  background: none; border: 1px solid var(--line2); border-radius: 999px; color: var(--ink2); font: inherit; font-size: 15px; cursor: pointer; }
+.md-search svg { width: 16px; height: 16px; }
+.md-search:hover { color: var(--ink); border-color: var(--brass-dim); }
+.md-tools .themebtn { min-height: 44px; padding: 0 var(--sp4); font-size: 15px; }
+.md-home { display: block; padding: 10px var(--sp3); margin: var(--sp2) 0 0; font-size: 17px; color: var(--ink); border-radius: var(--r-sm); }
+.md-home[aria-current] { color: var(--brass); box-shadow: inset 2px 0 0 var(--brass); }
+.md-sec { margin-top: var(--sp4); padding-top: var(--sp3); border-top: 1px solid var(--line); }
+.md-sec h3 { margin: 0 var(--sp3) var(--sp1); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); font-weight: 400; }
+.md-list a { padding: 8px var(--sp3); }
+/* the trail of pages above a page's heading: where this page is, each step a link (on phones the page itself, named by
+   its heading just below, is left out) */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp2); min-height: 56px; margin: 0; padding-top: var(--sp4);   /* padding, not margin: a margin would pass through to the page and move it */
+  font-size: 14px; color: var(--muted); }
+.crumbs a { display: inline-flex; align-items: center; min-height: 40px; color: var(--ink2); }
+.crumbs a:hover { color: var(--brass-bright); }
+.crumbs .sep { color: var(--brass-dim); }
+.crumbs .here { color: var(--muted); }
+@media (max-width: 760px) { .crumbs .here, .crumbs .sep:nth-last-child(2) { display: none; } .crumbs a:first-child::before { content: "‹"; margin-right: 6px; font-size: 20px; line-height: 1; color: var(--brass); } }
+.crumbs + .pagehead, .crumbs + .phead, .backlink + .pagehead { padding-top: var(--sp3); }   /* the same before and after the trail replaces the link, so nothing moves */
+.crumbs + .phead .eyebrow { margin-top: var(--sp4); }
+
 /* a key on the keyboard */
 kbd { display: inline-block; min-width: 1.7em; padding: 1px 6px; border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 5px;
   background: var(--bg2); color: var(--ink2); font: 12px/1.5 var(--mono); text-align: center; }
@@ -1105,11 +1198,63 @@ dialog.dlg::backdrop { background: rgba(8, 11, 17, .72); -webkit-backdrop-filter
     linear-gradient(#000 0 0) 72% 100% / 7% 60% no-repeat, linear-gradient(#000 0 0) 88% 100% / 7% 75% no-repeat; }
 @media (max-width: 760px) { .skel.chart { height: 180px; } .skel.rows { height: 160px; } }
 
-/* "On this page" under a project tab bar: <nav class="tabs bar sub" data-spy aria-label="On this page"> with links to
-   the page's sections; it stays under the project's bar, and shared/footer.js marks the section being read */
-.tabs.bar.sub { top: 109px; z-index: 39; border-bottom-color: var(--line); }
-.tabs.bar.sub a { min-height: 40px; font-size: 11px; color: var(--muted); }
-@media (max-width: 760px) { .tabs.bar.sub { top: 105px; } }
-html:has(.tabs.bar.sub) [id] { scroll-margin-top: 164px; }
 /* buttons under a page head's lede (the Lost in space page, Nov 19, 2026) */
 .pagehead .actions { margin-top: var(--sp5); }
+
+/* ============================================================== light mode (Dec 1, 2026)
+   The sun and moon switch in the top bar (shared/footer.js, siteNav) sets html[data-theme="light"]; dark stays the
+   default. The light page is parchment and navy ink with a deeper brass, every text colour at least 4.5:1 against its
+   background. Maps, globes, charts and the diagrams drawn by the projects' scripts keep their dark night-sky panels in
+   both modes (their colours are drawn for a dark ground), so they read as lit instruments on the light page. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F3EEE3; --bg2: #FBF8F2; --card: #FBF8F1; --card2: #FFFFFF; --deep: #FFFDF8;
+  --line: #DED5C3; --line2: #CBBFA6;
+  --brass: #87652A; --brass-bright: #6A4E1C; --brass-dim: #B9A27A; --on-brass: #FFFDF8;
+  --ink: #1B2333; --ink2: #3B4352; --muted: #5A616D; --faint: #8D939C;
+  --green: #3A744A; --red: #A9443A; --amber: #8A6619; --blue: #3A6590;
+  --s1: #87652A; --s2: #3A6590; --s3: #3A744A; --s4: #A9552A; --s5: #73579A; --s6: #8A6619;
+}
+/* the dark panels: every map card, and every panel that holds a chart, a canvas or a diagram */
+html[data-theme="light"] :is(.mapcard, .mapframe, .panel:has(svg.chart, canvas, svg.orbit, .mapframe), .chartframe, .tip, .sc-card) {
+  color-scheme: dark;
+  --bg: #141B26; --bg2: #0F1520; --card: #1A2333; --card2: #1E2839; --deep: #0C1119;
+  --line: #2A3446; --line2: #3A465C;
+  --brass: #C0A062; --brass-bright: #E2C88E; --brass-dim: #7E6A45; --on-brass: #141B26;
+  --ink: #EDE6D3; --ink2: #B4AFA2; --muted: #98A0AB; --faint: #5E6775;
+  --green: #8FB996; --red: #C9675A; --amber: #D1A956; --blue: #8AA9C9;
+  --s1: #C0A062; --s2: #8AA9C9; --s3: #8FB996; --s4: #C9784A; --s5: #B79AC8; --s6: #D1A956;
+  color: var(--ink);
+}
+html[data-theme="light"] .panel:has(svg.chart, canvas, svg.orbit, .mapframe) { background: var(--deep); border-color: #2A3446; }
+html[data-theme="light"] .mapcard { background: #141B26; }
+html[data-theme="light"] body { background: radial-gradient(900px 460px at 50% -180px, rgba(135, 101, 42, .10), transparent 70%), var(--bg); }
+html[data-theme="light"] ::selection { background: rgba(135, 101, 42, .25); }
+html[data-theme="light"] .starfield { display: none; }
+html[data-theme="light"] .topbar { background: rgba(251, 248, 242, .94); box-shadow: 0 1px 0 var(--line), 0 6px 18px rgba(27, 35, 51, .05); }
+html[data-theme="light"] :is(.totop, .tabs.bar, .tabs.bar.glides) { background: rgba(251, 248, 242, .95); }
+html[data-theme="light"] :is(.seg button:hover, .seg a:hover, .seg > .chip:hover, .table tbody tr:hover, .job:hover) { background: rgba(27, 35, 51, .045); }
+html[data-theme="light"] .menupanel { box-shadow: 0 18px 40px rgba(27, 35, 51, .14); }
+html[data-theme="light"] dialog.dlg { box-shadow: 0 24px 60px rgba(27, 35, 51, .25); }
+html[data-theme="light"] dialog.dlg::backdrop { background: rgba(27, 35, 51, .35); }
+html[data-theme="light"] .card:hover { box-shadow: 0 10px 28px rgba(27, 35, 51, .08); }
+html[data-theme="light"] .scrollbox { background:
+    linear-gradient(var(--deep) 40%, rgba(255, 253, 248, 0)) center top / 100% 36px no-repeat local,
+    linear-gradient(rgba(255, 253, 248, 0), var(--deep) 60%) center bottom / 100% 36px no-repeat local,
+    linear-gradient(rgba(27, 35, 51, .14), rgba(27, 35, 51, 0)) center top / 100% 14px no-repeat scroll,
+    linear-gradient(rgba(27, 35, 51, 0), rgba(27, 35, 51, .14)) center bottom / 100% 14px no-repeat scroll, var(--deep); }
+html[data-theme="light"] .badge.nasa, html[data-theme="light"] .agency { border-color: rgba(135, 101, 42, .5); }
+html[data-theme="light"] :is(.badge.esa, .agency.esa, .pill.info) { border-color: rgba(58, 101, 144, .5); }
+html[data-theme="light"] :is(.badge.live, .pill.good) { border-color: rgba(58, 116, 74, .5); }
+html[data-theme="light"] :is(.badge.warn, .pill.bad, .tag.bad, .tag.haz) { border-color: rgba(169, 68, 58, .5); }
+html[data-theme="light"] :is(.pill.warn, .tag.warn) { border-color: rgba(138, 102, 25, .5); }
+html[data-theme="light"] .notice { border-color: rgba(135, 101, 42, .32); background: rgba(135, 101, 42, .06); }
+html[data-theme="light"] .notice.warn { border-color: rgba(138, 102, 25, .38); background: rgba(138, 102, 25, .07); }
+html[data-theme="light"] :is(.notice.error, .notice.bad) { border-color: rgba(169, 68, 58, .38); background: rgba(169, 68, 58, .06); }
+/* switching: every colour moves together for a moment, then transitions return to normal */
+html.theming, html.theming *, html.theming *::before, html.theming *::after {
+  transition: background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), fill .35s var(--ease), stroke .35s var(--ease) !important; }
+@media (prefers-reduced-motion: reduce) { html.theming, html.theming * { transition: none !important; } }
+html[data-theme="light"] .need.n-eye { --c: #7A5A1C; } html[data-theme="light"] .need.n-bino { --c: #3A744A; }
+html[data-theme="light"] .need.n-small { --c: #3A6590; } html[data-theme="light"] .need.n-large { --c: #73579A; }
+html[data-theme="light"] .need.n-faint { --c: #5A616D; }

@@ -115,6 +115,9 @@ def main():
             problems.append(f'{f}: missing the site\'s app icon and short name (apple-touch-icon, site.webmanifest, NEDAP)')
         if not f.startswith('sky-finder/') and 'shared/icons/favicon.svg' not in s:
             problems.append(f'{f}: missing the NEDAP browser-tab icon (shared/icons/favicon.svg; see docs/DESIGN.md, "Logo and icons")')
+        # (Dec 1, 2026) the light/dark choice is applied in <head>, before the page is drawn (Sky Finder stays dark)
+        if not f.startswith('sky-finder/') and 'localStorage.getItem("nedap-theme")' not in s.split('</head>')[0]:
+            problems.append(f'{f}: missing the light/dark line in <head> (copy it from any page; docs/DESIGN.md, "Light mode")')
         for m in re.finditer(r'([\w.-]+\.(?:css|js))\?v=(\d+)', s):
             tags.setdefault(m.group(2), []).append(f'{f} ({m.group(1)})')
     for f in files:

@@ -103,7 +103,7 @@ inside its own folder.
   **A new page is listed by adding one line to its section in `SECTIONS`** (a page not live yet carries
   `{ soon: true }`, which keeps it out; remove it when the page is published, and give it `added: 'YYYY-MM-DD'`, the
   day it is published, so the menu marks it as new), in the same change as the page, with
-  its name in the Back-button list (`NAMES`) of the same file. **Since Nov 19, 2026** a new page, or a page whose
+  its name and the page above it in the page trail (`PAGES`) of the same file. **Since Nov 19, 2026** a new page, or a page whose
   title or description changes, gets its preview card for shared links by running `python3 dev/build_social.py`
   (`dev/check_docs.py` refuses a page without it); the site search finds new pages by itself. Every page's menu is Home, Asteroids, Mars, Images,
   Space Watch (copy it from any page). **Since Nov 18, 2026** every page of a project with more than one page carries
@@ -129,11 +129,18 @@ inside its own folder.
   more than about fifteen rows scrolls inside a `.scrollbox`. Detailed credits stay plain `p.srcline` lines, which
   `shared/footer.js` folds into "Credits". The page check enforces all three (`docs/CHECKS.md`, "Rules learned from
   the formatting review of Nov 20, 2026").
+- **Navigation and light mode (decided Dec 1, 2026):** the top menu opens a panel of each part of the site's pages
+  (from `SECTIONS`), with "More" for the rest; up to 900 px one Menu button opens it all. A page has one tab bar at
+  most. The trail above each page heading (`PAGES` in `shared/footer.js`) replaced the Back link. The sun and moon
+  button switches the site between dark (the default) and light; colours come only from the tokens in
+  `shared/theme.css`, so both modes follow by themselves, and maps and charts keep dark panels in both
+  (`docs/DESIGN.md`, "Light mode"). Every new page carries the light/dark line in its `<head>` (copy it from any page),
+  and the page check runs every page in both modes.
 - **Feel (since Nov 12, 2026):** everything pressable gives quick feedback (the shared hover and press transitions in
   `shared/theme.css`); tap targets are at least 40 px tall on phones; segmented controls and chip rows that don't
   fit a phone scroll sideways with a soft edge fade (`shared/footer.js` adds it to `.seg`, `.popular` and anything
   marked `data-hscroll`), and tab bars wrap to a second line instead (since Nov 13, 2026), except the bar form `.tabs.bar` of the project tab bars, which scrolls sideways like Space Weather's (since Nov 18, 2026); labels drawn over maps and diagrams get a dark outline; placeholders fit a 375 px phone; every page except the
-  site's home page has a Back button (`.backlink#back`).
+  site's home page has the page trail (`.backlink#back` in the HTML, made into "Home / … / this page" by `shared/footer.js`).
 - **ESA data (decided Nov 9, 2026):** ESA's data is added alongside NASA's where it helps; NASA stays the main source,
   and pages say which agency each number or picture comes from. For every ESA source:
   - check it against ESA's current documentation before building on it (address, format, limits, terms, credit), and

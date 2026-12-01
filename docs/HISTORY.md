@@ -197,3 +197,12 @@ How NASA and ESA Data Projects came about, in order.
   al.'s temperature-adjusted rule beside it; CHEOPS counts as an ESA source; Gaia's non-commercial licence is accepted.
 - Building it showed that none of the archives answers a web page directly (no CORS headers), so all the data is
   copied to the site on GitHub's servers.
+
+## December 1, 2026 — Navigation rebuilt and a light mode
+
+- The way around the site was rebuilt after the developer found it hard to navigate: menu panels listing every part of
+  the site's pages, one Menu button on phones and tablets, a trail of links above every page heading in place of the
+  Back link, and one tab bar per page at most.
+- Decided: a light mode beside the dark default, switched with a sun and moon button and remembered in the browser;
+  maps and charts keep their dark night-sky panels in both modes, and Sky Finder stays dark for use outdoors at night.
+- Decided: the page scrolls past every map; a map takes the wheel only with Ctrl or ⌘, and two fingers on a touch screen.

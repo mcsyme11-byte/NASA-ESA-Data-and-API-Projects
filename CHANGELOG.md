@@ -2,6 +2,30 @@
 
 # Change log
 
+## December 1, 2026 — Easier navigation, a light mode, and maps the page scrolls past
+
+- **The menu:** every part of the site in the top menu opens a panel listing its pages with a line on each, and a new
+  "More" holds Sky Finder, the spacecraft map, How the data is collected, About and Contact. Up to 900 px wide the
+  menu's labels give way to one Menu button that opens the whole site in a side panel, with search and light/dark at
+  the top (the phone menu no longer squeezes four labels into a 375 px bar).
+- **The trail:** the Back link above every page heading became a trail of links ("Home / Space Watch / Orbit Watch /
+  Close calls and collisions"), so every page shows where it is the same way.
+- **One bar per page:** the second "On this page" bar under the project tab bar was removed from the Asteroid Tracker,
+  Mars Data, Mars charts, Exoplanets and How planets are found pages.
+- **Light mode:** a sun and moon button in the top bar switches every page between dark (the default) and a parchment
+  light mode, remembered in the browser and applied before the page is drawn. Every text colour is at least 4.5:1 in
+  both modes; maps, globes and charts keep their dark night-sky panels. Sky Finder stays dark for night use. The
+  Privacy page lists the new setting.
+- **Maps:** the page now scrolls past every map: the wheel zooms a map only with Ctrl (⌘ on a Mac) or a trackpad pinch,
+  and on a phone one finger scrolls the page while two move the map, with a short note saying so; full screen is
+  unchanged. Maps are a little shorter than the screen, the column beside a map no longer scrolls inside itself, and
+  Planetary Maps shows its controls above the place card.
+- **Fixes:** the reading-progress line no longer doubles the menu's underline (it runs along the top edge of the bar).
+- **Checks:** the page check runs every page in light mode too (375 and 1280 px) and gained `contrast` and `topline`;
+  the style check requires the light/dark line on every page; the documents check reads the trail's `PAGES`.
+  `docs/CHECKS.md` "Rules learned from the navigation and light-mode review of Dec 1, 2026"; `docs/DESIGN.md`
+  "Light mode", "Top bar", "Page trail", "Map card". Version tag 2026120101.
+
 ## November 24, 2026 — Outside clock and CelesTrak fix confirmed
 
 - The Exoplanets data timer started its first run on time (11:43:14 UTC, Nov 24, 2026); every outside-clock timer is

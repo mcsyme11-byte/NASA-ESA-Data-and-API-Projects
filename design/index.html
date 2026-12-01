@@ -20,14 +20,15 @@
   <!-- /preview card -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#141B26">
+  <script>try{if(localStorage.getItem("nedap-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
   <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026111908">
-  <script type="module" src="../shared/footer.js?v=2026111908"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120101">
+  <script type="module" src="../shared/footer.js?v=2026120101"></script>
 </head>
 <body>
   <header class="topbar">
@@ -376,7 +377,7 @@
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Updated" data-demo-icon></button><span class="rnote ok">Updated 13:05</span></span> ·
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Failed" data-demo-icon></button><span class="rnote fail">Couldn’t reload, try again</span></span></p>
       <script type="module">
-        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026111908';
+        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026120101';
         const demo = () => new Promise((ok) => setTimeout(() => ok(true), 1000));
         for (const b of document.querySelectorAll('[data-demo-part]')) reloadPart(b, demo);
         reloadPage(document.getElementById('demoReloadAll'), demo);
@@ -428,8 +429,8 @@
         <div class="panel"><div class="pb"><div class="skel rows" aria-hidden="true"></div><span class="sr">Loading the table…</span></div></div>
         <div class="panel"><div class="pb"><div class="skel line" aria-hidden="true"></div><div class="skel num" aria-hidden="true"></div><span class="sr">Loading the figure…</span></div></div>
       </div>
-      <div class="section-head sub"><h2>On this page, under a project tab bar</h2></div>
-      <p class="caption"><code>&lt;nav class="tabs bar sub" data-spy aria-label="On this page"&gt;</code> with links to the page's sections, placed after the project tab bar; it stays under it while the page scrolls, and the section being read is marked.</p>
+      <div class="section-head sub"><h2>The menu, the trail and light mode</h2></div>
+      <p class="caption">Added Dec 1, 2026, by <code>shared/footer.js</code> on every page: each part of the site in the top menu opens a panel listing its pages; up to 900 px a Menu button opens every part of the site at once. The trail above each page heading (<code>.crumbs</code>, in place of the Back link) shows where the page is. The sun and moon button switches the site between dark and light; maps and charts keep their dark panels in both.</p>
     </section>
 
     <p class="srcline">Data credits sit here, just above the footer: one line per source. <code>shared/footer.js</code> folds them into "Credits", whose summary names the agencies; the GIBS acknowledgement stays open. A list of sources (<code>.sources</code>) of three or more folds under its heading the same way.</p>
@@ -440,8 +441,8 @@
   </main>
   <script type="module">
     // the example button opens the real site search
-    import { openSearch } from '../shared/footer.js?v=2026111908';
-    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026111908';
+    import { openSearch } from '../shared/footer.js?v=2026120101';
+    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026120101';
     document.getElementById('demoSearch').addEventListener('click', () => openSearch());
     // the example map gets the same controls as every map of the site
     const demo = document.getElementById('demoMap');

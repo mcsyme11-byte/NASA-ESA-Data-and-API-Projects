@@ -19,14 +19,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- /preview card -->
   <meta name="theme-color" content="#141B26">
+  <script>try{if(localStorage.getItem("nedap-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
   <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026111908">
-  <script type="module" src="../shared/footer.js?v=2026111908"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120101">
+  <script type="module" src="../shared/footer.js?v=2026120101"></script>
 </head>
 <body>
   <header class="topbar">
@@ -48,7 +49,7 @@
     <header class="pagehead">
       <div class="kicker">About this site</div>
       <h1>Privacy</h1>
-      <p class="updated">Last updated November 19, 2026</p>
+      <p class="updated">Last updated December 1, 2026</p>
     </header>
 
     <article class="prose">
@@ -64,7 +65,7 @@
         <li><strong>No key.</strong> The site does not ask for or keep a NASA API key. A key saved by an earlier version
           of the Asteroid Tracker is deleted from your browser the next time you open it.</li>
         <li><strong>Where you were,</strong> such as the open tab, your filters and your scroll position, so the
-          "Back" buttons return you to the same place. This is kept in your browser's session storage and is deleted
+          Back button of your browser returns you to the same place. This is kept in your browser's session storage and is deleted
           when you close the tab.</li>
         <li><strong>The place you choose</strong> in the Asteroid Tracker's "Visible from here" tab, in Sky Finder or in
           Space Weather's aurora section (one place, shared by the three; a town's name and its latitude and longitude, or your device's location rounded to about 1 km), so it is there
@@ -85,6 +86,9 @@
         <li><strong>The date of your last visit</strong> (a day, such as 2026-11-19), so the menu can mark with a small dot
           the parts of the site that have a new tool since then. Local storage, on your device only; nothing is marked on
           a first visit.</li>
+        <li><strong>Light or dark:</strong> the choice made with the sun and moon button in the top bar (the word "light"
+          or "dark"), so every page opens the way you left it. Local storage, on your device only; with nothing saved the
+          site is dark.</li>
         <li><strong>The site search</strong> runs in your browser: what you type is never sent anywhere. The list of pages
           it searches is a file of the site itself.</li>
       </ul>

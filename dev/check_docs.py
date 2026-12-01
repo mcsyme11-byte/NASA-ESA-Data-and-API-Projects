@@ -13,7 +13,7 @@
 #   2. the site's sections (the three projects and Orbit & Space Watch) in each short description (SHORT below): the
 #      home page's description, the app description in site.webmanifest and the Claude project description;
 #   3. links to every live project from the home page, and to every Space Watch tool from space-watch/;
-#   4. every page in SECTIONS existing, and named in the Back-button list (NAMES in shared/footer.js);
+#   4. every page in SECTIONS existing, and every page named in the page trail (PAGES in shared/footer.js);
 #   5. every project folder having a README.md that is listed in the Project Record's PARTS;
 #   6. no folder of pages outside SECTIONS that is not in SITE_PAGES (a new tool must be added to SECTIONS);
 #   7. none of the general documents speaking of "three projects" or the like;
@@ -115,10 +115,11 @@ def main():
         if sec == 'Orbit & Space Watch' and f'href="../{folder}/' not in sw:
             problems.append(f'space-watch/index.html: no link to ../{folder}/ ("{n}")')
 
-    # 4. every page in SECTIONS exists and has a Back-button name
+    # 4. every page in SECTIONS exists and has its name in the page trail (PAGES in shared/footer.js, Dec 1, 2026)
     js = read('shared/footer.js')
-    nm = js[js.index('const NAMES = ['):]
-    pats = [re.compile(p.replace('\\/', '/')) for p in re.findall(r"\[/((?:[^/\\]|\\.)+)/, '", nm[:nm.index('\n];')])]
+    pg = js[js.index('const PAGES = {'):]
+    pg = pg[:pg.index('\n};')]
+    keys = set(re.findall(r"'([^']*)': \[", pg))
     for sec, items in sections():
         for label, url, soon in items:
             if soon or url.startswith('http'):
@@ -127,9 +128,15 @@ def main():
             file = path + 'index.html' if path.endswith('/') or path == '' else path
             if not os.path.exists(os.path.join(ROOT, file)):
                 problems.append(f'shared/footer.js SECTIONS: "{label}" points to {url}, which does not exist')
-            full = '/site/' + path
-            if not any(p.search(full) for p in pats):
-                problems.append(f'shared/footer.js NAMES: no Back-button name for {path} ("{label}")')
+            if path not in keys:
+                problems.append(f'shared/footer.js PAGES: no name in the page trail for {path} ("{label}")')
+    # and every page of the site is in the trail
+    for f in subprocess.check_output(['git', 'ls-files', '*.html'], cwd=ROOT, text=True).splitlines():
+        if f.startswith(('docs/', 'dev/', 'brand/')) or f == 'sky-finder/index.html':
+            continue
+        key = f[:-len('index.html')] if f.endswith('index.html') else f
+        if key not in keys:
+            problems.append(f'shared/footer.js PAGES: no name in the page trail for {key}')
 
     # 5. every project folder has a README in the record
     parts = read('docs/record/build_record.js')

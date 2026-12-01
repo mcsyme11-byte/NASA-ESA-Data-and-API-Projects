@@ -12,7 +12,7 @@
 // 4. The biggest breakups so far (facts.json, from NASA's Orbital Debris Quarterly News).
 
 import { $, $$, esc, load, fmt, big, utc, day, KINDS } from './common.js';
-import { reloadPart } from '../shared/reload.js?v=2026111908';
+import { reloadPart } from '../shared/reload.js?v=2026120101';
 
 
 // ------------------------------------------------------------------ 1. close approaches
@@ -28,7 +28,7 @@ function closeTable() {
   // CelesTrak marks each name with its status code ("[+]" working, "[-]" not, "[P]" partly, …): the kind says it in words
   const clean = (n) => String(n).replace(/\s*\[[^\]]{1,2}\]\s*$/, '');
   const obj = (o) => `${esc(o.name ? clean(o.name) : `Object ${o.id}`)}<span class="sub">${kindLabel(o.kind)} · ${o.id}</span>`;
-  el.innerHTML = '<table class="table stack"><thead><tr><th>When</th><th>Object 1</th><th>Object 2</th><th class="r">Miss distance</th><th class="r">Speed between them</th><th class="r">Chance of hitting</th><th><span class="sr">Watch on the globe</span></th></tr></thead><tbody>'
+  el.innerHTML = '<table class="table stack wide"><thead><tr><th>When</th><th>Object 1</th><th>Object 2</th><th class="r">Miss distance</th><th class="r">Speed between them</th><th class="r">Chance of hitting</th><th><span class="sr">Watch on the globe</span></th></tr></thead><tbody>'
     + list.map((p) => `<tr><td data-l="When">${utc(p.tca)}</td><td data-l="Object 1">${obj(p.a)}</td><td data-l="Object 2">${obj(p.b)}</td>`
       + `<td class="r" data-l="Miss distance">${dist(p.km)}</td><td class="r" data-l="Speed">${fmt(p.kms, 1)} km/s</td><td class="r" data-l="Chance">${chance(p.p)}</td>`
       + `<td class="r">${p.globe ? `<a class="btn outline small" href="tracker.html?pass=${p.a.id},${p.b.id}&amp;t=${p.tca}">Watch</a>` : ''}</td></tr>`).join('')

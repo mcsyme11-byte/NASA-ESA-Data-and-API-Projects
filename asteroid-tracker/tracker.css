@@ -314,4 +314,4 @@ dl.mini dd { margin: 0; }
 
 /* an asteroid's page with no asteroid chosen is only a message: it keeps the footer below the first screen, so the
    footer, built by script, does not move what is in view (Nov 20, 2026; the page check's layout shift) */
-body[data-empty] main { min-height: 100svh; }
+body[data-empty] main > footer.footer { margin-top: 100svh; }

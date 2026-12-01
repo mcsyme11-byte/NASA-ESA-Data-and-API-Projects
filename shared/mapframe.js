@@ -43,6 +43,8 @@ function button(cls, label, html, title = label) {
   return b;
 }
 
+const MAC = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
+
 export function mapFrame(frame, api = {}) {
   if (!frame) return { used() {}, isFull: () => false };
   frame.classList.add('mapframe');
@@ -77,13 +79,45 @@ export function mapFrame(frame, api = {}) {
     frame.append(pad);
   }
 
+  // the page scrolls past a map (Dec 1, 2026): the wheel zooms the map only with Ctrl (⌘ on a Mac) held, and on a touch
+  // screen one finger scrolls the page while two move and zoom the map; in full screen the map takes every gesture
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const zoomWords = touch ? 'Use two fingers to move and zoom' : (MAC ? '⌘' : 'Ctrl') + ' + scroll to zoom';
   let hint = null;
   if (api.hint) {
     hint = document.createElement('div');
     hint.className = 'ovl ovl-hint';
-    hint.textContent = api.hint;
+    const rest = api.hint.split(' · ').filter((x) => !/scroll|pinch|zoom|^drag|right-drag|✥/i.test(x));
+    hint.textContent = touch ? [zoomWords, ...rest].join(' · ')
+      : [...api.hint.split(' · ').filter((x) => /^drag|right-drag|✥/i.test(x) && !/scroll|pinch/i.test(x)), zoomWords, ...rest].join(' · ');
     frame.append(hint);
   }
+  const coop = document.createElement('div');
+  coop.className = 'ovl ovl-coop';
+  coop.setAttribute('aria-hidden', 'true');
+  coop.textContent = touch ? 'Use two fingers to move the map' : 'Hold ' + (MAC ? '⌘' : 'Ctrl') + ' and scroll to zoom the map';
+  frame.append(coop);
+  let coopT = 0;
+  const tell = () => { coop.classList.add('on'); clearTimeout(coopT); coopT = setTimeout(() => coop.classList.remove('on'), 1400); };
+  frame.addEventListener('wheel', (e) => {
+    if (isFull() || e.ctrlKey || e.metaKey || e.target.closest('.ovl-find, .ovl-zoom, .findlist')) return;
+    e.stopPropagation();                       // the map never sees it; the page scrolls as usual
+    tell();
+  }, { capture: true, passive: true });
+  const fingers = new Set();
+  const lift = (e) => fingers.delete(e.pointerId);
+  frame.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') fingers.add(e.pointerId); }, { capture: true });
+  frame.addEventListener('pointerup', lift, { capture: true });
+  frame.addEventListener('pointercancel', lift, { capture: true });
+  frame.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'touch' || isFull() || fingers.size > 1 || e.target.closest('.ovl')) return;
+    e.stopPropagation();                       // one finger: the page scrolls, the map stays still
+  }, { capture: true });
+  frame.addEventListener('touchmove', (e) => {
+    if (isFull()) return;
+    if (e.touches.length > 1) e.preventDefault();   // two fingers: the map moves, the page stays still
+  }, { passive: false });
+  frame.addEventListener('touchstart', (e) => { if (!isFull() && e.touches.length === 1 && !e.target.closest('.ovl')) setTimeout(() => { if (fingers.size === 1) tell(); }, 450); }, { passive: true });
   const used = () => { if (hint) hint.classList.add('gone'); };
 
   const act = (fn) => () => { if (fn) fn(); used(); };
@@ -132,31 +166,12 @@ export function mapFrame(frame, api = {}) {
   frame.addEventListener('pointerdown', used, { once: true });
   frame.addEventListener('wheel', used, { once: true, passive: true });
 
-  shadeSide(frame.closest('.mapcard'));
   return { used, isFull, toggle };
 }
 
 // A still drawing (an SVG chart, such as a star map) made to move like a map (Nov 20, 2026): drag to move, the wheel
 // or the buttons to zoom (1× to 8×), back to the start. It moves the drawing as a whole, so it keeps working when the
 // chart is drawn again. Pass the result to mapFrame:  mapFrame(frame, { ...svgView(svg), hint: '…' }).
-// the column beside the map scrolls when it holds more than the map's height: its edges fade where there is more
-// (data-more="above", "below" or both; docs/DESIGN.md, "Map card")
-function shadeSide(card) {
-  const side = card && card.querySelector(':scope .mapside');
-  if (!side || side.dataset.shade) return;
-  side.dataset.shade = '1';
-  const mark = () => {
-    const more = [];
-    if (side.scrollTop > 4) more.push('above');
-    if (side.scrollHeight - side.scrollTop - side.clientHeight > 4) more.push('below');
-    if (more.join(' ') !== (side.dataset.more || '')) side.dataset.more = more.join(' ');
-  };
-  side.addEventListener('scroll', mark, { passive: true });
-  new ResizeObserver(mark).observe(side);
-  new MutationObserver(() => requestAnimationFrame(mark)).observe(side, { childList: true, subtree: true });
-  mark();
-}
-
 export function svgView(el) {
   const host = el.parentElement;
   let k = 1, x = 0, y = 0, drag = null;
