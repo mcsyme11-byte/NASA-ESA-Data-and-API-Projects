@@ -26,6 +26,9 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
 - [ ] Mars Data (for its chat): in `mars-data/data/summary.json` 146 pairs of consecutive sols share one Earth date
   next to a skipped day (sols 4,838 and 4,839 both 2026-03-17; 2026-03-16 missing); the rule giving each sol its date
   is to be checked (found by the review of Dec 2, 2026; handoff of that day).
+- [ ] Asteroid Tracker (for its chat): on GitHub's first page check of Dec 2, 2026, `tracker.html#risk` at 1280 px
+  showed a layout shift of 0.19 (the week's view drawn first, then hidden for the risk view); the re-run passed and
+  local runs pass. Choosing the view before the first frame (from the address, in `<head>`) would remove the race.
 - [ ] Learn: the claude.ai project's description and instructions to be pasted again from
   `docs/CLAUDE-PROJECT-SETUP.md` (they now name Learn).
 - [ ] Polish left from the independent review of Dec 1, 2026 (drawings inside the projects' maps and charts, for their
