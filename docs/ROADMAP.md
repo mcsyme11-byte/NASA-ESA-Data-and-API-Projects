@@ -81,8 +81,11 @@ one GitHub issue labelled `data-health`.
   2026). First runs by hand on Nov 17, 2026: both rovers read (Curiosity sol 5073, Perseverance sol 2022,
   `routes.json` 123 KB), and the Moon and Mars place names built (1,783 Mars and 7,982 Moon names).
 
-- [ ] Confirm the monthly refresh of `asteroid-tracker/data/famous.json` on December 1, 2026 (the "Asteroid data" log
-  shows "famous.json written").
+- [ ] Confirm the monthly refresh of `asteroid-tracker/data/famous.json` around December 9, 2026: the script asks
+  Horizons again 30 days after the file's `updated` date (Nov 9, 2026), not on the first of the month, so nothing ran
+  on Dec 1 (checked Dec 2, 2026). The log then shows "famous.json written" or "famous.json: no change". Note for the
+  Asteroid Tracker chat: when nothing changed, `updated` is not moved forward, so from then on every run asks Horizons
+  for the famous passes again (twice a day) until a pass changes.
 - [ ] Confirm the first scheduled run of "Place and map lists" on January 2, 2027.
 - [ ] "Within reach" (monthly, since Nov 17, 2026): confirm its first scheduled run, due about December 15, 2026 (28
   days after the files were built by hand): the Asteroid data run's job "reach" ran, saved `reach.json` and

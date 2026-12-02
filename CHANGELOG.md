@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 2, 2026 — famous.json refresh date corrected
+
+- The check planned for Dec 1, 2026 found no refresh of `asteroid-tracker/data/famous.json`, as designed: the script
+  asks Horizons again 30 days after the file's `updated` date (Nov 9, 2026), so the refresh is due around Dec 9. The
+  roadmap item now says so, with a note on `updated` staying put when nothing changed.
+
 ## December 1, 2026 (later) — One page frame, a fuller footer, and a device setting for light and dark
 
 - **The same frame on every page:** the trail, then the project's tab bar, then the page head, on every page of every
