@@ -1,7 +1,7 @@
 {
  "job": "orbit-data",
  "workflow": ".github/workflows/orbit-data.yml",
- "last_data_change": "2026-12-01T23:13:53Z",
+ "last_data_change": "2026-12-02T11:14:10Z",
  "sources": {
   "catalogue": {
    "state": "ok",
