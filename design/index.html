@@ -27,8 +27,8 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120103">
-  <script type="module" src="../shared/footer.js?v=2026120103"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120201">
+  <script type="module" src="../shared/footer.js?v=2026120201"></script>
 </head>
 <body>
   <header class="topbar">
@@ -41,6 +41,7 @@
         <a href="../mars-data/">Mars</a>
         <a href="../image-explorer/">Images</a>
         <a href="../space-watch/">Space Watch</a>
+        <a href="../learn/">Learn</a>
       </nav>
     </div>
   </header>
@@ -375,7 +376,7 @@
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Updated" data-demo-icon></button><span class="rnote ok">Updated 13:05</span></span> ·
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Failed" data-demo-icon></button><span class="rnote fail">Couldn’t reload, try again</span></span></p>
       <script type="module">
-        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026120103';
+        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026120201';
         const demo = () => new Promise((ok) => setTimeout(() => ok(true), 1000));
         for (const b of document.querySelectorAll('[data-demo-part]')) reloadPart(b, demo);
         reloadPage(document.getElementById('demoReloadAll'), demo);
@@ -428,6 +429,21 @@
       </div>
       <div class="section-head sub"><h2>The menu, the trail and light mode</h2></div>
       <p class="caption">Added Dec 1, 2026, by <code>shared/footer.js</code> on every page: each part of the site in the top menu opens a panel listing its pages; up to 900 px a Menu button opens every part of the site at once. The trail above each page heading (<code>.crumbs</code>, in place of the Back link) shows where the page is. The sun and moon button switches the site between dark and light; maps and charts keep their dark panels in both.</p>
+      <div class="section-head sub"><h2>Today in space, glossary words and downloads</h2></div>
+      <p class="caption">Added Dec 2, 2026. A live figure that is also a link (<code>.cards.today</code> › <code>a.card.now</code>, the home page); a word explained in the glossary (<code>a.term</code>: point at it for its meaning); and the download buttons in a panel’s head (<code>.dlbar</code> › <code>button.dl</code>), for a chart as a picture and a table as a spreadsheet file. <code>.finstall</code>, the same pill as the footer’s search, appears where the browser offers to install the site.</p>
+      <div class="cards today">
+        <a class="card now" href="../asteroid-tracker/tracker.html">
+          <div class="kicker">Next close asteroid</div>
+          <div class="now-v">3.8<small>lunar distances</small></div>
+          <p>An example: the figure, then one line about it.</p>
+          <div class="foot"><span class="badges"><span class="badge nasa">NASA/JPL</span></span><span class="go">This week</span></div>
+        </a>
+      </div>
+      <p>The <a class="term" href="../learn/glossary.html#ld">lunar distance</a> is the average distance from the Earth to the Moon.</p>
+      <figure class="panel">
+        <div class="ph"><h3>A panel with a table</h3><span class="aside">the head ends with the downloads</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
+        <div class="pb flush"><table class="table"><thead><tr><th>Unit</th><th class="r">Kilometres</th></tr></thead><tbody><tr><td>1 LD</td><td class="r">384,400</td></tr><tr><td>1 au</td><td class="r">149,597,871</td></tr></tbody></table></div>
+      </figure>
     </section>
 
     <p class="srcline">Data credits sit here, just above the footer: one line per source. <code>shared/footer.js</code> folds them into "Credits", whose summary names the agencies; the GIBS acknowledgement stays open. A list of sources (<code>.sources</code>) of three or more folds under its heading the same way.</p>
@@ -438,8 +454,8 @@
   </main>
   <script type="module">
     // the example button opens the real site search
-    import { openSearch } from '../shared/footer.js?v=2026120103';
-    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026120103';
+    import { openSearch } from '../shared/footer.js?v=2026120201';
+    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026120201';
     document.getElementById('demoSearch').addEventListener('click', () => openSearch());
     // the example map gets the same controls as every map of the site
     const demo = document.getElementById('demoMap');

@@ -15,6 +15,19 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   and a computer: each of the eight maps (size, + − ⟲, full screen and back, the arrows, Ctrl + wheel and two-finger
   zoom, one-finger page scrolling), the menu panels and the phone Menu, the page trail, the light/dark switch on a few
   pages, a "Credits" box opening, and the tracker's risk list scrolling inside its box.
+- [ ] Developer testing of the additions of Dec 2, 2026, on a phone and a computer: each Learn lesson (the calculator,
+  the real data, the quiz and its tick on the Learn page), the glossary's filter and a dotted word's explanation on a
+  project page, Compare worlds (an asteroid and a planet around another star), the timeline's filters, a chart and a
+  table downloaded (opened in a spreadsheet), "Today in space" on the home page, and installing the site (iPhone: Share,
+  Add to Home Screen; Android or computer: "Install the app") then opening a page once without a connection.
+- [ ] Space Weather (for its chat): at 1024 px, with NASA out of reach, the notice above "Right now" and the figures'
+  notes arrive after the first frame and move the page (layout shift 0.14 to 0.16; found by the full page check of
+  Dec 2, 2026, present on main before that day; listed in `dev/known_issues.json`). Keep room for both from the start.
+- [ ] Mars Data (for its chat): in `mars-data/data/summary.json` 146 pairs of consecutive sols share one Earth date
+  next to a skipped day (sols 4,838 and 4,839 both 2026-03-17; 2026-03-16 missing); the rule giving each sol its date
+  is to be checked (found by the review of Dec 2, 2026; handoff of that day).
+- [ ] Learn: the claude.ai project's description and instructions to be pasted again from
+  `docs/CLAUDE-PROJECT-SETUP.md` (they now name Learn).
 - [ ] Polish left from the independent review of Dec 1, 2026 (drawings inside the projects' maps and charts, for their
   chats): place names cut at the edge of Planetary Maps' map; names piling up at the solar system map's starting view
   (Mars and Psyche; Earth, Webb and OSIRIS-APEX); the "0 °C, water freezes" label over the data on Mars Data's daily

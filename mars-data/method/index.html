@@ -28,9 +28,9 @@
   <link rel="manifest" href="../../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../../shared/theme.css?v=2026120103">
-  <script type="module" src="../../shared/footer.js?v=2026120103"></script>
-  <link rel="stylesheet" href="../mars.css?v=2026120103">
+  <link rel="stylesheet" href="../../shared/theme.css?v=2026120201">
+  <script type="module" src="../../shared/footer.js?v=2026120201"></script>
+  <link rel="stylesheet" href="../mars.css?v=2026120201">
 </head>
 <body>
   <header class="topbar">
@@ -43,6 +43,7 @@
         <a href="../../mars-data/" aria-current="page">Mars</a>
         <a href="../../image-explorer/">Images</a>
         <a href="../../space-watch/">Space Watch</a>
+        <a href="../../learn/">Learn</a>
       </nav>
     </div>
   </header>
@@ -56,7 +57,7 @@
     </nav>
     <header class="pagehead compact">
       <h1>How the data is made</h1>
-      <p class="lede">From NASA's raw tables to the charts: the five steps, and every cleaning rule with an example. Nothing is removed silently: every batch of sols has a report that counts each removal and its reason.</p>
+      <p class="lede">From NASA's raw tables to the charts: the five steps, and every cleaning rule with an example. Nothing is removed silently: every batch of <a class="term" href="../../learn/glossary.html#sol">sols</a> has a report that counts each removal and its reason.</p>
       <p class="meta"><span class="small">From NASA's Planetary Data System (Atmospheres Node): the REMS and MEDA archives</span></p>
     </header>
 
@@ -65,7 +66,7 @@
     <ol class="steps">
         <li><b>Download</b>One file per sol from NASA's Planetary Data System, one row per second of measurement. Each file's size and fingerprint (SHA-256) are recorded.</li>
         <li><b>Clean</b>The written rules below: NASA's quality flags read one character at a time, impossible values removed, missing-value codes recognised.</li>
-        <li><b>Organise</b>Each reading gets its sol, season (Ls), Mars Year, local hour and the rover's height.</li>
+        <li><b>Organise</b>Each reading gets its sol, season (<a class="term" href="../../learn/glossary.html#ls">Ls</a>), Mars Year, local hour and the rover's height.</li>
         <li><b>Summarise</b>Hourly averages, then daily averages, highs and lows; each sol is marked full or partial.</li>
         <li><b>Check and publish</b>A cleaning report for every batch, read before the next batch; then the small files the charts read.</li>
       </ol>

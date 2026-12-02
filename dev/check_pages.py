@@ -57,7 +57,9 @@ THEMES = "both"
 CLS_MAX = 0.1
 WEIGHT_KB = 2500
 # (weights are as served by the local server, before GitHub Pages compresses them to about a third)
-WEIGHT_OK = {'orbit-watch/tracker.html': 6000, 'asteroid-tracker/map.html': 7000, 'image-explorer/explore.html#globe': 6000,
+# Dec 2, 2026: the globe's budget 6,000 → 6,100 kB; it was 9 kB under, and the shared footer and theme (every page) grew
+# by about 10 kB with the footer's new layout, the download buttons, the glossary tips and the app
+WEIGHT_OK = {'orbit-watch/tracker.html': 6000, 'asteroid-tracker/map.html': 7000, 'image-explorer/explore.html#globe': 6100,
              'image-explorer/explore.html': 3500, 'spacecraft/': 4000,
              # the year view and the search read the whole asteroid list (data/neos.json, about 43,000 orbits) on purpose
              'asteroid-tracker/tracker.html#year': 6500, 'asteroid-tracker/tracker.html#search': 6500}   # first match wins

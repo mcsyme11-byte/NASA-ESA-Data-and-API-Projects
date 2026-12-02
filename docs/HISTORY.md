@@ -206,3 +206,11 @@ How NASA and ESA Data Projects came about, in order.
 - Decided: a light mode beside the dark default, switched with a sun and moon button and remembered in the browser;
   maps and charts keep their dark night-sky panels in both modes, and Sky Finder stays dark for use outdoors at night.
 - Decided: the page scrolls past every map; a map takes the wheel only with Ctrl or ⌘, and two fingers on a touch screen.
+
+## December 2, 2026 — Learn, and the site as an app
+
+The site gained a fifth section, **Learn**: five lessons built on the projects' own data, each ending in a quiz, with
+a glossary, Compare worlds and a timeline of missions. The home page opens with "Today in space", six live figures
+from the data jobs' files. Charts and tables can be downloaded, words link to the glossary, the site installs as an
+app with an offline copy, and a What's new page lists every addition. The footer was laid out again in four bands.
+

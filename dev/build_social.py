@@ -36,6 +36,7 @@ CARDS = {
     'planet-maps': ('Orbit & Space Watch', 'Planetary Maps', 'Zoomable maps of the Moon and Mars, with landing sites and rover routes'),
     'sky-finder': ('Phone app', 'Sky Finder', 'Hold your phone up to the sky to find tonight’s passing asteroid'),
     'spacecraft': ('Map', 'Spacecraft, right now', 'Where the active spacecraft of NASA, ESA and others are'),
+    'learn': ('Learn', 'Learn with real data', 'Lessons and quizzes, a glossary, worlds compared and a timeline of missions'),
 }
 SKIP = ('404.html',)
 

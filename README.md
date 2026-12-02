@@ -30,6 +30,15 @@ and wherever the full name does not fit.
 The Asteroid Tracker's **Within reach** view (since November 17, 2026) belongs to the same plan: the asteroids a
 spacecraft could reach and what they are made of.
 
+**Learn** (live since December 2, 2026):
+
+| Section | What it is | Data | Status |
+|---|---|---|---|
+| [**Learn**](learn/) | Five short lessons with real data and a quiz each (distances, asteroid sizes, light curves, storms from the Sun, the weather on Mars), a glossary of every word and unit, Compare worlds (any two, drawn to scale) and a timeline of missions and discoveries | The projects' own data files; NASA NSSDCA Planetary Fact Sheets | **Live** |
+
+The site also installs as an app on a phone, tablet or computer, and keeps the pages last seen for use without a
+connection; [What's new](whats-new/) lists every addition.
+
 Alongside them (since November 12, 2026):
 
 | Utility | What it is | Data |

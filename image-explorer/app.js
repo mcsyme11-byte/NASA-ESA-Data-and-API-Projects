@@ -209,7 +209,7 @@ const fillFrame = () => FlatMap.fillFrame(map, view !== 'world');   /* no empty 
 map.once('change:size', fillFrame); if (map.getSize()) fillFrame();
 /* the map's controls (shared/mapframe.js, the same on every map of the site, Nov 20, 2026): + − back to the whole
    world, full screen and the arrow pad, which moves the map a quarter of its width */
-import('../shared/mapframe.js?v=2026120103').then(m => m.mapFrame($('eFrame'), {
+import('../shared/mapframe.js?v=2026120201').then(m => m.mapFrame($('eFrame'), {
   zoomIn: () => map.getView().animate({ zoom: map.getView().getZoom() + 1, duration: 250 }),
   zoomOut: () => map.getView().animate({ zoom: map.getView().getZoom() - 1, duration: 250 }),
   reset: () => fillFrame(),
@@ -388,7 +388,7 @@ async function reloadAll() {
   showNewest();
   return ok;
 }
-import('../shared/reload.js?v=2026120103').then(m => m.reloadPage($('reloadAll'), reloadAll));
+import('../shared/reload.js?v=2026120201').then(m => m.reloadPage($('reloadAll'), reloadAll));
 
 /* play: one step per tick; waits for the map to finish drawing before the next day */
 let timer = null;

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- NASA and ESA Data Projects · Learn · timeline · © 2026 Malcolm Syme · mcsyme11@gmail.com -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timeline · Learn · NASA and ESA Data Projects</title>
+  <meta name="description" content="Space missions and discoveries on one line, from Mariner 2 in 1962 to today: launches, arrivals, the end of each mission and the first planet found by each method.">
+  <!-- preview card for shared links (dev/build_social.py) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NASA and ESA Data Projects">
+  <meta property="og:title" content="Timeline · Learn">
+  <meta property="og:description" content="Space missions and discoveries on one line, from Mariner 2 in 1962 to today: launches, arrivals, the end of each mission and the first planet found by each method.">
+  <meta property="og:url" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/learn/timeline.html">
+  <meta property="og:image" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/shared/og/learn.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Learn with real data: Lessons and quizzes, a glossary, worlds compared and a timeline of missions">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /preview card -->
+  <meta name="theme-color" content="#141B26">
+  <script>try{var t=localStorage.getItem("nedap-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
+  <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="NEDAP">
+  <meta name="application-name" content="NEDAP">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120201">
+  <script type="module" src="../shared/footer.js?v=2026120201"></script>
+  <link rel="stylesheet" href="learn.css?v=2026120201">
+  <script type="module" src="timeline.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="NASA and ESA Data Projects, home">
+        <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../shared/emblem.svg#e"/></svg><span class="bname">NASA and ESA Data Projects</span></a>
+      <nav class="nav" aria-label="Projects">
+        <a href="../">Home</a>
+        <a href="../asteroid-tracker/">Asteroids</a>
+        <a href="../mars-data/">Mars</a>
+        <a href="../image-explorer/">Images</a>
+        <a href="../space-watch/">Space Watch</a>
+        <a href="../learn/" aria-current="page">Learn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a class="backlink" id="back" href="./">Learn</a>
+    <nav class="tabs bar" aria-label="Learn">
+      <a href="./">Overview</a>
+      <a href="distances.html">Distances</a>
+      <a href="sizes.html">Sizes</a>
+      <a href="light-curves.html">Light curves</a>
+      <a href="solar-storms.html">Solar storms</a>
+      <a href="mars-weather.html">Mars weather</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="compare.html">Compare</a>
+      <a href="timeline.html" aria-current="page">Timeline</a>
+    </nav>
+    <header class="pagehead compact">
+      <h1>Timeline</h1>
+      <p class="lede">Every mission on the site’s spacecraft map, from Mariner 2 in 1962 to the craft flying today, with their launches, arrivals and endings, and the first planet around another star found by each method.</p>
+      <p class="meta"><span class="small" id="tlMeta">From the spacecraft map’s catalogue, checked by hand, and NASA’s Exoplanet Archive</span></p>
+    </header>
+
+    <section class="section" aria-labelledby="hTl">
+      <h2 class="sr" id="hTl">The timeline</h2>
+      <div class="tl-tools">
+        <div class="chips" role="group" aria-label="Show">
+          <button class="chip" type="button" aria-pressed="true" data-kind="launch">Launches</button>
+          <button class="chip" type="button" aria-pressed="true" data-kind="event">Arrivals and milestones</button>
+          <button class="chip" type="button" aria-pressed="true" data-kind="end">Missions ending</button>
+          <button class="chip" type="button" aria-pressed="true" data-kind="find">Planet discoveries</button>
+        </div>
+        <div class="chips" role="group" aria-label="Agencies">
+          <button class="chip" type="button" aria-pressed="true" data-ag="NASA">NASA</button>
+          <button class="chip" type="button" aria-pressed="true" data-ag="ESA">ESA</button>
+          <button class="chip" type="button" aria-pressed="true" data-ag="JAXA">JAXA</button>
+          <button class="chip" type="button" aria-pressed="true" data-ag="other">Other agencies</button>
+        </div>
+        <nav class="gletters" id="tlDecades" aria-label="Decades" data-hscroll><a href="#y1960">1960s</a> <a href="#y1970">1970s</a> <a href="#y1980">1980s</a> <a href="#y1990">1990s</a> <a href="#y2000">2000s</a> <a href="#y2010">2010s</a> <a href="#y2020">2020s</a> <a href="#y2030">2030s</a></nav>
+        <p class="tl-count" id="tlCount" aria-live="polite">Loading the missions…</p>
+      </div>
+      <ol class="tl" id="tl" aria-label="Missions and discoveries by year"></ol>
+    </section>
+
+    <p class="srcline">Missions: the Spacecraft map’s catalogue, facts checked by hand against NASA, ESA, JAXA and the other agencies’ own pages. First planets by each method: NASA Exoplanet Archive, which is operated by the California Institute of Technology under contract with NASA under the Exoplanet Exploration Program. Data courtesy of NASA and ESA.</p>
+    <footer class="footer">
+      <div class="ftop"><p class="copy">© 2026 <strong>Malcolm Syme</strong> · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></p></div>
+      <p class="fnote">Data courtesy of NASA and ESA. An independent project, not endorsed by NASA or ESA.</p>
+    </footer>
+  </main>
+</body>
+</html>

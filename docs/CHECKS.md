@@ -297,3 +297,22 @@ The developer found that moving between the tabs of a project moved the page abo
    and a long list in the column is capped (Planetary Maps' place card; the spacecraft list).
 5. The footer's bottom row holds only Legal, Source code and the version; the Legal page links Privacy, Terms, Credits
    and the licence, and the footer links the Credits page from its sources line.
+
+## Rules learned from the Learn and footer work of Dec 2, 2026
+
+1. **The footer is four bands across the whole width** (name and tools; the columns; the figures; the copyright).
+   No band is taller than the one beside it on account of a stack of small parts: the earlier left column (name,
+   search, figures, sources and status stacked) left a large empty area beside short columns.
+2. **The footer's figures are counted, never typed:** projects and tools, pages and lessons from `SECTIONS` and
+   `PAGES` in `shared/footer.js`, the data updates from `dev/data_jobs.json` through the live status.
+3. **A card that waits for data has its final height from the first frame** (`.card.now`: the figure's line and two
+   lines of text are reserved), and its text is written to fit two lines at every width (about 70 characters).
+4. **Every panel with a chart or a table of data carries the download buttons** in its head; a page check of a page
+   with downloads presses nothing, so a new kind of chart (a canvas, an SVG drawn another way) is tried by hand once.
+5. **A word is added to the glossary before it is linked** with `a.term`; the link's address must name an entry that
+   exists (`learn/glossary.html#id`).
+6. **The offline copy (`sw.js`) fetches from the network first** and is not registered under automated testing
+   (`navigator.webdriver`), so the page check's own handling of requests stays in charge; its `VERSION` follows the
+   version tag (`dev/check_styles.py`).
+7. **A lesson's numbers are worked through once by hand** before it is published (the worked example, every quiz
+   answer and the placeholder figures of its calculators), and its rules match the project whose data it uses.

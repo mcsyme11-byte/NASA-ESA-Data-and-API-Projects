@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!-- NASA and ESA Data Projects · Learn · compare worlds · © 2026 Malcolm Syme · mcsyme11@gmail.com -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare worlds · Learn · NASA and ESA Data Projects</title>
+  <meta name="description" content="Any two planets, moons, asteroids or planets around other stars side by side: drawn to scale, with their size, mass, gravity, day, year and temperature, from NASA data.">
+  <!-- preview card for shared links (dev/build_social.py) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NASA and ESA Data Projects">
+  <meta property="og:title" content="Compare worlds · Learn">
+  <meta property="og:description" content="Any two planets, moons, asteroids or planets around other stars side by side: drawn to scale, with their size, mass, gravity, day, year and temperature, from NASA data.">
+  <meta property="og:url" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/learn/compare.html">
+  <meta property="og:image" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/shared/og/learn.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Learn with real data: Lessons and quizzes, a glossary, worlds compared and a timeline of missions">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /preview card -->
+  <meta name="theme-color" content="#141B26">
+  <script>try{var t=localStorage.getItem("nedap-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
+  <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="NEDAP">
+  <meta name="application-name" content="NEDAP">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120201">
+  <script type="module" src="../shared/footer.js?v=2026120201"></script>
+  <link rel="stylesheet" href="learn.css?v=2026120201">
+  <script type="module" src="compare.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="NASA and ESA Data Projects, home">
+        <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../shared/emblem.svg#e"/></svg><span class="bname">NASA and ESA Data Projects</span></a>
+      <nav class="nav" aria-label="Projects">
+        <a href="../">Home</a>
+        <a href="../asteroid-tracker/">Asteroids</a>
+        <a href="../mars-data/">Mars</a>
+        <a href="../image-explorer/">Images</a>
+        <a href="../space-watch/">Space Watch</a>
+        <a href="../learn/" aria-current="page">Learn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a class="backlink" id="back" href="./">Learn</a>
+    <nav class="tabs bar" aria-label="Learn">
+      <a href="./">Overview</a>
+      <a href="distances.html">Distances</a>
+      <a href="sizes.html">Sizes</a>
+      <a href="light-curves.html">Light curves</a>
+      <a href="solar-storms.html">Solar storms</a>
+      <a href="mars-weather.html">Mars weather</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="compare.html" aria-current="page">Compare</a>
+      <a href="timeline.html">Timeline</a>
+    </nav>
+    <header class="pagehead compact">
+      <h1>Compare worlds</h1>
+      <p class="lede">Choose any two: planets, the Moon, measured asteroids or planets around other stars. They are drawn to scale, with their numbers side by side and how many of one would fit inside the other.</p>
+      <p class="meta"><span class="small">11 worlds of the solar system · 9 asteroids · 13 planets around other stars</span></p>
+    </header>
+
+    <section class="section" aria-labelledby="hPick">
+      <h2 class="sr" id="hPick">Choose two</h2>
+      <div class="cmp-pick">
+        <label>First<select id="cmpA">
+                <optgroup label="The Sun and planets">
+                  <option value="sun">The Sun</option><option value="mercury">Mercury</option><option value="venus">Venus</option>
+                  <option value="earth" selected>Earth</option><option value="mars">Mars</option><option value="jupiter">Jupiter</option>
+                  <option value="saturn">Saturn</option><option value="uranus">Uranus</option><option value="neptune">Neptune</option>
+                </optgroup>
+                <optgroup label="The Moon and Pluto">
+                  <option value="moon">The Moon</option><option value="pluto">Pluto</option>
+                </optgroup>
+                <optgroup label="Near-Earth asteroids, measured">
+                  <option value="a:1036">Ganymed</option><option value="a:433">Eros</option><option value="a:3200">Phaethon</option>
+                  <option value="a:4179">Toutatis</option><option value="a:162173">Ryugu</option><option value="a:65803">Didymos</option>
+                  <option value="a:101955">Bennu</option><option value="a:99942">Apophis</option><option value="a:25143">Itokawa</option>
+                </optgroup>
+                <optgroup label="Planets around other stars">
+                  <option value="x:KELT-9 b">KELT-9 b</option><option value="x:WASP-12 b">WASP-12 b</option><option value="x:HD 209458 b">HD 209458 b</option>
+                  <option value="x:51 Peg b">51 Pegasi b</option><option value="x:K2-18 b">K2-18 b</option><option value="x:Kepler-22 b">Kepler-22 b</option>
+                  <option value="x:55 Cnc e">55 Cancri e</option><option value="x:Kepler-452 b">Kepler-452 b</option><option value="x:LHS 1140 b">LHS 1140 b</option>
+                  <option value="x:Kepler-186 f">Kepler-186 f</option><option value="x:TOI-700 d">TOI-700 d</option><option value="x:Proxima Cen b">Proxima Centauri b</option>
+                  <option value="x:TRAPPIST-1 e">TRAPPIST-1 e</option>
+                </optgroup>
+              </select></label>
+        <button class="btn outline swap" type="button" id="cmpSwap" aria-label="Swap the two">⇄ Swap</button>
+        <label>Second<select id="cmpB">
+                <optgroup label="The Sun and planets">
+                  <option value="sun">The Sun</option><option value="mercury">Mercury</option><option value="venus">Venus</option>
+                  <option value="earth">Earth</option><option value="mars" selected>Mars</option><option value="jupiter">Jupiter</option>
+                  <option value="saturn">Saturn</option><option value="uranus">Uranus</option><option value="neptune">Neptune</option>
+                </optgroup>
+                <optgroup label="The Moon and Pluto">
+                  <option value="moon">The Moon</option><option value="pluto">Pluto</option>
+                </optgroup>
+                <optgroup label="Near-Earth asteroids, measured">
+                  <option value="a:1036">Ganymed</option><option value="a:433">Eros</option><option value="a:3200">Phaethon</option>
+                  <option value="a:4179">Toutatis</option><option value="a:162173">Ryugu</option><option value="a:65803">Didymos</option>
+                  <option value="a:101955">Bennu</option><option value="a:99942">Apophis</option><option value="a:25143">Itokawa</option>
+                </optgroup>
+                <optgroup label="Planets around other stars">
+                  <option value="x:KELT-9 b">KELT-9 b</option><option value="x:WASP-12 b">WASP-12 b</option><option value="x:HD 209458 b">HD 209458 b</option>
+                  <option value="x:51 Peg b">51 Pegasi b</option><option value="x:K2-18 b">K2-18 b</option><option value="x:Kepler-22 b">Kepler-22 b</option>
+                  <option value="x:55 Cnc e">55 Cancri e</option><option value="x:Kepler-452 b">Kepler-452 b</option><option value="x:LHS 1140 b">LHS 1140 b</option>
+                  <option value="x:Kepler-186 f">Kepler-186 f</option><option value="x:TOI-700 d">TOI-700 d</option><option value="x:Proxima Cen b">Proxima Centauri b</option>
+                  <option value="x:TRAPPIST-1 e">TRAPPIST-1 e</option>
+                </optgroup>
+              </select></label>
+      </div>
+    </section>
+
+    <section class="section" id="scale" aria-labelledby="hScale">
+      <figure class="panel">
+        <div class="ph"><h2 id="hScale">Side by side, to scale</h2><span class="aside" id="cmpAside">widths to scale; not their distance apart</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
+        <div class="pb chartframe"><svg class="chart cmp-draw" id="cmpDraw" viewBox="0 0 800 400" role="img" aria-label="The two, drawn to scale"></svg></div>
+        <figcaption class="pf"><p class="cmp-fit" id="cmpFit">About 6.6 Marses would fit inside the Earth.</p></figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="numbers" aria-labelledby="hNum">
+      <div class="panel">
+        <div class="ph"><h2 id="hNum">In numbers</h2><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
+        <div class="pb flush" id="cmpTable"><div class="skel rows" aria-hidden="true"></div><span class="sr">Loading…</span></div>
+      </div>
+      <p class="caption" id="cmpNote">For the planets around other stars, the temperature is the one worked out from the starlight they receive, without an atmosphere.</p>
+    </section>
+
+    <section class="section" aria-labelledby="hHow">
+      <div class="section-head"><div><h2 id="hHow">How the comparison is worked out</h2></div></div>
+      <div class="facts">
+        <div class="f"><h3>How many would fit inside</h3><p>Volume grows as the cube of the width: (wider ÷ narrower)³. A planet twice as wide holds 2³ = 8 of the smaller one.</p></div>
+        <div class="f"><h3>Sizes</h3><p>Planets: NASA’s fact sheets. Asteroids: sizes measured by radar, infrared or spacecraft, from NASA/JPL. Planets around other stars: the radius from NASA’s Exoplanet Archive, measured or, where marked, estimated from their mass.</p></div>
+        <div class="f"><h3>The links</h3><p>Choices are kept in the page’s address, so a comparison can be shared: copy the address after choosing.</p></div>
+      </div>
+    </section>
+
+    <p class="srcline">The Sun, planets, the Moon and Pluto: NASA Space Science Data Coordinated Archive (NSSDCA), Planetary Fact Sheets (David R. Williams, NASA Goddard Space Flight Center). Asteroids: NASA/JPL Small-Body Database. Planets around other stars: NASA Exoplanet Archive, which is operated by the California Institute of Technology under contract with NASA under the Exoplanet Exploration Program. Data courtesy of NASA.</p>
+    <footer class="footer">
+      <div class="ftop"><p class="copy">© 2026 <strong>Malcolm Syme</strong> · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></p></div>
+      <p class="fnote">Data courtesy of NASA and ESA. An independent project, not endorsed by NASA or ESA.</p>
+    </footer>
+  </main>
+</body>
+</html>

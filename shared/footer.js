@@ -1,8 +1,9 @@
 // NASA and ESA Data Projects · the site-map footer on every page · © 2026 Malcolm Syme · mcsyme11@gmail.com
 //
-// Builds the footer of every page from one list (decided Nov 17, 2026): the NEDAP mark and name with the live data
-// status on the left, a column for each part of the site listing its pages, then the copyright with the legal links
-// opposite, and the credit line. Each page loads it with
+// Builds the footer of every page from one list (decided Nov 17, 2026; laid out again Dec 2, 2026): the NEDAP mark and
+// name with the site tools opposite (search, install, the live data status); a column for each part of the site
+// listing its pages; a strip of what the site holds; then the copyright with the legal links opposite, and the
+// credit line. Each page loads it with
 //   <script type="module" src="<path to>/shared/footer.js"></script>
 // and has this footer (each page's detailed data credits sit above it, in <p class="srcline"> lines):
 //   <footer class="footer">
@@ -18,7 +19,8 @@
 // Since Nov 19, 2026 it also adds the site tools (siteTools below): the search button in the top bar and "Search the
 // site" in the footer (shared/search.js), the keyboard shortcuts (shared/keys.js lists them with `?`), "Copy link to this
 // section" after each section heading, the menu's dots for new tools, and the highlight of the section being read in an
-// "On this page" bar (`nav.tabs[data-spy]`).
+// "On this page" bar (`nav.tabs[data-spy]`). Since Dec 2, 2026: the explanation of a glossary word (a.term), the
+// download buttons (button.dl, shared/download.js), "Install the app" and the offline copy (sw.js).
 // Links are worked out from this file's own address, so they are right at any folder depth.
 
 const REPO = 'https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects';
@@ -47,10 +49,16 @@ const SECTIONS = [
     ['Space Weather', 'space-weather/', { added: '2026-11-17', d: 'The Sun now: flares, storms and the aurora' }],
     ['Exoplanets', 'exoplanets/', { added: '2026-11-17', d: 'Planets around other stars, and how they are found' }],
     ['Planetary Maps', 'planet-maps/', { added: '2026-11-17', d: 'The Moon and Mars, with landing sites and routes' }]]],
+  ['Learn', [['Overview', 'learn/', { added: '2026-12-02', d: 'Lessons, a glossary, comparisons and a timeline' }],
+    ['Lessons', 'learn/#lessons', { added: '2026-12-02', d: 'Five short lessons with real data and a quiz each' }],
+    ['Glossary', 'learn/glossary.html', { added: '2026-12-02', d: 'Every word and unit the site uses, explained' }],
+    ['Compare worlds', 'learn/compare.html', { added: '2026-12-02', d: 'Two planets, moons or asteroids side by side' }],
+    ['Timeline', 'learn/timeline.html', { added: '2026-12-02', d: 'Missions and discoveries, from 1958 to today' }]]],
   ['More', [['Sky Finder', 'sky-finder/', { d: 'Point your phone at tonight\'s passing asteroid' }],
     ['Spacecraft map', 'spacecraft/', { d: 'Where the active spacecraft are right now' }],
+    ['What’s new', 'whats-new/', { added: '2026-12-02', d: 'Every addition to the site, newest first' }],
     ['How the data is collected', 'data-collection/', { d: 'The automatic jobs that keep the data fresh' }],
-    ['About', 'about/', { d: 'What this project is and who made it' }], ['Contact', 'contact/', { d: 'Questions, ideas and corrections' }]]],
+    ['About', 'about/', { d: 'What this project is and who made it' }], ['Contact', 'contact/', { d: 'Questions, ideas and corrections' }]]]
 ];
 // `added` (YYYY-MM-DD): the day a page was published; the menu marks its part of the site with a small dot for visitors
 // who were last here before that day (newDots below). Give each new page its date when it is published.
@@ -108,28 +116,24 @@ function buildFooter() {
   const footer = pageFooter();
   if (!footer || footer.querySelector('.fmap')) return;
 
+  // 1. the NEDAP mark, name and line about the site; the site tools opposite (search and install are added by
+  // siteTools and install(), the live data status by addLiveStatus)
+  const band = Object.assign(document.createElement('div'), { className: 'fband' });
   const brand = Object.assign(document.createElement('div'), { className: 'fbrand' });
   const home = Object.assign(document.createElement('a'), { className: 'fhome', href: root.href });
+  home.setAttribute('aria-label', 'NASA and ESA Data Projects, home');
   home.append(Object.assign(document.createElement('img'), {
     src: new URL('brand/patch/nedap-mark.svg', root).href, alt: '', width: 52, height: 52 }));
-  home.insertAdjacentHTML('beforeend', '<span class="fname">NASA and ESA Data Projects<small>NEDAP</small></span>');
-  brand.append(home, Object.assign(document.createElement('p'), {
-    className: 'ftag', textContent: 'Learning and exploring with open data from NASA and ESA.' }));
-  // what the site holds, counted from SECTIONS and PAGES, and where its data comes from (Dec 1, 2026); the live status
-  // line below says how fresh the data is
-  const [, , , watch, more] = SECTIONS;
-  const tools = 3 + watch[1].filter(([l]) => l !== 'Overview').length + more[1].filter(([l]) => /Sky Finder|Spacecraft map/.test(l)).length;
-  const pageCount = Object.keys(PAGES).filter((k) => k !== '404.html').length;
-  const facts = document.createElement('ul');
-  facts.className = 'ffacts';
-  facts.innerHTML = `<li><strong>${tools}</strong> projects and tools</li><li><strong>${pageCount}</strong> pages</li>`;
-  const src = document.createElement('p');
-  src.className = 'fsrc';
-  src.append('Open data from NASA, ESA, NOAA and others. ', link('Sources and credits', 'credits/'));
-  src.lastChild.className = 'fsrclink';
-  brand.append(facts, src);
+  const who = Object.assign(document.createElement('div'), { className: 'fwho' });
+  who.innerHTML = '<a class="fname"></a><p class="ftag">Learning and exploring with open data from NASA and ESA.</p>';
+  const name = who.querySelector('.fname');
+  name.href = root.href;
+  name.innerHTML = 'NASA and ESA Data Projects<small>NEDAP</small>';
+  brand.append(home, who);
+  const tools = Object.assign(document.createElement('div'), { className: 'ftools' });
+  band.append(brand, tools);
 
-  // each section is a <details>: open on wider screens; on phones folded, except the one holding this page
+  // 2. each section is a <details>: open on wider screens; on phones folded, except the one holding this page
   const cols = Object.assign(document.createElement('nav'), { className: 'fcols' });
   cols.setAttribute('aria-label', 'Site map');
   for (const [title, items] of SECTIONS) {
@@ -146,10 +150,26 @@ function buildFooter() {
   fold();
   wide.addEventListener('change', fold);
 
-  const map = Object.assign(document.createElement('div'), { className: 'fmap' });
-  map.append(brand, cols);
+  // 3. what the site holds, counted from SECTIONS and PAGES (the data jobs from the live status, once it has loaded),
+  // and where its data comes from (Dec 1, 2026; a strip of its own since Dec 2, 2026)
+  const sec = (n) => (SECTIONS.find(([t]) => t === n) || [, []])[1];
+  const toolCount = 3 + sec('Space Watch').filter(([l]) => l !== 'Overview').length + 1
+    + sec('More').filter(([l]) => /Sky Finder|Spacecraft map/.test(l)).length;
+  const pageCount = Object.keys(PAGES).filter((k) => k !== '404.html').length;
+  const lessons = Object.values(PAGES).filter((v) => v[2] === 'lesson').length;
+  const facts = document.createElement('ul');
+  facts.className = 'ffacts';
+  facts.setAttribute('aria-label', 'The site in figures');
+  facts.innerHTML = `<li><strong>${toolCount}</strong>projects and tools</li><li><strong>${pageCount}</strong>pages</li>`
+    + `<li><strong>${lessons}</strong>lessons with quizzes</li><li><strong class="fjobs"> </strong>automatic data updates</li>`
+    + '<li class="fsrc">Open data from NASA, ESA, NOAA, CelesTrak and others, copied and checked through the day. </li>';
+  facts.querySelector('.fsrc').append(link('Sources and credits', 'credits/'));
+  facts.querySelector('.fsrc a').className = 'fsrclink';
 
-  // the page's copyright line moves to the bottom row, with the legal links opposite; the credit line stays last
+  const map = Object.assign(document.createElement('div'), { className: 'fmap' });
+  map.append(band, cols, facts);
+
+  // 4. the page's copyright line moves to the bottom row, with the legal links opposite; the credit line stays last
   const legal = Object.assign(document.createElement('div'), { className: 'flegal' });
   const copy = footer.querySelector('.copy');
   const lnav = Object.assign(document.createElement('nav'), { className: 'flinks' });
@@ -189,6 +209,11 @@ const PAGES = {
   'exoplanets/': ['Exoplanets', 'space-watch/'], 'exoplanets/methods.html': ['How planets are found', 'exoplanets/'],
   'exoplanets/explorer.html': ['Every planet', 'exoplanets/'],
   'planet-maps/': ['Planetary Maps', 'space-watch/'],
+  'learn/': ['Learn', ''], 'learn/distances.html': ['How far is far?', 'learn/', 'lesson'],
+  'learn/sizes.html': ['How big is an asteroid?', 'learn/', 'lesson'], 'learn/light-curves.html': ['Reading a light curve', 'learn/', 'lesson'],
+  'learn/solar-storms.html': ['Storms from the Sun', 'learn/', 'lesson'], 'learn/mars-weather.html': ['Weather on Mars', 'learn/', 'lesson'],
+  'learn/glossary.html': ['Glossary', 'learn/'], 'learn/compare.html': ['Compare worlds', 'learn/'], 'learn/timeline.html': ['Timeline', 'learn/'],
+  'whats-new/': ['What’s new', ''],
   'sky-finder/': ['Sky Finder', ''], 'sky-finder/how-to.html': ['How to use Sky Finder', 'sky-finder/'],
   'spacecraft/': ['Spacecraft map', ''],
   'data-collection/': ['How the data is collected', ''], 'control-room/': ['Control room', 'data-collection/'],
@@ -281,8 +306,8 @@ async function addLiveStatus() {
   a.innerHTML = '<span class="light" data-state="unknown" aria-hidden="true"></span><span class="ls-t">Checking the data…</span>'
     + '<span class="ls-s" hidden></span>';
   // under the NEDAP name in the site map (a page without it gets the line at the end)
-  const brandBlock = footer.querySelector('.fbrand');
-  if (brandBlock) brandBlock.append(a); else footer.append(a);
+  const toolsRow = footer.querySelector('.ftools');
+  if (toolsRow) toolsRow.append(a); else footer.append(a);
   const [t, sub, light] = [a.querySelector('.ls-t'), a.querySelector('.ls-s'), a.querySelector('.light')];
   let last = null;
   const paint = () => {
@@ -296,7 +321,12 @@ async function addLiveStatus() {
     sub.hidden = !sub.textContent;
     a.setAttribute('aria-label', 'Live data status: ' + last.headline + (sub.textContent ? ', ' + sub.textContent : '') + '. How the data is collected.');
   };
-  const refresh = async (fresh) => { last = await ds.load({ fresh }); paint(); };
+  const jobs = footer.querySelector('.fjobs');
+  const refresh = async (fresh) => {
+    last = await ds.load({ fresh }); paint();
+    const n = last && last.cfg && last.cfg.jobs ? Object.keys(last.cfg.jobs).length : 0;
+    if (jobs && n) jobs.textContent = n;
+  };
   await refresh(false);
   setInterval(paint, 30000);
   setInterval(() => { if (!document.hidden) refresh(false); }, ds.REFRESH_MS);
@@ -585,12 +615,12 @@ function searchButtons() {
     const end = wrap.querySelector('.topend');
     if (end) end.prepend(b); else wrap.append(b);
   }
-  const brandBlock = document.querySelector('footer.footer .fbrand');
-  if (brandBlock && !brandBlock.querySelector('.fsearch')) {
+  const toolsRow = document.querySelector('footer.footer .ftools');
+  if (toolsRow && !toolsRow.querySelector('.fsearch')) {
     const f = Object.assign(document.createElement('button'), { type: 'button', className: 'fsearch' });
     f.innerHTML = ICON_SEARCH + 'Search the site';
     f.addEventListener('click', () => openSearch());
-    brandBlock.querySelector('.ftag').after(f);
+    toolsRow.prepend(f);
   }
 }
 
@@ -652,8 +682,126 @@ function spy() {
   }
 }
 
+
+// ============================================================== Dec 2, 2026: glossary words, downloads, the app
+// A word linked to the glossary (a.term, docs/DESIGN.md "Glossary word"): on a computer, pointing at it or moving to it
+// with the keyboard shows its explanation, read once from learn/glossary.html (the one place the words are written).
+let glossary = null;
+const loadGlossary = () => (glossary = glossary || fetch(new URL('learn/glossary.html', root)).then((r) => (r.ok ? r.text() : ''))
+  .then((html) => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    return new Map([...doc.querySelectorAll('.gterms > div[id]')].map((d) => {
+      const dt = d.querySelector('dt'), small = dt.querySelector('small');
+      return [d.id, { t: (small ? dt.firstChild.textContent : dt.textContent).trim(), alt: small ? small.textContent : '', d: d.querySelector('dd p').textContent }];
+    }));
+  }).catch(() => new Map()));
+function termTips() {
+  if (!document.querySelector('a.term')) return;
+  let tip = null, cur = null, timer = 0;
+  const hide = () => {
+    clearTimeout(timer);
+    if (cur) cur.removeAttribute('aria-describedby');
+    cur = null;
+    if (tip) tip.hidden = true;
+  };
+  const show = async (a) => {
+    cur = a;
+    const id = new URL(a.href, location.href).hash.slice(1);
+    const words = await loadGlossary();
+    const w = words.get(id);
+    if (cur !== a || !w) return;
+    if (!tip) {
+      tip = Object.assign(document.createElement('div'), { className: 'termtip', id: 'termtip' });
+      tip.setAttribute('role', 'tooltip');
+      document.body.append(tip);
+    }
+    tip.innerHTML = '<b></b><span></span><span class="more">Open the glossary →</span>';
+    tip.firstChild.textContent = w.t + (w.alt ? ` (${w.alt})` : '');
+    tip.children[1].textContent = w.d;
+    tip.hidden = false;
+    const r = a.getBoundingClientRect(), t = tip.getBoundingClientRect();
+    const left = Math.max(12, Math.min(r.left, innerWidth - t.width - 12));
+    const below = r.bottom + 8 + t.height < innerHeight;
+    tip.style.left = left + 'px';
+    tip.style.top = (below ? r.bottom + 8 : Math.max(8, r.top - t.height - 8)) + 'px';
+    a.setAttribute('aria-describedby', 'termtip');
+  };
+  const near = (e) => e.target.closest && e.target.closest('a.term');
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const a = near(e);
+    if (a && a !== cur) { clearTimeout(timer); timer = setTimeout(() => show(a), 150); }
+  });
+  document.addEventListener('pointerout', (e) => { const a = near(e); if (a && !a.contains(e.relatedTarget)) hide(); });
+  document.addEventListener('focusin', (e) => { const a = near(e); if (a) show(a); });
+  document.addEventListener('focusout', (e) => { if (near(e)) hide(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  addEventListener('scroll', hide, { passive: true });
+}
+
+// Download buttons (button.dl in a panel's head, docs/DESIGN.md "Download buttons"): shared/download.js makes the file
+function downloads() {
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest && e.target.closest('button.dl');
+    if (!b) return;
+    try { (await import(shared('download.js'))).download(b); } catch { /* the page works without it */ }
+  });
+}
+
+// The site as an app (Dec 2, 2026): sw.js keeps a copy of the pages and data last seen, for when there is no
+// connection (Privacy page), and "Install the app" appears in the footer where the browser offers it (or, on an
+// iPhone or iPad, opens the steps). Not under automated testing (navigator.webdriver), where the page check's own
+// handling of each request must stay in charge.
+let installEvent = null;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; installButton(); });
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const appleTouch = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const ICON_INSTALL = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1.5" width="8" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.5v5M5.8 7.5 8 9.7l2.2-2.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function installSteps() {
+  const d = document.createElement('dialog');
+  d.className = 'dlg';
+  d.setAttribute('aria-label', 'Install the app');
+  d.innerHTML = '<div class="shead2"><h2>Install the app</h2><button class="close" type="button" aria-label="Close">×</button></div>'
+    + '<div class="sbody"><ol class="steps"><li><b>Share</b>In Safari, press the Share button (a square with an arrow).</li>'
+    + '<li><b>Add to Home Screen</b>Scroll the list and choose it, then Add.</li>'
+    + '<li><b>Open</b>NEDAP is on your home screen, full screen, with the pages last seen kept for when there is no connection.</li></ol></div>';
+  d.querySelector('.close').addEventListener('click', () => d.close());
+  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  d.addEventListener('close', () => d.remove());
+  document.body.append(d);
+  d.showModal();
+}
+function installButton() {
+  if (standalone()) return;
+  const row = document.querySelector('footer.footer .ftools');
+  if (!row || !(installEvent || appleTouch())) return;
+  let b = row.querySelector('.finstall');
+  if (!b) {
+    b = Object.assign(document.createElement('button'), { type: 'button', className: 'finstall' });
+    b.innerHTML = ICON_INSTALL + 'Install the app';
+    b.addEventListener('click', async () => {
+      if (installEvent) {
+        installEvent.prompt();
+        try { await installEvent.userChoice; } catch { /* closed */ }
+        installEvent = null;
+        b.hidden = true;
+      } else installSteps();
+    });
+    const search = row.querySelector('.fsearch');
+    if (search) search.after(b); else row.prepend(b);
+  }
+  b.hidden = false;
+}
+function offlineCopy() {
+  if (!('serviceWorker' in navigator) || !isSecureContext || navigator.webdriver) return;
+  const later = window.requestIdleCallback || ((f) => setTimeout(f, 2000));
+  later(() => navigator.serviceWorker.register(new URL('sw.js', root).href).catch(() => {}));
+}
+addEventListener('appinstalled', () => { installEvent = null; document.querySelector('.finstall')?.setAttribute('hidden', ''); });
+
 function siteTools() {
   try { searchButtons(); shortcuts(); sectionLinks(); newDots(); spy(); } catch { /* the page works without them */ }
+  try { termTips(); downloads(); installButton(); offlineCopy(); } catch { /* the page works without them */ }
 }
 
 function start() { try { creditFolds(); } catch { document.documentElement.classList.add('folded'); } buildFooter(); crumbs(); siteNav(); wireScrollRows(); addLiveStatus(); addMotion(); failedEarly(); siteTools(); }

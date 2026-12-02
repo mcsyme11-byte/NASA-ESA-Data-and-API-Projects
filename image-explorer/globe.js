@@ -6,7 +6,7 @@
  * 30 days, and astronaut photos of Earth (data/astronaut.json, refreshed daily by fetch_astronaut_photos.py). Uses app.js's show(), nice(), esc(), search(), openViewer(), libSearch(), focusEarth() and A.
  */
 import { THREE, D2R, vec, gmst, createGlobe, bodyTexture, closeUp, GIBS_BLUE_MARBLE } from '../shared/globe.js';
-import { mapFrame } from '../shared/mapframe.js?v=2026120103';
+import { mapFrame } from '../shared/mapframe.js?v=2026120201';
 
 /* The scene, the camera and its moves, the Earth's picture and the sharper close up are in shared/globe.js (since
    Nov 17, 2026, for Planetary Maps and Orbit Watch too); the sky, the pins and everything drawn on them are here. */

@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>NASA and ESA Data Projects</title>
-  <meta name="description" content="Learn and explore space and the Earth with real NASA and ESA data: the Asteroid Tracker, the Image Explorer, Mars Data and the Orbit &amp; Space Watch tools (Orbit Watch, Space Weather, Exoplanets, Planetary Maps).">
+  <meta name="description" content="Learn and explore space and the Earth with real NASA and ESA data: the Asteroid Tracker, the Image Explorer, Mars Data, the Orbit &amp; Space Watch tools (Orbit Watch, Space Weather, Exoplanets, Planetary Maps) and Learn, with lessons and quizzes.">
   <!-- preview card for shared links (dev/build_social.py) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NASA and ESA Data Projects">
   <meta property="og:title" content="NASA and ESA Data Projects">
-  <meta property="og:description" content="Learn and explore space and the Earth with real NASA and ESA data: the Asteroid Tracker, the Image Explorer, Mars Data and the Orbit &amp; Space Watch tools (Orbit Watch, Space Weather, Exoplanets, Planetary Maps).">
+  <meta property="og:description" content="Learn and explore space and the Earth with real NASA and ESA data: the Asteroid Tracker, the Image Explorer, Mars Data, the Orbit &amp; Space Watch tools (Orbit Watch, Space Weather, Exoplanets, Planetary Maps) and Learn, with lessons and quizzes.">
   <meta property="og:url" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/">
   <meta property="og:image" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/shared/og/home.png">
   <meta property="og:image:width" content="1200">
@@ -26,8 +26,8 @@
   <link rel="manifest" href="site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="shared/theme.css?v=2026120103">
-  <script type="module" src="shared/footer.js?v=2026120103"></script>
+  <link rel="stylesheet" href="shared/theme.css?v=2026120201">
+  <script type="module" src="shared/footer.js?v=2026120201"></script>
 </head>
 <body>
   <svg class="starfield" aria-hidden="true" id="stars"></svg>
@@ -41,6 +41,7 @@
         <a href="mars-data/">Mars</a>
         <a href="image-explorer/">Images</a>
         <a href="space-watch/">Space Watch</a>
+        <a href="learn/">Learn</a>
       </nav>
     </div>
   </header>
@@ -56,40 +57,92 @@
       </div>
     </header>
 
-    <h2 class="sr">The projects</h2>
-    <div class="cards three">
-      <a class="card feature" href="asteroid-tracker/">
-        <div class="media"><img src="shared/art/asteroids.svg" alt=""></div>
-        <div class="body">
-          <div class="kicker">Project 1</div>
-          <h3>Asteroid Tracker</h3>
-          <p>Every near-Earth asteroid passing this week, by size and distance; every close pass since 2000; the impact-risk lists of NASA and ESA side by side; and a map of the inner solar system.</p>
-          <div class="foot"><span class="badges"><span class="badge nasa">NASA</span><span class="badge esa">ESA</span></span><span class="go">Open</span></div>
-        </div>
-      </a>
-      <a class="card feature" href="image-explorer/">
-        <div class="media"><img src="shared/art/earth.svg" alt=""></div>
-        <div class="body">
-          <div class="kicker">Project 2</div>
-          <h3>Image Explorer</h3>
-          <p>The Earth from orbit on any day since 2000, a globe inside the real night sky, and the picture libraries of NASA, ESA/Webb and ESA/Hubble in one search.</p>
-          <div class="foot"><span class="badges"><span class="badge nasa">NASA</span><span class="badge esa">ESA</span></span><span class="go">Open</span></div>
-        </div>
-      </a>
-      <a class="card feature" href="mars-data/">
-        <div class="media"><img src="shared/art/mars.svg" alt=""></div>
-        <div class="body">
-          <div class="kicker">Project 3</div>
-          <h3>Mars Data</h3>
-          <p>The weather measured on Mars by Curiosity since 2012 and Perseverance since 2021, cleaned and organised by season and hour, with charts anyone can read.</p>
-          <div class="foot"><span class="badges"><span class="badge nasa">NASA</span></span><span class="go">Open</span></div>
-        </div>
-      </a>
-    </div>
+
+    <section class="section" id="today" aria-labelledby="hToday">
+      <div class="section-head">
+        <div><div class="kicker">Live</div><h2 id="hToday">Today in space</h2></div>
+        <span class="aside">from the site’s own copies of NASA, ESA, NOAA and CelesTrak data, updated through the day</span>
+      </div>
+      <div class="cards today" id="todayCards">
+        <a class="card now" href="asteroid-tracker/tracker.html" data-now="asteroid">
+          <div class="kicker">Next close asteroid</div>
+          <div class="now-v">&#8199;</div>
+          <p>&#8199;</p>
+          <div class="foot"><span class="badges"><span class="badge nasa">NASA/JPL</span></span><span class="go">This week</span></div>
+        </a>
+        <a class="card now" href="space-weather/" data-now="sun">
+          <div class="kicker">The Sun</div>
+          <div class="now-v">&#8199;</div>
+          <p>&#8199;</p>
+          <div class="foot"><span class="badges"><span class="badge nasa">NASA</span><span class="badge">GFZ</span></span><span class="go">Space Weather</span></div>
+        </a>
+        <a class="card now" href="orbit-watch/" data-now="orbit">
+          <div class="kicker">Around the Earth</div>
+          <div class="now-v">&#8199;</div>
+          <p>&#8199;</p>
+          <div class="foot"><span class="badges"><span class="badge">CelesTrak</span></span><span class="go">Orbit Watch</span></div>
+        </a>
+        <a class="card now" href="image-explorer/explore.html#globe" data-now="photo">
+          <img class="now-pic" alt="" width="64" height="64" hidden>
+          <div class="kicker">From the space station</div>
+          <div class="now-v">&#8199;</div>
+          <p>&#8199;</p>
+          <div class="foot"><span class="badges"><span class="badge nasa">NASA</span></span><span class="go">The globe</span></div>
+        </a>
+        <a class="card now" href="planet-maps/" data-now="mars">
+          <div class="kicker">On Mars</div>
+          <div class="now-v">&#8199;</div>
+          <p>&#8199;</p>
+          <div class="foot"><span class="badges"><span class="badge nasa">NASA/JPL</span></span><span class="go">The Mars map</span></div>
+        </a>
+        <a class="card now" href="exoplanets/" data-now="planets">
+          <div class="kicker">Beyond the Sun</div>
+          <div class="now-v">&#8199;</div>
+          <p>&#8199;</p>
+          <div class="foot"><span class="badges"><span class="badge nasa">NASA</span></span><span class="go">Exoplanets</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="hProjects">
+      <div class="section-head">
+        <div><div class="kicker">Start here</div><h2 id="hProjects">The projects</h2></div>
+        <span class="aside">each built on the open data of NASA and ESA</span>
+      </div>
+      <div class="cards three">
+        <a class="card feature" href="asteroid-tracker/">
+          <div class="media"><img src="shared/art/asteroids.svg" alt=""></div>
+          <div class="body">
+            <div class="kicker">Project 1</div>
+            <h3>Asteroid Tracker</h3>
+            <p>Every near-Earth asteroid passing this week, by size and distance; every close pass since 2000; the impact-risk lists of NASA and ESA side by side; and a map of the inner solar system.</p>
+            <div class="foot"><span class="badges"><span class="badge nasa">NASA</span><span class="badge esa">ESA</span></span><span class="go">Open</span></div>
+          </div>
+        </a>
+        <a class="card feature" href="image-explorer/">
+          <div class="media"><img src="shared/art/earth.svg" alt=""></div>
+          <div class="body">
+            <div class="kicker">Project 2</div>
+            <h3>Image Explorer</h3>
+            <p>The Earth from orbit on any day since 2000, a globe inside the real night sky, and the picture libraries of NASA, ESA/Webb and ESA/Hubble in one search.</p>
+            <div class="foot"><span class="badges"><span class="badge nasa">NASA</span><span class="badge esa">ESA</span></span><span class="go">Open</span></div>
+          </div>
+        </a>
+        <a class="card feature" href="mars-data/">
+          <div class="media"><img src="shared/art/mars.svg" alt=""></div>
+          <div class="body">
+            <div class="kicker">Project 3</div>
+            <h3>Mars Data</h3>
+            <p>The weather measured on Mars by Curiosity since 2012 and Perseverance since 2021, cleaned and organised by season and hour, with charts anyone can read.</p>
+            <div class="foot"><span class="badges"><span class="badge nasa">NASA</span></span><span class="go">Open</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
 
     <section class="section" id="watch" aria-labelledby="hWatch">
       <div class="section-head">
-        <div><div class="kicker">New</div><h2 id="hWatch">Orbit &amp; Space Watch</h2></div>
+        <div><div class="kicker">Four tools</div><h2 id="hWatch">Orbit &amp; Space Watch</h2></div>
         <a class="btn outline small" href="space-watch/">All four tools</a>
       </div>
       <div class="cards">
@@ -132,6 +185,39 @@
       </div>
     </section>
 
+    <section class="section" id="learn" aria-labelledby="hLearn">
+      <div class="section-head">
+        <div><div class="kicker">New</div><h2 id="hLearn">Learn</h2></div>
+        <a class="btn outline small" href="learn/">Lessons and tools</a>
+      </div>
+      <div class="cards">
+        <a class="card" href="learn/#lessons">
+          <div class="kicker">Five lessons</div>
+          <h3>Lessons with real data</h3>
+          <p>Distances, asteroid sizes, light curves, storms from the Sun and the weather on Mars: the rules for each, a calculator and a quiz.</p>
+          <div class="foot"><span class="badge">Quizzes</span><span class="go">Start</span></div>
+        </a>
+        <a class="card" href="learn/compare.html">
+          <div class="kicker">Side by side</div>
+          <h3>Compare worlds</h3>
+          <p>Any two planets, moons, asteroids or planets around other stars, drawn to scale with their numbers.</p>
+          <div class="foot"><span class="badge nasa">NASA</span><span class="go">Open</span></div>
+        </a>
+        <a class="card" href="learn/timeline.html">
+          <div class="kicker">In time</div>
+          <h3>Timeline</h3>
+          <p>Every mission on the spacecraft map and the first planet found by each method, from 1962 to today.</p>
+          <div class="foot"><span class="badges"><span class="badge nasa">NASA</span><span class="badge esa">ESA</span></span><span class="go">Open</span></div>
+        </a>
+        <a class="card" href="learn/glossary.html">
+          <div class="kicker">Look up</div>
+          <h3>Glossary</h3>
+          <p>Every word and unit the site uses, from absolute magnitude to the Torino scale, each with an example.</p>
+          <div class="foot"><span class="badge">37 words</span><span class="go">Open</span></div>
+        </a>
+      </div>
+    </section>
+
     <section class="section" id="live" aria-labelledby="liveTitle">
       <div class="section-head">
         <div><div class="kicker">Right now</div><h2 id="liveTitle">Everything we have out there</h2></div>
@@ -165,7 +251,7 @@
       </div>
     </section>
 
-    <p class="srcline">Positions courtesy of NASA/JPL and CelesTrak. Data courtesy of NASA and ESA (the European Space Agency).</p>
+    <p class="srcline">Positions courtesy of NASA/JPL and CelesTrak. Today in space: asteroid passes from NASA/JPL; flares from NASA’s DONKI and Kp from GFZ Helmholtz Centre for Geosciences (CC BY 4.0), through NASA’s iSWA service; objects in orbit from CelesTrak’s satellite catalogue and SOCRATES Plus; photos of the Earth courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center; rover positions from NASA/JPL; planets from the NASA Exoplanet Archive. Data courtesy of NASA and ESA (the European Space Agency).</p>
     <footer class="footer">
       <div class="ftop"><p class="copy">© 2026 <strong>Malcolm Syme</strong> · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></p></div>
       <p class="fnote">Data courtesy of NASA and ESA. An independent project, not endorsed by NASA or ESA.</p>
@@ -195,6 +281,7 @@
     import { mountSoon } from './asteroid-tracker/soon.js';
     mountSoon(document.getElementById('soon'), 'asteroid-tracker/data/soon.json', 'asteroid-tracker/').catch(() => {});
   </script>
+  <script type="module" src="shared/today.js"></script>
   <script type="module" src="shared/starfield.js"></script>
 </body>
 </html>

@@ -26,9 +26,9 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120103">
-  <script type="module" src="../shared/footer.js?v=2026120103"></script>
-  <link rel="stylesheet" href="exoplanets.css?v=2026120103">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120201">
+  <script type="module" src="../shared/footer.js?v=2026120201"></script>
+  <link rel="stylesheet" href="exoplanets.css?v=2026120201">
   <script type="module" src="overview.js"></script>
 </head>
 <body>
@@ -42,6 +42,7 @@
         <a href="../mars-data/">Mars</a>
         <a href="../image-explorer/">Images</a>
         <a href="../space-watch/" aria-current="page">Space Watch</a>
+        <a href="../learn/">Learn</a>
       </nav>
     </div>
   </header>
@@ -102,7 +103,7 @@
         </a>
         <a class="card" href="methods.html#timing">
           <div class="kicker">Method 6 · <span data-count="timing">…</span> planets</div><h3>Timing</h3>
-          <p>Something that should tick like a clock runs early, then late: a pulsar's radio pulses, or another planet's transits. The first planets ever confirmed, in 1992, were found this way.</p>
+          <p>Something that should tick like a clock runs early, then late: a pulsar's radio pulses, or another planet's <a class="term" href="../learn/glossary.html#transit">transits</a>. The first planets ever confirmed, in 1992, were found this way.</p>
           <div class="foot"><span class="badge">Pulsars · transits</span><span class="go">Open</span></div>
         </a>
       </div>
@@ -116,7 +117,7 @@
       </div>
       <div class="panels">
         <figure class="panel wide">
-          <div class="ph"><h3 id="lcTitle">A star's brightness, hour by hour</h3><span class="aside" id="lcAside">each dot is one measurement</span></div>
+          <div class="ph"><h3 id="lcTitle">A star's brightness, hour by hour</h3><span class="aside" id="lcAside">each dot is one measurement</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
           <div class="pb chartframe"><svg class="chart" id="lc" role="img" aria-label="A star's brightness around the transits of its planet"></svg>
             <div class="legend"><span><i class="s2"></i><span id="lcEvery">single measurements</span></span><span><i class="s1"></i>the average of all transits</span></div>
           </div>
@@ -173,7 +174,7 @@
         </div>
         <details class="howto"><summary>How to read this</summary>
           <p>Start in the first column with what was measured; the formula gives what is in the second. Use the units under each formula exactly as written. The examples use the values in NASA's Exoplanet Archive on Nov 17, 2026, so they match the archive to the rounding shown.</p>
-          <p>For the habitable zone, use NASA's rule first: it is simple and works for stars like the Sun. Then use the second rule for cooler and hotter stars, whose light warms a planet differently. The <a href="explorer.html">explorer</a> gives every planet's answer under both.</p>
+          <p>For the <a class="term" href="../learn/glossary.html#habitable-zone">habitable zone</a>, use NASA's rule first: it is simple and works for stars like the Sun. Then use the second rule for cooler and hotter stars, whose light warms a planet differently. The <a href="explorer.html">explorer</a> gives every planet's answer under both.</p>
         </details>
       </div>
     </section>
@@ -184,7 +185,7 @@
       </div>
       <div class="panels">
         <figure class="panel">
-          <div class="ph"><h3>Mass against year length</h3><span class="aside">both on a log scale</span></div>
+          <div class="ph"><h3>Mass against year length</h3><span class="aside">both on a log scale</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
           <div class="pb chartframe"><svg class="chart" id="mp" role="img" aria-label="Planet mass against orbital period, by discovery method"></svg>
             <div class="legend" id="mpKey"></div>
           </div>
@@ -192,7 +193,7 @@
           <details class="howto"><summary>How to read this</summary><p>Each mark is a planet, placed by its year (left to right) and its mass (bottom to top). Transits (brass circles) find planets close to their stars, with short years. Radial velocity (blue squares) reaches further out but needs heavy planets. Direct imaging (copper diamonds) finds giants far from their stars. Microlensing (green triangles) finds planets at Earth-to-Jupiter distances around faint stars. The empty space around Earth's circle is where no method yet reaches well. Point at a mark for its name.</p></details>
         </figure>
         <figure class="panel">
-          <div class="ph"><h3>Planets confirmed each year</h3><span class="aside">by method</span></div>
+          <div class="ph"><h3>Planets confirmed each year</h3><span class="aside">by method</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
           <div class="pb chartframe"><svg class="chart" id="py" role="img" aria-label="Planets confirmed each year, by discovery method"></svg>
             <div class="legend" id="pyKey"></div>
           </div>
@@ -214,7 +215,7 @@
             <tbody><tr><td colspan="5"><div class="skel rows" aria-hidden="true"></div><span class="sr">Loading the planets…</span></td></tr></tbody>
           </table>
         </div>
-        <p class="pf caption">In the habitable zone by NASA's rule. About Earth's size: a measured radius of 0.5 to 1.6 Earths, or, for a planet with no measured radius, a mass of 0.1 to 3 Earths. Size: the radius when a transit measured it, otherwise the mass; a mass from radial velocity is a minimum (≥). Choose a planet to see its system.</p>
+        <p class="pf caption">In the habitable zone by NASA's rule. About Earth's size: a measured radius of 0.5 to 1.6 Earths, or, for a planet with no measured radius, a mass of 0.1 to 3 Earths. Size: the radius when a transit measured it, otherwise the mass; a mass from <a class="term" href="../learn/glossary.html#radial-velocity">radial velocity</a> is a minimum (≥). Choose a planet to see its system.</p>
       </div>
     </section>
 

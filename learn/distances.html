@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!-- NASA and ESA Data Projects · Learn · lesson 1: distances · © 2026 Malcolm Syme · mcsyme11@gmail.com -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How far is far? · Learn · NASA and ESA Data Projects</title>
+  <meta name="description" content="Kilometres, lunar distances, astronomical units and light years: which to use when, how to change one into another, with this fortnight’s real asteroid passes and a quiz.">
+  <!-- preview card for shared links (dev/build_social.py) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NASA and ESA Data Projects">
+  <meta property="og:title" content="How far is far? · Learn">
+  <meta property="og:description" content="Kilometres, lunar distances, astronomical units and light years: which to use when, how to change one into another, with this fortnight’s real asteroid passes and a quiz.">
+  <meta property="og:url" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/learn/distances.html">
+  <meta property="og:image" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/shared/og/learn.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Learn with real data: Lessons and quizzes, a glossary, worlds compared and a timeline of missions">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /preview card -->
+  <meta name="theme-color" content="#141B26">
+  <script>try{var t=localStorage.getItem("nedap-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
+  <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="NEDAP">
+  <meta name="application-name" content="NEDAP">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120201">
+  <script type="module" src="../shared/footer.js?v=2026120201"></script>
+  <link rel="stylesheet" href="learn.css?v=2026120201">
+  <script type="module" src="learn.js"></script>
+  <script type="module" src="distances.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="NASA and ESA Data Projects, home">
+        <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../shared/emblem.svg#e"/></svg><span class="bname">NASA and ESA Data Projects</span></a>
+      <nav class="nav" aria-label="Projects">
+        <a href="../">Home</a>
+        <a href="../asteroid-tracker/">Asteroids</a>
+        <a href="../mars-data/">Mars</a>
+        <a href="../image-explorer/">Images</a>
+        <a href="../space-watch/">Space Watch</a>
+        <a href="../learn/" aria-current="page">Learn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a class="backlink" id="back" href="./">Learn</a>
+    <nav class="tabs bar" aria-label="Learn">
+      <a href="./">Overview</a>
+      <a href="distances.html" aria-current="page">Distances</a>
+      <a href="sizes.html">Sizes</a>
+      <a href="light-curves.html">Light curves</a>
+      <a href="solar-storms.html">Solar storms</a>
+      <a href="mars-weather.html">Mars weather</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="compare.html">Compare</a>
+      <a href="timeline.html">Timeline</a>
+    </nav>
+    <header class="pagehead compact">
+      <h1>How far is far?</h1>
+      <p class="lede">Distances in space run from a few hundred kilometres to trillions. Four units cover them all: this lesson shows which to use when, how to change one into another, and uses the real asteroid passes of the coming fortnight.</p>
+      <p class="meta"><span class="small">Lesson 1 of 5 · about 10&nbsp;minutes · a quiz at the end</span></p>
+    </header>
+
+    <section class="section" id="units" aria-labelledby="hUnits">
+      <div class="section-head"><div><h2 id="hUnits">Four units for all of space</h2></div>
+        <p class="aside">Each one is a distance someone could picture.</p></div>
+      <div class="panel">
+        <div class="pb flush">
+          <table class="table stack wide rules">
+            <thead><tr><th>Unit</th><th>How long</th><th>Used for</th><th>For example</th></tr></thead>
+            <tbody>
+              <tr><td>Kilometre (km)</td><td data-l="How long">1,000 metres</td><td data-l="Used for">Around the Earth: satellites and the space station</td><td data-l="For example">The space station flies about 400&nbsp;km up</td></tr>
+              <tr><td><a class="term" href="glossary.html#ld">Lunar distance</a> (LD)</td><td data-l="How long">384,400&nbsp;km, the average distance from the Earth to the Moon</td><td data-l="Used for">Asteroids passing the Earth</td><td data-l="For example">A pass at 0.5&nbsp;LD is half way to the Moon</td></tr>
+              <tr><td><a class="term" href="glossary.html#au">Astronomical unit</a> (au)</td><td data-l="How long">149,597,870.7&nbsp;km, the average distance from the Earth to the Sun</td><td data-l="Used for">Planets, comets and spacecraft across the solar system</td><td data-l="For example">Jupiter is 5.2&nbsp;au from the Sun</td></tr>
+              <tr><td><a class="term" href="glossary.html#light-year">Light year</a> (ly)</td><td data-l="How long">9.46 × 10<sup>12</sup> km, the distance light travels in a year (63,241&nbsp;au)</td><td data-l="Used for">Stars, and the planets around them</td><td data-l="For example">The nearest star, Proxima Centauri, is 4.2&nbsp;ly away</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="prose">
+        <p>Light crosses 299,792&nbsp;km every second, so any distance can also be given as the time light needs to cover it. It is the delay of every radio message to a spacecraft: about 1.3&nbsp;seconds to the Moon, 8&nbsp;minutes 19&nbsp;seconds to the Sun.</p>
+      </div>
+    </section>
+
+    <section class="section" id="rules" aria-labelledby="hRules">
+      <div class="section-head"><div><h2 id="hRules">The rules</h2></div>
+        <p class="aside">Which sum to do, for each change of unit.</p></div>
+      <div class="panel">
+        <div class="pb flush">
+          <table class="table stack wide rules">
+            <thead><tr><th>To change</th><th>Do this</th><th>For example</th></tr></thead>
+            <tbody>
+              <tr><td>km into LD</td><td data-l="Do this">divide by <code>384,400</code></td><td data-l="For example">1,000,000&nbsp;km ÷ 384,400 = 2.6&nbsp;LD</td></tr>
+              <tr><td>LD into km</td><td data-l="Do this">multiply by <code>384,400</code></td><td data-l="For example">0.25&nbsp;LD × 384,400 = 96,100&nbsp;km</td></tr>
+              <tr><td>km into au</td><td data-l="Do this">divide by <code>149,597,871</code></td><td data-l="For example">778,500,000&nbsp;km ÷ 149,597,871 = 5.2&nbsp;au (Jupiter)</td></tr>
+              <tr><td>LD into au</td><td data-l="Do this">divide by <code>389.17</code> (the number of LD in one au)</td><td data-l="For example">40&nbsp;LD ÷ 389.17 = 0.10&nbsp;au</td></tr>
+              <tr><td>km into light time</td><td data-l="Do this">divide by <code>299,792</code> to get seconds</td><td data-l="For example">384,400&nbsp;km ÷ 299,792 = 1.28&nbsp;seconds</td></tr>
+              <tr><td>au into light time</td><td data-l="Do this">multiply by <code>8.317</code> to get minutes</td><td data-l="For example">5.2&nbsp;au × 8.317 = 43&nbsp;minutes</td></tr>
+              <tr><td>light years into km</td><td data-l="Do this">multiply by <code>9.461 × 10<sup>12</sup></code></td><td data-l="For example">4.2&nbsp;ly × 9.461 × 10<sup>12</sup> = 4.0 × 10<sup>13</sup> km</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="formula">Choose the unit that gives a number between about <var>0.1</var> and <var>1,000</var>.<span class="w">Small enough to read at a glance, big enough to need no string of zeros: 2.6&nbsp;LD, not 1,000,000&nbsp;km; 5.2&nbsp;au, not 778,500,000&nbsp;km.</span></p>
+    </section>
+
+    <section class="section" id="try" aria-labelledby="hTry">
+      <div class="section-head"><div><h2 id="hTry">Try it</h2></div>
+        <p class="aside">Type a distance in any unit; the rest follow.</p></div>
+      <div class="panel">
+        <div class="pb">
+          <div class="calc">
+            <label>Distance<input id="dVal" type="number" inputmode="decimal" min="0" step="any" value="1"></label>
+            <label>Unit<select id="dUnit">
+              <option value="km">kilometres</option>
+              <option value="ld" selected>lunar distances</option>
+              <option value="au">astronomical units</option>
+              <option value="ly">light years</option>
+            </select></label>
+          </div>
+          <div class="answers" id="dOut" aria-live="polite">
+            <div><span class="k">Kilometres</span><span class="v" data-u="km">384,400</span></div>
+            <div><span class="k">Lunar distances</span><span class="v" data-u="ld">1</span></div>
+            <div><span class="k">Astronomical units</span><span class="v" data-u="au">0.00257</span></div>
+            <div><span class="k">Light takes</span><span class="v" data-u="t">1.28&nbsp;seconds</span></div>
+            <div><span class="k">Light years</span><span class="v" data-u="ly">4.06 × 10<sup>−8</sup></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="real" aria-labelledby="hReal">
+      <div class="section-head"><div><h2 id="hReal">This fortnight’s real passes</h2></div>
+        <p class="aside">Every asteroid due within 10&nbsp;LD of the Earth, from NASA/JPL, in each unit.</p></div>
+      <div class="panel">
+        <div class="ph"><h3>Asteroids passing within 10 lunar distances</h3><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
+        <div class="pb flush scrollbox" id="passes" tabindex="0" aria-label="This fortnight's asteroid passes in four units"><div class="skel rows" aria-hidden="true"></div><span class="sr">Loading the passes…</span></div>
+      </div>
+      <p class="caption" id="passesNote">Distances are from the centre of the Earth, at the moment of closest approach.</p>
+    </section>
+
+    <section class="section" id="example" aria-labelledby="hEx">
+      <div class="section-head"><div><h2 id="hEx">Worked example: Apophis in 2029</h2></div>
+        <p class="aside">On April 13, 2029, the asteroid Apophis passes 38,011&nbsp;km from the centre of the Earth.</p></div>
+      <ol class="worked">
+        <li><span><b>Into lunar distances.</b> 38,011&nbsp;km ÷ 384,400 = 0.0989&nbsp;LD: about a tenth of the way to the Moon.</span></li>
+        <li><span><b>Above the ground, not from the centre.</b> 38,011&nbsp;km − 6,371&nbsp;km (the Earth’s radius) = 31,640&nbsp;km above the surface.</span></li>
+        <li><span><b>Compare with satellites.</b> Weather and TV satellites in geostationary orbit fly 35,786&nbsp;km up, so Apophis passes inside their ring.</span></li>
+        <li><span><b>Into light time.</b> 38,011&nbsp;km ÷ 299,792 = 0.13&nbsp;seconds for its reflected light to reach the Earth; a radar echo, there and back, takes twice as long, 0.25&nbsp;seconds.</span></li>
+      </ol>
+    </section>
+
+    <section class="section" id="check" aria-labelledby="hCheck">
+      <div class="section-head"><div><h2 id="hCheck">Check yourself</h2></div></div>
+      <div class="quiz" data-quiz="distances">
+        <fieldset class="q">
+          <legend>An asteroid passes 0.5&nbsp;LD from the Earth. How far is that in kilometres?</legend>
+          <div class="opts">
+            <button type="button" data-ok>192,200&nbsp;km</button>
+            <button type="button">768,800&nbsp;km</button>
+            <button type="button">74.8 million km</button>
+            <button type="button">0.5&nbsp;km</button>
+          </div>
+          <p class="why" hidden>0.5 × 384,400&nbsp;km = 192,200&nbsp;km: half the distance to the Moon. To go from LD to km, multiply by 384,400.</p>
+        </fieldset>
+        <fieldset class="q">
+          <legend>Which unit suits the distance from the Earth to Mars best?</legend>
+          <div class="opts">
+            <button type="button">Kilometres</button>
+            <button type="button">Lunar distances</button>
+            <button type="button" data-ok>Astronomical units</button>
+            <button type="button">Light years</button>
+          </div>
+          <p class="why" hidden>Mars is between about 0.37 and 2.7&nbsp;au from the Earth. In kilometres that is 55 to 400 million: numbers far past 1,000. In light years it is a tiny fraction.</p>
+        </fieldset>
+        <fieldset class="q">
+          <legend>About how long does sunlight take to reach the Earth?</legend>
+          <div class="opts">
+            <button type="button">1.3&nbsp;seconds</button>
+            <button type="button" data-ok>8&nbsp;minutes 19&nbsp;seconds</button>
+            <button type="button">1 hour</button>
+            <button type="button">1 day</button>
+          </div>
+          <p class="why" hidden>149,597,871&nbsp;km ÷ 299,792&nbsp;km a second = 499&nbsp;seconds, which is 8&nbsp;minutes 19&nbsp;seconds. Or: 1&nbsp;au × 8.317 = 8.3&nbsp;minutes.</p>
+        </fieldset>
+        <fieldset class="q">
+          <legend>A spacecraft is 3,000,000,000&nbsp;km from the Sun. Which way of writing it follows the rule of 0.1 to 1,000?</legend>
+          <div class="opts">
+            <button type="button">3,000,000,000&nbsp;km</button>
+            <button type="button" data-ok>20&nbsp;au</button>
+            <button type="button">7,800&nbsp;LD</button>
+            <button type="button">0.0003 light years</button>
+          </div>
+          <p class="why" hidden>3,000,000,000 ÷ 149,597,871 = 20&nbsp;au: about as far as Uranus, at 19.2&nbsp;au. The other three are all correct, but only 20&nbsp;au is easy to read.</p>
+        </fieldset>
+        <div class="qscore" aria-live="polite"><p>4 questions. Press an answer to see whether it is right, and why.</p></div>
+      </div>
+    </section>
+    <nav class="lessonnav" aria-label="Lessons">
+      <a class="next" href="sizes.html"><span class="k">Next lesson ›</span>How big is an asteroid?</a>
+    </nav>
+
+    <p class="srcline">Asteroid passes: NASA/JPL Small-Body Database, close-approach data, copied twice a day. Apophis in 2029: NASA/JPL close-approach data. Data courtesy of NASA.</p>
+    <footer class="footer">
+      <div class="ftop"><p class="copy">© 2026 <strong>Malcolm Syme</strong> · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></p></div>
+      <p class="fnote">Data courtesy of NASA and ESA. An independent project, not endorsed by NASA or ESA.</p>
+    </footer>
+  </main>
+</body>
+</html>

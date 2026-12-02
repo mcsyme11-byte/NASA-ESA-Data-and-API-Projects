@@ -2,6 +2,47 @@
 
 # Change log
 
+## December 2, 2026 — Learn, Today in space, downloads, the glossary, the app, What's new, and the footer laid out again
+
+- **Learn** (`learn/`), a new section with its own tab bar: five lessons, each with the idea, a table of rules for
+  which formula to use when, a calculator, the projects' real data, a worked example and a four-question quiz
+  (distances; asteroid sizes from absolute magnitude and albedo; light curves; flares, Kp and the aurora; sols, Ls,
+  kelvin and pascals on Mars); a glossary of 37 words and units with a filter; Compare worlds (any two of 11 solar
+  system bodies, 9 measured asteroids and 13 planets around other stars, drawn to scale, with how many of one fit
+  inside the other); and a timeline built from the spacecraft catalogue and the first planet found by each method.
+  Finished quizzes are ticked on the overview (local storage, listed on the Privacy page). New source: NASA NSSDCA
+  Planetary Fact Sheets (Credits page, `CREDITS.md`, `docs/DATA-SOURCES.md`).
+- **Today in space** on the home page (`shared/today.js`): six live cards (the next close asteroid, the Sun, what is in
+  orbit, the newest photo from the space station, the rovers, the planet count), from the data files the jobs
+  already keep. The home page also gains a Learn section and a heading over the projects.
+- **Downloads:** 48 panels across the Asteroid Tracker, Mars Data, Space Weather, Exoplanets, Orbit Watch and Learn
+  carry download buttons: a chart as a picture (with its title and the page's address), a table as a CSV file
+  (`shared/download.js`).
+- **Glossary words:** 27 words on the project pages, and 14 in the lessons, link to the glossary with a dotted line; on a computer their
+  explanation shows on hover or keyboard focus (`a.term`, `.termtip`).
+- **The site as an app:** the manifest opens standalone with four shortcuts; `sw.js` keeps an offline copy (network
+  first, at most 250 files); "Install the app" appears in the footer where the browser offers it, and the About page
+  gives the steps for each device. Privacy page updated.
+- **What's new** (`whats-new/`): every addition to the site, for visitors, newest first.
+- **The footer laid out again** in four bands: the name with the tools opposite; six columns (a Learn column added,
+  What's new under More); a strip of figures (projects and tools, pages, lessons, automatic data updates) with the
+  sources line; the copyright with Legal · Source code · the version in the footer's own type.
+- **Menu:** Learn added to every page's menu. Version tag 2026120201.
+- **Independent review** of the screenshots of every new and changed page (both widths, both modes), and what it
+  changed: the transit and comparison drawings redrawn for phones; powers of ten written as superscripts in the text
+  (the superscript characters fell back to another font); calculators laid out in wider cells with each label and its
+  value on one line; three calculators in a row; lesson 1 as a wide card so five lessons fill two rows; numbers kept
+  with their units; download buttons kept on the panel's title row; the timeline keeping capitals, one form for every
+  line and one line for twin craft; the glossary's letters scrolling on phones; lining figures in the footer strip;
+  the Earth blue and Mars rust in Compare worlds; "Moon distances" on the home page as elsewhere there; a note beside a
+  section heading on the heading's line on every page. A question on Mars Data's Earth dates went to its chat
+  (roadmap and handoff).
+- **Checks:** `dev/check_styles.py` knows the Learn style sheet and tab bar, the new shared classes and the site's own
+  `sw.js` version; `dev/check_docs.py` knows `whats-new/`; new rules in `docs/CHECKS.md` ("Rules learned from the Learn
+  and footer work of Dec 2, 2026"). The globe's page-weight budget rises from 6,000 to 6,100 kB (the shared footer
+  and theme grew by about 10 kB). The full page check found a layout shift at 1024 px on Space Weather with NASA out
+  of reach, present before these changes: handed to its chat (`dev/known_issues.json`, the roadmap, a handoff).
+
 ## December 2, 2026 — famous.json refresh date corrected
 
 - The check planned for Dec 1, 2026 found no refresh of `asteroid-tracker/data/famous.json`, as designed: the script

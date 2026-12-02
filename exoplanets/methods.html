@@ -26,9 +26,9 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120103">
-  <script type="module" src="../shared/footer.js?v=2026120103"></script>
-  <link rel="stylesheet" href="exoplanets.css?v=2026120103">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120201">
+  <script type="module" src="../shared/footer.js?v=2026120201"></script>
+  <link rel="stylesheet" href="exoplanets.css?v=2026120201">
   <script type="module" src="methods.js"></script>
 </head>
 <body>
@@ -42,6 +42,7 @@
         <a href="../mars-data/">Mars</a>
         <a href="../image-explorer/">Images</a>
         <a href="../space-watch/" aria-current="page">Space Watch</a>
+        <a href="../learn/">Learn</a>
       </nav>
     </div>
   </header>
@@ -69,7 +70,7 @@
       </div>
       <div class="panels">
         <figure class="panel wide">
-          <div class="ph"><h3>51 Pegasi's speed towards and away from us</h3><span class="aside" id="rvAside"></span></div>
+          <div class="ph"><h3>51 Pegasi's speed towards and away from us</h3><span class="aside" id="rvAside"></span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
           <div class="pb chartframe"><svg class="chart" id="rvChart" role="img" aria-label="The star 51 Pegasi's velocity, folded on its planet's 4.23-day orbit"></svg>
             <div class="legend"><span><i class="s2"></i>measured velocities, with their uncertainty</span><span><i class="s1"></i>the best-fitting wobble</span></div>
           </div>
@@ -100,7 +101,7 @@
       </div>
       <div class="panels">
         <figure class="panel wide">
-          <div class="ph"><h3 id="mlTitle">The brightening of OGLE-2005-BLG-390</h3><span class="aside" id="mlAside"></span></div>
+          <div class="ph"><h3 id="mlTitle">The brightening of OGLE-2005-BLG-390</h3><span class="aside" id="mlAside"></span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
           <div class="pb chartframe"><svg class="chart" id="mlChart" role="img" aria-label="The brightness of a microlensing event over a month"></svg>
             <div class="legend"><span><i class="s3"></i>measured brightness, with its uncertainty</span></div>
           </div>
@@ -137,7 +138,7 @@
           </details>
         </figure>
         <div class="panel">
-          <div class="ph"><h3>How far apart they look</h3><span class="aside">θ = a ÷ d</span></div>
+          <div class="ph"><h3>How far apart they look</h3><span class="aside">θ = a ÷ d</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
           <div class="pb flush">
             <table class="table stack planetlist" id="hrTable"><thead><tr><th>Planet</th><th class="r">Orbit</th><th class="r">Apart on the sky</th><th class="r">Mass</th></tr></thead>
               <tbody><tr><td colspan="4"><div class="skel rows" aria-hidden="true"></div><span class="sr">Loading the planets…</span></td></tr></tbody></table>
@@ -153,7 +154,7 @@
           <p class="caption">More pictures of planets taken by Webb and Hubble are in NASA's picture library: open the <a href="../image-explorer/explore.html#library">Image Explorer's picture library</a> and search for "exoplanet".</p>
         </div>
         <div class="panel">
-          <div class="ph"><h3>Widest on the sky</h3><span class="aside">imaged planets</span></div>
+          <div class="ph"><h3>Widest on the sky</h3><span class="aside">imaged planets</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
           <div class="pb flush">
             <table class="table stack planetlist" id="imTable"><thead><tr><th>Planet</th><th class="r">Orbit</th><th class="r">Apart</th></tr></thead>
               <tbody><tr><td colspan="3"><div class="skel rows" aria-hidden="true"></div><span class="sr">Loading the planets…</span></td></tr></tbody></table>
@@ -172,12 +173,12 @@
       <div class="split">
         <div class="prose">
           <p>The same pull that makes a star wobble towards and away from us also moves it sideways, in a tiny loop on the sky. Measuring that loop needs extraordinarily precise positions: ESA's Gaia spacecraft has measured the positions of nearly two billion stars, again and again, since 2014.</p>
-          <p><b>The rule.</b> <span class="sum">α = (M<sub>p</sub> ÷ M<sub>★</sub>) × a ÷ d</span>, with α the size of the star's loop in arcseconds, a in au and d in parsecs. Unlike radial velocity, astrometry gives the planet's true mass, not a minimum, because it sees the whole orbit's shape.</p>
+          <p><b>The rule.</b> <span class="sum">α = (M<sub>p</sub> ÷ M<sub>★</sub>) × a ÷ d</span>, with α the size of the star's loop in arcseconds, a in au and d in parsecs. Unlike <a class="term" href="../learn/glossary.html#radial-velocity">radial velocity</a>, astrometry gives the planet's true mass, not a minimum, because it sees the whole orbit's shape.</p>
           <p><b>Example.</b> Jupiter has 0.000954 of the Sun's mass and orbits at 5.2 au. Seen from 10 parsecs (32.6 light years): <span class="sum">α = 0.000954 × 5.2 ÷ 10 = 0.0005″</span>, half a thousandth of an arcsecond. Gaia measures the brightest stars' positions finely enough to see loops of that size.</p>
           <p>Gaia's fourth data release, due on Dec 2, 2026, covers its first 5.5 years of measurements and includes a catalogue of exoplanet candidates. They will be added here once released, kept apart from the confirmed planets until they are confirmed.</p>
         </div>
         <div class="panel">
-          <div class="ph"><h3>Found by astrometry</h3><span class="aside" id="asAside">so far</span></div>
+          <div class="ph"><h3>Found by astrometry</h3><span class="aside" id="asAside">so far</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
           <div class="pb flush">
             <table class="table stack planetlist" id="asTable"><thead><tr><th>Planet</th><th class="r">Mass</th><th>Found</th></tr></thead>
               <tbody><tr><td colspan="3"><div class="skel rows" aria-hidden="true"></div><span class="sr">Loading the planets…</span></td></tr></tbody></table>
@@ -198,7 +199,7 @@
           <p>The same idea works for a planet's transits (<b>transit timing</b>): a second, unseen planet tugs the first, so its transits come early or late by minutes. Eclipsing double stars (<b>eclipse timing</b>) and stars that pulse regularly (<b>pulsation timing</b>) are used in the same way.</p>
         </div>
         <div class="panel">
-          <div class="ph"><h3>Found by timing</h3><span class="aside" id="tiAside"></span></div>
+          <div class="ph"><h3>Found by timing</h3><span class="aside" id="tiAside"></span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
           <div class="pb flush">
             <table class="table stack planetlist" id="tiTable"><thead><tr><th>Kind</th><th class="r">Planets</th><th>For example</th></tr></thead>
               <tbody><tr><td colspan="3"><div class="skel rows" aria-hidden="true"></div><span class="sr">Loading the planets…</span></td></tr></tbody></table>

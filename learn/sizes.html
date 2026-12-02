@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!-- NASA and ESA Data Projects · Learn · lesson 2: sizes · © 2026 Malcolm Syme · mcsyme11@gmail.com -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How big is an asteroid? · Learn · NASA and ESA Data Projects</title>
+  <meta name="description" content="How an asteroid’s size is worked out from its brightness: absolute magnitude, albedo and the formula NASA uses, with real asteroids, a size calculator and a quiz.">
+  <!-- preview card for shared links (dev/build_social.py) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NASA and ESA Data Projects">
+  <meta property="og:title" content="How big is an asteroid? · Learn">
+  <meta property="og:description" content="How an asteroid’s size is worked out from its brightness: absolute magnitude, albedo and the formula NASA uses, with real asteroids, a size calculator and a quiz.">
+  <meta property="og:url" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/learn/sizes.html">
+  <meta property="og:image" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/shared/og/learn.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Learn with real data: Lessons and quizzes, a glossary, worlds compared and a timeline of missions">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /preview card -->
+  <meta name="theme-color" content="#141B26">
+  <script>try{var t=localStorage.getItem("nedap-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
+  <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="NEDAP">
+  <meta name="application-name" content="NEDAP">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120201">
+  <script type="module" src="../shared/footer.js?v=2026120201"></script>
+  <link rel="stylesheet" href="learn.css?v=2026120201">
+  <script type="module" src="learn.js"></script>
+  <script type="module" src="sizes.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="NASA and ESA Data Projects, home">
+        <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../shared/emblem.svg#e"/></svg><span class="bname">NASA and ESA Data Projects</span></a>
+      <nav class="nav" aria-label="Projects">
+        <a href="../">Home</a>
+        <a href="../asteroid-tracker/">Asteroids</a>
+        <a href="../mars-data/">Mars</a>
+        <a href="../image-explorer/">Images</a>
+        <a href="../space-watch/">Space Watch</a>
+        <a href="../learn/" aria-current="page">Learn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a class="backlink" id="back" href="./">Learn</a>
+    <nav class="tabs bar" aria-label="Learn">
+      <a href="./">Overview</a>
+      <a href="distances.html">Distances</a>
+      <a href="sizes.html" aria-current="page">Sizes</a>
+      <a href="light-curves.html">Light curves</a>
+      <a href="solar-storms.html">Solar storms</a>
+      <a href="mars-weather.html">Mars weather</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="compare.html">Compare</a>
+      <a href="timeline.html">Timeline</a>
+    </nav>
+    <header class="pagehead compact">
+      <h1>How big is an asteroid?</h1>
+      <p class="lede">Most asteroids are only points of light, so their size has to be worked out from how bright they are. This lesson gives the formula NASA uses, the rules for when to trust it, and tries it on real asteroids.</p>
+      <p class="meta"><span class="small">Lesson 2 of 5 · about 10&nbsp;minutes · a quiz at the end</span></p>
+    </header>
+
+    <section class="section" id="idea" aria-labelledby="hIdea">
+      <div class="section-head"><div><h2 id="hIdea">A point of light, not a picture</h2></div></div>
+      <div class="split">
+        <div class="prose">
+          <p>Almost every asteroid is seen only as a moving dot. Telescopes measure how bright the dot is, not how wide the rock is, and a small, bright rock can shine as much as a big, dark one.</p>
+          <p>So the size comes from two things: the asteroid’s <a class="term" href="glossary.html#absolute-magnitude">absolute magnitude</a>, H, which says how bright it would be at a standard distance, and its <a class="term" href="glossary.html#albedo">albedo</a>, p, the share of sunlight its surface reflects. H is measured for every asteroid. The albedo is measured for only a few thousand, so for the rest it has to be assumed.</p>
+          <p>Magnitudes run backwards: a <b>lower</b> H means a <b>brighter</b>, and so <b>bigger</b>, asteroid.</p>
+        </div>
+        <div class="facts">
+          <div class="f"><h3>H, absolute magnitude</h3><p>How bright the asteroid would look 1&nbsp;au from both the Sun and the Earth, fully lit. Near-Earth asteroids run from about H 10 to H 33.</p></div>
+          <div class="f"><h3>p, albedo</h3><p>0.05 for a surface as dark as charcoal, 0.25 for a bright, stony one. Bennu reflects 4 %, Nereus 55 %.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rules" aria-labelledby="hRules">
+      <div class="section-head"><div><h2 id="hRules">The rules</h2></div>
+        <p class="aside">The formula, and when to use it.</p></div>
+      <p class="formula">D = 1329 ÷ √<var>p</var> × 10<sup>−<var>H</var>/5</sup> km<span class="w">D, the diameter in kilometres; p, the albedo; H, the absolute magnitude. Used by NASA’s Center for Near Earth Object Studies.</span></p>
+      <div class="panel">
+        <div class="pb flush">
+          <table class="table stack wide rules">
+            <thead><tr><th>When</th><th>Do this</th><th>For example</th></tr></thead>
+            <tbody>
+              <tr><td>The size has been measured (by radar, infrared or a spacecraft)</td><td data-l="Do this">Use the measured size; no formula</td><td data-l="For example">Bennu: 0.49&nbsp;km, measured by OSIRIS-REx</td></tr>
+              <tr><td>Only H is known</td><td data-l="Do this">Work out D twice, with p = 0.25 (the smallest it could be) and p = 0.05 (the largest), and give the range</td><td data-l="For example">H 22: 106 to 237&nbsp;m</td></tr>
+              <tr><td>Only H is known, and one number is needed</td><td data-l="Do this">Use p = 0.14, a middle value</td><td data-l="For example">H 22: about 140&nbsp;m</td></tr>
+              <tr><td>Two asteroids are compared by H alone</td><td data-l="Do this">Size ratio = 10<sup>(H₂ − H₁)/5</sup>: 5 magnitudes is 10 times the size, 1 magnitude 1.58 times</td><td data-l="For example">H 20 and H 25: the first is 10 times wider</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="try" aria-labelledby="hTry">
+      <div class="section-head"><div><h2 id="hTry">Try it</h2></div>
+        <p class="aside">Move H and pick a surface.</p></div>
+      <div class="panel">
+        <div class="pb">
+          <div class="calc">
+            <label>Absolute magnitude, H: <output id="hOut" for="hVal">22.0</output><input id="hVal" type="range" aria-label="Absolute magnitude H" min="10" max="32" step="0.1" value="22"></label>
+            <label>Surface<select id="pVal">
+              <option value="0.05">Dark, like charcoal (p = 0.05)</option>
+              <option value="0.14" selected>Middle (p = 0.14)</option>
+              <option value="0.25">Bright and stony (p = 0.25)</option>
+            </select></label>
+          </div>
+          <div class="answers" id="sOut" aria-live="polite">
+            <div><span class="k">Diameter</span><span class="v" data-u="d">141&nbsp;m</span></div>
+            <div><span class="k">Could be, any surface</span><span class="v" data-u="r">106&nbsp;m to 237&nbsp;m</span></div>
+            <div class="wide"><span class="k">About as big as</span><span class="v" data-u="c">the length of a Canadian football field (137&nbsp;m)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="real" aria-labelledby="hReal">
+      <div class="section-head"><div><h2 id="hReal">With real data</h2></div>
+        <p class="aside">The coming fortnight’s close passes, sized from H; and asteroids whose size has been measured.</p></div>
+      <div class="panels">
+        <div class="panel">
+          <div class="ph"><h3>Sized from H</h3><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
+          <div class="pb flush scrollbox" id="byH" tabindex="0" aria-label="The coming fortnight's asteroids, sized from their absolute magnitude"><div class="skel rows" aria-hidden="true"></div><span class="sr">Loading…</span></div>
+        </div>
+        <div class="panel">
+          <div class="ph"><h3>Measured</h3><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
+          <div class="pb flush scrollbox" id="measured" tabindex="0" aria-label="Asteroids whose size and albedo have been measured"><div class="skel rows" aria-hidden="true"></div><span class="sr">Loading…</span></div>
+        </div>
+      </div>
+      <p class="caption">The measured albedos run from 4 % to 55 %: that spread is why a size worked out from H alone is given as a range.</p>
+    </section>
+
+    <section class="section" id="example" aria-labelledby="hEx">
+      <div class="section-head"><div><h2 id="hEx">Worked example: H 22</h2></div>
+        <p class="aside">NASA counts an asteroid as potentially hazardous only if H is 22 or brighter, among other things. How big is that?</p></div>
+      <ol class="worked">
+        <li><span><b>The power of ten.</b> 10<sup>−22/5</sup> = 10<sup>−4.4</sup> = 0.0000398.</span></li>
+        <li><span><b>Bright surface, p = 0.25.</b> √0.25 = 0.5, so D = 1329 ÷ 0.5 × 0.0000398 = 0.106&nbsp;km, 106&nbsp;m.</span></li>
+        <li><span><b>Dark surface, p = 0.05.</b> √0.05 = 0.224, so D = 1329 ÷ 0.224 × 0.0000398 = 0.237&nbsp;km, 237&nbsp;m.</span></li>
+        <li><span><b>The answer.</b> Between 106 and 237&nbsp;m across; about 140&nbsp;m with the middle albedo, 0.14. That is the length of a Canadian football field.</span></li>
+      </ol>
+    </section>
+
+    <section class="section" id="check" aria-labelledby="hCheck">
+      <div class="section-head"><div><h2 id="hCheck">Check yourself</h2></div></div>
+      <div class="quiz" data-quiz="sizes">
+        <fieldset class="q">
+          <legend>Asteroid A has H = 20 and asteroid B has H = 25. Which is bigger, and by how much, if their surfaces are alike?</legend>
+          <div class="opts">
+            <button type="button">B, about 5 times wider</button>
+            <button type="button" data-ok>A, about 10 times wider</button>
+            <button type="button">A, about 5 times wider</button>
+            <button type="button">They are the same size</button>
+          </div>
+          <p class="why" hidden>A lower H means brighter, so A is bigger. 5 magnitudes apart is a factor of 10<sup>5/5</sup> = 10 in size.</p>
+        </fieldset>
+        <fieldset class="q">
+          <legend>Why is an asteroid’s size usually given as a range?</legend>
+          <div class="opts">
+            <button type="button">Asteroids change size as they spin</button>
+            <button type="button" data-ok>Its albedo is not known, and a dark rock must be bigger to shine as brightly as a bright one</button>
+            <button type="button">Telescopes cannot measure brightness exactly</button>
+            <button type="button">Asteroids are not round</button>
+          </div>
+          <p class="why" hidden>Brightness depends on both size and albedo. With the albedo unknown, the two ends of the range come from p = 0.25 and p = 0.05.</p>
+        </fieldset>
+        <fieldset class="q">
+          <legend>An asteroid has H = 22 and an albedo of 0.14. About how wide is it?</legend>
+          <div class="opts">
+            <button type="button">14&nbsp;m</button>
+            <button type="button" data-ok>140&nbsp;m</button>
+            <button type="button">1.4&nbsp;km</button>
+            <button type="button">22&nbsp;m</button>
+          </div>
+          <p class="why" hidden>1329 ÷ √0.14 × 10<sup>−4.4</sup> = 3552 × 0.0000398 = 0.141&nbsp;km, about 140&nbsp;m.</p>
+        </fieldset>
+        <fieldset class="q">
+          <legend>Radar has measured an asteroid at 0.49&nbsp;km across. What should a page show as its size?</legend>
+          <div class="opts">
+            <button type="button" data-ok>The measured 0.49&nbsp;km</button>
+            <button type="button">A range worked out from its H</button>
+            <button type="button">Its H value</button>
+            <button type="button">The average of the two</button>
+          </div>
+          <p class="why" hidden>A measurement beats an estimate: the formula is only for asteroids whose size has not been measured.</p>
+        </fieldset>
+        <div class="qscore" aria-live="polite"><p>4 questions. Press an answer to see whether it is right, and why.</p></div>
+      </div>
+    </section>
+    <nav class="lessonnav" aria-label="Lessons">
+      <a class="prev" href="distances.html"><span class="k">‹ Previous lesson</span>How far is far?</a>
+      <a class="next" href="light-curves.html"><span class="k">Next lesson ›</span>Reading a light curve</a>
+    </nav>
+
+    <p class="srcline">Asteroid passes and absolute magnitudes: NASA/JPL Small-Body Database, close-approach data. Measured sizes and albedos: NASA/JPL Small-Body Database (SBDB Query API). Size formula: NASA/JPL Center for Near Earth Object Studies. Data courtesy of NASA.</p>
+    <footer class="footer">
+      <div class="ftop"><p class="copy">© 2026 <strong>Malcolm Syme</strong> · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></p></div>
+      <p class="fnote">Data courtesy of NASA and ESA. An independent project, not endorsed by NASA or ESA.</p>
+    </footer>
+  </main>
+</body>
+</html>

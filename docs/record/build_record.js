@@ -48,6 +48,7 @@ const PARTS = [
   { title: 'Orbit Watch', intro: 'Orbit & Space Watch: the satellites and space junk around the Earth, how one crash becomes a cloud of debris, and how orbit could be cleaned up, from NASA, ESA and CelesTrak.', docs: [['orbit-watch/README.md', {}]] },
   { title: 'Space Weather', intro: 'Orbit & Space Watch: what the Sun is doing now, storms on their way to Earth and the chance of seeing the aurora, from NASA, ESA and NOAA.', docs: [['space-weather/README.md', {}]] },
   { title: 'Exoplanets', intro: 'Orbit & Space Watch: how planets around other stars are found, with real measurements, and every confirmed planet, from NASA\'s Exoplanet Archive and MAST.', docs: [['exoplanets/README.md', {}]] },
+  { title: 'Learn', intro: 'Lessons with real data and quizzes, a glossary, Compare worlds and a timeline of missions, built on the projects\' own data files.', docs: [['learn/README.md', {}]] },
   { title: 'Planetary Maps', intro: 'Orbit & Space Watch: maps of the Moon and Mars from NASA\'s orbiters, with every landing site and the rovers\' routes.', docs: [['planet-maps/README.md', {}]] },
   { title: 'Spacecraft map', intro: 'A utility: the active spacecraft of NASA, ESA and others, from low Earth orbit to the Voyagers.', docs: [['spacecraft/README.md', {}]] },
   { title: 'Data Sources', intro: 'Every NASA and ESA source the projects use: addresses, keys, limits, terms and credit lines.', docs: [['docs/DATA-SOURCES.md', { title: 'Data sources' }]] },

@@ -20,13 +20,16 @@ and `dev/check_docs.py` refuses any that is missing):
 | Orbit & Space Watch | **Space Weather** | `space-weather/` | The Sun now: flares, CMEs, the solar wind, storms and the aurora, read live (NASA DONKI, iSWA, SDO; SOHO; NOAA SWPC; GFZ Kp) | Nov 17, 2026 |
 | Orbit & Space Watch | **Exoplanets** | `exoplanets/` | How planets around other stars are found, and every confirmed planet (NASA Exoplanet Archive, MAST) | Nov 17, 2026 |
 | Orbit & Space Watch | **Planetary Maps** | `planet-maps/` | Zoomable maps of the Moon and Mars with landing sites, rover routes and place names (NASA Solar System Treks) | Nov 17, 2026 |
+| Learn | **Learn** | `learn/` | Five lessons with real data and a quiz each, a glossary, Compare worlds and a timeline of missions (the data files of the projects; NASA NSSDCA fact sheets) | Dec 2, 2026 |
 | Utility | **Sky Finder** | `sky-finder/` | An installable phone web app that points to tonight's passing asteroid | Nov 12, 2026 |
 | Utility | **Spacecraft map** | `spacecraft/` | The active spacecraft of NASA, ESA and others, previewed on the home page (data job `spacecraft-data.yml`; facts in `spacecraft/catalogue.json`, checked by hand) | Nov 12, 2026 |
 
 Orbit & Space Watch was planned and published on Nov 17, 2026, one chat and folder per tool; the plan, the approved
 sources and what each reuses are in `docs/PROJECT-NOTES.md` and `docs/ROADMAP.md` (section 5). Site pages that are not
 projects: the home page, `space-watch/`, `data-collection/`, `control-room/`, `design/` (the component page) and the
-information pages (`about/`, `contact/`, `credits/`, `legal/`, `privacy/`, `terms/`).
+information pages (`about/`, `contact/`, `credits/`, `legal/`, `privacy/`, `terms/`), and `whats-new/` (every addition, for
+visitors; a new project, tool or page adds a line to it in the same change, since Dec 2, 2026). The Learn section is
+looked after by the General/Files/Repo chat; its lessons read the projects' data files and never change them.
 
 Shared code and the look are in `shared/`; documents in `docs/`. It is separate from the Flight Deck Suite and Hot Mic
 (their own repositories), but shares their look.
@@ -96,9 +99,10 @@ inside its own folder.
   already there fits. `python3 dev/check_styles.py` checks this, and GitHub runs it after every push.
 - **Free to run:** static pages on GitHub Pages and free NASA APIs; no paid services.
 - **Site pages (since Nov 9, 2026):** every page loads `shared/footer.js`. Since Nov 17, 2026 it builds a **site-map
-  footer** on every page from one list (`SECTIONS` in `shared/footer.js`): the NEDAP mark and name with the live data
-  status, a column for each part of the site listing its pages, then the copyright with the legal links (Legal,
-  Privacy, Terms, Credits, licence, source code) and the credit line. A page keeps only the footer's copyright and
+  footer** on every page from one list (`SECTIONS` in `shared/footer.js`); since Dec 2, 2026 in four bands: the NEDAP
+  mark and name with the site tools (search, install, the live data status), a column for each part of the site
+  listing its pages, a strip of figures counted from `SECTIONS` and `PAGES`, then the copyright with Legal · Source
+  code · the version, and the credit line. A page keeps only the footer's copyright and
   credit lines in its own HTML (copy them from any page); it never adds links, a logo or other content to the footer.
   **A new page is listed by adding one line to its section in `SECTIONS`** (a page not live yet carries
   `{ soon: true }`, which keeps it out; remove it when the page is published, and give it `added: 'YYYY-MM-DD'`, the
@@ -106,7 +110,7 @@ inside its own folder.
   its name and the page above it in the page trail (`PAGES`) of the same file. **Since Nov 19, 2026** a new page, or a page whose
   title or description changes, gets its preview card for shared links by running `python3 dev/build_social.py`
   (`dev/check_docs.py` refuses a page without it); the site search finds new pages by itself. Every page's menu is Home, Asteroids, Mars, Images,
-  Space Watch (copy it from any page). **Since Nov 18, 2026** every page of a project with more than one page carries
+  Space Watch, Learn (copy it from any page; Learn added Dec 2, 2026). **Since Nov 18, 2026** every page of a project with more than one page carries
   the project's tab bar (`nav.tabs.bar`), since Dec 1, 2026 straight after the page trail and before the page head (Overview first, then every page; `docs/DESIGN.md`,
   "Project tab bar"): a new page is added to the bar on every page of its project in the same change, and a new project folder to
   `TAB_PROJECTS` in `dev/check_styles.py`. Every page head has the same frame and sizes, with no kicker (DESIGN.md, "Page head"). Pages with live or updated data
@@ -117,10 +121,10 @@ inside its own folder.
 - **Version tags on style files (since Nov 9, 2026; project style sheets since Nov 12):** pages link
   `shared/theme.css`, `shared/footer.js` and every project style sheet (`asteroid-tracker/tracker.css`,
   `image-explorer/explorer.css`, `mars-data/mars.css`, `spacecraft/spacecraft.css`, `sky-finder/sky-finder.css`,
-  `planet-maps/maps.css`, `space-weather/spaceweather.css`, `orbit-watch/orbit.css`, `exoplanets/exoplanets.css`)
+  `planet-maps/maps.css`, `space-weather/spaceweather.css`, `orbit-watch/orbit.css`, `exoplanets/exoplanets.css`, `learn/learn.css`)
   with one version tag (`?v=YYYYMMDDNN`), and scripts import `shared/datastatus.js` and `shared/reload.js` with the
   same tag. After changing any of them, raise the tag everywhere in one search-and-replace over `.html` and `.js`
-  files, with Sky Finder's `VERSION` in `sky-finder/sw.js`, so browsers fetch the new copy instead of an old saved
+  files, with Sky Finder's `VERSION` in `sky-finder/sw.js` and the site's own in `sw.js` (since Dec 2, 2026), so browsers fetch the new copy instead of an old saved
   one. Since Nov 18, 2026 `dev/check_styles.py` refuses any `?v=` tag in a page or script that differs, and a
   `VERSION` that differs.
 - **Maps, lists and credits (decided Nov 20, 2026):** every map, globe and sky chart is a map card (`docs/DESIGN.md`,
@@ -136,6 +140,14 @@ inside its own folder.
   `shared/theme.css`, so both modes follow by themselves, and maps and charts keep dark panels in both
   (`docs/DESIGN.md`, "Light mode"). Every new page carries the light/dark line in its `<head>` (copy it from any page),
   and the page check runs every page in both modes.
+- **Learn, downloads, the glossary and the app (decided Dec 2, 2026):** the **Learn** section (`learn/`) holds the
+  lessons (each: the idea, the rules for which formula to use when, a calculator, the projects' real data, a worked
+  example and a four-question quiz), the glossary, Compare worlds and the timeline. A panel that shows a chart or a
+  table of data carries the download buttons in its head (`.dlbar` › `button.dl`, `docs/DESIGN.md`, "Download
+  buttons"). A word with an entry in `learn/glossary.html` may be linked to it with `a.term` (its explanation shows on
+  hover); a new word is added to the glossary first. The site installs as an app and keeps an offline copy (`sw.js`,
+  network first; listed on the Privacy page). The home page's "Today in space" (`shared/today.js`) reads only the data
+  files the jobs already keep.
 - **Feel (since Nov 12, 2026):** everything pressable gives quick feedback (the shared hover and press transitions in
   `shared/theme.css`); tap targets are at least 40 px tall on phones; segmented controls and chip rows that don't
   fit a phone scroll sideways with a soft edge fade (`shared/footer.js` adds it to `.seg`, `.popular` and anything

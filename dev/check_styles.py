@@ -13,7 +13,7 @@
 #   3. no project style sheet redefines a shared component on its own (a rule such as ".btn { … }" or ".card { … }");
 #      a project may only adjust a component inside its own parts (".mapbar .seg { … }", ".chip.play { … }");
 #   4. (since Nov 18, 2026) every ?v= version tag in a page or a script is the same, and Sky Finder's sw.js VERSION
-#      matches it, so no file is left behind when the tag is raised;
+#      matches it (since Dec 2, 2026 the site's own sw.js too), so no file is left behind when the tag is raised;
 #   5. (since Nov 18, 2026) every page of a project with more than one page carries the project's tab bar
 #      in its bar form (<nav class="tabs bar" aria-label="<project>">, docs/DESIGN.md "Project tab bar") linking to all of its pages,
 #      and a new folder with more than one page is added to TAB_PROJECTS below.
@@ -25,7 +25,7 @@ SKIP_FILES = {'mars-data/mockup.html', 'spacecraft/mockup-more.html'}           
 PROJECT_CSS = ['asteroid-tracker/tracker.css', 'image-explorer/explorer.css', 'mars-data/mars.css',
                'spacecraft/spacecraft.css', 'sky-finder/sky-finder.css', 'planet-maps/maps.css', 'space-weather/spaceweather.css',
                'orbit-watch/orbit.css',
-               'exoplanets/exoplanets.css']
+               'exoplanets/exoplanets.css', 'learn/learn.css']
 # the shared components (shared/theme.css); a project style sheet may not restyle one of these by itself
 SHARED = ['readbar', 'scrollbox', 'sourcefold', 'totop', 'glide', 'glides', 'reveal', 'btn', 'chip', 'chips', 'card', 'cards', 'panel', 'panels', 'seg', 'tabs', 'notice', 'badge', 'badges', 'pill',
           'tag', 'stat', 'stats', 'tile', 'tiles', 'pagehead', 'phead', 'back', 'backlink', 'howto', 'section',
@@ -36,12 +36,13 @@ SHARED = ['readbar', 'scrollbox', 'sourcefold', 'totop', 'glide', 'glides', 'rev
           'need', 'chart', 'chartcard', 'display-link', 'summary', 'updated', 'facts', 'light', 'livestatus',
           'levels', 'board', 'board-head', 'jobs', 'job', 'job-when', 'job-side', 'job-state', 'srcstate', 'ticks',
           'reload', 'reloader', 'rnote', 'phtitle', 'nowrap', 'img-failed', 'egg-turn', 'egg-comet',
-          'navsearch', 'fsearch', 'dlg', 'shead2', 'sbody', 'sfoot', 'hits', 'keylist', 'grouph', 'hlink', 'newdot', 'skel', 'hit', 'keyhint', 'mapsurface', 'ovl-title', 'mapkey']
+          'navsearch', 'fsearch', 'dlg', 'shead2', 'sbody', 'sfoot', 'hits', 'keylist', 'grouph', 'hlink', 'newdot', 'skel', 'hit', 'keyhint', 'mapsurface', 'ovl-title', 'mapkey',
+          'now', 'now-v', 'now-pic', 'today', 'term', 'termtip', 'dlbar', 'dl', 'finstall', 'fband', 'ftools', 'ffacts', 'fsrc', 'fwho']
 
 # 5. the project tab bars: folder -> the bar's label; pages that are not one of the project's views (an asteroid's own
 # page) carry the bar but need no link to themselves
 TAB_PROJECTS = {'asteroid-tracker': 'Asteroid Tracker', 'image-explorer': 'Image Explorer', 'mars-data': 'Mars Data',
-                'orbit-watch': 'Orbit Watch', 'exoplanets': 'Exoplanets'}
+                'orbit-watch': 'Orbit Watch', 'exoplanets': 'Exoplanets', 'learn': 'Learn'}
 TAB_NOT_LINKED = {'asteroid-tracker/object.html'}
 TAB_EXEMPT = {'sky-finder': 'an installable app with its own screens; how-to.html has a Back button',
               'design': 'the component page', 'shared': 'shared code'}
@@ -131,7 +132,7 @@ def main():
             s = open(os.path.join(ROOT, f), encoding='utf-8').read()
             for m in re.finditer(r'([\w.-]+\.(?:css|js))\?v=(\d+)', s):
                 tags.setdefault(m.group(2), []).append(f'{f} ({m.group(1)})')
-            m = re.search(r"VERSION = 'sky-finder-(\d+)'", s) if f == 'sky-finder/sw.js' else None
+            m = re.search(r"VERSION = '(?:sky-finder|nedap)-(\d+)'", s) if f in ('sky-finder/sw.js', 'sw.js') else None
             if m:
                 tags.setdefault(m.group(1), []).append(f'{f} (VERSION)')
     if len(tags) > 1:

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!-- NASA and ESA Data Projects · Learn · lesson 3: light curves · © 2026 Malcolm Syme · mcsyme11@gmail.com -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading a light curve · Learn · NASA and ESA Data Projects</title>
+  <meta name="description" content="How a planet around another star is found from the dip in its star’s light, and how its size is worked out from the dip: the rules, a transit you can change, real planets and a quiz.">
+  <!-- preview card for shared links (dev/build_social.py) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NASA and ESA Data Projects">
+  <meta property="og:title" content="Reading a light curve · Learn">
+  <meta property="og:description" content="How a planet around another star is found from the dip in its star’s light, and how its size is worked out from the dip: the rules, a transit you can change, real planets and a quiz.">
+  <meta property="og:url" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/learn/light-curves.html">
+  <meta property="og:image" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/shared/og/learn.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Learn with real data: Lessons and quizzes, a glossary, worlds compared and a timeline of missions">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /preview card -->
+  <meta name="theme-color" content="#141B26">
+  <script>try{var t=localStorage.getItem("nedap-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
+  <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="NEDAP">
+  <meta name="application-name" content="NEDAP">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120201">
+  <script type="module" src="../shared/footer.js?v=2026120201"></script>
+  <link rel="stylesheet" href="learn.css?v=2026120201">
+  <script type="module" src="learn.js"></script>
+  <script type="module" src="light-curves.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="NASA and ESA Data Projects, home">
+        <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../shared/emblem.svg#e"/></svg><span class="bname">NASA and ESA Data Projects</span></a>
+      <nav class="nav" aria-label="Projects">
+        <a href="../">Home</a>
+        <a href="../asteroid-tracker/">Asteroids</a>
+        <a href="../mars-data/">Mars</a>
+        <a href="../image-explorer/">Images</a>
+        <a href="../space-watch/">Space Watch</a>
+        <a href="../learn/" aria-current="page">Learn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a class="backlink" id="back" href="./">Learn</a>
+    <nav class="tabs bar" aria-label="Learn">
+      <a href="./">Overview</a>
+      <a href="distances.html">Distances</a>
+      <a href="sizes.html">Sizes</a>
+      <a href="light-curves.html" aria-current="page">Light curves</a>
+      <a href="solar-storms.html">Solar storms</a>
+      <a href="mars-weather.html">Mars weather</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="compare.html">Compare</a>
+      <a href="timeline.html">Timeline</a>
+    </nav>
+    <header class="pagehead compact">
+      <h1>Reading a light curve</h1>
+      <p class="lede">Most planets around other stars were found from a tiny, regular dip in their star’s light. This lesson shows how the dip gives the planet’s size and year, with a transit you can change and real planets from NASA’s archive.</p>
+      <p class="meta"><span class="small">Lesson 3 of 5 · about 10&nbsp;minutes · a quiz at the end</span></p>
+    </header>
+
+    <section class="section" id="idea" aria-labelledby="hIdea">
+      <div class="section-head"><div><h2 id="hIdea">A shadow too small to see, measured anyway</h2></div></div>
+      <div class="split">
+        <div class="prose">
+          <p>A planet around another star is far too faint to see beside it. But if its orbit is edge-on to us, once every orbit it passes in front of the star, a <a class="term" href="glossary.html#transit">transit</a>, and blocks a small part of its light.</p>
+          <p>A telescope that measures the star’s brightness again and again records a <a class="term" href="glossary.html#light-curve">light curve</a>: a flat line with a small dip at each transit. Most of the 6,000 and more planets known were found this way, by NASA’s Kepler and TESS above all.</p>
+          <p>Three things can be read from the dips: how <b>deep</b> they are gives the planet’s size; the time <b>between</b> them gives the length of its year; and how <b>long</b> each lasts says how far it is from its star.</p>
+        </div>
+        <div class="facts">
+          <div class="f"><h3>Depth</h3><p>The share of the star’s disc the planet covers: (planet radius ÷ star radius)².</p></div>
+          <div class="f"><h3>Period</h3><p>The time from one dip to the next: one orbit, the planet’s year.</p></div>
+          <div class="f"><h3>Duration</h3><p>Hours, usually. A planet far from its star moves more slowly, so its transit lasts longer.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rules" aria-labelledby="hRules">
+      <div class="section-head"><div><h2 id="hRules">The rules</h2></div>
+        <p class="aside">From the depth of the dip to the size of the planet.</p></div>
+      <p class="formula">depth = (<var>R</var><sub>planet</sub> ÷ <var>R</var><sub>star</sub>)²  so  <var>R</var><sub>planet</sub> = <var>R</var><sub>star</sub> × √depth<span class="w">The depth as a fraction: a dip of 1 % is 0.01. Both radii in the same unit.</span></p>
+      <div class="panel">
+        <div class="pb flush">
+          <table class="table stack wide rules">
+            <thead><tr><th>When</th><th>Do this</th><th>For example</th></tr></thead>
+            <tbody>
+              <tr><td>The depth is given in per cent</td><td data-l="Do this">Divide by 100 first</td><td data-l="For example">0.50 % → 0.0050</td></tr>
+              <tr><td>The depth is given in parts per million (ppm)</td><td data-l="Do this">Divide by 1,000,000 first</td><td data-l="For example">84&nbsp;ppm → 0.000084</td></tr>
+              <tr><td>The star’s radius is in Sun radii and the planet is wanted in Earth radii</td><td data-l="Do this">Multiply the star’s radius by <code>109.2</code> (the Sun is 109.2 Earths wide)</td><td data-l="For example">0.119&nbsp;Sun radii × 109.2 = 13.0&nbsp;Earth radii</td></tr>
+              <tr><td>The planet’s size is known and the dip is wanted</td><td data-l="Do this">Square the ratio of the radii</td><td data-l="For example">Earth in front of the Sun: (1 ÷ 109.2)² = 0.000084, or 84&nbsp;ppm</td></tr>
+              <tr><td>The year is wanted</td><td data-l="Do this">Time from the middle of one dip to the middle of the next</td><td data-l="For example">Dips 3.52&nbsp;days apart: a 3.52-day year</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="try" aria-labelledby="hTry">
+      <div class="section-head"><div><h2 id="hTry">Try it</h2></div>
+        <p class="aside">Choose a planet and a star, and see the dip it would make.</p></div>
+      <figure class="panel">
+        <div class="ph"><h3>One transit</h3><span class="aside" id="toyAside">brightness against time</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
+        <div class="pb">
+          <div class="calc">
+            <label>Planet radius: <output id="rpOut" for="rpVal">1.0 Earth</output><input id="rpVal" type="range" aria-label="Planet radius in Earth radii" min="0.5" max="20" step="0.1" value="1"></label>
+            <label>Star radius: <output id="rsOut" for="rsVal">1.00 Sun</output><input id="rsVal" type="range" aria-label="Star radius in Sun radii" min="0.1" max="2" step="0.01" value="1"></label>
+          </div>
+        </div>
+        <div class="pb chartframe"><svg class="chart" id="toy" viewBox="0 0 720 260" role="img" aria-label="The star's brightness dipping as the planet crosses it"></svg></div>
+        <figcaption class="pf caption" id="toyCap">An Earth-sized planet in front of a star like the Sun dims it by 0.0084 %, 84 parts per million.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="real" aria-labelledby="hReal">
+      <div class="section-head"><div><h2 id="hReal">With real planets</h2></div>
+        <p class="aside">The depth and star size from NASA’s Exoplanet Archive; the planet’s size worked out with the rule above.</p></div>
+      <div class="panel">
+        <div class="ph"><h3>From the dip to the planet</h3><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
+        <div class="pb flush" id="realList"><div class="skel rows" aria-hidden="true"></div><span class="sr">Loading the planets…</span></div>
+      </div>
+      <p class="caption" id="realNote">The last column is the archive’s own figure, from more detailed fits; the two agree to within a few per cent.</p>
+    </section>
+
+    <section class="section" id="example" aria-labelledby="hEx">
+      <div class="section-head"><div><h2 id="hEx">Worked example: TRAPPIST-1 e</h2></div>
+        <p class="aside">A planet of a small, cool star 40 light years away, found by its transits in 2017.</p></div>
+      <ol class="worked">
+        <li><span><b>The depth.</b> The star dims by 0.50 % at each transit: 0.50 ÷ 100 = 0.0050.</span></li>
+        <li><span><b>The square root.</b> √0.0050 = 0.071: the planet is 7.1 % as wide as its star.</span></li>
+        <li><span><b>The star’s size.</b> TRAPPIST-1 is 0.119&nbsp;Sun radii; × 109.2 = 13.0&nbsp;Earth radii.</span></li>
+        <li><span><b>The planet.</b> 13.0 × 0.071 = 0.92&nbsp;Earth radii: a little smaller than the Earth. A small star makes a small planet easy to find, because the dip is deep.</span></li>
+      </ol>
+    </section>
+
+    <section class="section" id="check" aria-labelledby="hCheck">
+      <div class="section-head"><div><h2 id="hCheck">Check yourself</h2></div></div>
+      <div class="quiz" data-quiz="light-curves">
+        <fieldset class="q">
+          <legend>A star dims by 1 % when its planet crosses it. How wide is the planet compared with the star?</legend>
+          <div class="opts">
+            <button type="button" data-ok>A tenth as wide</button>
+            <button type="button">A hundredth as wide</button>
+            <button type="button">Half as wide</button>
+            <button type="button">As wide as the star</button>
+          </div>
+          <p class="why" hidden>1 % = 0.01, and √0.01 = 0.1. The depth is the square of the ratio of the radii, so the ratio is the square root of the depth.</p>
+        </fieldset>
+        <fieldset class="q">
+          <legend>A planet’s dips come every 3.5&nbsp;days. What does that tell you?</legend>
+          <div class="opts">
+            <button type="button">The length of its day</button>
+            <button type="button" data-ok>The length of its year, one orbit</button>
+            <button type="button">Its size</button>
+            <button type="button">Its temperature</button>
+          </div>
+          <p class="why" hidden>Each dip is one pass in front of the star, once per orbit, so the time between dips is the planet’s year.</p>
+        </fieldset>
+        <fieldset class="q">
+          <legend>Two planets of the same size orbit two stars: one like the Sun, one a red dwarf a fifth as wide. Which makes the deeper dip?</legend>
+          <div class="opts">
+            <button type="button">The planet of the Sun-like star</button>
+            <button type="button">Both the same</button>
+            <button type="button">The red dwarf’s planet, 5 times deeper</button>
+            <button type="button" data-ok>The red dwarf’s planet, 25 times deeper</button>
+          </div>
+          <p class="why" hidden>Depth = (R<sub>planet</sub> ÷ R<sub>star</sub>)². A star 5 times smaller makes the ratio 5 times bigger and the depth 5² = 25 times deeper.</p>
+        </fieldset>
+        <fieldset class="q">
+          <legend>Seen from far away, how much would the Earth dim the Sun as it crossed it?</legend>
+          <div class="opts">
+            <button type="button">1 %</button>
+            <button type="button">0.1 %</button>
+            <button type="button" data-ok>0.008 %</button>
+            <button type="button">8 %</button>
+          </div>
+          <p class="why" hidden>(1 ÷ 109.2)² = 0.000084, which is 0.0084 % or 84 parts per million. Finding a second Earth this way needs a very steady telescope.</p>
+        </fieldset>
+        <div class="qscore" aria-live="polite"><p>4 questions. Press an answer to see whether it is right, and why.</p></div>
+      </div>
+    </section>
+    <nav class="lessonnav" aria-label="Lessons">
+      <a class="prev" href="sizes.html"><span class="k">‹ Previous lesson</span>How big is an asteroid?</a>
+      <a class="next" href="solar-storms.html"><span class="k">Next lesson ›</span>Storms from the Sun</a>
+    </nav>
+
+    <p class="srcline">Planets, transit depths and star sizes: NASA Exoplanet Archive, which is operated by the California Institute of Technology under contract with NASA under the Exoplanet Exploration Program, copied weekly. Data courtesy of NASA.</p>
+    <footer class="footer">
+      <div class="ftop"><p class="copy">© 2026 <strong>Malcolm Syme</strong> · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></p></div>
+      <p class="fnote">Data courtesy of NASA and ESA. An independent project, not endorsed by NASA or ESA.</p>
+    </footer>
+  </main>
+</body>
+</html>

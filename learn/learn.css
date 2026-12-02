@@ -1,0 +1,159 @@
+/* NASA and ESA Data Projects · learn.css · © 2026 Malcolm Syme · mcsyme11@gmail.com
+ *
+ * The inside of the Learn pages (added Dec 2, 2026): the formulas and worked examples of the lessons, the quiz, the
+ * converters, the glossary's filter, the comparison drawing and the timeline. Pages are built from the shared
+ * components (shared/theme.css); this sheet holds only the parts that exist nowhere else, and colours come only from
+ * the theme's tokens, so light and dark mode follow by themselves. */
+
+/* ---------------------------------------------------------------- a formula, set apart from the text */
+.formula { margin: var(--sp4) 0; padding: var(--sp4) var(--sp5); border-left: 2px solid var(--brass); background: var(--card);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: 19px; line-height: 1.5; color: var(--ink); overflow-x: auto; }
+.formula .w { display: block; margin-top: var(--sp1); font-size: 14px; font-style: italic; color: var(--muted); }
+.formula var { font-style: italic; color: var(--brass-bright); }
+
+/* the rules: which formula in which situation (a table.table in a panel) */
+.rules td:first-child { color: var(--ink); }
+.rules td code { white-space: nowrap; }
+.rules td code, .formula code { font-family: var(--font); font-size: inherit; color: var(--brass-bright); }
+
+/* a worked example: the steps of one sum, with the numbers lined up */
+.worked { list-style: none; counter-reset: w; margin: 0; padding: 0; display: grid; gap: var(--sp3); }
+.worked li { counter-increment: w; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: var(--sp3); color: var(--ink2); }
+.worked li::before { content: counter(w); width: 26px; height: 26px; border: 1px solid var(--brass-dim); border-radius: 50%;
+  display: grid; place-items: center; font-size: 13px; color: var(--brass); margin-top: 2px; }
+.worked b { color: var(--ink); font-weight: 400; }
+
+/* ---------------------------------------------------------------- converters and small calculators */
+.calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--sp3) var(--sp4); align-items: end; }
+.calc label { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp1) 6px; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--brass); }
+.calc label output { color: var(--ink); letter-spacing: .1em; }
+.calc label > :is(input, select) { flex: 1 1 100%; }
+.calc input, .calc select { width: 100%; }
+.calc input[type="range"] { min-height: 44px; accent-color: var(--brass); }
+.answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 0 var(--sp4); margin-top: var(--sp5);
+  border-top: 1px solid var(--line); }
+.answers > div { padding: var(--sp3) var(--sp4) var(--sp3) 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.answers > div.wide { grid-column: span 2; }
+@media (max-width: 340px) { .answers > div.wide { grid-column: auto; } }
+.answers .k { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.answers .v { display: block; min-height: 1.35em; font-size: 22px; line-height: 1.35; color: var(--ink); font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere; }
+.answers .v small { font-size: 13px; color: var(--ink2); margin-left: 3px; }
+
+/* ---------------------------------------------------------------- the quiz: one question at a time is not needed;
+   each question is answered by pressing one of its choices, which then shows whether it was right and why */
+.quiz { display: grid; gap: var(--sp5); counter-reset: q; }
+.quiz .q { margin: 0; padding: var(--sp5); border: 1px solid var(--line); border-radius: var(--r); background: var(--card); min-width: 0; }
+.quiz .q legend { float: left; width: 100%; padding: 0; margin: 0 0 var(--sp4); font-size: 18px; line-height: 1.45; color: var(--ink); }
+.quiz .q legend::before { counter-increment: q; content: counter(q) ". "; color: var(--brass); }
+.quiz .opts { clear: both; display: grid; gap: var(--sp2); }
+.quiz .opts button { display: flex; align-items: center; gap: var(--sp3); width: 100%; min-height: 44px; padding: var(--sp2) var(--sp4);
+  text-align: left; font: inherit; font-size: 16px; line-height: 1.4; color: var(--ink2); cursor: pointer;
+  background: var(--bg2); border: 1px solid var(--line2); border-radius: var(--r-sm); }
+.quiz .opts button::before { content: ""; flex: none; width: 16px; height: 16px; border: 1px solid var(--brass-dim); border-radius: 50%; }
+.quiz .opts button:hover:not([aria-disabled]) { color: var(--ink); border-color: var(--brass-dim); }
+.quiz .opts button[aria-disabled] { cursor: default; }
+.quiz .why:focus { outline: none; }
+.quiz .opts button.right { color: var(--ink); border-color: var(--green); background: color-mix(in srgb, var(--green) 12%, var(--bg2)); }
+.quiz .opts button.right::before { content: "✓"; display: grid; place-items: center; font-size: 11px; border-color: var(--green); color: var(--green); }
+.quiz .opts button.wrong { color: var(--ink); border-color: var(--red); background: color-mix(in srgb, var(--red) 10%, var(--bg2)); }
+.quiz .opts button.wrong::before { content: "×"; display: grid; place-items: center; font-size: 13px; border-color: var(--red); color: var(--red); }
+.quiz .opts button.dim { opacity: .6; }
+.quiz .why { margin: var(--sp4) 0 0; padding-left: var(--sp4); border-left: 2px solid var(--brass-dim); font-size: 15.5px; color: var(--ink2); }
+.quiz .why b { color: var(--ink); font-weight: 400; }
+.qscore { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp3) var(--sp5);
+  padding: var(--sp4) var(--sp5); border: 1px solid var(--line2); border-radius: var(--r); min-height: 76px; }
+.qscore p { margin: 0; color: var(--ink2); }
+.qscore strong { color: var(--ink); font-weight: 400; font-size: 20px; }
+.qscore[data-done="all"] { border-color: var(--green); }
+@media (max-width: 760px) { .quiz .q { padding: var(--sp4); } .quiz .q legend { font-size: 17px; } }
+
+/* the next and previous lessons, at the end of a lesson */
+.lessonnav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp3); margin-top: var(--sp7); }
+.lessonnav a { flex: 1 1 260px; display: grid; gap: 2px; padding: var(--sp4) var(--sp5); border: 1px solid var(--line); border-radius: var(--r);
+  background: var(--card); color: var(--ink); }
+.lessonnav a:hover { border-color: var(--brass-dim); background: var(--card2); }
+.lessonnav a .k { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--brass); }
+.lessonnav a.next { text-align: right; }
+
+/* a lesson card's mark once its quiz is done (in this browser) */
+.card .done { color: var(--green); }
+
+/* ---------------------------------------------------------------- the glossary */
+.gfilter { display: grid; gap: var(--sp3); margin-bottom: var(--sp6); }
+.gletters { display: flex; flex-wrap: wrap; gap: 4px; }
+.gletters a { display: grid; place-items: center; min-width: 40px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r-sm);
+  color: var(--ink2); font-size: 15px; }
+.gletters a:hover { color: var(--brass-bright); border-color: var(--brass-dim); }
+.ggroup + .ggroup { margin-top: var(--sp7); }
+.ggroup > h2 { font-size: 30px; color: var(--brass); margin: 0 0 var(--sp4); padding-bottom: var(--sp2); border-bottom: 1px solid var(--line); }
+.gterms { margin: 0; display: grid; gap: 0; }
+.gterms > div { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: var(--sp2) var(--sp6); padding: var(--sp4) 0;
+  border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
+.gterms > div:target { background: color-mix(in srgb, var(--brass) 8%, transparent); }
+.gterms dt { color: var(--ink); font-size: 18px; line-height: 1.4; }
+.gterms dt small { display: block; font-size: 13.5px; font-style: italic; color: var(--muted); }
+.gterms dd { margin: 0; color: var(--ink2); }
+.gterms dd p { margin: 0 0 var(--sp2); }
+.gterms dd p:last-child { margin-bottom: 0; }
+.gterms dd .eg { font-size: 15px; font-style: italic; color: var(--muted); }
+.gterms dd .see { font-size: 14px; }
+@media (max-width: 760px) { .gterms > div { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------------------------------------------------------------- compare worlds */
+.cmp-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--sp3) var(--sp4); align-items: end; }
+.cmp-pick label { display: grid; gap: var(--sp1); font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--brass); }
+.cmp-pick select { width: 100%; }
+@media (max-width: 600px) { .cmp-pick { grid-template-columns: minmax(0, 1fr); } .cmp-pick .swap { justify-self: start; } }
+.cmp-draw { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; }
+@media (max-width: 660px) { .cmp-draw { aspect-ratio: 4 / 3; } .cmp-draw text { font-size: 17px; } .cmp-draw text.s { font-size: 14px; } }
+.cmp-draw .a { fill: var(--s1); }
+.cmp-draw .b { fill: var(--s2); }
+.cmp-draw .ring { fill: none; stroke: var(--ink2); stroke-dasharray: 4 4; stroke-width: 1; }
+.cmp-draw text { font-family: var(--font); font-size: 15px; fill: var(--ink); paint-order: stroke; stroke: var(--deep); stroke-width: 4px; }
+.cmp-draw text.s { font-size: 12.5px; fill: var(--ink2); }
+.cmp-fit { margin: 0; font-size: 18px; color: var(--ink); }
+
+/* ---------------------------------------------------------------- the timeline */
+.tl-tools { display: grid; gap: var(--sp3); margin-bottom: var(--sp6); }
+.tl-count { font-size: 14.5px; color: var(--muted); font-style: italic; min-height: 1.6em; margin: 0; }
+.tl { list-style: none; margin: 0; padding: 0; position: relative; min-height: 60vh; }
+.tl::before { content: ""; position: absolute; left: 6.5em; top: 0; bottom: 0; width: 1px; background: var(--line2); }
+.tl .yr { position: relative; display: grid; grid-template-columns: 6.5em minmax(0, 1fr); padding-top: var(--sp5); scroll-margin-top: 90px; }
+.tl .yr > h2 { margin: 0; font-size: 24px; line-height: 1.2; color: var(--brass); padding-right: var(--sp4); position: sticky; top: 80px; align-self: start; }
+.tl .yr > ol { list-style: none; margin: 0; padding: 0 0 0 var(--sp5); display: grid; gap: var(--sp3); }
+.tl .ev { position: relative; display: grid; gap: 2px; }
+.tl .ev::before { content: ""; position: absolute; left: calc(-1 * var(--sp5) - 4px); top: .55em; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--brass); }
+.tl .ev.launch::before { background: var(--brass); }
+.tl .ev.end::before { border-color: var(--faint); }
+.tl .ev.find::before { background: var(--s2); border-color: var(--s2); }
+.tl .ev.plan::before { border-style: dashed; background: none; }
+.tl .ev.plan .what { font-style: italic; }
+.tl .ev .when { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.tl .ev .what { color: var(--ink2); }
+.tl .ev .what a { color: var(--ink); }
+.tl .ev .what a:hover { color: var(--brass-bright); }
+.tl .ev .badges { margin-top: 2px; }
+@media (max-width: 760px) {
+  .tl::before { left: 0; }
+  .tl .yr { grid-template-columns: minmax(0, 1fr); padding-left: var(--sp4); }
+  .tl .yr > h2 { position: static; margin-bottom: var(--sp2); font-size: 22px; }
+  .tl .yr > ol { padding-left: 0; }
+  .tl .ev::before { left: calc(-1 * var(--sp4) - 4px); }
+}
+
+/* writing that follows a table or a box keeps the same gap as the boxes do */
+.section > .panel + .prose, .section > .panels + .prose { margin-top: var(--sp5); }
+
+/* three calculators side by side on a computer (Storms from the Sun) */
+.panels.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+/* on phones a calculator's labels keep room for two lines, so the values of a row line up */
+@media (max-width: 760px) { .answers .k { display: flex; align-items: flex-end; min-height: 2.7em; } }
+/* the first lesson as a wide card, so five lessons fill two rows of three on a computer */
+@media (min-width: 700px) { .cards.three > .card.span2 { grid-column: span 2; } }
+/* the transit drawing: a taller frame on phones, so its numbers keep a readable size (the script draws to fit) */
+#toy { aspect-ratio: 720 / 260; }
+@media (max-width: 660px) { #toy { aspect-ratio: 6 / 5; } #toy text { font-size: 13px; } }
+/* the glossary's letters and the timeline's decades scroll sideways on phones instead of wrapping */
+@media (max-width: 760px) { .gletters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .gletters a { flex: none; } }

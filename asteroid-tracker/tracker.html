@@ -26,9 +26,9 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120103">
-  <script type="module" src="../shared/footer.js?v=2026120103"></script>
-  <link rel="stylesheet" href="tracker.css?v=2026120103">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120201">
+  <script type="module" src="../shared/footer.js?v=2026120201"></script>
+  <link rel="stylesheet" href="tracker.css?v=2026120201">
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -42,6 +42,7 @@
         <a href="../mars-data/">Mars</a>
         <a href="../image-explorer/">Images</a>
         <a href="../space-watch/">Space Watch</a>
+        <a href="../learn/">Learn</a>
       </nav>
     </div>
   </header>
@@ -96,7 +97,7 @@
 
       <div class="panels">
         <figure class="panel chartcard wide">
-          <div class="ph"><h3>Size against miss distance</h3><span class="aside">each line is a size range</span></div>
+          <div class="ph"><h3>Size against miss distance</h3><span class="aside">each line is a size range</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
           <div class="pb"><svg id="cScatter" class="chart" role="img" aria-label="Estimated size of each object against its miss distance"></svg></div>
           <figcaption class="pf caption">Diameter estimated from brightness, drawn min to max. ◆ flagged potentially hazardous. Source: NASA NeoWs.</figcaption>
           <details class="howto"><summary>How to read this</summary>
@@ -105,7 +106,7 @@
           </details>
         </figure>
         <figure class="panel chartcard">
-          <div class="ph"><h3>Approaches per day</h3><span class="aside">UTC days</span></div>
+          <div class="ph"><h3>Approaches per day</h3><span class="aside">UTC days</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
           <div class="pb"><svg id="cDays" class="chart" role="img" aria-label="Number of close approaches each day"></svg></div>
           <figcaption class="pf caption">Hatched: flagged potentially hazardous. Source: NASA NeoWs.</figcaption>
           <details class="howto"><summary>How to read this</summary>
@@ -113,7 +114,7 @@
           </details>
         </figure>
         <figure class="panel chartcard">
-          <div class="ph"><h3>The week's biggest</h3><span class="aside">estimated size range</span></div>
+          <div class="ph"><h3>The week's biggest</h3><span class="aside">estimated size range</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
           <div class="pb"><svg id="cBig" class="chart" role="img" aria-label="The largest objects of the week, as estimated size ranges"></svg></div>
           <figcaption class="pf caption">Estimated diameter range, metres. ◆ flagged potentially hazardous. Source: NASA NeoWs.</figcaption>
           <details class="howto"><summary>How to read this</summary>
@@ -174,7 +175,7 @@
 
       <div class="panels">
         <figure class="panel chartcard wide">
-          <div class="ph"><h3 id="yearChartTitle">Every close approach this year</h3><span class="aside">filled: passed · outlined: coming up</span></div>
+          <div class="ph"><h3 id="yearChartTitle">Every close approach this year</h3><span class="aside">filled: passed · outlined: coming up</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
           <div class="pb"><svg id="cYear" class="chart" role="img" aria-label="Close approaches through the year by date and distance"></svg></div>
           <figcaption class="pf caption">Dot size shows estimated size. The dashed line is the Moon's distance. Source: NASA/JPL close-approach data, refreshed daily. <span id="yearUpdated"></span></figcaption>
           <details class="howto"><summary>How to read this</summary>
@@ -182,15 +183,15 @@
           </details>
         </figure>
         <section class="panel tablecard">
-          <div class="ph"><h3 id="leftTitle">Closest of the year</h3></div>
+          <div class="ph"><h3 id="leftTitle">Closest of the year</h3><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
           <div class="pb flush scrollbox"><table class="neo" id="yearTable"><thead><tr><th>Name</th><th>Date</th><th class="num">Size, est.</th><th class="num">Distance</th></tr></thead><tbody></tbody></table></div>
         </section>
         <section class="panel tablecard">
-          <div class="ph"><h3 id="rightTitle">Coming up</h3></div>
+          <div class="ph"><h3 id="rightTitle">Coming up</h3><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
           <div class="pb flush scrollbox"><table class="neo" id="nextTable"><thead><tr><th>Name</th><th>Date</th><th class="num">Size, est.</th><th class="num">Distance</th></tr></thead><tbody></tbody></table></div>
         </section>
         <figure class="panel chartcard wide">
-          <div class="ph"><h3>Close approaches found, year by year</h3><span class="aside" id="perYearAside">within 1 LD</span></div>
+          <div class="ph"><h3>Close approaches found, year by year</h3><span class="aside" id="perYearAside">within 1 LD</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
           <div class="pb"><svg id="cYears" class="chart" role="img" aria-label="Number of close approaches each year"></svg></div>
           <figcaption class="pf caption">Tap a bar to open that year. Source: NASA/JPL close-approach data.</figcaption>
           <details class="howto"><summary>How to read this</summary>

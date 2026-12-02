@@ -26,9 +26,9 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120103">
-  <script type="module" src="../shared/footer.js?v=2026120103"></script>
-  <link rel="stylesheet" href="exoplanets.css?v=2026120103">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120201">
+  <script type="module" src="../shared/footer.js?v=2026120201"></script>
+  <link rel="stylesheet" href="exoplanets.css?v=2026120201">
   <script type="module" src="explorer.js"></script>
 </head>
 <body>
@@ -42,6 +42,7 @@
         <a href="../mars-data/">Mars</a>
         <a href="../image-explorer/">Images</a>
         <a href="../space-watch/" aria-current="page">Space Watch</a>
+        <a href="../learn/">Learn</a>
       </nav>
     </div>
   </header>
@@ -69,13 +70,13 @@
       </div>
       <div class="panels">
         <figure class="panel wide">
-          <div class="ph"><h3 id="sysTitle">The system to scale</h3><span class="aside">distances to scale; planet sizes not</span></div>
+          <div class="ph"><h3 id="sysTitle">The system to scale</h3><span class="aside">distances to scale; planet sizes not</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
           <div class="pb chartframe"><svg class="chart" id="sys" role="img" aria-label="The planet's system, to scale, with the habitable zone"></svg>
             <div class="legend"><span><i class="s3"></i>habitable zone, NASA's rule (solid band)</span><span><i class="s3"></i>with the star's temperature (dashed outline)</span><span><i class="s1"></i>the star</span></div>
           </div>
           <figcaption class="pf caption" id="sysCap"></figcaption>
           <details class="howto"><summary>How to read this</summary>
-            <p>The star is at the left and each planet sits at its distance from it, in au (1 au is Earth's distance from the Sun). The green band is the habitable zone by NASA's rule; the dashed outline is the zone worked out with the star's temperature. Both show where the starlight is right for a rocky planet with an atmosphere like Earth's to keep liquid water on its surface. Being in the zone does not mean a planet has water, or life: it means the starlight is right for it.</p>
+            <p>The star is at the left and each planet sits at its distance from it, in au (1 au is Earth's distance from the Sun). The green band is the <a class="term" href="../learn/glossary.html#habitable-zone">habitable zone</a> by NASA's rule; the dashed outline is the zone worked out with the star's temperature. Both show where the starlight is right for a rocky planet with an atmosphere like Earth's to keep liquid water on its surface. Being in the zone does not mean a planet has water, or life: it means the starlight is right for it.</p>
           </details>
         </figure>
       </div>

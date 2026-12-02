@@ -1205,6 +1205,28 @@ are refused), so the pages read copies kept in `exoplanets/data/` and never call
   apart from the confirmed planets. The format of the release is to be checked after it is published.
 - **ESA PLATO**: launch planned for January 2027 (ESA); no data yet.
 
+## Learn (`learn/`), added Dec 2, 2026
+
+The lessons and tools read the data files the projects already keep (no new data job, nothing new called from the
+visitor's browser): `asteroid-tracker/data/soon.json` and `phys.json`, `space-weather/data/latest.json`,
+`exoplanets/data/planets.json` and `summary.json`, `mars-data/data/summary.json`, `spacecraft/catalogue.json` and
+`past.json`. The home page's "Today in space" (`shared/today.js`) also reads `orbit-watch/data/heights.json` and
+`close.json`, `image-explorer/data/astronaut.json` (with NASA's small picture of the newest photo, from
+eol.jsc.nasa.gov, as the Image Explorer's globe already does) and `planet-maps/data/routes.json`.
+
+### NSSDCA Planetary Fact Sheets (Compare worlds), checked Dec 2, 2026
+
+- **What:** NASA's Space Science Data Coordinated Archive, Planetary Fact Sheets, by David R. Williams, NASA Goddard
+  Space Flight Center: <https://nssdc.gsfc.nasa.gov/planetary/factsheet/> (metric table) and the Earth-ratio table
+  (`planet_table_ratio.html`, last updated March 18, 2025).
+- **Used:** for the Sun, the eight planets, the Moon and Pluto: diameter (twice the volumetric mean radius), mass
+  (Earth = 1), surface gravity, length of day, mean distance from the Sun (the Moon: from the Earth), orbital period,
+  mean temperature and number of moons. The values are written into `learn/compare.js` (they change rarely); the
+  Earth-ratio table was read on Dec 2, 2026 and agrees with them (for example Jupiter 11.21 Earth diameters and 317.8
+  Earth masses; Saturn 274 moons). The Sun: 1,392,000 km, 333,000 Earth masses (the Venus–Earth–Sun fact sheet).
+- **Terms and credit:** NASA material; credit "NASA NSSDCA Planetary Fact Sheets". No key, no limit, not called by
+  the site.
+
 ## Using NASA material
 
 - NASA data and imagery are generally free to use and not under copyright in the United States, but NASA's insignia

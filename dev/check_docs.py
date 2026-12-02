@@ -33,7 +33,7 @@ read = lambda f: open(os.path.join(ROOT, f), encoding='utf-8').read()
 
 # folders of pages that are site pages, not projects or tools (CLAUDE.md lists them under the table)
 SITE_PAGES = {'about', 'contact', 'credits', 'legal', 'privacy', 'terms', 'data-collection', 'control-room', 'design',
-              'space-watch', 'shared', 'brand', 'docs', 'dev'}
+              'space-watch', 'whats-new', 'shared', 'brand', 'docs', 'dev'}
 # the general documents that describe the whole site (item 7)
 GENERAL = ['CLAUDE.md', 'README.md', 'docs/record/front.md', 'about/index.html', 'index.html', 'site.webmanifest',
            'docs/CLAUDE-PROJECT-SETUP.md']

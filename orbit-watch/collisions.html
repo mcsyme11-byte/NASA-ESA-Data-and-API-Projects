@@ -26,9 +26,9 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120103">
-  <link rel="stylesheet" href="orbit.css?v=2026120103">
-  <script type="module" src="../shared/footer.js?v=2026120103"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120201">
+  <link rel="stylesheet" href="orbit.css?v=2026120201">
+  <script type="module" src="../shared/footer.js?v=2026120201"></script>
 </head>
 <body>
   <header class="topbar">
@@ -41,6 +41,7 @@
         <a href="../mars-data/">Mars</a>
         <a href="../image-explorer/">Images</a>
         <a href="../space-watch/" aria-current="page">Space Watch</a>
+        <a href="../learn/">Learn</a>
       </nav>
     </div>
   </header>
@@ -67,7 +68,7 @@
         </div>
       </div>
       <div class="panel">
-        <div class="ph"><h3 id="owCloseTitle">The 15 closest passes</h3><button class="reload small" type="button" id="owCloseReload">Reload the close approaches</button><span class="aside" id="owCloseAside">passes within 5 km · predictions, copied twice a day</span></div>
+        <div class="ph"><h3 id="owCloseTitle">The 15 closest passes</h3><button class="reload small" type="button" id="owCloseReload">Reload the close approaches</button><span class="aside" id="owCloseAside">passes within 5 km · predictions, copied twice a day</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
         <div class="pb flush scrollbox" id="owClose" aria-busy="true">
           <!-- placeholder of the same size as the list (15 rows, as in fetch_orbits.py), so the page does not jump when it arrives -->
           <table class="table stack"><thead><tr><th>When</th><th>Object 1</th><th>Object 2</th><th class="r">Miss distance</th><th class="r">Speed between them</th><th class="r">Chance of hitting</th><th><span class="sr">Watch on the globe</span></th></tr></thead><tbody>
@@ -165,17 +166,17 @@
           </div>
           <label class="field"><span class="lbl">New satellites a year</span><input type="range" id="owL" min="0" max="200" step="5" value="40" aria-describedby="owLV"><output id="owLV"></output></label>
           <label class="field"><span class="lbl">Dead objects removed a year</span><input type="range" id="owR" min="0" max="20" step="1" value="0" aria-describedby="owRV"><output id="owRV"></output></label>
-          <p class="caption">In 1978 the NASA scientist Donald Kessler showed that once a height is crowded enough, the pieces from each crash cause new crashes faster than the air can clear them, even if nothing more is launched.</p>
+          <p class="caption">In 1978 the NASA scientist Donald <a class="term" href="../learn/glossary.html#kessler">Kessler</a> showed that once a height is crowded enough, the pieces from each crash cause new crashes faster than the air can clear them, even if nothing more is launched.</p>
         </div>
         <div class="panel ow-model">
-          <div class="ph"><h3>Objects in one band of height over 200 years</h3><span class="aside" id="owKNote"></span></div>
+          <div class="ph"><h3>Objects in one band of height over 200 years</h3><span class="aside" id="owKNote"></span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
           <div class="pb">
             <svg class="chart" id="owKess" role="img" aria-label="Line chart of the teaching model"></svg>
             <div class="legend"><span><i class="s1"></i>With these settings</span><span><i class="s3"></i>Nothing more launched or removed</span></div>
           </div>
           <details class="howto">
             <summary>How the model works</summary>
-            <p>One band of height starts with 1,500 whole objects (satellites and rocket bodies) and 1,500 pieces of debris. Each
+            <p>One band of height starts with 1,500 whole objects (satellites and rocket bodies) and 1,500 pieces of <a class="term" href="../learn/glossary.html#debris">debris</a>. Each
               year: the new satellites are added and the removed ones taken away; the air brings down a share of everything,
               which depends on the height (half in about a year and a half at 400 km, in about 8 years at 550 km, in about
               a century at 800 km); and collisions happen in proportion to the number of whole objects times the number of all

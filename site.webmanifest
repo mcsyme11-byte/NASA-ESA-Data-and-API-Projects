@@ -1,11 +1,12 @@
 {
   "name": "NASA and ESA Data Projects",
   "short_name": "NEDAP",
-  "description": "Learn and explore with real NASA and ESA data: the Asteroid Tracker, the Image Explorer, Mars Data and the Orbit & Space Watch tools. By Malcolm Syme; not endorsed by NASA or ESA.",
+  "description": "Learn and explore with real NASA and ESA data: the Asteroid Tracker, the Image Explorer, Mars Data, the Orbit & Space Watch tools and Learn, with lessons and quizzes. By Malcolm Syme; not endorsed by NASA or ESA.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
-  "display": "minimal-ui",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#0F1520",
   "theme_color": "#141B26",
   "categories": ["education", "science"],
@@ -14,5 +15,11 @@
     { "src": "shared/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "shared/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
     { "src": "shared/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Asteroids this week", "short_name": "Asteroids", "url": "asteroid-tracker/tracker.html", "icons": [{ "src": "shared/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "The Sun right now", "short_name": "Space Weather", "url": "space-weather/", "icons": [{ "src": "shared/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "What's in orbit", "short_name": "Orbit Watch", "url": "orbit-watch/tracker.html", "icons": [{ "src": "shared/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Learn", "short_name": "Learn", "url": "learn/", "icons": [{ "src": "shared/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

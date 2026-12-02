@@ -12,7 +12,7 @@ instructions below name every live project and tool.
 2. Paste the description and the instructions below into the project's settings.
 3. One chat per area, each with this GitHub repository attached:
    - **General/Files/Repo:** general questions, the project-wide files, the repository, the home page, navigation,
-     the footer and the shared look (`shared/`);
+     the footer, the shared look (`shared/`) and the Learn section (`learn/`);
    - **Data Updates:** every scheduled data job (`docs/DATA-UPDATES.md`); other chats send it hand-offs;
    - one chat per project or tool: **Asteroid Tracker** (with Sky Finder and the asteroid mining view), **Mars Data**,
      **Image Explorer**, **Orbit Watch**, **Space Weather**, **Exoplanets**, **Planetary Maps**.
@@ -26,7 +26,7 @@ NASA/ESA Data and API Projects (NEDAP)
 ```
 
 ```
-Learning-and-exploring projects built on open data from NASA and ESA: an Asteroid Tracker, an Image Explorer, a Mars Data study and the Orbit & Space Watch tools (Orbit Watch, Space Weather, Exoplanets, Planetary Maps), in one public GitHub repository and website.
+Learning-and-exploring projects built on open data from NASA and ESA: an Asteroid Tracker, an Image Explorer, a Mars Data study, the Orbit & Space Watch tools (Orbit Watch, Space Weather, Exoplanets, Planetary Maps) and Learn (lessons and quizzes), in one public GitHub repository and website.
 ```
 
 ## Project instructions (paste this)
@@ -49,11 +49,13 @@ Agency), in one public GitHub repository (mcsyme11-byte/NASA-ESA-Data-and-API-Pr
   (solar flares, storms, aurora), exoplanets/ Exoplanets (how planets around
   other stars are found) and planet-maps/ Planetary Maps (Moon and Mars map
   viewers)
+- learn/  Learn (live since Dec 2, 2026: lessons with real data and quizzes,
+  a glossary, Compare worlds and a timeline; looked after by General/Files/Repo)
 NASA is the main source; ESA data is added alongside it where it helps. Any
 other source (for example CelesTrak, NOAA or USGS) needs Malcolm's decision first.
 
 Chats: General/Files/Repo (general questions, the project-wide files, the repo,
-the home page and navigation); Data Updates (owns every scheduled data job;
+the home page, navigation and Learn); Data Updates (owns every scheduled data job;
 other chats send it hand-offs); and one chat per project: Asteroid Tracker,
 Mars Data, Image Explorer, Orbit Watch, Space Weather, Exoplanets, Planetary Maps.
 Each chat works only on its own project, inside its own folder.

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<!-- NASA and ESA Data Projects · Learn · lesson 4: solar storms · © 2026 Malcolm Syme · mcsyme11@gmail.com -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storms from the Sun · Learn · NASA and ESA Data Projects</title>
+  <meta name="description" content="Solar flares, coronal mass ejections and geomagnetic storms: flare classes, the Kp index, how far the aurora reaches and when a cloud from the Sun arrives, with this week’s real data and a quiz.">
+  <!-- preview card for shared links (dev/build_social.py) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NASA and ESA Data Projects">
+  <meta property="og:title" content="Storms from the Sun · Learn">
+  <meta property="og:description" content="Solar flares, coronal mass ejections and geomagnetic storms: flare classes, the Kp index, how far the aurora reaches and when a cloud from the Sun arrives, with this week’s real data and a quiz.">
+  <meta property="og:url" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/learn/solar-storms.html">
+  <meta property="og:image" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/shared/og/learn.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Learn with real data: Lessons and quizzes, a glossary, worlds compared and a timeline of missions">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /preview card -->
+  <meta name="theme-color" content="#141B26">
+  <script>try{var t=localStorage.getItem("nedap-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
+  <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="NEDAP">
+  <meta name="application-name" content="NEDAP">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120201">
+  <script type="module" src="../shared/footer.js?v=2026120201"></script>
+  <link rel="stylesheet" href="learn.css?v=2026120201">
+  <script type="module" src="learn.js"></script>
+  <script type="module" src="solar-storms.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="NASA and ESA Data Projects, home">
+        <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../shared/emblem.svg#e"/></svg><span class="bname">NASA and ESA Data Projects</span></a>
+      <nav class="nav" aria-label="Projects">
+        <a href="../">Home</a>
+        <a href="../asteroid-tracker/">Asteroids</a>
+        <a href="../mars-data/">Mars</a>
+        <a href="../image-explorer/">Images</a>
+        <a href="../space-watch/">Space Watch</a>
+        <a href="../learn/" aria-current="page">Learn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a class="backlink" id="back" href="./">Learn</a>
+    <nav class="tabs bar" aria-label="Learn">
+      <a href="./">Overview</a>
+      <a href="distances.html">Distances</a>
+      <a href="sizes.html">Sizes</a>
+      <a href="light-curves.html">Light curves</a>
+      <a href="solar-storms.html" aria-current="page">Solar storms</a>
+      <a href="mars-weather.html">Mars weather</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="compare.html">Compare</a>
+      <a href="timeline.html">Timeline</a>
+    </nav>
+    <header class="pagehead compact">
+      <h1>Storms from the Sun</h1>
+      <p class="lede">The Sun throws out flashes of X-rays and clouds of gas. This lesson gives the rules for reading their sizes, the storms they cause and how far the aurora reaches, with the Sun’s real activity this week.</p>
+      <p class="meta"><span class="small">Lesson 4 of 5 · about 10&nbsp;minutes · a quiz at the end</span></p>
+    </header>
+
+    <section class="section" id="idea" aria-labelledby="hIdea">
+      <div class="section-head"><div><h2 id="hIdea">Two kinds of outburst</h2></div></div>
+      <div class="split">
+        <div class="prose">
+          <p>The Sun’s surface is tangled with magnetic fields. When a tangle snaps, two things can happen, often together.</p>
+          <p>A <a class="term" href="glossary.html#flare">solar flare</a> is a flash, above all of X-rays. It travels at the speed of light, so it reaches the Earth 8&nbsp;minutes 19&nbsp;seconds after it leaves the Sun, and it can blur radio on the day side of the Earth for an hour or two.</p>
+          <p>A <a class="term" href="glossary.html#cme">coronal mass ejection</a> is a cloud of the Sun’s gas, billions of tonnes of it, thrown out at hundreds to thousands of kilometres a second. It takes one to four days to cross to the Earth. If it hits, it shakes the Earth’s magnetic field: a <a class="term" href="glossary.html#geomagnetic-storm">geomagnetic storm</a>, measured by the <a class="term" href="glossary.html#kp">Kp index</a>, and the cause of the aurora seen far from the poles.</p>
+        </div>
+        <div class="facts">
+          <div class="f"><h3>Flare</h3><p>Light: arrives in 8&nbsp;minutes. Measured by its peak X-ray brightness at the Earth, as a class from A to X.</p></div>
+          <div class="f"><h3>Coronal mass ejection</h3><p>Matter: arrives in 1 to 4&nbsp;days, if it is aimed at the Earth. Measured by its speed and, when it arrives, by Kp.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rules" aria-labelledby="hRules">
+      <div class="section-head"><div><h2 id="hRules">The rules</h2></div>
+        <p class="aside">The same rules as the Space Weather page, NOAA’s.</p></div>
+      <div class="panel">
+        <div class="pb flush">
+          <table class="table stack wide rules">
+            <thead><tr><th>To find</th><th>Do this</th><th>For example</th></tr></thead>
+            <tbody>
+              <tr><td>A flare’s X-ray brightness from its class</td><td data-l="Do this">The letter is a power of ten in W/m²: A 10<sup>−8</sup>, B 10<sup>−7</sup>, C 10<sup>−6</sup>, M 10<sup>−5</sup>, X 10<sup>−4</sup>; the number multiplies it</td><td data-l="For example">M1.7 = 1.7 × 10<sup>−5</sup> W/m²</td></tr>
+              <tr><td>How many times stronger one flare is than another</td><td data-l="Do this">Divide one brightness by the other; each letter is 10 times the one before</td><td data-l="For example">X2 ÷ M5 = (2 × 10<sup>−4</sup>) ÷ (5 × 10<sup>−5</sup>) = 4</td></tr>
+              <tr><td>The name of a storm from Kp</td><td data-l="Do this">0 to 3 quiet, 4 active; 5 G1 minor, 6 G2 moderate, 7 G3 strong, 8 G4 severe, 9 G5 extreme</td><td data-l="For example">Kp 7: a G3, strong storm</td></tr>
+              <tr><td>How far from the pole the aurora reaches</td><td data-l="Do this">Its edge is at about 66° − 2° × Kp geomagnetic latitude; it shows low on the horizon down to about 4° further</td><td data-l="For example">Kp 5: edge at 56°, on the horizon from about 52°</td></tr>
+              <tr><td>When a coronal mass ejection could arrive</td><td data-l="Do this">149,597,871&nbsp;km ÷ its speed in km/s = seconds; ÷ 3,600 for hours. A first guess: the solar wind slows the fast ones and speeds up the slow ones</td><td data-l="For example">1,000&nbsp;km/s: 149,598&nbsp;s = 41.6&nbsp;hours</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="try" aria-labelledby="hTry">
+      <div class="section-head"><div><h2 id="hTry">Try it</h2></div>
+        <p class="aside">A flare class, a Kp and a cloud’s speed.</p></div>
+      <div class="panels three">
+        <div class="panel">
+          <div class="ph"><h3>A flare</h3></div>
+          <div class="pb">
+            <div class="calc"><label>Class<input id="fCls" type="text" value="M2.5" maxlength="6" autocomplete="off" spellcheck="false"></label></div>
+            <div class="answers" id="fOut" aria-live="polite">
+              <div><span class="k">X-rays at the Earth</span><span class="v" data-u="f">2.50 × 10<sup>−5</sup> W/m²</span></div>
+              <div><span class="k">Compared with a C1</span><span class="v" data-u="c">25 times</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><h3>A storm</h3></div>
+          <div class="pb">
+            <div class="calc"><label>Kp: <output id="kOut" for="kVal">5</output><input id="kVal" type="range" aria-label="Kp" min="0" max="9" step="0.33" value="5"></label></div>
+            <div class="answers" id="kAns" aria-live="polite">
+              <div><span class="k">Called</span><span class="v" data-u="n">G1, minor</span></div>
+              <div><span class="k">Aurora’s edge</span><span class="v" data-u="e">56°</span></div>
+              <div><span class="k">On the horizon from</span><span class="v" data-u="h">52°</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><h3>A cloud on its way</h3></div>
+          <div class="pb">
+            <div class="calc"><label>Speed, km/s<input id="cSpd" type="number" inputmode="numeric" min="100" max="4000" step="50" value="1000"></label></div>
+            <div class="answers" id="cOut" aria-live="polite">
+              <div><span class="k">Could arrive in</span><span class="v" data-u="t">41.6&nbsp;hours</span></div>
+              <div><span class="k">That is</span><span class="v" data-u="d">1.7&nbsp;days</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="real" aria-labelledby="hReal">
+      <div class="section-head"><div><h2 id="hReal">The Sun this week</h2></div>
+        <p class="aside">From NASA’s space weather database and NOAA, copied twice a day.</p></div>
+      <div class="stats" id="swStats">
+        <div class="stat"><div class="label">Kp, latest</div><div class="value" id="kpNow">–</div><div class="note" id="kpNote">Loading…</div></div>
+        <div class="stat"><div class="label">Flares this week</div><div class="value" id="flCount">–</div><div class="note" id="flNote">&#8199;</div></div>
+        <div class="stat"><div class="label">Strongest</div><div class="value" id="flTop">–</div><div class="note" id="flTopNote">&#8199;</div></div>
+        <div class="stat"><div class="label">Fastest cloud</div><div class="value" id="cmeTop">–</div><div class="note" id="cmeNote">&#8199;</div></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><h3>The latest flares</h3><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
+        <div class="pb flush scrollbox" id="flares" tabindex="0" aria-label="The latest solar flares"><div class="skel rows" aria-hidden="true"></div><span class="sr">Loading the flares…</span></div>
+      </div>
+      <p class="caption"><a href="../space-weather/">Space Weather</a> shows the Sun live, with the aurora forecast for where you are.</p>
+    </section>
+
+    <section class="section" id="example" aria-labelledby="hEx">
+      <div class="section-head"><div><h2 id="hEx">Worked example: a fast cloud</h2></div>
+        <p class="aside">A coronal mass ejection leaves the Sun at 1,200&nbsp;km/s, aimed at the Earth, and the storm reaches Kp 7.</p></div>
+      <ol class="worked">
+        <li><span><b>When it could arrive.</b> 149,597,871&nbsp;km ÷ 1,200&nbsp;km/s = 124,665&nbsp;s; ÷ 3,600 = 34.6&nbsp;hours, about a day and a half.</span></li>
+        <li><span><b>What the storm is called.</b> Kp 7: a G3, strong storm.</span></li>
+        <li><span><b>How far the aurora reaches.</b> 66° − 2° × 7 = 52° geomagnetic latitude for its edge.</span></li>
+        <li><span><b>Who could see it.</b> Low on the horizon down to about 52° − 4° = 48° geomagnetic latitude: in North America, where the magnetic pole lies closer, that reaches well into the northern United States.</span></li>
+      </ol>
+    </section>
+
+    <section class="section" id="check" aria-labelledby="hCheck">
+      <div class="section-head"><div><h2 id="hCheck">Check yourself</h2></div></div>
+      <div class="quiz" data-quiz="solar-storms">
+        <fieldset class="q">
+          <legend>How much stronger is an X1 flare than an M1?</legend>
+          <div class="opts">
+            <button type="button">Twice as strong</button>
+            <button type="button" data-ok>10 times as strong</button>
+            <button type="button">100 times as strong</button>
+            <button type="button">The same</button>
+          </div>
+          <p class="why" hidden>Each letter is a power of ten: X1 = 1 × 10<sup>−4</sup> W/m² and M1 = 1 × 10<sup>−5</sup> W/m², so X1 ÷ M1 = 10.</p>
+        </fieldset>
+        <fieldset class="q">
+          <legend>How bright in X-rays is an M3 flare at the Earth?</legend>
+          <div class="opts">
+            <button type="button" data-ok>3 × 10<sup>−5</sup> W/m²</button>
+            <button type="button">3 × 10<sup>−4</sup> W/m²</button>
+            <button type="button">3 × 10<sup>−6</sup> W/m²</button>
+            <button type="button">30&nbsp;W/m²</button>
+          </div>
+          <p class="why" hidden>M is 10<sup>−5</sup> W/m², and the number multiplies it: 3 × 10<sup>−5</sup> W/m².</p>
+        </fieldset>
+        <fieldset class="q">
+          <legend>Kp reaches 6. What is the storm called?</legend>
+          <div class="opts">
+            <button type="button">G1, minor</button>
+            <button type="button" data-ok>G2, moderate</button>
+            <button type="button">G3, strong</button>
+            <button type="button">Not a storm</button>
+          </div>
+          <p class="why" hidden>Storms start at Kp 5 (G1). Each step of Kp is the next G: Kp 6 is G2, moderate.</p>
+        </fieldset>
+        <fieldset class="q">
+          <legend>At Kp 5, at about which geomagnetic latitude is the edge of the aurora?</legend>
+          <div class="opts">
+            <button type="button">66°</button>
+            <button type="button" data-ok>56°</button>
+            <button type="button">46°</button>
+            <button type="button">5°</button>
+          </div>
+          <p class="why" hidden>66° − 2° × 5 = 56°. It can be seen low on the horizon down to about 52°.</p>
+        </fieldset>
+        <div class="qscore" aria-live="polite"><p>4 questions. Press an answer to see whether it is right, and why.</p></div>
+      </div>
+    </section>
+    <nav class="lessonnav" aria-label="Lessons">
+      <a class="prev" href="light-curves.html"><span class="k">‹ Previous lesson</span>Reading a light curve</a>
+      <a class="next" href="mars-weather.html"><span class="k">Next lesson ›</span>Weather on Mars</a>
+    </nav>
+
+    <p class="srcline">Flares and coronal mass ejections: NASA Community Coordinated Modeling Center, DONKI. DONKI is preliminary NASA research information; NOAA’s Space Weather Prediction Center is the official U.S. source of space weather forecasts. Kp measured: GFZ Helmholtz Centre for Geosciences, CC BY 4.0; Kp forecast: NOAA Space Weather Prediction Center; both through the NASA Community Coordinated Modeling Center’s iSWA service, copied twice a day. Storm names and the aurora rule: NOAA. Data courtesy of NASA.</p>
+    <footer class="footer">
+      <div class="ftop"><p class="copy">© 2026 <strong>Malcolm Syme</strong> · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></p></div>
+      <p class="fnote">Data courtesy of NASA and ESA. An independent project, not endorsed by NASA or ESA.</p>
+    </footer>
+  </main>
+</body>
+</html>

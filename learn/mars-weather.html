@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!-- NASA and ESA Data Projects · Learn · lesson 5: weather on Mars · © 2026 Malcolm Syme · mcsyme11@gmail.com -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather on Mars · Learn · NASA and ESA Data Projects</title>
+  <meta name="description" content="Sols, Mars years, the solar longitude Ls, kelvin and pascals: how to read the weather measured on Mars by Curiosity, with the latest released data, two calculators and a quiz.">
+  <!-- preview card for shared links (dev/build_social.py) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NASA and ESA Data Projects">
+  <meta property="og:title" content="Weather on Mars · Learn">
+  <meta property="og:description" content="Sols, Mars years, the solar longitude Ls, kelvin and pascals: how to read the weather measured on Mars by Curiosity, with the latest released data, two calculators and a quiz.">
+  <meta property="og:url" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/learn/mars-weather.html">
+  <meta property="og:image" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/shared/og/learn.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Learn with real data: Lessons and quizzes, a glossary, worlds compared and a timeline of missions">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /preview card -->
+  <meta name="theme-color" content="#141B26">
+  <script>try{var t=localStorage.getItem("nedap-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
+  <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="NEDAP">
+  <meta name="application-name" content="NEDAP">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120201">
+  <script type="module" src="../shared/footer.js?v=2026120201"></script>
+  <link rel="stylesheet" href="learn.css?v=2026120201">
+  <script type="module" src="learn.js"></script>
+  <script type="module" src="mars-weather.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="NASA and ESA Data Projects, home">
+        <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../shared/emblem.svg#e"/></svg><span class="bname">NASA and ESA Data Projects</span></a>
+      <nav class="nav" aria-label="Projects">
+        <a href="../">Home</a>
+        <a href="../asteroid-tracker/">Asteroids</a>
+        <a href="../mars-data/">Mars</a>
+        <a href="../image-explorer/">Images</a>
+        <a href="../space-watch/">Space Watch</a>
+        <a href="../learn/" aria-current="page">Learn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a class="backlink" id="back" href="./">Learn</a>
+    <nav class="tabs bar" aria-label="Learn">
+      <a href="./">Overview</a>
+      <a href="distances.html">Distances</a>
+      <a href="sizes.html">Sizes</a>
+      <a href="light-curves.html">Light curves</a>
+      <a href="solar-storms.html">Solar storms</a>
+      <a href="mars-weather.html" aria-current="page">Mars weather</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="compare.html">Compare</a>
+      <a href="timeline.html">Timeline</a>
+    </nav>
+    <header class="pagehead compact">
+      <h1>Weather on Mars</h1>
+      <p class="lede">The rovers measure the weather on Mars every day, in sols, kelvin and pascals. This lesson gives the rules for reading them, and uses the latest weather NASA has released from Curiosity.</p>
+      <p class="meta"><span class="small">Lesson 5 of 5 · about 10&nbsp;minutes · a quiz at the end</span></p>
+    </header>
+
+    <section class="section" id="idea" aria-labelledby="hIdea">
+      <div class="section-head"><div><h2 id="hIdea">Another planet’s clock and calendar</h2></div></div>
+      <div class="split">
+        <div class="prose">
+          <p>Two rovers have measured the weather on Mars for years: NASA’s Curiosity in Gale Crater since 2012, and Perseverance in Jezero Crater since 2021. Their numbers need a few new units to read.</p>
+          <p>A day on Mars, a <a class="term" href="glossary.html#sol">sol</a>, is 39&nbsp;minutes longer than ours. A Mars year is 687 Earth days, so its seasons last about twice as long, and they are counted with the <a class="term" href="glossary.html#ls">solar longitude, Ls</a>: where Mars is on its way round the Sun, from 0° to 360°.</p>
+          <p>The air is thin carbon dioxide, less than 1 % as thick as the Earth’s, so it holds little heat: the ground warms fast by day and cools fast at night. Temperatures in the rovers’ files are in <a class="term" href="glossary.html#kelvin">kelvin</a>.</p>
+        </div>
+        <div class="facts">
+          <div class="f"><h3>1 sol</h3><p>24&nbsp;hours 39&nbsp;minutes 35&nbsp;seconds: 1.0275 Earth days.</p></div>
+          <div class="f"><h3>1 Mars year</h3><p>668.6&nbsp;sols, or 687.0 Earth days. Mars Years are numbered; Mars Year 1 began on April 11, 1955.</p></div>
+          <div class="f"><h3>Air pressure</h3><p>About 600 to 1,000 pascals at the rovers, against 101,325 at sea level on the Earth.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rules" aria-labelledby="hRules">
+      <div class="section-head"><div><h2 id="hRules">The rules</h2></div>
+        <p class="aside">The conversions the Mars Data project uses.</p></div>
+      <div class="panel">
+        <div class="pb flush">
+          <table class="table stack wide rules">
+            <thead><tr><th>To change</th><th>Do this</th><th>For example</th></tr></thead>
+            <tbody>
+              <tr><td>Sols into Earth days</td><td data-l="Do this">multiply by <code>1.0275</code></td><td data-l="For example">100&nbsp;sols × 1.0275 = 102.7&nbsp;days</td></tr>
+              <tr><td>Earth days into sols</td><td data-l="Do this">divide by <code>1.0275</code></td><td data-l="For example">365&nbsp;days ÷ 1.0275 = 355.2&nbsp;sols</td></tr>
+              <tr><td>Kelvin into degrees Celsius</td><td data-l="Do this">subtract <code>273.15</code></td><td data-l="For example">250&nbsp;K − 273.15 = −23&nbsp;°C</td></tr>
+              <tr><td>A change in temperature</td><td data-l="Do this">No sum: a change of 1&nbsp;K is a change of 1&nbsp;°C</td><td data-l="For example">From 200&nbsp;K to 270&nbsp;K is a 70&nbsp;°C swing</td></tr>
+              <tr><td>Ls into the season</td><td data-l="Do this">0° northern spring begins, 90° northern summer, 180° northern autumn, 270° northern winter; the south has the opposite season</td><td data-l="For example">Ls 250°: late southern spring, near Mars’s closest point to the Sun (Ls 251°)</td></tr>
+              <tr><td>Pascals into a share of the Earth’s air</td><td data-l="Do this">divide by <code>101,325</code>, × 100 for per cent</td><td data-l="For example">750&nbsp;Pa ÷ 101,325 = 0.74 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="try" aria-labelledby="hTry">
+      <div class="section-head"><div><h2 id="hTry">Try it</h2></div>
+        <p class="aside">Your age in Mars years, and a temperature in three scales.</p></div>
+      <div class="panels">
+        <div class="panel">
+          <div class="ph"><h3>Your age on Mars</h3></div>
+          <div class="pb">
+            <div class="calc"><label>Date of birth<input id="bDay" type="date" value="2010-06-15" min="1900-01-01"></label></div>
+            <div class="answers" id="bOut" aria-live="polite">
+              <div><span class="k">Mars years old</span><span class="v" data-u="y">8.8</span></div>
+              <div><span class="k">Sols lived</span><span class="v" data-u="s">5,853</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><h3>A temperature</h3></div>
+          <div class="pb">
+            <div class="calc"><label>Kelvin<input id="tK" type="number" inputmode="decimal" min="0" max="400" step="any" value="210"></label></div>
+            <div class="answers" id="tOut" aria-live="polite">
+              <div><span class="k">Celsius</span><span class="v" data-u="c">−63.2&nbsp;°C</span></div>
+              <div><span class="k">Fahrenheit</span><span class="v" data-u="f">−81.7 °F</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="real" aria-labelledby="hReal">
+      <div class="section-head"><div><h2 id="hReal">The latest weather released from Curiosity</h2></div>
+        <p class="aside" id="realAside">NASA releases the rover’s weather files a few months after they are measured.</p></div>
+      <div class="panel">
+        <div class="ph"><h3>Gale Crater, sol by sol</h3><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
+        <div class="pb flush" id="sols"><div class="skel rows" aria-hidden="true"></div><span class="sr">Loading the weather…</span></div>
+      </div>
+      <p class="caption"><a href="../mars-data/">Mars Data</a> has every sol since 2012, charted, with Perseverance’s too.</p>
+    </section>
+
+    <section class="section" id="example" aria-labelledby="hEx">
+      <div class="section-head"><div><h2 id="hEx">Worked example: 4,000&nbsp;sols of Curiosity</h2></div>
+        <p class="aside">Curiosity landed on August 6, 2012, its sol 0.</p></div>
+      <ol class="worked">
+        <li><span><b>Into Earth days.</b> 4,000&nbsp;sols × 1.0275 = 4,110 Earth days.</span></li>
+        <li><span><b>Into Earth years.</b> 4,110 ÷ 365.25 = 11.25 years: sol 4,000 fell in November 2023.</span></li>
+        <li><span><b>Into Mars years.</b> 4,000&nbsp;sols ÷ 668.6 = 5.98 Mars years: nearly six trips round the Sun.</span></li>
+        <li><span><b>A typical day there.</b> A low of 200&nbsp;K and a high of 270&nbsp;K: −73&nbsp;°C at dawn and −3&nbsp;°C in the afternoon, a swing of 70&nbsp;°C in one sol.</span></li>
+      </ol>
+    </section>
+
+    <section class="section" id="check" aria-labelledby="hCheck">
+      <div class="section-head"><div><h2 id="hCheck">Check yourself</h2></div></div>
+      <div class="quiz" data-quiz="mars-weather">
+        <fieldset class="q">
+          <legend>How long is a sol, a day on Mars?</legend>
+          <div class="opts">
+            <button type="button">24&nbsp;hours exactly</button>
+            <button type="button" data-ok>24&nbsp;hours 39&nbsp;minutes 35&nbsp;seconds</button>
+            <button type="button">23&nbsp;hours 56&nbsp;minutes</button>
+            <button type="button">687 Earth days</button>
+          </div>
+          <p class="why" hidden>A sol is 88,775&nbsp;seconds, 1.0275 Earth days. 687 Earth days is the length of Mars’s year.</p>
+        </fieldset>
+        <fieldset class="q">
+          <legend>A rover’s file says 250&nbsp;K. What is that in degrees Celsius?</legend>
+          <div class="opts">
+            <button type="button" data-ok>About −23&nbsp;°C</button>
+            <button type="button">−250&nbsp;°C</button>
+            <button type="button">523&nbsp;°C</button>
+            <button type="button">250&nbsp;°C</button>
+          </div>
+          <p class="why" hidden>250 − 273.15 = −23.15&nbsp;°C. To go from kelvin to Celsius, subtract 273.15.</p>
+        </fieldset>
+        <fieldset class="q">
+          <legend>What does Ls = 90° mean?</legend>
+          <div class="opts">
+            <button type="button">Northern spring begins</button>
+            <button type="button" data-ok>Northern summer begins</button>
+            <button type="button">Mars is closest to the Sun</button>
+            <button type="button">It is midnight at the rover</button>
+          </div>
+          <p class="why" hidden>Ls counts Mars’s way round the Sun from the start of northern spring (0°). 90° is the northern summer solstice. Mars is closest to the Sun near Ls 251°.</p>
+        </fieldset>
+        <fieldset class="q">
+          <legend>The air pressure at a rover is 700&nbsp;Pa. About what share of the Earth’s sea-level pressure is that?</legend>
+          <div class="opts">
+            <button type="button" data-ok>About 0.7 %</button>
+            <button type="button">About 7 %</button>
+            <button type="button">About 70 %</button>
+            <button type="button">About 0.07 %</button>
+          </div>
+          <p class="why" hidden>700 ÷ 101,325 = 0.0069, which is 0.69 %: the air on Mars is less than a hundredth as thick as ours.</p>
+        </fieldset>
+        <div class="qscore" aria-live="polite"><p>4 questions. Press an answer to see whether it is right, and why.</p></div>
+      </div>
+    </section>
+    <nav class="lessonnav" aria-label="Lessons">
+      <a class="prev" href="solar-storms.html"><span class="k">‹ Previous lesson</span>Storms from the Sun</a>
+      <a class="next" href="./"><span class="k">Next lesson ›</span>All the lessons, and the tools</a>
+    </nav>
+
+    <p class="srcline">Weather in Gale Crater: data courtesy of NASA/JPL-Caltech and the REMS team (Centro de Astrobiología), NASA Planetary Data System, Atmospheres Node; cleaned and checked by the Mars Data project. Mars Year numbering: Clancy et al. (2000).</p>
+    <footer class="footer">
+      <div class="ftop"><p class="copy">© 2026 <strong>Malcolm Syme</strong> · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></p></div>
+      <p class="fnote">Data courtesy of NASA and ESA. An independent project, not endorsed by NASA or ESA.</p>
+    </footer>
+  </main>
+</body>
+</html>
