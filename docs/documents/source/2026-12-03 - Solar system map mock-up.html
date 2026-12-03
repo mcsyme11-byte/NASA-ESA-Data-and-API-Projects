@@ -347,10 +347,10 @@
       <div class="mapmain">
         <div class="mapframe" id="eframe" tabindex="0" aria-label="Map of the Earth">
           <canvas id="earth" aria-hidden="true"></canvas>
-          <div class="ovl ovl-title"><strong id="eDate">December 1, 2026</strong><p class="note">Satellite picture of the day · click the map to read its coordinates</p></div>
+          <div class="ovl ovl-title"><strong id="eDate">December 1, 2026</strong><p class="note">NASA Blue Marble · click the map to read its coordinates</p></div>
           <div class="ovl ovl-zoom"><button class="mbtn" type="button" id="ezin" aria-label="Zoom in">+</button><button class="mbtn" type="button" id="ezout" aria-label="Zoom out">−</button><button class="mbtn" type="button" id="ereset" aria-label="The whole Earth">⟲</button><button class="mbtn" type="button" aria-label="Full screen">⛶</button></div>
         </div>
-        <p class="sample">The mock-up draws the land in outline; the real map shows NASA's satellite picture of the day (GIBS), as it does now.</p>
+        <p class="sample">NASA's Blue Marble picture of the whole Earth. On the site it comes from GIBS, as on the Earth map now, in tiles that stay sharp when zoomed in, with the satellite picture of any day one click away.</p>
       </div>
       <aside class="mapside">
         <div class="panel ctl">
@@ -374,7 +374,7 @@
       </aside>
     </div>
   </section>
-  <p class="srcline">Imagery courtesy of NASA EOSDIS GIBS; astronaut photos courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Borders from Natural Earth (public domain).</p>
+  <p class="srcline">Imagery courtesy of NASA EOSDIS GIBS (Blue Marble: NASA Earth Observatory); astronaut photos courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Borders from Natural Earth (public domain).</p>
 </main>
 
 <!-- ================================================================ 3. a photo with its new link -->
@@ -760,6 +760,7 @@ function parseCoord(t) {
 }
 
 const ecv = $('earth'), ectx = ecv.getContext('2d'), eframe = $('eframe');
+const BM = new Image(); BM.src = 'img/blue-marble.jpg'; BM.onload = () => drawEarth();
 let world = null, countries = null, eview = { k: 1, cx: 0, cy: 0 }, marker = null, picked = null;
 const OCEANS = (lat, lon) => (lat < -60 ? 'the Southern Ocean' : lat > 66 ? 'the Arctic Ocean' : (lon > -70 && lon < 20 && lat > -60) ? 'the Atlantic Ocean' : (lon >= 20 && lon < 120 && lat < 25) ? 'the Indian Ocean' : 'the Pacific Ocean');
 const areaOf = (lat, lon) => { if (!countries) return ''; const f = countries.features.find((c) => d3.geoContains(c, [lon, lat])); return f ? f.properties.name : OCEANS(lat, lon); };
@@ -768,14 +769,37 @@ function drawEarth() {
   const r = eframe.getBoundingClientRect(), dp = devicePixelRatio || 1, w = r.width, h = r.height;
   ecv.width = w * dp; ecv.height = h * dp; ectx.setTransform(dp, 0, 0, dp, 0, 0);
   const pr = d3.geoEquirectangular().fitSize([w, h], { type: 'Sphere' });
+  // the picture always fills the frame: never smaller than the frame is tall, never past the poles
+  const kMin = Math.max(1, h / (w / 2));
+  eview.k = Math.max(kMin, eview.k);
+  const half = (h / 2) / (pr.scale() * eview.k * Math.PI / 180);
+  eview.cy = Math.max(-(90 - half), Math.min(90 - half, eview.cy));
+  eview.cx = ((eview.cx + 540) % 360) - 180;
   pr.scale(pr.scale() * eview.k).rotate([-eview.cx, 0]).center([0, eview.cy]).translate([w / 2, h / 2]);
   const path = d3.geoPath(pr, ectx);
-  ectx.fillStyle = '#0B2740'; ectx.fillRect(0, 0, w, h);
-  ectx.beginPath(); path({ type: 'Sphere' }); ectx.fillStyle = '#0F3352'; ectx.fill();
-  ectx.beginPath(); path(d3.geoGraticule10()); ectx.strokeStyle = 'rgba(237,230,211,.08)'; ectx.lineWidth = 1; ectx.stroke();
-  ectx.beginPath(); path(world); ectx.fillStyle = '#3E5A3E'; ectx.fill(); ectx.strokeStyle = 'rgba(237,230,211,.35)'; ectx.lineWidth = .7; ectx.stroke();
-  ectx.beginPath(); path(countries); ectx.strokeStyle = 'rgba(237,230,211,.12)'; ectx.stroke();
-  for (const p of PHOTOS) { const xy = pr([p.lon, p.lat]); ectx.fillStyle = p === picked ? '#F2D48A' : 'rgba(242,212,138,.6)'; ectx.beginPath(); ectx.arc(xy[0], xy[1], p === picked ? 5 : 3.5, 0, 7); ectx.fill(); }
+  ectx.fillStyle = '#05080D'; ectx.fillRect(0, 0, w, h);
+  // NASA's Blue Marble, laid on the map: one degree of longitude or latitude is the same number of pixels
+  const kd = pr.scale() * Math.PI / 180, x0 = w / 2 + (-180 - eview.cx) * kd, y0 = h / 2 - (90 - eview.cy) * kd;
+  if (BM.complete && BM.naturalWidth) {
+    ectx.imageSmoothingQuality = 'high';
+    for (const off of [-360, 0, 360]) { const x = x0 + off * kd; if (x < w && x + 360 * kd > 0) ectx.drawImage(BM, x, y0, 360 * kd, 180 * kd); }
+  } else { ectx.beginPath(); path({ type: 'Sphere' }); ectx.fillStyle = '#0F3352'; ectx.fill(); ectx.beginPath(); path(world); ectx.fillStyle = '#3E5A3E'; ectx.fill(); }
+  ectx.beginPath(); path(d3.geoGraticule10()); ectx.strokeStyle = 'rgba(237,230,211,.07)'; ectx.lineWidth = 1; ectx.stroke();
+  ectx.beginPath(); path(countries); ectx.strokeStyle = 'rgba(237,230,211,' + (eview.k > 2.5 ? .4 : .22) + ')'; ectx.lineWidth = .6; ectx.stroke();
+  // names of the countries, once there is room for them
+  if (eview.k >= 3 && countries) {
+    ectx.font = '500 12px ' + UI; ectx.textAlign = 'center'; ectx.lineWidth = 3; ectx.strokeStyle = 'rgba(5,8,13,.85)'; ectx.fillStyle = 'rgba(237,230,211,.9)';
+    const used = [], fr = eframe.getBoundingClientRect();
+    const boxes = [...eframe.querySelectorAll('.ovl')].map((o) => { const q = o.getBoundingClientRect(); return [q.left - fr.left - 50, q.top - fr.top - 8, q.right - fr.left + 50, q.bottom - fr.top + 16]; });
+    for (const f of countries.features) {
+      if (d3.geoArea(f) * eview.k * eview.k < .004) continue;
+      const [x, y] = pr(d3.geoCentroid(f));
+      if (x < 40 || x > w - 40 || y < 20 || y > h - 20 || used.some(([ux, uy]) => Math.abs(ux - x) < 90 && Math.abs(uy - y) < 18) || boxes.some(([l, t, r2, b2]) => x > l && x < r2 && y > t && y < b2) || (marker && Math.hypot(...pr([marker[1], marker[0]]).map((v, j) => v - [x, y][j])) < 70)) continue;
+      used.push([x, y]); ectx.strokeText(f.properties.name, x, y); ectx.fillText(f.properties.name, x, y);
+    }
+    ectx.textAlign = 'start';
+  }
+  for (const p of PHOTOS) { const xy = pr([p.lon, p.lat]); ectx.fillStyle = p === picked ? '#F2D48A' : 'rgba(242,212,138,.8)'; ectx.strokeStyle = 'rgba(5,8,13,.9)'; ectx.lineWidth = 1.5; ectx.beginPath(); ectx.arc(xy[0], xy[1], p === picked ? 4.5 : 3, 0, 7); ectx.fill(); ectx.stroke(); }
   if (marker) {
     const [x, y] = pr([marker[1], marker[0]]);
     ectx.strokeStyle = '#F2D48A'; ectx.lineWidth = 2; ectx.beginPath(); ectx.arc(x, y, 11, 0, 7); ectx.stroke();
@@ -817,8 +841,18 @@ $('hereCopy').addEventListener('click', () => marker && copy(fmtCoord(marker[0],
 $('hereClear').addEventListener('click', () => { marker = null; picked = null; $('here').hidden = true; $('coord').value = ''; listNear(null); eview = { k: 1, cx: 0, cy: 0 }; drawEarth(); });
 $('ezin').addEventListener('click', () => { eview.k = Math.min(12, eview.k * 1.5); drawEarth(); });
 $('ezout').addEventListener('click', () => { eview.k = Math.max(1, eview.k / 1.5); drawEarth(); });
+ecv.addEventListener('wheel', (e) => { e.preventDefault(); eview.k = Math.max(1, Math.min(12, eview.k * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); drawEarth(); }, { passive: false });
 $('ereset').addEventListener('click', () => { eview = { k: 1, cx: 0, cy: 0 }; drawEarth(); });
-ecv.addEventListener('click', (e) => { const pr = eframe._pr; if (!pr) return; const r = eframe.getBoundingClientRect(); const ll = pr.invert([e.clientX - r.left, e.clientY - r.top]); if (ll && Math.abs(ll[1]) <= 90) goTo(ll[1], ((ll[0] + 540) % 360) - 180, null); });
+let edrag = null;
+ecv.addEventListener('pointerdown', (e) => { edrag = { x: e.clientX, y: e.clientY, cx: eview.cx, cy: eview.cy, moved: false }; ecv.setPointerCapture(e.pointerId); });
+ecv.addEventListener('pointermove', (e) => {
+  if (!edrag || !eframe._pr) return;
+  const dx = e.clientX - edrag.x, dy = e.clientY - edrag.y, kd = eframe._pr.scale() * Math.PI / 180;
+  if (Math.abs(dx) + Math.abs(dy) > 3) edrag.moved = true;
+  if (edrag.moved) { eview.cx = edrag.cx - dx / kd; eview.cy = edrag.cy + dy / kd; ecv.style.cursor = 'grabbing'; drawEarth(); }
+});
+ecv.addEventListener('pointerup', () => { ecv.style.cursor = ''; setTimeout(() => { edrag = null; }, 0); });
+ecv.addEventListener('click', (e) => { if (edrag && edrag.moved) return; const pr = eframe._pr; if (!pr) return; const r = eframe.getBoundingClientRect(); const ll = pr.invert([e.clientX - r.left, e.clientY - r.top]); if (ll && Math.abs(ll[1]) <= 90) goTo(ll[1], ((ll[0] + 540) % 360) - 180, null); });
 new ResizeObserver(() => drawEarth()).observe(eframe);
 earthReady = async () => {
   if (!world) {
