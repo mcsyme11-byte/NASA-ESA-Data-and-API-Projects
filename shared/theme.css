@@ -851,6 +851,9 @@ img.img-failed, figure:has(img.img-failed):not(:has(img:not(.img-failed))) { dis
 .board-head > .light { margin-top: 9px; }      /* centred on the headline's first line */
 .board-head h3 { font-size: 24px; }
 .board-head .caption { margin: var(--sp1) 0 0; }
+/* (Dec 3, 2026) on a phone the line under the headline keeps room for two lines from the start, so a longer message
+   ("One source is failing" and why) does not push the jobs down when it arrives */
+@media (max-width: 600px) { .board-head .caption { min-height: calc(2lh); } }
 .board-head .actions { gap: var(--sp2); }
 .jobs { list-style: none; margin: 0; padding: 0; }
 .job { display: grid; grid-template-columns: 16px minmax(0, 1.55fr) minmax(0, 1fr) 9.5em; gap: var(--sp2) var(--sp5);

@@ -24,6 +24,9 @@ mock-up.html`).
 - **Fixed:** the figures at the top of the Space Watch page grew a line when their data arrived (the line under the
   flares figure now names the strongest flare and each source), and the page moved; the placeholders now hold the same
   text. The Control room's error notice no longer touches the board above it.
+- **Fixed:** on a phone the Data collection page moved when a data source was failing (the message under its headline
+  took a second line); the line keeps room for two lines from the start. The page check now loads the live status
+  pages with a source failing too (failcls).
 
 ## December 3, 2026 (afternoon) — Boxes that touched
 

@@ -376,3 +376,8 @@ correct.md`).
     tried on the home page only; on every other page the menu's links start with "../", which the code read from the
     site's top folder, so no panel was attached, and the dots for new pages were put on every link inside the panels.
     A shared script is tried on a page in a sub-folder as well as on the home page before it is pushed.
+12. **Pages that show the state of the data are checked in their bad states too** (auto: failcls). The Data collection
+    page moved on phones when a source was failing (its message under the headline took a second line), and every
+    check of the day had run while all sources were up to date; it showed only on GitHub's computers. The page check
+    now loads the Data collection and Control room pages a second time with a source marked as failing, and the line
+    under the headline keeps room for two lines on phones.

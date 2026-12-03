@@ -472,6 +472,42 @@ async def run(outdir, widths, only):
                 except Exception:
                     pass
             await ctx.close()
+        # (Dec 3, 2026) the live status pages also as they are when a data source is failing: the longer message pushed
+        # the Data collection page down on phones, and every check of the day ran while all sources were up to date
+        for u in [x for x in ('data-collection/', 'control-room/') if x in todo]:
+            for w in [x for x in widths if x in (375, 1280)]:
+                key = f'{w} {u}'
+                if key not in report:
+                    continue
+                ctx = await b.new_context(viewport={'width': w, 'height': 900}, service_workers='block', reduced_motion='reduce')
+                await ctx.add_init_script("window.__cls=0;window.__clsWhat=[];new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput){window.__cls+=e.value;if(e.value>0.02)for(const s of (e.sources||[]).slice(0,3)){const n=s.node;window.__clsWhat.push((n&&n.nodeType===1?n.tagName.toLowerCase()+(n.id?'#'+n.id:''):'text')+' moved '+Math.round(s.currentRect.y-s.previousRect.y)+'px')}}}).observe({type:'layout-shift',buffered:true});")
+                pg = await ctx.new_page()
+
+                async def failing(route):
+                    r = route.request.url
+                    if not r.startswith(base):
+                        return await route.abort()
+                    if '/shared/data/status/' in r and r.split('?')[0].endswith('.json'):
+                        resp = await route.fetch()
+                        try:
+                            d = json.loads(await resp.text())
+                            for src in list((d.get('sources') or {}).values())[:1]:
+                                src['state'] = 'failed'
+                                src['note'] = 'the source did not answer (a test of this page in its failing state)'
+                            return await route.fulfill(response=resp, body=json.dumps(d))
+                        except Exception:
+                            return await route.fulfill(response=resp)
+                    return await route.continue_()
+                await pg.route('**/*', failing)
+                try:
+                    await pg.goto(base + u, wait_until='load', timeout=30000)
+                    await pg.wait_for_timeout(2500)
+                    cls = await pg.evaluate('Math.round(window.__cls * 1000) / 1000')
+                    if cls > CLS_MAX:
+                        report[key]['failcls'] = [f'{cls} with a source failing: ' + '; '.join((await pg.evaluate('window.__clsWhat'))[:4])]
+                except Exception as e:
+                    report[key]['failcls'] = ['the failing-state check failed: ' + str(e)[:100]]
+                await ctx.close()
         await b.close()
     json.dump(report, open(f'{outdir}/report.json', 'w'), indent=1)
     known = json.load(open(os.path.join(ROOT, 'dev/known_issues.json'), encoding='utf-8'))['issues']
@@ -482,7 +518,7 @@ async def run(outdir, widths, only):
         issues = {x: r.get(x) for x in ('clip', 'svgclip', 'nofade', 'offscreen', 'overlap', 'tap', 'tiny', 'noname', 'noalt',
                                         'dupid', 'nolabel', 'errors', 'bad') if r.get(x)}
         for x in ('headings', 'nolabelcell', 'plainlink', 'scrolled', 'aria', 'staleview', 'brokenimg', 'jumplink', 'cramped',
-                  'squeezed', 'map', 'longlist', 'srcopen', 'segcut', 'msgnarrow', 'contrast', 'topline', 'nested', 'finder', 'touching', 'menu'):
+                  'squeezed', 'map', 'longlist', 'srcopen', 'segcut', 'msgnarrow', 'contrast', 'topline', 'nested', 'finder', 'touching', 'menu', 'failcls'):
             if r.get(x):
                 issues[x] = r[x]
         if r.get('cls', 0) > CLS_MAX:
