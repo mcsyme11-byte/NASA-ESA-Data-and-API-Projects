@@ -433,9 +433,12 @@ async def run(outdir, widths, only):
                 if w >= 1024:
                     try:
                         word = await pg.query_selector('.topbar .nav > a[data-sec]')
-                        if not word:
+                        has_menu = await pg.query_selector('.topbar .nav')    # Sky Finder, an app of its own, has no top menu
+                        if not has_menu:
+                            pass
+                        elif not word:
                             report[f'{w}{"-light" if theme == "light" else ""} {u or "/"}']['menu'] = ['the top menu has no word that opens a sheet']
-                        else:
+                        elif word:
                             await word.hover()
                             await pg.wait_for_timeout(700)
                             got = await pg.evaluate("""() => { const s = document.querySelector('.gn-sheet'); if (!s) return 'no sheet';
