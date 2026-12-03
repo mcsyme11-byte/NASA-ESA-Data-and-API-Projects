@@ -361,3 +361,8 @@ correct.md`).
 8. **One look for the site's frame**: the top bar, the menu panels, the tab bars, the search and the footer use the
    interface type (`--ui`), sentence case, one hover (a faint line) and one mark for the page shown (the brass line);
    none of them uses spaced capitals (`docs/DESIGN.md`, "The frame").
+9. **Room kept for a number is kept in its exact width:** a placeholder in text written before the data arrives uses
+   one figure space (U+2007) per digit and one punctuation space (U+2008) per comma or point, which are as wide as
+   digits and commas in every typeface. Planetary Maps' line "Curiosity to sol …" held one space too many per number;
+   with the narrower serif of GitHub's computers (Liberation Serif in place of Georgia) the line lost a row when the
+   data arrived and the page moved (layout shift 0.108 on GitHub, none locally). Fixed Dec 3, 2026.

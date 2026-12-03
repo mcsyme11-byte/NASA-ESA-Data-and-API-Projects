@@ -11,6 +11,9 @@
   asks NASA's Image and Video Library which files a picture has (`images-api.nasa.gov/asset/<id>`), shows the first
   that exists and links the largest; a search for `?q=` opens the Picture library with it.
 - **Fixed:** a stray `</div>` on the Exoplanets explorer (found by the new HTML check).
+- **Fixed:** Planetary Maps' "Rovers' routes copied …" line kept a little more room than its figures take, and with
+  the narrower serif on GitHub's computers the page moved as the data arrived (layout shift 0.108); the placeholder
+  now holds the figures' exact width.
 - **The frame redone** in a quiet form, the same on every page (`docs/DESIGN.md`, "The frame"): a frosted 64 px top
   bar with the menu in the interface type and sentence case (Asteroids, Mars, Images, Space Watch, Learn, More; the
   mark and name lead home, no "Home" item), one hover line and one brass line for the part shown; rounded menu
