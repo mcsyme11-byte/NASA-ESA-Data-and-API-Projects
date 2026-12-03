@@ -21,6 +21,9 @@ mock-up.html`).
   moves with "Reduce motion" set. This replaced whole sections (text included) that rose over 0.7 s.
 - **Footer:** "NEDAP" on its own line under the title.
 - **Check:** the page check opens the top menu on every page at 1024 px and wider (menu).
+- **Fixed:** the figures at the top of the Space Watch page grew a line when their data arrived (the line under the
+  flares figure now names the strongest flare and each source), and the page moved; the placeholders now hold the same
+  text. The Control room's error notice no longer touches the board above it.
 
 ## December 3, 2026 (afternoon) — Boxes that touched
 
