@@ -20,6 +20,11 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   project page, Compare worlds (an asteroid and a planet around another star), the timeline's filters, a chart and a
   table downloaded (opened in a spreadsheet), "Today in space" on the home page, and installing the site (iPhone: Share,
   Add to Home Screen; Android or computer: "Install the app") then opening a page once without a connection.
+- [ ] Developer testing of the changes of Dec 3, 2026, on a phone and a computer: the home page's large search (type
+  a planet, an asteroid, "aurora", a mission; ↑ ↓ and Enter; the pictures row and its link to the Image Explorer),
+  the search panel on another page, the space station photos (one opened large, its link to NASA), the top bar's
+  hover and the part shown in both colour modes, the footer at a phone and a computer width, and a picture of the
+  Image Explorer's library that showed "Picture unavailable" before.
 - [ ] Space Weather (for its chat): at 1024 px, with NASA out of reach, the notice above "Right now" and the figures'
   notes arrive after the first frame and move the page (layout shift 0.14 to 0.16; found by the full page check of
   Dec 2, 2026, present on main before that day; listed in `dev/known_issues.json`). Keep room for both from the start.

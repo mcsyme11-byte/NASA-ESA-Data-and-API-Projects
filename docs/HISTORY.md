@@ -214,3 +214,18 @@ a glossary, Compare worlds and a timeline of missions. The home page opens with 
 from the data jobs' files. Charts and tables can be downloaded, words link to the glossary, the site installs as an
 app with an offline copy, and a What's new page lists every addition. The footer was laid out again in four bands.
 
+## December 3, 2026 — An emergency fix, and checks that run every time
+
+The Learn work of Dec 2 had put glossary links inside the overview pages' card links, and on the live site the cards of
+four projects broke apart; the Image Explorer's viewer also failed on some of NASA's pictures. Both were fixed the
+next day. The faults had passed every check of the time, so research was done into keeping a site built by AI agents
+correct as it grows (`docs/documents/2026-12-03 - Keeping a growing site correct.md`), and it led to checks that run
+every time: an HTML structure check before every push, on GitHub and after every edit in Claude Code, a before-and-after
+comparison with the live site, and a fresh reviewer for wide changes.
+
+- Decided: the site's frame (top bar, menus, tabs, search, buttons, footer) takes a quiet, minimal form in the manner
+  of Apple's own sites, in the device's interface type and sentence case, with one hover and one mark for the page
+  shown; the content keeps the serif "old money" look.
+- Decided: one search engine for the whole site, with a large search on the home page that fills in as you type
+  (pages, words, asteroids, planets, spacecraft and NASA's pictures); the home page also shows the newest photos from
+  the space station and four ways into the site.

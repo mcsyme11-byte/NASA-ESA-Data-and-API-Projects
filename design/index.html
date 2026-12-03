@@ -27,8 +27,8 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120201">
-  <script type="module" src="../shared/footer.js?v=2026120201"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120301">
+  <script type="module" src="../shared/footer.js?v=2026120301"></script>
 </head>
 <body>
   <header class="topbar">
@@ -36,7 +36,6 @@
       <a class="brand" href="../" aria-label="NASA and ESA Data Projects, home">
         <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../shared/emblem.svg#e"/></svg><span class="bname">NASA and ESA Data Projects</span></a>
       <nav class="nav" aria-label="Projects">
-        <a href="../">Home</a>
         <a href="../asteroid-tracker/">Asteroids</a>
         <a href="../mars-data/">Mars</a>
         <a href="../image-explorer/">Images</a>
@@ -376,7 +375,7 @@
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Updated" data-demo-icon></button><span class="rnote ok">Updated 13:05</span></span> ·
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Failed" data-demo-icon></button><span class="rnote fail">Couldn’t reload, try again</span></span></p>
       <script type="module">
-        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026120201';
+        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026120301';
         const demo = () => new Promise((ok) => setTimeout(() => ok(true), 1000));
         for (const b of document.querySelectorAll('[data-demo-part]')) reloadPart(b, demo);
         reloadPage(document.getElementById('demoReloadAll'), demo);
@@ -444,6 +443,26 @@
         <div class="ph"><h3>A panel with a table</h3><span class="aside">the head ends with the downloads</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
         <div class="pb flush"><table class="table"><thead><tr><th>Unit</th><th class="r">Kilometres</th></tr></thead><tbody><tr><td>1 LD</td><td class="r">384,400</td></tr><tr><td>1 au</td><td class="r">149,597,871</td></tr></tbody></table></div>
       </figure>
+      <div class="section-head sub"><h2>The frame, the home search, the photo rail and ways in</h2></div>
+      <p class="caption">Added Dec 3, 2026. The frame (the top bar, menu panels, tab bars, buttons, segmented controls, search and footer) uses the interface type (<code>--ui</code>) in sentence case, one faint hover line and the brass line for the page shown; buttons are pills. The home page's large search (<code>.finder</code> › <code>label.finder-box</code>, <code>p.finder-try</code>, a floating <code>.finder-results</code>) shows the same grouped results as the search panel (<code>shared/finder.js</code>). A row of photos (<code>.rail</code> › <code>button.shot</code>, each opening in <code>dialog.photo-dlg</code>) and four short columns of where to go (<code>.ways</code>) complete the home page. Replaces nothing: the earlier search box (<code>.bigsearch</code>) searches one tool's data, not the site.</p>
+      <div class="finder">
+        <label class="finder-box">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input type="search" placeholder="Search the whole site…" aria-label="An example of the home page's search" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <p class="finder-try"><span class="lbl">Try</span><button class="chip" type="button">Bennu</button><button class="chip" type="button">Aurora</button></p>
+      </div>
+      <div class="rail" data-hscroll aria-label="An example row of photos">
+        <span class="shot skel-shot" aria-hidden="true"><span class="ph"></span><span class="cap">&#8199;</span><span class="when">&#8199;</span></span>
+        <span class="shot skel-shot" aria-hidden="true"><span class="ph"></span><span class="cap">&#8199;</span><span class="when">&#8199;</span></span>
+        <span class="shot skel-shot" aria-hidden="true"><span class="ph"></span><span class="cap">&#8199;</span><span class="when">&#8199;</span></span>
+        <span class="shot skel-shot" aria-hidden="true"><span class="ph"></span><span class="cap">&#8199;</span><span class="when">&#8199;</span></span>
+      </div>
+      <div class="ways">
+        <div class="way"><h3>See what is happening now</h3><p>A line on what this way in holds.</p><ul><li><a href="../space-weather/">The Sun right now</a></li></ul></div>
+        <div class="way"><h3>Learn as you go</h3><p>A line on what this way in holds.</p><ul><li><a href="../learn/">The five lessons</a></li></ul></div>
+      </div>
     </section>
 
     <p class="srcline">Data credits sit here, just above the footer: one line per source. <code>shared/footer.js</code> folds them into "Credits", whose summary names the agencies; the GIBS acknowledgement stays open. A list of sources (<code>.sources</code>) of three or more folds under its heading the same way.</p>
@@ -454,8 +473,8 @@
   </main>
   <script type="module">
     // the example button opens the real site search
-    import { openSearch } from '../shared/footer.js?v=2026120201';
-    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026120201';
+    import { openSearch } from '../shared/footer.js?v=2026120301';
+    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026120301';
     document.getElementById('demoSearch').addEventListener('click', () => openSearch());
     // the example map gets the same controls as every map of the site
     const demo = document.getElementById('demoMap');

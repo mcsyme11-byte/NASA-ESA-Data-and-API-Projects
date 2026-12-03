@@ -34,8 +34,8 @@
     toTracker();
     addEventListener('hashchange', toTracker);
   </script>
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120201">
-  <script type="module" src="../shared/footer.js?v=2026120201"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120301">
+  <script type="module" src="../shared/footer.js?v=2026120301"></script>
 </head>
 <body>
   <header class="topbar">
@@ -43,7 +43,6 @@
       <a class="brand" href="../" aria-label="NASA and ESA Data Projects, home">
         <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../shared/emblem.svg#e"/></svg><span class="bname">NASA and ESA Data Projects</span></a>
       <nav class="nav" aria-label="Projects">
-        <a href="../">Home</a>
         <a href="./" aria-current="page">Asteroids</a>
         <a href="../mars-data/">Mars</a>
         <a href="../image-explorer/">Images</a>
@@ -107,7 +106,7 @@
         </a>
         <a class="card" href="map.html">
           <div class="kicker">Map</div><h3>The solar system</h3>
-          <p>Every known <a class="term" href="../learn/glossary.html#neo">near-Earth object</a> with the planets and spacecraft, on any date, from any angle; turn, zoom and play time forward.</p>
+          <p>Every known near-Earth object with the planets and spacecraft, on any date, from any angle; turn, zoom and play time forward.</p>
           <div class="foot"><span class="badge nasa">NASA/JPL</span><span class="go">Open</span></div>
         </a>
         <a class="card" href="tracker.html#search">
@@ -185,7 +184,7 @@
 
   <script type="module">
     // NASA and ESA Data Projects · the headline numbers, from the tracker's own data files · © 2026 Malcolm Syme · mcsyme11@gmail.com
-    import { reloadPage } from '../shared/reload.js?v=2026120201';
+    import { reloadPage } from '../shared/reload.js?v=2026120301';
     const $ = (id) => document.getElementById(id);
     const fmt = (v, d = 0) => v.toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d });
     const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));

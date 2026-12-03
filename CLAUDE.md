@@ -56,6 +56,13 @@ inside its own folder.
   page check (`dev/check_pages.py`) at every width, each page by hand, the repository's organisation, and the
   Project Record after pushing. A check is not finished until every step is done; the report lists each step's
   result. When a step finds something a check let through, the check is extended in the same change.
+- **Checks that run every time (decided Dec 3, 2026, after the cards broken on Dec 2):** pages are changed by scripts
+  only through an HTML parser, never by matching lines; `dev/check_html.py` (no link or button inside another,
+  nothing misnested) runs before every push, on GitHub and, in Claude Code, after every edit of a page
+  (`.claude/settings.json`); a change that alters how pages look is compared with the live site by
+  `dev/compare_pages.py` before it is pushed (every page when the change is to a shared file); and a change to a
+  shared file or to more than five pages is reviewed by a fresh agent before the push (`docs/CHECKS.md`, "Rules
+  learned from the emergency review of Dec 2–3, 2026").
 - **The check before every push (decided Nov 18, 2026):** no change reaches the site or the repository until it has
   passed `docs/CHECKS.md`: `git push` runs `.githooks/pre-push` (the wording, style and documents checks, and the page
   check of the pages changed at 375 and 1280 px), and GitHub runs the same checks on every page after the push. A
@@ -99,18 +106,19 @@ inside its own folder.
   already there fits. `python3 dev/check_styles.py` checks this, and GitHub runs it after every push.
 - **Free to run:** static pages on GitHub Pages and free NASA APIs; no paid services.
 - **Site pages (since Nov 9, 2026):** every page loads `shared/footer.js`. Since Nov 17, 2026 it builds a **site-map
-  footer** on every page from one list (`SECTIONS` in `shared/footer.js`); since Dec 2, 2026 in four bands: the NEDAP
-  mark and name with the site tools (search, install, the live data status), a column for each part of the site
-  listing its pages, a strip of figures counted from `SECTIONS` and `PAGES`, then the copyright with Legal · Source
-  code · the version, and the credit line. A page keeps only the footer's copyright and
+  footer** on every page from one list (`SECTIONS` in `shared/footer.js`); since Dec 3, 2026 in the frame's quiet
+  form (`docs/DESIGN.md`, "The frame"): the NEDAP mark and name with a line of figures counted from `SECTIONS` and
+  `PAGES` and the site tools (search, install, the live data status), a column for each part of the site listing its
+  pages, one line on the data's sources, then the copyright with Legal · Source code · the version, and the credit
+  line. A page keeps only the footer's copyright and
   credit lines in its own HTML (copy them from any page); it never adds links, a logo or other content to the footer.
   **A new page is listed by adding one line to its section in `SECTIONS`** (a page not live yet carries
   `{ soon: true }`, which keeps it out; remove it when the page is published, and give it `added: 'YYYY-MM-DD'`, the
   day it is published, so the menu marks it as new), in the same change as the page, with
   its name and the page above it in the page trail (`PAGES`) of the same file. **Since Nov 19, 2026** a new page, or a page whose
   title or description changes, gets its preview card for shared links by running `python3 dev/build_social.py`
-  (`dev/check_docs.py` refuses a page without it); the site search finds new pages by itself. Every page's menu is Home, Asteroids, Mars, Images,
-  Space Watch, Learn (copy it from any page; Learn added Dec 2, 2026). **Since Nov 18, 2026** every page of a project with more than one page carries
+  (`dev/check_docs.py` refuses a page without it); the site search finds new pages by itself. Every page's menu is Asteroids, Mars, Images,
+  Space Watch, Learn (copy it from any page; Learn added Dec 2, 2026; the mark and name lead home, no "Home" item since Dec 3, 2026). **Since Nov 18, 2026** every page of a project with more than one page carries
   the project's tab bar (`nav.tabs.bar`), since Dec 1, 2026 straight after the page trail and before the page head (Overview first, then every page; `docs/DESIGN.md`,
   "Project tab bar"): a new page is added to the bar on every page of its project in the same change, and a new project folder to
   `TAB_PROJECTS` in `dev/check_styles.py`. Every page head has the same frame and sizes, with no kicker (DESIGN.md, "Page head"). Pages with live or updated data
@@ -224,10 +232,12 @@ done, not by who in a chat did it. `python3 dev/check_wording.py` checks this, a
 
 ```
 python3 -m http.server 8000     # then open http://localhost:8000
+python3 dev/check_html.py       # the structure of every page's HTML (no link inside a link, nothing misnested)
 python3 dev/check_wording.py    # wording, personal details and keys
 python3 dev/check_styles.py     # shared components, page styles, version tags and project tab bars
 python3 dev/check_docs.py       # every place that describes the site names every live project; roadmap; doc links
 python3 dev/check_pages.py      # every page in a browser at every width (Playwright; docs/CHECKS.md, step 3)
 python3 dev/check_pages.py --changed   # the pages changed since origin/main, at 375 and 1280 px (run before each push)
+python3 dev/compare_pages.py    # each changed page beside its live version (--all after a change to a shared file)
 sh dev/setup.sh                 # once per copy: the check before every push, and the page check's browser
 ```

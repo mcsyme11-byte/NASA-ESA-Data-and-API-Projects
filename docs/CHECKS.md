@@ -41,9 +41,11 @@ compared with it. A page not yet published carries `{ soon: true }` there and is
 
 ## Step 1. The automatic checks
 
-All three pass with no problems (GitHub runs them after every push; run them by hand first):
+All four pass with no problems (GitHub runs them after every push; run them by hand first):
 
 ```
+python3 dev/check_html.py       # the structure of every page's HTML: no link or button inside another, no misnested
+                                # or unclosed tag, no id used twice, alt text on every picture (since Dec 3, 2026)
 python3 dev/check_wording.py    # professional wording, no personal details, no keys
 python3 dev/check_styles.py     # shared components only, no page styles, one version tag, project tab bars
 python3 dev/check_docs.py       # every place below names every live project; roadmap shape; links between documents;
@@ -101,6 +103,17 @@ Every finding is fixed or explained. Known and accepted: `bad: 404 …/data/…`
 cut each long screenshot into strips side by side so the text can be read, and look at the top bar, the Back button,
 the page head, the tab bar, every section, the credits and the footer.
 
+**Before and after (since Dec 3, 2026):** every change that alters how a page looks is compared with the site as it is
+(origin/main) before it is pushed. `dev/compare_pages.py` takes each page changed, before and after, at 375 and 1280
+px, saves the two side by side and gives how much of each page changed. A change to `shared/theme.css`,
+`shared/footer.js` or any other file every page loads is compared on every page (`--all`), in both modes
+(`--theme light` as well), and every page that changed is looked at, above all one that was not meant to change.
+
+```
+python3 dev/compare_pages.py                         # the pages changed, 375 and 1280 px, dark
+python3 dev/compare_pages.py --all --theme light     # every page, after a change to a shared file
+```
+
 **Speed, by hand, for a new or much changed tool:** Lighthouse (in Chrome's developer tools, or
 `npx lighthouse <address> --only-categories=performance,accessibility`) on a phone setting. Aim: performance 90 or
 more, accessibility 100, no long task over 200 ms while the page is idle. Big parts (a 3D globe, a 5 MB list) load
@@ -110,9 +123,9 @@ when they are opened, not with the page; animations stop while they are off the 
 
 New pages in detail, the others quickly; at a phone and a computer width:
 
-1. **Top bar:** the NEDAP mark and name, and the menu Home, Asteroids, Mars, Images, Space Watch, with the page's own
-   part marked.
-2. **Back button** (`.backlink#back`) on every page except the home page, going to the right page with the right name.
+1. **Top bar:** the NEDAP mark and name (the way home), and the menu Asteroids, Mars, Images, Space Watch, Learn and
+   More, with the page's own part marked by the brass line; the search and the colours button.
+2. **Trail** ("Home / … / this page", from `.backlink#back`) on every page except the home page, with the right names.
 3. **Page head:** the kicker in the form of DESIGN.md ("Page head"), one `h1`, the lede.
 4. **Project tab bar** (`nav.tabs.bar`) on every page of a project with more than one page, straight after the page
    head: Overview first, then every page, the page shown marked, the same on every page of the project.
@@ -316,3 +329,35 @@ The developer found that moving between the tabs of a project moved the page abo
    version tag (`dev/check_styles.py`).
 7. **A lesson's numbers are worked through once by hand** before it is published (the worked example, every quiz
    answer and the placeholder figures of its calculators), and its rules match the project whose data it uses.
+
+## Rules learned from the emergency review of Dec 2–3, 2026
+
+On Dec 2, 2026 a script that linked glossary words put a link inside five card links, and the cards of four overview
+pages broke apart on the live site; the Image Explorer's viewer also showed "Picture unavailable" for pictures that
+exist, and the top bar and footer had grown crowded. The checks of the time measured each page's layout but not the
+structure of its HTML, and nothing compared a page with its version already live. These rules follow from that
+review and from research into keeping a growing site correct (`docs/documents/2026-12-03 - Keeping a growing site
+correct.md`).
+
+1. **HTML is edited through a parser, never by matching lines.** A script that changes pages reads them with an HTML
+   parser and checks where each change lands (inside a link, a button, a heading). After any such script
+   `python3 dev/check_html.py` passes (auto: before every push and on GitHub; in Claude Code after every edit of a
+   page, through `.claude/settings.json`).
+2. **No link or button inside another**, in the HTML or in what a script builds (auto: check_html, and nested in the
+   page check). A card that is one link holds no other link; a word in it is explained by the glossary page, not
+   linked.
+3. **A change that alters how pages look is compared with the live site before it is pushed** (`dev/compare_pages.py`,
+   step 3), on every page when the change is to a shared file, in both modes. A page that changed when it was not
+   meant to is looked at before anything else.
+4. **A change to a shared file, or to more than five pages, gets a second look from a reviewer that did not make
+   it**: a fresh agent is given the change, the before-and-after pictures and these rules, and reports problems of
+   correctness, not taste. Its findings are fixed before the push.
+5. **Big changes go in stages**, each one checked and compared before the next starts, so a fault is found where it
+   was made.
+6. **A picture viewer never guesses a file name**: it asks the service which files a picture has (for NASA's Image
+   and Video Library, the asset list at `images-api.nasa.gov/asset/<id>`) and shows the first that exists.
+7. **Both searches work** (auto: finder): the home page's large search gives results for a common word inside the
+   window, and the search panel opens and gives results on every page.
+8. **One look for the site's frame**: the top bar, the menu panels, the tab bars, the search and the footer use the
+   interface type (`--ui`), sentence case, one hover (a faint line) and one mark for the page shown (the brass line);
+   none of them uses spaced capitals (`docs/DESIGN.md`, "The frame").

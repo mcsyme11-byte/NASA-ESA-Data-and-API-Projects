@@ -8,8 +8,8 @@
 import { SpaceMap, craftPos, relAt, parentAt, R_EARTH, R_MOON, R_MARS, AU_KM, jdFromMs, msFromJd } from './spacemap.js';
 import { satrecOf } from '../shared/sats.js';
 import { shareButton, linkWith, takeShared } from '../asteroid-tracker/share.js';
-import { reloadPage } from '../shared/reload.js?v=2026120201';
-import { mapFrame } from '../shared/mapframe.js?v=2026120201';
+import { reloadPage } from '../shared/reload.js?v=2026120301';
+import { mapFrame } from '../shared/mapframe.js?v=2026120301';
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

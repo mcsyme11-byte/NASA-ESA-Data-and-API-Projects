@@ -116,19 +116,31 @@ function buildFooter() {
   const footer = pageFooter();
   if (!footer || footer.querySelector('.fmap')) return;
 
-  // 1. the NEDAP mark, name and line about the site; the site tools opposite (search and install are added by
-  // siteTools and install(), the live data status by addLiveStatus)
+  // 1. the NEDAP mark and name, its line and the site's figures; the tools opposite (search and install are added by
+  // siteTools and installButton(), the live data status by addLiveStatus)
   const band = Object.assign(document.createElement('div'), { className: 'fband' });
   const brand = Object.assign(document.createElement('div'), { className: 'fbrand' });
   const home = Object.assign(document.createElement('a'), { className: 'fhome', href: root.href });
   home.setAttribute('aria-label', 'NASA and ESA Data Projects, home');
   home.append(Object.assign(document.createElement('img'), {
-    src: new URL('brand/patch/nedap-mark.svg', root).href, alt: '', width: 52, height: 52 }));
+    src: new URL('brand/patch/nedap-mark.svg', root).href, alt: '', width: 44, height: 44 }));
   const who = Object.assign(document.createElement('div'), { className: 'fwho' });
   who.innerHTML = '<a class="fname"></a><p class="ftag">Learning and exploring with open data from NASA and ESA.</p>';
   const name = who.querySelector('.fname');
   name.href = root.href;
   name.innerHTML = 'NASA and ESA Data Projects<small>NEDAP</small>';
+  // what the site holds, counted from SECTIONS and PAGES (the data jobs from the live status, once it has loaded)
+  const sec = (n) => (SECTIONS.find(([t]) => t === n) || [, []])[1];
+  const toolCount = 3 + sec('Space Watch').filter(([l]) => l !== 'Overview').length + 1
+    + sec('More').filter(([l]) => /Sky Finder|Spacecraft map/.test(l)).length;
+  const pageCount = Object.keys(PAGES).filter((k) => k !== '404.html').length;
+  const lessons = Object.values(PAGES).filter((v) => v[2] === 'lesson').length;
+  const facts = document.createElement('ul');
+  facts.className = 'ffacts';
+  facts.setAttribute('aria-label', 'The site in figures');
+  facts.innerHTML = `<li><strong>${toolCount}</strong> projects and tools</li><li><strong>${pageCount}</strong> pages</li>`
+    + `<li><strong>${lessons}</strong> lessons</li><li><strong class="fjobs">9</strong> automatic data updates</li>`;
+  who.append(facts);
   brand.append(home, who);
   const tools = Object.assign(document.createElement('div'), { className: 'ftools' });
   band.append(brand, tools);
@@ -150,26 +162,14 @@ function buildFooter() {
   fold();
   wide.addEventListener('change', fold);
 
-  // 3. what the site holds, counted from SECTIONS and PAGES (the data jobs from the live status, once it has loaded),
-  // and where its data comes from (Dec 1, 2026; a strip of its own since Dec 2, 2026)
-  const sec = (n) => (SECTIONS.find(([t]) => t === n) || [, []])[1];
-  const toolCount = 3 + sec('Space Watch').filter(([l]) => l !== 'Overview').length + 1
-    + sec('More').filter(([l]) => /Sky Finder|Spacecraft map/.test(l)).length;
-  const pageCount = Object.keys(PAGES).filter((k) => k !== '404.html').length;
-  const lessons = Object.values(PAGES).filter((v) => v[2] === 'lesson').length;
-  const facts = document.createElement('ul');
-  facts.className = 'ffacts';
-  facts.setAttribute('aria-label', 'The site in figures');
-  facts.innerHTML = `<li><strong>${toolCount}</strong>projects and tools</li><li><strong>${pageCount}</strong>pages</li>`
-    + `<li><strong>${lessons}</strong>lessons with quizzes</li><li><strong class="fjobs"> </strong>automatic data updates</li>`
-    + '<li class="fsrc">Open data from NASA, ESA, NOAA, CelesTrak and others, copied and checked through the day. </li>';
-  facts.querySelector('.fsrc').append(link('Sources and credits', 'credits/'));
-  facts.querySelector('.fsrc a').className = 'fsrclink';
-
   const map = Object.assign(document.createElement('div'), { className: 'fmap' });
-  map.append(band, cols, facts);
+  map.append(band, cols);
 
-  // 4. the page's copyright line moves to the bottom row, with the legal links opposite; the credit line stays last
+  // 3. where the data comes from; the page's copyright line with the legal links opposite; the credit line stays last
+  const src = Object.assign(document.createElement('p'), { className: 'fsrc' });
+  src.textContent = 'Open data from NASA, ESA, NOAA, CelesTrak and others, copied and checked through the day. ';
+  src.append(link('Sources and credits', 'credits/'));
+  src.querySelector('a').className = 'fsrclink';
   const legal = Object.assign(document.createElement('div'), { className: 'flegal' });
   const copy = footer.querySelector('.copy');
   const lnav = Object.assign(document.createElement('nav'), { className: 'flinks' });
@@ -189,7 +189,8 @@ function buildFooter() {
 
   const top = footer.querySelector('.ftop');
   if (top) top.replaceWith(map); else footer.prepend(map);
-  map.after(legal);
+  map.after(src);
+  src.after(legal);
 }
 
 // Every page: its name in the trail of links above its heading, and the page above it (Dec 1, 2026: the trail

@@ -1,6 +1,7 @@
 # NASA and ESA Data Projects · checks · © 2026 Malcolm Syme · mcsyme11@gmail.com
 #
 # After every push to main (and on pull requests), checks the repository against CLAUDE.md's rules with
+# dev/check_html.py (the structure of every page's HTML: no link inside a link, nothing misnested; since Dec 3, 2026),
 # dev/check_wording.py (neutral wording, no personal paths or user names, no NASA API key: the repository is public),
 # dev/check_styles.py (every page on the shared components of docs/DESIGN.md, no page styles of its own, one
 # version tag, the project tab bars) and dev/check_docs.py (every live project named in the README and the Project
@@ -25,6 +26,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
+      - name: The structure of every page's HTML (no link inside a link, nothing misnested)
+        run: python3 dev/check_html.py
       - name: Wording, personal details and keys
         run: python3 dev/check_wording.py
       - name: Shared components and page styles

@@ -209,7 +209,7 @@ const fillFrame = () => FlatMap.fillFrame(map, view !== 'world');   /* no empty 
 map.once('change:size', fillFrame); if (map.getSize()) fillFrame();
 /* the map's controls (shared/mapframe.js, the same on every map of the site, Nov 20, 2026): + − back to the whole
    world, full screen and the arrow pad, which moves the map a quarter of its width */
-import('../shared/mapframe.js?v=2026120201').then(m => m.mapFrame($('eFrame'), {
+import('../shared/mapframe.js?v=2026120301').then(m => m.mapFrame($('eFrame'), {
   zoomIn: () => map.getView().animate({ zoom: map.getView().getZoom() + 1, duration: 250 }),
   zoomOut: () => map.getView().animate({ zoom: map.getView().getZoom() - 1, duration: 250 }),
   reset: () => fillFrame(),
@@ -388,7 +388,7 @@ async function reloadAll() {
   showNewest();
   return ok;
 }
-import('../shared/reload.js?v=2026120201').then(m => m.reloadPage($('reloadAll'), reloadAll));
+import('../shared/reload.js?v=2026120301').then(m => m.reloadPage($('reloadAll'), reloadAll));
 
 /* play: one step per tick; waits for the map to finish drawing before the next day */
 let timer = null;
@@ -608,12 +608,29 @@ const A = 'https://images-assets.nasa.gov/image/';
 const assets = type => 'https://images-assets.nasa.gov/' + (type === 'video' ? 'video/' : 'image/');
 const PICS = [];                                   /* the results shown, as [id, title, date, centre, photographer, keywords, caption, type] */
 const CENTRES = { JSC: 'Johnson Space Center', GSFC: 'Goddard Space Flight Center' };
+/* Dec 3, 2026: not every picture has a ~medium.jpg (some have only ~orig, a .png or other sizes), so the viewer also
+   reads the list of the picture's files from NASA (images-api.nasa.gov/asset/<id>, the address the videos already use):
+   it shows the first of medium, large, small and the original that exists, and "Open large size" links the largest. */
+const SHOW = ['~medium.jpg', '~large.jpg', '~small.jpg', '~orig.jpg', '~orig.png', '~orig.jpeg', '~medium.png', '~large.png', '~thumb.jpg'];
+// the largest copy a browser can show (Dec 3, 2026: no TIFF, which can be hundreds of MB and does not open in a browser)
+const FULL = ['~orig.jpg', '~orig.png', '~orig.jpeg', '~large.jpg', '~large.png', '~medium.jpg', '~medium.png'];
+function pictureFiles(id, img) {
+  fetch('https://images-api.nasa.gov/asset/' + encodeURIComponent(id)).then(r => r.json()).then(j => {
+    if ($('vTitle').dataset.id !== id) return;
+    const files = j.collection.items.map(x => x.href.replace(/^http:/, 'https:'));
+    const pick = list => list.map(suffix => files.find(f => f.toLowerCase().endsWith(suffix))).find(Boolean);
+    const show = pick(SHOW), full = pick(FULL) || show;
+    if (full) $('vFull').href = full;
+    if (show && (img.dataset.failed || !img.complete || !img.naturalWidth)) { delete img.dataset.try; img.alt = $('vTitle').textContent; img.src = show; }
+    img.dataset.files = show ? 'yes' : 'none';
+  }).catch(() => { /* NASA's list can't be reached: the sizes are tried in turn as before */ });
+}
 /* a picture file can fail to load (seen Nov 9, 2026): try the next size, then show a plain panel */
 const NEXT = { thumb: 'small', small: 'medium', medium: 'large', large: null };
 function fallback(img) {
   const n = NEXT[img.dataset.try];
   if (n) { img.dataset.try = n; img.src = `${img.dataset.base || A}${img.dataset.id}/${img.dataset.id}~${n}.jpg`; }
-  else if (img.id === 'vImg') { img.removeAttribute('src'); img.alt = 'Picture unavailable'; }
+  else if (img.id === 'vImg') { img.dataset.failed = '1'; if (img.dataset.files !== 'yes') { img.removeAttribute('src'); img.alt = 'Picture unavailable'; } }
   else img.replaceWith(Object.assign(document.createElement('span'), { className: 'nopic', textContent: 'Picture unavailable' }));
 }
 document.addEventListener('error', e => { if (e.target.matches?.('img[data-try]')) fallback(e.target); }, true);
@@ -675,7 +692,7 @@ function openViewer(x) {
   const [id, t, d, c, p, k, s, type] = x, base = assets(type), img = $('vImg'), vid = $('vVid'), video = type === 'video';
   $('vTitle').dataset.id = id; $('vCredit').hidden = true;
   img.hidden = video; vid.hidden = !video; vid.onerror = null; vid.pause(); vid.removeAttribute('src'); clearSubtitles(vid); vid.load();
-  img.dataset.id = id; img.dataset.base = base; img.dataset.try = 'medium'; img.alt = t;
+  img.dataset.id = id; img.dataset.base = base; img.dataset.try = 'medium'; img.alt = t; delete img.dataset.failed; delete img.dataset.files;
   if (!video) img.src = `${base}${id}/${id}~medium.jpg`;
   $('vTitle').textContent = t; $('vDesc').textContent = s;
   $('vFacts').innerHTML = (d ? `<dt>Date</dt><dd>${nice(d)}</dd>` : '') + (c ? `<dt>NASA centre</dt><dd>${CENTRES[c] || c} (${esc(c)})</dd>` : '') +
@@ -685,6 +702,7 @@ function openViewer(x) {
   $('vFull').href = `${base}${id}/${id}~medium.jpg`;
   $('vFull').textContent = video ? 'Open the full-size video' : 'Open large size';
   $('vNote').hidden = !video; $('vNote').textContent = video ? 'Finding the video…' : '';
+  if (!video) pictureFiles(id, img);
   if (video) {
     vid.poster = `${base}${id}/${id}~medium.jpg`;
     /* NASA lists each video's files; play the smallest, link the largest */
@@ -1159,3 +1177,10 @@ $('gallery2').addEventListener('click', e => { const b = e.target.closest('.pic'
 loadSky();                                         /* the sky names, for "See it in the sky" */
 
 update();
+
+/* Dec 3, 2026: a search started elsewhere (the site search, the home page's search) opens the picture library with
+   its words: explore.html?q=<words>#library */
+{
+  const asked = new URLSearchParams(location.search).get('q');
+  if (asked) window.addEventListener('DOMContentLoaded', () => { $('libQ').value = asked; show('library'); libSearch(false, { exact: true }); });
+}

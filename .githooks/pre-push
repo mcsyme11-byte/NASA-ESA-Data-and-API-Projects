@@ -8,6 +8,7 @@
 set -e
 cd "$(git rev-parse --show-toplevel)"
 echo "Checks before pushing (docs/CHECKS.md):"
+python3 dev/check_html.py
 python3 dev/check_wording.py
 python3 dev/check_styles.py
 python3 dev/check_docs.py

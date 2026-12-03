@@ -2,6 +2,39 @@
 
 # Change log
 
+## December 3, 2026 — An emergency fix, one search for everything, a new frame, and checks that run every time
+
+- **Fixed:** the overview cards of the Asteroid Tracker, Exoplanets, Mars Data and Orbit Watch broke apart on the live
+  site: a glossary link added on Dec 2 sat inside five card links (a link inside a link, which HTML does not allow).
+  The five links were taken out; a word in a card is explained by the glossary page, not linked.
+- **Fixed:** the Image Explorer's viewer showed "Picture unavailable" for pictures without a medium-sized copy. It now
+  asks NASA's Image and Video Library which files a picture has (`images-api.nasa.gov/asset/<id>`), shows the first
+  that exists and links the largest; a search for `?q=` opens the Picture library with it.
+- **Fixed:** a stray `</div>` on the Exoplanets explorer (found by the new HTML check).
+- **The frame redone** in a quiet form, the same on every page (`docs/DESIGN.md`, "The frame"): a frosted 64 px top
+  bar with the menu in the interface type and sentence case (Asteroids, Mars, Images, Space Watch, Learn, More; the
+  mark and name lead home, no "Home" item), one hover line and one brass line for the part shown; rounded menu
+  panels; tab bars, trail, buttons (pills), segmented controls, download buttons and the search in the same type; the
+  footer laid out again as a hairline band (mark, name and a line of figures; the columns; one line on the sources;
+  the copyright row). The footer's note text was raised to the muted colour (contrast).
+- **One search engine** (`shared/finder.js`) for the search panel and a new **large search on the home page**
+  (`shared/home.js`): results in groups as you type (pages, words explained, asteroids, planets, spacecraft) and a
+  row of matching pictures from NASA's Image and Video Library after three letters, with ↑ ↓, Enter and Esc. The
+  glossary's words are in the search list (`dev/build_search.py`). Privacy page updated: the words for pictures are
+  sent to NASA's library.
+- **Home page:** "The Earth from the space station" (the eight newest astronaut photos, each opening large) and
+  "Four ways in" (what is on the site and where to start).
+- **Checks that run every time:** `dev/check_html.py` (no link or button inside another, nothing misnested or left
+  open, no id used twice, alt text on pictures) before every push, on GitHub and in Claude Code after every edit of
+  a page (`.claude/settings.json`); the page check also finds nested links built by scripts and tests both searches;
+  `dev/compare_pages.py` shows each changed page beside its live version. A fresh review of the change found, and
+  the same change fixed: the first search started while the search list loaded searched an empty list (the home
+  page's ideas always showed "Nothing matches" on the first click); "nothing matches" hid the pictures' row and its
+  link; highlights could land inside an escaped "&"; accented names (Kamoʻoalewa) were not found or highlighted;
+  the Image Explorer's "Open large size" could link a TIFF; Esc left the home search pointing at a hidden result. New rules in `docs/CHECKS.md` ("Rules
+  learned from the emergency review of Dec 2–3, 2026") and a research note
+  (`docs/documents/2026-12-03 - Keeping a growing site correct.md`).
+
 ## December 2, 2026 — Learn, Today in space, downloads, the glossary, the app, What's new, and the footer laid out again
 
 - **Learn** (`learn/`), a new section with its own tab bar: five lessons, each with the idea, a table of rules for

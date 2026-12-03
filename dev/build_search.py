@@ -3,7 +3,8 @@
 #
 # Writes shared/search.json for the site search (shared/search.js, Nov 19, 2026): every page of the site with its
 # heading, description and section headings (h2 with an id), the views listed in the footer (SECTIONS in
-# shared/footer.js), and the spacecraft of the spacecraft map (spacecraft/catalogue.json).
+# shared/footer.js), the spacecraft of the spacecraft map (spacecraft/catalogue.json) and, since Dec 3, 2026, the words
+# of the glossary (learn/glossary.html: each word, its short form and the first sentence of its explanation).
 # GitHub runs it after every push to main, in the Project Record workflow, and commits the list with the record, so
 # pages never need to add themselves. Run it by hand to try the search locally:  python3 dev/build_search.py
 
@@ -19,10 +20,10 @@ OUT = os.path.join(ROOT, 'shared', 'search.json')
 GROUPS = {'asteroid-tracker': 'Asteroid Tracker', 'image-explorer': 'Image Explorer', 'mars-data': 'Mars Data',
           'space-watch': 'Space Watch', 'orbit-watch': 'Orbit Watch', 'space-weather': 'Space Weather',
           'exoplanets': 'Exoplanets', 'planet-maps': 'Planetary Maps', 'sky-finder': 'Sky Finder',
-          'spacecraft': 'Spacecraft map'}
+          'spacecraft': 'Spacecraft map', 'learn': 'Learn', 'whats-new': 'NEDAP'}
 # the starting list (nothing typed yet), in this order
 TOP = ['', 'asteroid-tracker/', 'image-explorer/', 'mars-data/', 'space-watch/', 'orbit-watch/', 'space-weather/',
-       'exoplanets/', 'planet-maps/', 'sky-finder/', 'spacecraft/']
+       'exoplanets/', 'planet-maps/', 'learn/', 'sky-finder/', 'spacecraft/']
 SKIP = ('404.html', 'design/', 'control-room/', 'asteroid-tracker/object.html')
 # pages whose address (#…) chooses a view: their section headings are not listed (a link to one would open another view)
 VIEWS = ('asteroid-tracker/tracker.html', 'image-explorer/explore.html', 'planet-maps/')
@@ -84,12 +85,27 @@ def main():
             craft.append(item)
     except (OSError, ValueError):
         pass
-    data = {'about': 'The site search list (shared/search.js), built by dev/build_search.py.', 'pages': pages, 'craft': craft}
+    terms = []
+    try:
+        g = open(os.path.join(ROOT, 'learn', 'glossary.html'), encoding='utf-8').read()
+        for m in re.finditer(r'<div id="([\w-]+)"><dt>(.*?)</dt><dd><p>(.*?)</p>', g, re.S):
+            dt = m.group(2)
+            alt = re.search(r'<small>(.*?)</small>', dt)
+            name = text(re.sub(r'<small>.*?</small>', '', dt))
+            first = re.split(r'(?<=\.)\s', text(m.group(3)), maxsplit=1)[0]
+            item = {'t': name, 'u': 'learn/glossary.html#' + m.group(1), 'd': first}
+            if alt:
+                item['a'] = text(alt.group(1))
+            terms.append(item)
+    except OSError:
+        pass
+    data = {'about': 'The site search list (shared/search.js, shared/finder.js), built by dev/build_search.py.', 'pages': pages,
+            'craft': craft, 'terms': terms}
     new = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
     old = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
     if new != old:
         open(OUT, 'w', encoding='utf-8').write(new)
-    print(f'Search list: {len(pages)} pages and views, {len(craft)} spacecraft ({len(new) // 1024} KB).')
+    print(f'Search list: {len(pages)} pages and views, {len(craft)} spacecraft, {len(terms)} glossary words ({len(new) // 1024} KB).')
 
 
 if __name__ == '__main__':

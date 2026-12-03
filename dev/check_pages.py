@@ -38,7 +38,7 @@
 #   pip install playwright && python3 -m playwright install chromium     (once)
 #   python3 dev/check_pages.py                         every page at 320, 375, 390, 768, 1024, 1280 and 1440 px
 #   python3 dev/check_pages.py --widths 320,1280       chosen widths
-#   python3 dev/check_pages.py --only orbit-watch      pages whose address contains the text
+#   python3 dev/check_pages.py --only orbit-watch      pages whose address contains the text (several: a,b; the home page: home)
 #   python3 dev/check_pages.py --out /tmp/pages        where the screenshots and report.json go (default /tmp/nedap-pages)
 #   python3 dev/check_pages.py --changed               only the pages touched since origin/main (all pages when shared/
 #                                                       files changed), at 375 and 1280 px: what the pre-push check runs
@@ -298,6 +298,10 @@ JS = r"""
   // (Nov 20, 2026) the detailed credit lines fold into "Credits" (shared/footer.js); the GIBS acknowledgement stays open
   for (const p of document.querySelectorAll('main p.srcline')) if (vis(p) && !p.closest('details') && !/Global Imagery Browse Services/.test(p.textContent))
     (out.srcopen = out.srcopen || []).push(desc(p).slice(0, 60));
+  // (Dec 3, 2026) a link or a button inside another, in the HTML or built by a script: the browser ends the outer one
+  // early and the rest of it spills across the page (the cards of Dec 2, 2026); dev/check_html.py checks the HTML files
+  for (const e of document.querySelectorAll('a a, a button, button a, button button, a select, a input, button input, a details, summary a, summary button, label label'))
+    (out.nested = out.nested || []).push(desc(e).slice(0, 50) + ' inside ' + desc(e.parentElement.closest('a, button, summary, label')).slice(0, 50));
   // page weight and layout shift (measured by the page check's start-up script)
   const res = performance.getEntriesByType('resource').concat(performance.getEntriesByType('navigation'));
   out.kb = Math.round(res.reduce((t, r) => t + (r.encodedBodySize || r.transferSize || 0), 0) / 1024);
@@ -350,7 +354,7 @@ async def run(outdir, widths, only):
                 return await route.abort()
             await pg.route('**/*', handler)
             for u in todo:
-                if only and only not in u:
+                if only and not any(o in u or (o == 'home' and u == '') for o in only.split(',')):
                     continue
                 errs.clear(); bad.clear()
                 await pg.goto('about:blank')                 # every page fresh: a change of #view alone does not reload it
@@ -382,6 +386,32 @@ async def run(outdir, widths, only):
                 report[f'{w}{"-light" if theme == "light" else ""} {u or "/"}'] = res
                 name = re.sub(r'[^a-z0-9]+', '_', (u or 'home').lower()).strip('_')
                 await pg.screenshot(path=f'{outdir}/{name}__{w}{"_light" if theme == "light" else ""}.png', full_page=True)
+                # (Dec 3, 2026) the search works: the home page's large search and the search panel each give results
+                # for a word, inside the window, and the first result opens a page of the site
+                try:
+                    probe = await pg.evaluate("""async () => { const bad = []; const wait = (t) => new Promise((r) => setTimeout(r, t));
+                      const box = document.getElementById('finderQ');
+                      if (box) { box.focus(); box.value = 'mars'; box.dispatchEvent(new Event('input')); await wait(900);
+                        const hits = document.querySelectorAll('#finderResults a.hit'), r = document.getElementById('finderResults').getBoundingClientRect();
+                        if (hits.length < 3) bad.push('the home search gave ' + hits.length + ' results for "mars"');
+                        if (r.left < -1 || r.right > innerWidth + 1) bad.push('the home search results run off the window');
+                        box.value = ''; box.dispatchEvent(new Event('input')); box.blur();
+                        // an idea under the box (its click focuses the box and searches at once: the race of Dec 3, 2026)
+                        const chip = document.querySelector('.finder-try .chip');
+                        if (chip) { chip.click(); await wait(1200);
+                          if (!document.querySelectorAll('#finderResults a.hit').length) bad.push('the idea "' + chip.textContent + '" under the home search gave no results');
+                          box.value = ''; box.dispatchEvent(new Event('input')); box.blur(); } }
+                      const open = document.querySelector('button.navsearch, button.fsearch');
+                      if (open) { open.click(); await wait(500); const inp = document.querySelector('dialog.searchdlg input');
+                        if (!inp) bad.push('the search panel does not open');
+                        else { inp.value = 'aurora'; inp.dispatchEvent(new Event('input')); await wait(900);
+                          if (document.querySelectorAll('dialog.searchdlg a.hit').length < 2) bad.push('the search panel gave no results for "aurora"');
+                          document.querySelector('dialog.searchdlg').close(); } }
+                      return bad; }""")
+                    if probe:
+                        report[f'{w}{"-light" if theme == "light" else ""} {u or "/"}']['finder'] = probe
+                except Exception as e:
+                    report[f'{w}{"-light" if theme == "light" else ""} {u or "/"}']['finder'] = ['the search check failed: ' + str(e)[:100]]
                 # (Nov 20, 2026) every link of an "On this page" bar leads to a section of this same page
                 try:
                     links = await pg.evaluate("[...document.querySelectorAll('nav[data-spy] a[href]')].map((a) => a.getAttribute('href'))")
@@ -411,7 +441,7 @@ async def run(outdir, widths, only):
         issues = {x: r.get(x) for x in ('clip', 'svgclip', 'nofade', 'offscreen', 'overlap', 'tap', 'tiny', 'noname', 'noalt',
                                         'dupid', 'nolabel', 'errors', 'bad') if r.get(x)}
         for x in ('headings', 'nolabelcell', 'plainlink', 'scrolled', 'aria', 'staleview', 'brokenimg', 'jumplink', 'cramped',
-                  'squeezed', 'map', 'longlist', 'srcopen', 'segcut', 'msgnarrow', 'contrast', 'topline'):
+                  'squeezed', 'map', 'longlist', 'srcopen', 'segcut', 'msgnarrow', 'contrast', 'topline', 'nested', 'finder'):
             if r.get(x):
                 issues[x] = r[x]
         if r.get('cls', 0) > CLS_MAX:
