@@ -20,6 +20,17 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   project page, Compare worlds (an asteroid and a planet around another star), the timeline's filters, a chart and a
   table downloaded (opened in a spreadsheet), "Today in space" on the home page, and installing the site (iPhone: Share,
   Add to Home Screen; Android or computer: "Install the app") then opening a page once without a connection.
+- [ ] The solar system map, the Earth map's coordinates and the photo link (decided Dec 3, 2026; mock-up
+  `docs/documents/source/2026-12-03 - Solar system map mock-up.html` awaiting the developer's approval): one page
+  `map/`, "The solar system map", taking the place of the Asteroid Tracker's map and the spacecraft map, with filters
+  (asteroids by size, closest pass, hazard, risk list, passing soon and orbit; spacecraft by agency, status and
+  destination; planets), ready-made views, a date slider, a link to any view, and a filter sheet on phones; the old
+  addresses forward to it, and every menu, tab bar, footer list, trail, search entry, preview card, the home page's
+  preview and the documents move in the same change, with a check that every link inside the site leads to a page
+  that exists. The Earth map gains a coordinate box (decimal or degrees with N S E W) and the space station photos
+  nearest to the point; every photo with coordinates gains "Where this was taken". The general area of a photo comes
+  from NASA's record; for photos without one, Natural Earth's country borders kept on the site (a new source, awaiting
+  the developer's decision).
 - [ ] Developer testing of the menu sheet and motion of Dec 3, 2026: point at each menu word on a project page and
   slide along the bar; tap a word on a tablet; the Menu button on a phone; scroll a project overview and the home
   page (cards, charts and photos rise once); with "Reduce motion" set on the device, nothing moves.

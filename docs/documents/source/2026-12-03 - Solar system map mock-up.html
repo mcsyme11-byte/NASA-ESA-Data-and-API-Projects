@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar system map mock-up</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<style>
+/* VOICE: the site itself (NEDAP's navy, brass and cream); calm, exact, a tool that opens mid-use.
+   IDEA: one map of the solar system with a filter column like a well-kept index card; the Earth map with a coordinate box.
+   PICTURE: the map card, near-black space with orbits and thousands of dots, the filter column beside it.
+   COLOUR and TYPE: the site's own tokens from theme.css; the frame and controls in the interface type.
+   LAYOUT: a mock-up strip, then three views: the solar system map, the Earth map, a photo with its new link. */
+
+/* ---------- the mock-up's own strip (not part of the design) */
+.mk-strip { position: relative; z-index: 80; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px max(4vw, 16px);
+  background: var(--brass); color: #141b26; font: 500 14px/1.4 var(--ui); }
+.mk-strip b { font-weight: 650; }
+.mk-strip .sp { flex: 1; }
+.mk-strip [role="tablist"] { display: flex; flex-wrap: wrap; gap: 6px; }
+.mk-strip button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(20, 27, 38, .45); background: transparent; color: inherit; font: 500 13.5px/1 var(--ui); cursor: pointer; }
+.mk-strip button[aria-selected="true"] { background: #141b26; color: var(--brass-bright); border-color: #141b26; }
+.view[hidden] { display: none; }
+.sample { font: 400 12.5px/1.45 var(--ui); color: var(--muted); }
+
+/* ---------- the filter column */
+.mapside.fpanel { padding: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0; font-family: var(--ui); }
+.mapmain > .sample { margin-top: 12px; }
+.near .km { white-space: nowrap; }
+.fp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px 12px; border-bottom: 1px solid var(--line); }
+.fp-head h2 { margin: 0; font: 600 17px/1.2 var(--ui); color: var(--ink); }
+.fp-head .linkish { font: 500 13.5px/1 var(--ui); }
+.linkish { background: none; border: 0; padding: 6px 0; color: var(--brass-bright); cursor: pointer; }
+.linkish:hover { color: var(--ink); }
+.linkish:disabled { color: var(--faint); cursor: default; }
+.fp-block { padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.fp-sub { margin: 0 0 8px; font: 600 12px/1.3 var(--ui); color: var(--muted); }
+.views { display: flex; flex-wrap: wrap; gap: 6px; }
+.vchip { min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; color: var(--ink2); font: 500 13px/1 var(--ui); cursor: pointer; }
+.vchip:hover { color: var(--ink); border-color: var(--brass-dim); }
+.vchip[aria-pressed="true"] { background: color-mix(in srgb, var(--brass) 18%, transparent); border-color: var(--brass); color: var(--ink); }
+/* a group: a switch for the whole layer, and its finer filters under a disclosure */
+.grp { border-bottom: 1px solid var(--line); }
+.grp-top { display: flex; align-items: center; gap: 10px; padding: 12px 18px; }
+.grp-top .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.grp-name { flex: 1; min-width: 0; }
+.grp-name strong { display: block; font: 600 15px/1.25 var(--ui); color: var(--ink); }
+.grp-name span { display: block; font: 400 12.5px/1.3 var(--ui); color: var(--muted); font-variant-numeric: tabular-nums; }
+.more { width: 32px; height: 32px; border-radius: 8px; border: 0; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+.more:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); }
+.more svg { width: 14px; height: 14px; transition: transform .2s ease; }
+.more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.grp-body { padding: 2px 18px 16px 38px; display: grid; gap: 16px; }
+.grp-body[hidden] { display: none; }
+.grp.off .grp-body { opacity: .45; pointer-events: none; }
+/* the switch */
+.sw { position: relative; width: 40px; height: 24px; flex: none; }
+.sw input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.sw i { position: absolute; inset: 0; border-radius: 999px; background: color-mix(in srgb, var(--ink) 22%, transparent); transition: background-color .18s ease; pointer-events: none; }
+.sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .18s ease; }
+.sw input:checked + i { background: var(--brass); }
+.sw input:checked + i::after { transform: translateX(16px); }
+.sw input:focus-visible + i { outline: 2px solid var(--brass-bright); outline-offset: 2px; }
+/* a labelled control */
+.fc-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font: 500 13.5px/1.3 var(--ui); color: var(--ink); }
+.fc-label output { font: 400 13px/1.3 var(--ui); color: var(--brass-bright); font-variant-numeric: tabular-nums; text-align: right; }
+.ticks { display: flex; justify-content: space-between; margin-top: 4px; font: 400 11.5px/1 var(--ui); color: var(--muted); }
+/* one slider, and two on one track for a range */
+.rng { position: relative; height: 24px; }
+.rng .track, .rng .fill { position: absolute; top: 10px; height: 4px; border-radius: 4px; }
+.rng .track { left: 0; right: 0; background: color-mix(in srgb, var(--ink) 18%, transparent); }
+.rng .fill { background: var(--brass); }
+.rng input { position: absolute; inset: 0; width: 100%; margin: 0; background: none; -webkit-appearance: none; appearance: none; pointer-events: none; }
+.rng input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2px solid var(--brass); box-shadow: 0 1px 4px rgba(0, 0, 0, .35); pointer-events: auto; cursor: grab; }
+.rng input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid var(--brass); pointer-events: auto; cursor: grab; }
+.rng input::-webkit-slider-runnable-track { background: none; }
+.rng input::-moz-range-track { background: none; }
+.rng input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--brass-bright); outline-offset: 2px; }
+/* check rows and option chips */
+.checks { display: grid; gap: 2px; margin: -4px 0; }
+.chk { display: flex; align-items: center; gap: 10px; min-height: 34px; font: 400 14px/1.3 var(--ui); color: var(--ink2); cursor: pointer; }
+.chk input { width: 18px; height: 18px; margin: 0; accent-color: var(--brass); flex: none; }
+.chk:hover { color: var(--ink); }
+.chk small { margin-left: auto; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.opt { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--line2); background: transparent;
+  color: var(--ink2); font: 500 13px/1 var(--ui); cursor: pointer; }
+.opt .dot { width: 8px; height: 8px; border-radius: 50%; }
+.opt:hover { color: var(--ink); border-color: var(--brass-dim); }
+.opt[aria-pressed="true"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 9%, transparent); border-color: var(--line2); box-shadow: inset 0 0 0 1px var(--brass-dim); }
+.opt[aria-pressed="false"] .dot { opacity: .35; }
+.fp-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 14px 18px; font: 400 13px/1.4 var(--ui); color: var(--muted); }
+.fp-foot strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- on the map */
+.ovl-title { max-width: calc(100% - 380px); }
+.chips-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 32px; margin-top: var(--sp3); font: 400 13px/1 var(--ui); color: var(--muted); }
+.fchip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 6px 0 12px; border-radius: 999px; background: color-mix(in srgb, var(--brass) 16%, transparent);
+  border: 1px solid var(--brass-dim); color: var(--ink); font: 500 13px/1 var(--ui); }
+.fchip button { width: 22px; height: 22px; border-radius: 50%; border: 0; background: none; color: var(--ink2); cursor: pointer; font: 15px/1 var(--ui); }
+.fchip button:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); color: var(--ink); }
+.timebar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: var(--sp3); font-family: var(--ui); }
+.timebar .when { min-width: 13.5em; font: 500 15px/1.2 var(--ui); color: var(--ink); font-variant-numeric: tabular-nums; }
+.timebar .when small { display: block; font: 400 12.5px/1.3 var(--ui); color: var(--muted); }
+.timebar .rng { flex: 1 1 220px; min-width: 180px; }
+.tbtn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line2); background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.tbtn:hover { border-color: var(--brass); color: var(--brass-bright); }
+.tbtn svg { width: 15px; height: 15px; }
+.tip-box { position: absolute; z-index: 4; pointer-events: none; padding: 6px 10px; border-radius: 8px; background: rgba(12, 17, 25, .94); border: 1px solid var(--line2);
+  font: 500 13px/1.3 var(--ui); color: #EDE6D3; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); }
+.tip-box small { display: block; font-weight: 400; color: #A8A190; }
+.tip-box[hidden] { display: none; }
+.selcard { font-family: var(--ui); }
+.selcard[hidden] { display: none; }
+.selcard .kind { font: 600 12px/1.3 var(--ui); color: var(--muted); }
+.selcard h3 { font: 600 20px/1.2 var(--ui); margin: 4px 0 8px; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin: 0; font: 400 13.5px/1.35 var(--ui); }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+.filters-btn { display: none; }
+
+/* ---------- phones: the filters open as a sheet from the bottom */
+@media (max-width: 760px) {
+  .filters-btn { display: inline-flex; position: absolute; left: 12px; bottom: 12px; z-index: 3; pointer-events: auto; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
+    border-radius: 999px; border: 1px solid var(--line2); background: rgba(12, 17, 25, .94); color: #EDE6D3; font: 500 14px/1 var(--ui); cursor: pointer; }
+  .filters-btn b { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--brass); color: #141b26; font: 600 12px/20px var(--ui); text-align: center; }
+  .sheet-wrap { position: fixed; inset: 0; z-index: 90; visibility: hidden; }
+  .sheet-wrap.open { visibility: visible; }
+  .sheet-bg { position: absolute; inset: 0; background: rgba(5, 8, 13, .55); opacity: 0; transition: opacity .25s ease; }
+  .sheet-wrap.open .sheet-bg { opacity: 1; }
+  .sheet-wrap .fpanel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 86vh; overflow-y: auto; border-radius: 18px 18px 0 0; border-bottom: 0;
+    transform: translateY(100%); transition: transform .34s cubic-bezier(.32, .72, 0, 1); overscroll-behavior: contain; }
+  .sheet-wrap.open .fpanel { transform: none; }
+  .sheet-wrap .fp-head { position: sticky; top: 0; z-index: 1; background: var(--deep); padding-top: 22px; }
+  .sheet-wrap .fp-head::before { content: ""; position: absolute; top: 8px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: var(--line2); }
+  .sheet-wrap .fp-foot { position: sticky; bottom: 0; background: var(--deep); border-top: 1px solid var(--line); }
+  .ovl-title { max-width: calc(100% - 24px); }
+  .ovl-find { display: none; }
+  .ovl-pad { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sheet-wrap .fpanel, .sheet-bg { transition: none; } }
+
+/* ---------- the Earth map: the coordinate box */
+.coordform { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.coordform input { min-height: 42px; font: 400 15px/1.2 var(--ui); }
+.coordform .btn { min-height: 42px; }
+.formhint { margin: 6px 0 0; font: 400 12.5px/1.4 var(--ui); color: var(--muted); }
+.formhint.bad { color: var(--red); }
+.herebox { display: grid; gap: 4px; margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, var(--brass) 10%, transparent); border: 1px solid var(--brass-dim); font-family: var(--ui); }
+.herebox[hidden] { display: none; }
+.herebox strong { font: 600 15px/1.3 var(--ui); color: var(--ink); }
+.herebox span { font: 400 13px/1.4 var(--ui); color: var(--ink2); font-variant-numeric: tabular-nums; }
+.herebox .row { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 4px; }
+.near { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.near button { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; padding: 6px; border-radius: 10px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font-family: var(--ui); }
+.near button:hover, .near button[aria-pressed="true"] { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.near i { display: block; width: 64px; height: 48px; border-radius: 8px; }
+.near strong { display: block; font: 500 14px/1.3 var(--ui); color: var(--ink); }
+.near span { display: block; font: 400 12.5px/1.35 var(--ui); color: var(--muted); }
+
+/* ---------- a photo with its new link */
+.photo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0; overflow: hidden; }
+.photo .pic { min-height: 420px; }
+.photo .info { padding: 24px 26px; display: flex; flex-direction: column; gap: 16px; font-family: var(--ui); }
+.photo .info h2 { margin: 0; font: 600 24px/1.2 var(--ui); }
+.photo .area { display: inline-flex; align-items: center; gap: 8px; font: 500 14px/1.3 var(--ui); color: var(--brass-bright); }
+.photo .area svg { width: 15px; height: 15px; }
+.photo .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.copyable { display: inline-flex; align-items: center; gap: 8px; }
+.copybtn { min-height: 28px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--line2); background: transparent; color: var(--ink2); font: 500 12.5px/1 var(--ui); cursor: pointer; }
+.copybtn:hover { color: var(--ink); border-color: var(--brass-dim); }
+.minis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.mini .pic { display: block; aspect-ratio: 4 / 3; border-radius: 12px; }
+.mini .cap { display: block; margin-top: 8px; font: 500 14px/1.35 var(--ui); color: var(--ink); }
+.mini .where { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--brass-bright); font: 500 13px/1.3 var(--ui); cursor: pointer; }
+.mini .where:hover { color: var(--ink); }
+.mini .where svg { width: 13px; height: 13px; }
+@media (max-width: 900px) { .photo { grid-template-columns: minmax(0, 1fr); } .photo .pic { min-height: 260px; } .minis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.toastmk { position: fixed; left: 50%; bottom: 24px; z-index: 95; transform: translate(-50%, 20px); opacity: 0; padding: 10px 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--line2);
+  font: 500 14px/1 var(--ui); color: var(--ink); transition: opacity .2s ease, transform .25s ease; pointer-events: none; }
+.toastmk.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="mk-strip" role="note">
+  <span><b>Mock-up</b> · the solar system map, the Earth map's coordinate box, and the photo link. Example data.</span>
+  <span class="sp"></span>
+  <div role="tablist" aria-label="Mock-up views">
+    <button role="tab" type="button" aria-selected="true" data-v="space">1 · Solar system map</button>
+    <button role="tab" type="button" aria-selected="false" data-v="earth">2 · Earth map</button>
+    <button role="tab" type="button" aria-selected="false" data-v="photo">3 · A photo</button>
+  </div>
+</div>
+
+<header class="topbar scrolled">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="NASA and ESA Data Projects, home"><svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../../../shared/emblem.svg#e"/></svg><span class="bname">NASA and ESA Data Projects</span></a>
+    <nav class="nav" aria-label="Projects"><a href="#">Asteroids</a><a href="#">Mars</a><a href="#" id="navImages">Images</a><a href="#" id="navSpace">Space Watch</a><a href="#">Learn</a><button class="navmore" type="button">More</button></nav>
+    <button class="menubtn" type="button" style="margin-left:auto"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+  </div>
+</header>
+
+<!-- ================================================================ 1. the solar system map -->
+<main class="wrap view" id="v-space">
+  <nav class="crumbs" aria-label="You are here"><a href="#">Home</a> <span class="sep">/</span> <span class="here">The solar system map</span></nav>
+  <header class="pagehead compact">
+    <h1>The solar system map</h1>
+    <p class="lede">The planets, every known near-Earth asteroid and the spacecraft exploring them, on one map, on any date. Show only what you want with the filters.</p>
+  </header>
+
+  <section class="panel mapcard" aria-label="The solar system map">
+    <div class="maplayout">
+      <div class="mapmain">
+        <div class="mapframe space" id="sframe" tabindex="0" aria-label="Map of the inner solar system. Drag to move, scroll to zoom.">
+          <canvas id="sky" aria-hidden="true"></canvas>
+          <div class="ovl ovl-title"><strong id="tDate">December 3, 2026</strong><p class="note" id="tCount">1,214 asteroids · 23 spacecraft · seen from above the Sun</p></div>
+          <div class="ovl ovl-find"><input type="search" id="find" placeholder="Find an asteroid or spacecraft" aria-label="Find an asteroid or spacecraft" autocomplete="off"><ul class="findlist" id="findList" role="listbox" hidden></ul></div>
+          <div class="ovl ovl-zoom"><button class="mbtn" type="button" id="zin" aria-label="Zoom in">+</button><button class="mbtn" type="button" id="zout" aria-label="Zoom out">−</button><button class="mbtn" type="button" id="zreset" aria-label="Back to the start">⟲</button><button class="mbtn" type="button" aria-label="Full screen">⛶</button></div>
+          <button class="filters-btn" type="button" id="openSheet">Filters <b id="nActive">0</b></button>
+          <div class="tip-box" id="tip" hidden></div>
+        </div>
+        <div class="chips-row" id="chips" aria-live="polite"></div>
+        <div class="timebar">
+          <button class="tbtn" type="button" id="back30" aria-label="Back 30 days"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="tbtn" type="button" id="play" aria-label="Play time forward"><svg viewBox="0 0 16 16" id="playIcon"><path d="M5 3v10l8-5z" fill="currentColor"/></svg></button>
+          <button class="tbtn" type="button" id="fwd30" aria-label="Forward 30 days"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="when" id="when">December 3, 2026<small>Today</small></div>
+          <div class="rng" id="dateRng"><span class="track"></span><span class="fill" id="dateFill"></span><input type="range" id="date" min="-730" max="730" value="0" step="1" aria-label="Date"></div>
+          <button class="btn small outline" type="button" id="today">Today</button>
+        </div>
+        <p class="sample">Example positions and objects for the mock-up; the real map draws the orbits from NASA/JPL's and ESA's data, as the asteroid map does now.</p>
+      </div>
+
+      <div class="sheet-wrap" id="sheet">
+        <div class="sheet-bg" id="sheetBg"></div>
+        <aside class="mapside panel fpanel" id="fpanel" aria-label="Filters">
+          <div class="fp-head"><h2>Filters</h2><button class="linkish" type="button" id="reset" disabled>Reset all</button></div>
+
+          <div class="selcard fp-block" id="sel" hidden>
+            <div class="kind" id="selKind">Asteroid</div>
+            <h3 id="selName">101955 Bennu</h3>
+            <dl class="facts" id="selFacts"></dl>
+            <div class="dlinks"><button class="linkish" type="button" id="selClose">Close</button></div>
+          </div>
+
+          <div class="fp-block">
+            <p class="fp-sub">Views</p>
+            <div class="views" id="views">
+              <button class="vchip" type="button" data-view="all" aria-pressed="true">Everything</button>
+              <button class="vchip" type="button" data-view="haz" aria-pressed="false">Hazardous asteroids</button>
+              <button class="vchip" type="button" data-view="soon" aria-pressed="false">Passing soon</button>
+              <button class="vchip" type="button" data-view="missions" aria-pressed="false">Active missions</button>
+              <button class="vchip" type="button" data-view="big" aria-pressed="false">The biggest</button>
+            </div>
+          </div>
+
+          <div class="grp" id="gA">
+            <div class="grp-top">
+              <span class="dot" style="background:#D9CFB4"></span>
+              <div class="grp-name"><strong>Asteroids</strong><span id="cA">1,214 of 1,600 shown</span></div>
+              <button class="more" type="button" aria-expanded="true" aria-controls="bA" aria-label="Asteroid filters"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+              <label class="sw"><input type="checkbox" id="onA" checked aria-label="Show asteroids"><i></i></label>
+            </div>
+            <div class="grp-body" id="bA">
+              <div>
+                <div class="fc-label"><span>Size</span><output id="oSize">Any size</output></div>
+                <div class="rng" id="sizeRng"><span class="track"></span><span class="fill" id="sizeFill"></span>
+                  <input type="range" id="sizeMin" min="0" max="30" value="0" aria-label="Smallest size"><input type="range" id="sizeMax" min="0" max="30" value="30" aria-label="Largest size"></div>
+                <div class="ticks"><span>10 m</span><span>100 m</span><span>1 km</span><span>10 km</span></div>
+              </div>
+              <div>
+                <div class="fc-label"><span>Closest pass to Earth</span><output id="oPass">Any distance</output></div>
+                <div class="rng" id="passRng"><span class="track"></span><span class="fill" id="passFill"></span><input type="range" id="pass" min="1" max="101" value="101" aria-label="Closest pass, in Moon distances"></div>
+                <div class="ticks"><span>1 Moon distance</span><span>50</span><span>Any</span></div>
+              </div>
+              <div class="checks">
+                <label class="chk"><input type="checkbox" id="fHaz">Potentially hazardous only<small id="nHaz"></small></label>
+                <label class="chk"><input type="checkbox" id="fRisk">On a risk list (NASA or ESA)<small id="nRisk"></small></label>
+                <label class="chk"><input type="checkbox" id="fSoon">Passing Earth in the next 30 days<small id="nSoon"></small></label>
+              </div>
+              <div>
+                <p class="fp-sub">Orbit</p>
+                <div class="opts" id="orbits">
+                  <button class="opt" type="button" data-o="Atira" aria-pressed="true" title="Always inside Earth's orbit">Atira</button>
+                  <button class="opt" type="button" data-o="Aten" aria-pressed="true" title="Mostly inside Earth's orbit, crossing it">Aten</button>
+                  <button class="opt" type="button" data-o="Apollo" aria-pressed="true" title="Mostly outside Earth's orbit, crossing it">Apollo</button>
+                  <button class="opt" type="button" data-o="Amor" aria-pressed="true" title="Outside Earth's orbit, coming close">Amor</button>
+                </div>
+              </div>
+              <div>
+                <p class="fp-sub">Colour by</p>
+                <div class="seg" role="group" aria-label="Colour asteroids by" id="colourBy"><button type="button" aria-pressed="true" data-c="risk">Risk</button><button type="button" aria-pressed="false" data-c="size">Size</button><button type="button" aria-pressed="false" data-c="orbit">Orbit</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grp" id="gS">
+            <div class="grp-top">
+              <span class="dot" style="background:#7FB2D9"></span>
+              <div class="grp-name"><strong>Spacecraft</strong><span id="cS">23 of 23 shown</span></div>
+              <button class="more" type="button" aria-expanded="false" aria-controls="bS" aria-label="Spacecraft filters"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+              <label class="sw"><input type="checkbox" id="onS" checked aria-label="Show spacecraft"><i></i></label>
+            </div>
+            <div class="grp-body" id="bS" hidden>
+              <div><p class="fp-sub">Agency</p><div class="opts" id="agencies"></div></div>
+              <div><p class="fp-sub">Mission</p>
+                <div class="seg" role="group" aria-label="Mission status" id="status"><button type="button" aria-pressed="true" data-s="flying">Flying</button><button type="button" aria-pressed="false" data-s="all">Flying and finished</button></div></div>
+              <div><p class="fp-sub">Heading to</p><div class="opts" id="dests"></div></div>
+            </div>
+          </div>
+
+          <div class="grp" id="gP">
+            <div class="grp-top">
+              <span class="dot" style="background:var(--brass)"></span>
+              <div class="grp-name"><strong>Planets and the Sun</strong><span>Mercury to Jupiter</span></div>
+              <button class="more" type="button" aria-expanded="false" aria-controls="bP" aria-label="Planet settings"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+              <label class="sw"><input type="checkbox" id="onP" checked aria-label="Show the planets"><i></i></label>
+            </div>
+            <div class="grp-body" id="bP" hidden>
+              <div class="checks">
+                <label class="chk"><input type="checkbox" id="pOrbits" checked>Planets' orbits</label>
+                <label class="chk"><input type="checkbox" id="pLabels" checked>Names on the map</label>
+                <label class="chk"><input type="checkbox" id="pEarthLine">A line from Earth to what you pick</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="fp-foot"><span>Showing <strong id="fShown">1,237</strong> of <strong>1,623</strong></span><button class="linkish" type="button" id="copyView">Copy a link to this view</button></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <p class="srcline">Data courtesy of NASA/JPL (Small-Body Database, Horizons) and ESA (NEOCC). Not endorsed by NASA or ESA.</p>
+</main>
+
+<!-- ================================================================ 2. the Earth map with the coordinate box -->
+<main class="wrap view" id="v-earth" hidden>
+  <nav class="crumbs" aria-label="You are here"><a href="#">Home</a> <span class="sep">/</span> <a href="#">Image Explorer</a> <span class="sep">/</span> <span class="here">Earth map</span></nav>
+  <nav class="tabs bar" aria-label="Image Explorer"><a href="#">Overview</a><a href="#" aria-current="page">Earth map</a><a href="#">Globe</a><a href="#">Picture library</a></nav>
+  <header class="pagehead compact">
+    <h1>Earth map</h1>
+    <p class="lede">The whole Earth from orbit on any day. Type coordinates, or open a space station photo, to see exactly where it was taken.</p>
+  </header>
+  <section class="panel mapcard" aria-label="Earth map">
+    <div class="maplayout">
+      <div class="mapmain">
+        <div class="mapframe" id="eframe" tabindex="0" aria-label="Map of the Earth">
+          <canvas id="earth" aria-hidden="true"></canvas>
+          <div class="ovl ovl-title"><strong id="eDate">December 1, 2026</strong><p class="note">Satellite picture of the day · click the map to read its coordinates</p></div>
+          <div class="ovl ovl-zoom"><button class="mbtn" type="button" id="ezin" aria-label="Zoom in">+</button><button class="mbtn" type="button" id="ezout" aria-label="Zoom out">−</button><button class="mbtn" type="button" id="ereset" aria-label="The whole Earth">⟲</button><button class="mbtn" type="button" aria-label="Full screen">⛶</button></div>
+        </div>
+        <p class="sample">The mock-up draws the land in outline; the real map shows NASA's satellite picture of the day (GIBS), as it does now.</p>
+      </div>
+      <aside class="mapside">
+        <div class="panel ctl">
+          <label class="fc-label" for="coord"><span>Go to coordinates</span></label>
+          <form class="coordform" id="coordForm" novalidate>
+            <input type="text" id="coord" placeholder="34.4 S, 72.5 W" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="coordHint">
+            <button class="btn" type="submit">Show</button>
+          </form>
+          <p class="formhint" id="coordHint">Latitude, then longitude: <i>-34.4, -72.5</i> or <i>34.4 S, 72.5 W</i>.</p>
+          <div class="herebox" id="here" hidden>
+            <strong id="hereArea">Chile</strong>
+            <span id="hereCoord">34.40° S, 72.50° W</span>
+            <div class="row"><button class="linkish" type="button" id="hereCopy">Copy coordinates</button><button class="linkish" type="button" id="hereClear">Clear</button></div>
+          </div>
+        </div>
+        <div class="panel ctl">
+          <p class="fp-sub" id="nearHead">Space station photos</p>
+          <ul class="near" id="near"></ul>
+          <p class="formhint" id="nearNote">The newest photos; type coordinates to see the ones taken nearest to them.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <p class="srcline">Imagery courtesy of NASA EOSDIS GIBS; astronaut photos courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Borders from Natural Earth (public domain).</p>
+</main>
+
+<!-- ================================================================ 3. a photo with its new link -->
+<main class="wrap view" id="v-photo" hidden>
+  <nav class="crumbs" aria-label="You are here"><a href="#">Home</a> <span class="sep">/</span> <span class="here">A photo from the space station</span></nav>
+  <header class="pagehead compact">
+    <h1>A photo, and where it was taken</h1>
+    <p class="lede">Every photo that comes with coordinates gets a link to the Earth map, which opens on the spot it shows, with the coordinates filled in.</p>
+  </header>
+  <section class="section">
+    <div class="panel photo">
+      <span class="pic" id="bigPic" style="background:linear-gradient(160deg,#2b4a6b,#9cb7c9 60%,#e9e2cf)"></span>
+      <div class="info">
+        <div>
+          <p class="fp-sub">Photo from the International Space Station</p>
+          <h2>Over the Andes</h2>
+          <span class="area" style="margin-top:8px"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.8" fill="currentColor"/></svg>General area: the Andes, Chile</span>
+        </div>
+        <dl class="facts">
+          <dt>Taken</dt><dd>December 1, 2026, 14:02 UTC</dd>
+          <dt>Coordinates</dt><dd class="copyable">34.40° S, 72.50° W <button class="copybtn" type="button" id="pCopy">Copy</button></dd>
+          <dt>Photo</dt><dd>ISS075-E-281305</dd>
+          <dt>Camera</dt><dd>Nikon Z9, 1,150 mm lens</dd>
+        </dl>
+        <div class="acts">
+          <button class="btn" type="button" id="pShow">Show where this was taken</button>
+          <a class="btn outline" href="#">The photo at NASA ↗</a>
+        </div>
+        <p class="sample">Coloured stand-in for the photo. The general area comes from NASA's record of the photo; where it has none, from Natural Earth's country borders, kept on the site.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">On the home page</div><h2>The same link under every photo</h2></div></div>
+    <div class="minis" id="minis"></div>
+  </section>
+</main>
+
+<div class="toastmk" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n.toLocaleString('en-US');
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); };
+const copy = async (t) => { try { await navigator.clipboard.writeText(t); toast('Copied ' + t); } catch { toast('Coordinates: ' + t); } };
+
+// ---------------------------------------------------------------- the mock-up's views
+let earthReady = null;
+const show = (v) => {
+  document.querySelectorAll('.mk-strip [role="tab"]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === v)));
+  for (const id of ['space', 'earth', 'photo']) $('v-' + id).hidden = id !== v;
+  $('navSpace').removeAttribute('aria-current'); $('navImages').removeAttribute('aria-current');
+  if (v === 'earth') { $('navImages').setAttribute('aria-current', 'page'); earthReady?.(); }
+  scrollTo(0, 0);
+  if (v === 'space') drawSky();
+};
+document.querySelectorAll('.mk-strip [role="tab"]').forEach((b) => b.addEventListener('click', () => show(b.dataset.v)));
+
+// ================================================================ 1. the solar system map (example data)
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const NAMED = [['101955 Bennu', 1.126, .204, 490], ['99942 Apophis', .922, .191, 340], ['162173 Ryugu', 1.19, .19, 900], ['65803 Didymos', 1.64, .384, 780],
+  ['433 Eros', 1.458, .223, 16800], ['25143 Itokawa', 1.324, .28, 330], ['2024 YR4', 2.52, .66, 60], ['3200 Phaethon', 1.271, .89, 5100], ['1036 Ganymed', 2.66, .53, 35000], ['4179 Toutatis', 2.53, .62, 2500]];
+const orbitClass = (a, e) => { const q = a * (1 - e), Q = a * (1 + e); return Q < .983 ? 'Atira' : a < 1 ? 'Aten' : q < 1.017 ? 'Apollo' : 'Amor'; };
+const AST = [];
+for (let k = 0; k < 1600; k++) {
+  const named = NAMED[k];
+  const a = named ? named[1] : .65 + Math.pow(rnd(), .8) * 2.1, e = named ? named[2] : Math.min(.85, rnd() * .62);
+  const size = named ? named[3] : Math.round(10 * Math.pow(10, Math.pow(rnd(), 1.7) * 3.1));
+  const q = a * (1 - e);
+  const pass = Math.max(.4, Math.abs(q - 1) * 389 * (.3 + rnd()));
+  const haz = size >= 140 && pass < 19.5;
+  AST.push({ name: named ? named[0] : `(${2010 + Math.floor(rnd() * 17)} ${String.fromCharCode(65 + Math.floor(rnd() * 25))}${String.fromCharCode(65 + Math.floor(rnd() * 25))}${1 + Math.floor(rnd() * 99)})`,
+    a, e, w: rnd() * Math.PI * 2, M0: rnd() * Math.PI * 2, size, pass, haz, risk: haz && rnd() < .12 || (named && /Apophis|YR4|Bennu/.test(named[0])), soon: rnd() < .04 || (named && /Apophis/.test(named[0])), orbit: orbitClass(a, e) });
+}
+const AG = { NASA: '#7FB2D9', ESA: '#9FD3A7', JAXA: '#E39A8E', CNSA: '#E5C76B', ISRO: '#C9A2E0', UAE: '#E0B98C' };
+const CRAFT = [
+  ['Parker Solar Probe', 'NASA', 'flying', 'The Sun', .2, .9, 1.9], ['Solar Orbiter', 'ESA', 'flying', 'The Sun', .55, .3, 3.9], ['BepiColombo', 'ESA', 'flying', 'Mercury', .4, .2, 5.6],
+  ['Psyche', 'NASA', 'flying', 'Asteroids', 1.9, .1, 2.2], ['Lucy', 'NASA', 'flying', 'Asteroids', 2.7, .2, .6], ['Hera', 'ESA', 'flying', 'Asteroids', 1.5, .1, 4.4],
+  ['OSIRIS-APEX', 'NASA', 'flying', 'Asteroids', .95, .1, 1.1], ['Hayabusa2', 'JAXA', 'flying', 'Asteroids', 1.05, .1, 5.1], ['Europa Clipper', 'NASA', 'flying', 'Jupiter', 2.1, .3, 3.3],
+  ['JUICE', 'ESA', 'flying', 'Jupiter', 1.3, .2, 2.9], ['Juno', 'NASA', 'flying', 'Jupiter', 5.2, 0, .9], ['Perseverance', 'NASA', 'flying', 'Mars', 1.524, 0, 4.1],
+  ['MAVEN', 'NASA', 'flying', 'Mars', 1.524, 0, 4.13], ['Mars Express', 'ESA', 'flying', 'Mars', 1.524, 0, 4.16], ['Tianwen-1', 'CNSA', 'flying', 'Mars', 1.524, 0, 4.07],
+  ['Hope', 'UAE', 'flying', 'Mars', 1.524, 0, 4.19], ['Aditya-L1', 'ISRO', 'flying', 'The Sun', .99, 0, 0], ['Tianwen-2', 'CNSA', 'flying', 'Asteroids', 1.1, .15, 2.4],
+  ['Emirates Mission', 'UAE', 'flying', 'Asteroids', 1.3, .2, 5.9], ['Akatsuki', 'JAXA', 'finished', 'Venus', .723, 0, 1.4], ['Dawn', 'NASA', 'finished', 'Asteroids', 2.77, .05, 3.6],
+  ['Rosetta', 'ESA', 'finished', 'Asteroids', 3.46, .1, 2.1], ['Venus Express', 'ESA', 'finished', 'Venus', .723, 0, 1.6]]
+  .map(([name, ag, st, dest, a, e, w]) => ({ name, ag, st, dest, a, e, w, M0: w }));
+const PLAN = [['Mercury', .387, .206, 1.35, '#B9B2A2'], ['Venus', .723, .007, 2.3, '#E8D6A6'], ['Earth', 1, .017, 1.8, '#7FB2D9'], ['Mars', 1.524, .093, 5.0, '#D98C6A'], ['Jupiter', 5.203, .049, .25, '#D9B88C']]
+  .map(([name, a, e, w, col]) => ({ name, a, e, w, col, M0: w }));
+const D0 = Date.UTC(2026, 11, 3);
+let day = 0;
+function pos(o, d) {
+  const n = 2 * Math.PI / (365.25 * Math.pow(o.a, 1.5)), M = o.M0 + n * d;
+  let E = M; for (let k = 0; k < 6; k++) E -= (E - o.e * Math.sin(E) - M) / (1 - o.e * Math.cos(E));
+  const x = o.a * (Math.cos(E) - o.e), y = o.a * Math.sqrt(1 - o.e * o.e) * Math.sin(E);
+  return [x * Math.cos(o.w) - y * Math.sin(o.w), x * Math.sin(o.w) + y * Math.cos(o.w)];
+}
+// ---- the filters' state
+const SIZE = (v) => Math.round(10 * Math.pow(10, v / 10));            // slider steps 0..30 → 10 m .. 10 km
+const sizeTxt = (m) => m >= 1000 ? (m / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' km' : m + ' m';
+const DEF = { onA: true, onS: true, onP: true, sMin: 0, sMax: 30, pass: 101, haz: false, risk: false, soon: false, orbits: ['Atira', 'Aten', 'Apollo', 'Amor'], colour: 'risk',
+  ag: Object.keys(AG), st: 'flying', dest: ['The Sun', 'Mercury', 'Venus', 'Mars', 'Asteroids', 'Jupiter'], pOrbits: true, pLabels: true, pLine: false };
+let F = structuredClone(DEF), sel = null;
+const astShown = (o) => F.onA && o.size >= SIZE(F.sMin) && o.size <= SIZE(F.sMax) && (F.pass > 100 || o.pass <= F.pass) && (!F.haz || o.haz) && (!F.risk || o.risk) && (!F.soon || o.soon) && F.orbits.includes(o.orbit);
+const craftShown = (c) => F.onS && F.ag.includes(c.ag) && (F.st === 'all' || c.st === 'flying') && F.dest.includes(c.dest);
+
+// agency and destination chips
+$('agencies').innerHTML = Object.entries(AG).map(([k, c]) => `<button class="opt" type="button" data-ag="${k}" aria-pressed="true"><span class="dot" style="background:${c}"></span>${k}</button>`).join('');
+$('dests').innerHTML = DEF.dest.map((d) => `<button class="opt" type="button" data-d="${d}" aria-pressed="true">${d}</button>`).join('');
+
+function paintControls() {
+  $('onA').checked = F.onA; $('onS').checked = F.onS; $('onP').checked = F.onP;
+  $('gA').classList.toggle('off', !F.onA); $('gS').classList.toggle('off', !F.onS); $('gP').classList.toggle('off', !F.onP);
+  $('sizeMin').value = F.sMin; $('sizeMax').value = F.sMax; $('pass').value = F.pass;
+  $('fHaz').checked = F.haz; $('fRisk').checked = F.risk; $('fSoon').checked = F.soon;
+  $('pOrbits').checked = F.pOrbits; $('pLabels').checked = F.pLabels; $('pEarthLine').checked = F.pLine;
+  document.querySelectorAll('#orbits .opt').forEach((b) => b.setAttribute('aria-pressed', String(F.orbits.includes(b.dataset.o))));
+  document.querySelectorAll('#agencies .opt').forEach((b) => b.setAttribute('aria-pressed', String(F.ag.includes(b.dataset.ag))));
+  document.querySelectorAll('#dests .opt').forEach((b) => b.setAttribute('aria-pressed', String(F.dest.includes(b.dataset.d))));
+  document.querySelectorAll('#status button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === F.st)));
+  document.querySelectorAll('#colourBy button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === F.colour)));
+  // the two-handled size slider and the distance slider
+  const lo = F.sMin / 30 * 100, hi = F.sMax / 30 * 100;
+  Object.assign($('sizeFill').style, { left: lo + '%', width: (hi - lo) + '%' });
+  $('oSize').textContent = F.sMin === 0 && F.sMax === 30 ? 'Any size' : F.sMax === 30 ? 'From ' + sizeTxt(SIZE(F.sMin)) : F.sMin === 0 ? 'Up to ' + sizeTxt(SIZE(F.sMax)) : sizeTxt(SIZE(F.sMin)) + ' to ' + sizeTxt(SIZE(F.sMax));
+  const pp = (F.pass - 1) / 100 * 100;
+  Object.assign($('passFill').style, { left: 0, width: pp + '%' });
+  $('oPass').textContent = F.pass > 100 ? 'Any distance' : 'Within ' + F.pass + ' Moon distance' + (F.pass === 1 ? '' : 's');
+}
+function chips() {
+  const c = [];
+  if (!F.onA) c.push(['Asteroids hidden', () => { F.onA = true; }]);
+  if (F.sMin !== 0 || F.sMax !== 30) c.push([$('oSize').textContent, () => { F.sMin = 0; F.sMax = 30; }]);
+  if (F.pass <= 100) c.push([$('oPass').textContent, () => { F.pass = 101; }]);
+  if (F.haz) c.push(['Hazardous only', () => { F.haz = false; }]);
+  if (F.risk) c.push(['On a risk list', () => { F.risk = false; }]);
+  if (F.soon) c.push(['Passing in 30 days', () => { F.soon = false; }]);
+  if (F.orbits.length < 4) c.push([F.orbits.length ? F.orbits.join(', ') + ' orbits' : 'No orbit type', () => { F.orbits = [...DEF.orbits]; }]);
+  if (!F.onS) c.push(['Spacecraft hidden', () => { F.onS = true; }]);
+  if (F.ag.length < DEF.ag.length) c.push([F.ag.length ? F.ag.join(', ') : 'No agency', () => { F.ag = [...DEF.ag]; }]);
+  if (F.st === 'all') c.push(['Finished missions too', () => { F.st = 'flying'; }]);
+  if (F.dest.length < DEF.dest.length) c.push([(F.dest.length ? 'To ' + F.dest.join(', ') : 'No destination'), () => { F.dest = [...DEF.dest]; }]);
+  if (!F.onP) c.push(['Planets hidden', () => { F.onP = true; }]);
+  const row = $('chips');
+  row.innerHTML = c.length ? c.map(([t], k) => `<span class="fchip">${esc(t)}<button type="button" data-k="${k}" aria-label="Remove: ${esc(t)}">×</button></span>`).join('') : '<span>No filters: everything is shown.</span>';
+  row.querySelectorAll('button[data-k]').forEach((b) => b.addEventListener('click', () => { c[+b.dataset.k][1](); markView(null); update(); }));
+  $('nActive').textContent = c.length;
+  $('reset').disabled = !c.length;
+}
+function update() {
+  paintControls();
+  chips();
+  const nA = AST.filter(astShown).length, nS = CRAFT.filter(craftShown).length;
+  $('cA').textContent = F.onA ? `${fmt(nA)} of ${fmt(AST.length)} shown` : 'Hidden';
+  $('cS').textContent = F.onS ? `${nS} of ${CRAFT.length} shown` : 'Hidden';
+  $('fShown').textContent = fmt(nA + nS);
+  $('tCount').textContent = `${fmt(nA)} asteroids · ${nS} spacecraft · seen from above the Sun`;
+  const base = AST.filter((o) => F.onA && F.orbits.includes(o.orbit));
+  $('nHaz').textContent = fmt(base.filter((o) => o.haz).length); $('nRisk').textContent = fmt(base.filter((o) => o.risk).length); $('nSoon').textContent = fmt(base.filter((o) => o.soon).length);
+  drawSky();
+}
+// ---- the ready-made views
+const VIEWS = {
+  all: () => { F = structuredClone(DEF); },
+  haz: () => { F = structuredClone(DEF); F.haz = true; F.onS = false; },
+  soon: () => { F = structuredClone(DEF); F.soon = true; F.onS = false; },
+  missions: () => { F = structuredClone(DEF); F.onA = false; document.querySelectorAll('.grp .more').forEach((o) => openGroup(o, o.closest('#gS') !== null)); },
+  big: () => { F = structuredClone(DEF); F.sMin = 20; F.onS = false; },
+};
+const markView = (v) => document.querySelectorAll('#views .vchip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+document.querySelectorAll('#views .vchip').forEach((b) => b.addEventListener('click', () => { VIEWS[b.dataset.view](); markView(b.dataset.view); update(); }));
+// ---- the controls
+const changed = () => { markView(null); update(); };
+$('onA').addEventListener('change', (e) => { F.onA = e.target.checked; changed(); });
+$('onS').addEventListener('change', (e) => { F.onS = e.target.checked; changed(); });
+$('onP').addEventListener('change', (e) => { F.onP = e.target.checked; changed(); });
+$('sizeMin').addEventListener('input', (e) => { F.sMin = Math.min(+e.target.value, F.sMax - 1); changed(); });
+$('sizeMax').addEventListener('input', (e) => { F.sMax = Math.max(+e.target.value, F.sMin + 1); changed(); });
+$('pass').addEventListener('input', (e) => { F.pass = +e.target.value; changed(); });
+for (const [id, k] of [['fHaz', 'haz'], ['fRisk', 'risk'], ['fSoon', 'soon'], ['pOrbits', 'pOrbits'], ['pLabels', 'pLabels'], ['pEarthLine', 'pLine']]) $(id).addEventListener('change', (e) => { F[k] = e.target.checked; changed(); });
+const toggleIn = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
+document.querySelectorAll('#orbits .opt').forEach((b) => b.addEventListener('click', () => { F.orbits = toggleIn(F.orbits, b.dataset.o); changed(); }));
+document.querySelectorAll('#agencies .opt').forEach((b) => b.addEventListener('click', () => { F.ag = toggleIn(F.ag, b.dataset.ag); changed(); }));
+document.querySelectorAll('#dests .opt').forEach((b) => b.addEventListener('click', () => { F.dest = toggleIn(F.dest, b.dataset.d); changed(); }));
+document.querySelectorAll('#status button').forEach((b) => b.addEventListener('click', () => { F.st = b.dataset.s; changed(); }));
+document.querySelectorAll('#colourBy button').forEach((b) => b.addEventListener('click', () => { F.colour = b.dataset.c; update(); }));
+// one group open at a time, so the column stays about as tall as the map
+const openGroup = (b, open) => { b.setAttribute('aria-expanded', String(open)); $(b.getAttribute('aria-controls')).hidden = !open; };
+document.querySelectorAll('.grp .more').forEach((b) => b.addEventListener('click', () => {
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  document.querySelectorAll('.grp .more').forEach((o) => openGroup(o, o === b && open));
+}));
+$('reset').addEventListener('click', () => { F = structuredClone(DEF); markView('all'); update(); });
+$('copyView').addEventListener('click', () => copy('…/map/#haz,size=140m-,pass=20'));
+// ---- phones: the sheet
+const sheet = $('sheet');
+$('openSheet').addEventListener('click', () => sheet.classList.add('open'));
+$('sheetBg').addEventListener('click', () => sheet.classList.remove('open'));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') sheet.classList.remove('open'); });
+
+// ---- drawing
+const cv = $('sky'), ctx = cv.getContext('2d'), frame = $('sframe');
+let view = { s: 1, x: 0, y: 0 }, W = 0, H = 0, dpr = 1, hits = [];
+const START = () => ({ s: Math.min(W, H) / 4.2, x: 0, y: 0 });
+function size() { const r = frame.getBoundingClientRect(); dpr = devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; if (!view.init) { view = START(); view.init = true; } }
+const toPx = ([x, y]) => [W / 2 + view.x + x * view.s, H / 2 + view.y - y * view.s];
+const ACOL = { risk: (o) => (o.risk ? '#E2604E' : o.haz ? '#E5A54B' : 'rgba(217,207,180,.75)'),
+  size: (o) => (o.size >= 1000 ? '#F2E3B3' : o.size >= 140 ? 'rgba(229,199,107,.85)' : 'rgba(150,160,175,.65)'),
+  orbit: (o) => ({ Atira: '#C9A2E0', Aten: '#E39A8E', Apollo: '#7FB2D9', Amor: '#9FD3A7' })[o.orbit] };
+function drawSky() {
+  if ($('v-space').hidden) return;
+  size();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  hits = [];
+  const d = day;
+  if (F.onP && F.pOrbits) {
+    ctx.lineWidth = 1;
+    for (const p of PLAN) {
+      ctx.strokeStyle = p.name === 'Earth' ? 'rgba(127,178,217,.45)' : 'rgba(237,230,211,.16)';
+      ctx.beginPath();
+      for (let k = 0; k <= 160; k++) { const [x, y] = toPx(pos({ ...p, M0: 0 }, k / 160 * 365.25 * Math.pow(p.a, 1.5))); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
+    }
+  }
+  if (sel && sel.a) {             // the picked object's orbit
+    ctx.strokeStyle = 'rgba(214,180,106,.7)'; ctx.setLineDash([4, 4]); ctx.beginPath();
+    for (let k = 0; k <= 200; k++) { const [x, y] = toPx(pos({ ...sel, M0: 0 }, k / 200 * 365.25 * Math.pow(sel.a, 1.5))); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  // the Sun
+  const [sx, sy] = toPx([0, 0]);
+  const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, 22); g.addColorStop(0, '#FFF3C4'); g.addColorStop(.35, '#F2C25B'); g.addColorStop(1, 'rgba(242,194,91,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, 22, 0, 7); ctx.fill();
+  // asteroids
+  const paint = ACOL[F.colour];
+  for (const o of AST) {
+    if (!astShown(o)) continue;
+    const [x, y] = toPx(pos(o, d));
+    if (x < -5 || y < -5 || x > W + 5 || y > H + 5) continue;
+    const r = o.size >= 1000 ? 2.6 : o.size >= 140 ? 1.9 : 1.3;
+    ctx.fillStyle = paint(o); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    hits.push([x, y, o, 'Asteroid']);
+  }
+  // planets
+  const placed = [];                  // names that would sit on another one move below their dot, or are left out
+  if (F.onP) for (const p of PLAN) {
+    const [x, y] = toPx(pos(p, d));
+    ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(x, y, p.name === 'Jupiter' ? 7 : 5, 0, 7); ctx.fill();
+    let ly = y - 8;
+    const clash = (yy) => placed.some(([px, py]) => Math.abs(px - x) < 70 && Math.abs(py - yy) < 16);
+    if (clash(ly)) ly = y + 20;
+    if (F.pLabels && !clash(ly)) { placed.push([x, ly]); ctx.font = '500 12.5px ' + getComputedStyle(document.body).getPropertyValue('--ui'); ctx.fillStyle = '#EDE6D3'; ctx.strokeStyle = 'rgba(5,8,13,.9)'; ctx.lineWidth = 3;
+      ctx.strokeText(p.name, x + 9, ly); ctx.fillText(p.name, x + 9, ly); }
+    if (false) { ctx.font = '500 12.5px ' + getComputedStyle(document.body).getPropertyValue('--ui'); ctx.fillStyle = '#EDE6D3'; ctx.strokeStyle = 'rgba(5,8,13,.9)'; ctx.lineWidth = 3;
+      ctx.strokeText(p.name, x + 9, y - 8); ctx.fillText(p.name, x + 9, y - 8); }
+    hits.push([x, y, p, 'Planet']);
+  }
+  // spacecraft: small diamonds in their agency's colour
+  for (const c of CRAFT) {
+    if (!craftShown(c)) continue;
+    const [x, y] = toPx(pos(c, d));
+    ctx.fillStyle = AG[c.ag]; ctx.strokeStyle = 'rgba(5,8,13,.9)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(x, y - 5); ctx.lineTo(x + 5, y); ctx.lineTo(x, y + 5); ctx.lineTo(x - 5, y); ctx.closePath(); ctx.stroke(); ctx.fill();
+    if (c.st === 'finished') { ctx.fillStyle = 'rgba(5,8,13,.6)'; ctx.fill(); }
+    hits.push([x, y, c, 'Spacecraft']);
+  }
+  if (sel) {
+    const o = sel, [x, y] = toPx(pos(o, d));
+    ctx.strokeStyle = '#F2D48A'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.stroke();
+    if (F.pLine) { const [ex, ey] = toPx(pos(PLAN[2], d)); ctx.strokeStyle = 'rgba(127,178,217,.7)'; ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(x, y); ctx.stroke(); ctx.setLineDash([]); }
+  }
+  // a scale bar: 1 AU
+  ctx.fillStyle = 'rgba(237,230,211,.65)'; ctx.font = '400 12px ' + getComputedStyle(document.body).getPropertyValue('--ui');
+}
+// ---- picking, the tooltip and the card
+const nearest = (mx, my, maxd = 12) => { let best = null, bd = maxd * maxd; for (const h of hits) { const dd = (h[0] - mx) ** 2 + (h[1] - my) ** 2; if (dd < bd) { bd = dd; best = h; } } return best; };
+const tip = $('tip');
+function describe(o, kind) {
+  if (kind === 'Asteroid') return [['Size', `about ${sizeTxt(o.size)}`], ['Closest pass', `${o.pass.toFixed(1)} Moon distances`], ['Orbit', `${o.orbit}, ${o.a.toFixed(2)} AU from the Sun on average`],
+    ['Hazardous', o.haz ? 'Yes, potentially' : 'No'], ['Risk list', o.risk ? 'Yes' : 'No']];
+  if (kind === 'Spacecraft') return [['Agency', o.ag], ['Heading to', o.dest], ['Mission', o.st === 'flying' ? 'Flying' : 'Finished'], ['From the Sun', `${o.a.toFixed(2)} AU`]];
+  return [['From the Sun', `${o.a.toFixed(3)} AU on average`], ['A year there', `${fmt(Math.round(365.25 * Math.pow(o.a, 1.5)))} Earth days`]];
+}
+function pick(h) {
+  sel = h ? h[2] : null;
+  $('sel').hidden = !sel;
+  if (sel) { $('selKind').textContent = h[3]; $('selName').textContent = sel.name; $('selFacts').innerHTML = describe(sel, h[3]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join(''); }
+  drawSky();
+}
+$('selClose').addEventListener('click', () => pick(null));
+let drag = null;
+frame.addEventListener('pointerdown', (e) => { if (e.target !== cv) return; drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false }; cv.setPointerCapture(e.pointerId); });
+frame.addEventListener('pointermove', (e) => {
+  const r = frame.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true; view.x = drag.vx + dx; view.y = drag.vy + dy; drawSky(); tip.hidden = true; return; }
+  const h = e.target === cv && nearest(mx, my);
+  if (h) { tip.hidden = false; tip.style.left = h[0] + 'px'; tip.style.top = h[1] + 'px'; tip.innerHTML = `${esc(h[2].name)}<small>${h[3]}${h[3] === 'Asteroid' ? ' · about ' + sizeTxt(h[2].size) : h[3] === 'Spacecraft' ? ' · ' + h[2].ag : ''}</small>`; cv.style.cursor = 'pointer'; }
+  else { tip.hidden = true; cv.style.cursor = 'grab'; }
+});
+frame.addEventListener('pointerup', (e) => { if (drag && !drag.moved) { const r = frame.getBoundingClientRect(); pick(nearest(e.clientX - r.left, e.clientY - r.top)); } drag = null; });
+frame.addEventListener('pointerleave', () => { tip.hidden = true; });
+const zoom = (k, cx = W / 2, cy = H / 2) => { const s2 = Math.max(20, Math.min(4000, view.s * k)), f = s2 / view.s; view.x = (view.x + W / 2 - cx) * f - W / 2 + cx; view.y = (view.y + H / 2 - cy) * f - H / 2 + cy; view.s = s2; drawSky(); };
+frame.addEventListener('wheel', (e) => { e.preventDefault(); const r = frame.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+$('zin').addEventListener('click', () => zoom(1.4)); $('zout').addEventListener('click', () => zoom(1 / 1.4));
+$('zreset').addEventListener('click', () => { view = { ...START(), init: true }; drawSky(); });
+// ---- finding an object
+const ALL = [...AST.slice(0, 10).map((o) => [o, 'Asteroid']), ...CRAFT.map((c) => [c, 'Spacecraft']), ...PLAN.map((p) => [p, 'Planet'])];
+$('find').addEventListener('input', (e) => {
+  const q = e.target.value.trim().toLowerCase(), ul = $('findList');
+  if (!q) { ul.hidden = true; return; }
+  const m = ALL.filter(([o]) => o.name.toLowerCase().includes(q)).slice(0, 7);
+  ul.hidden = false;
+  ul.innerHTML = m.length ? m.map(([o, k], i) => `<li role="option" data-i="${ALL.indexOf(m[i])}">${esc(o.name)}<small>${k}</small></li>`).join('') : '<li class="none">Nothing by that name</li>';
+  ul.querySelectorAll('li[data-i]').forEach((li) => li.addEventListener('click', () => {
+    const [o, k] = ALL[+li.dataset.i];
+    if (k === 'Asteroid') F.onA = true; if (k === 'Spacecraft') F.onS = true;
+    const [x, y] = pos(o, day); view.x = -x * view.s; view.y = y * view.s;
+    ul.hidden = true; e.target.value = o.name; update(); pick([0, 0, o, k]);
+  }));
+});
+// ---- time
+const longDate = (dd) => new Date(D0 + dd * 864e5).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+function setDay(dd) {
+  day = Math.max(-730, Math.min(730, Math.round(dd)));
+  $('date').value = day;
+  const t = longDate(day), rel = day === 0 ? 'Today' : `${Math.abs(day)} day${Math.abs(day) === 1 ? '' : 's'} ${day > 0 ? 'from now' : 'ago'}`;
+  $('when').innerHTML = `${t}<small>${rel}</small>`; $('tDate').textContent = t;
+  const p = (day + 730) / 1460 * 100; Object.assign($('dateFill').style, { left: Math.min(50, p) + '%', width: Math.abs(p - 50) + '%' });
+  drawSky();
+}
+$('date').addEventListener('input', (e) => setDay(+e.target.value));
+$('back30').addEventListener('click', () => setDay(day - 30)); $('fwd30').addEventListener('click', () => setDay(day + 30)); $('today').addEventListener('click', () => setDay(0));
+let playing = 0;
+$('play').addEventListener('click', () => {
+  if (playing) { cancelAnimationFrame(playing); playing = 0; $('playIcon').innerHTML = '<path d="M5 3v10l8-5z" fill="currentColor"/>'; $('play').setAttribute('aria-label', 'Play time forward'); return; }
+  $('playIcon').innerHTML = '<path d="M5 3h2v10H5zM9 3h2v10H9z" fill="currentColor"/>'; $('play').setAttribute('aria-label', 'Pause');
+  const step = () => { setDay(day >= 730 ? -730 : day + 2); playing = requestAnimationFrame(step); };
+  playing = requestAnimationFrame(step);
+});
+new ResizeObserver(() => drawSky()).observe(frame);
+update(); setDay(0);
+
+// ================================================================ 2. the Earth map and 3. the photo (example photos)
+const PHOTOS = [
+  { id: 'ISS075-E-281305', lat: -34.4, lon: -72.5, place: 'Over the Andes', area: 'the Andes, Chile', date: 'December 1, 2026', bg: 'linear-gradient(160deg,#2b4a6b,#9cb7c9 60%,#e9e2cf)' },
+  { id: 'ISS075-E-280911', lat: -38.9, lon: -73.3, place: 'Coast of Chile', area: 'Araucanía, Chile', date: 'December 1, 2026', bg: 'linear-gradient(200deg,#173048,#3f7a8c 55%,#d7c69a)' },
+  { id: 'ISS075-E-279402', lat: 48.6, lon: 11.2, place: 'Night over Europe', area: 'Bavaria, Germany', date: 'November 30, 2026', bg: 'linear-gradient(140deg,#0e1a2a,#46607d 50%,#c8b98f)' },
+  { id: 'ISS075-E-278120', lat: 23.4, lon: 12.9, place: 'The Sahara', area: 'Libya', date: 'November 30, 2026', bg: 'linear-gradient(190deg,#20384f,#7fa0b4 60%,#f1e8d2)' },
+  { id: 'ISS075-E-276540', lat: -12.1, lon: 131.9, place: 'Top End', area: 'Northern Territory, Australia', date: 'November 29, 2026', bg: 'linear-gradient(170deg,#3a2a1c,#a7744c 55%,#e8c79a)' },
+  { id: 'ISS075-E-275002', lat: 51.2, lon: -115.6, place: 'The Rockies', area: 'Alberta, Canada', date: 'November 29, 2026', bg: 'linear-gradient(165deg,#1d2c3b,#7a95a8 55%,#eef0ee)' },
+];
+const fmtCoord = (lat, lon) => `${Math.abs(lat).toFixed(2)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(2)}° ${lon >= 0 ? 'E' : 'W'}`;
+const PIN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.8" fill="currentColor"/></svg>';
+$('minis').innerHTML = PHOTOS.slice(0, 4).map((p, i) => `<div class="mini"><span class="pic" style="background:${p.bg}"></span><span class="cap">${esc(p.place)}</span><button class="where" type="button" data-i="${i}">${PIN}Where this was taken</button></div>`).join('');
+$('pCopy').addEventListener('click', () => copy(fmtCoord(PHOTOS[0].lat, PHOTOS[0].lon)));
+let goTo = null;
+const openPhoto = (p) => { show('earth'); setTimeout(() => goTo && goTo(p.lat, p.lon, p), 50); };
+$('pShow').addEventListener('click', () => openPhoto(PHOTOS[0]));
+document.querySelectorAll('#minis .where').forEach((b) => b.addEventListener('click', () => openPhoto(PHOTOS[+b.dataset.i])));
+
+// parse "34.4 S, 72.5 W", "-34.4, -72.5", "34°24'S 72°30'W"
+function parseCoord(t) {
+  const s = t.trim().toUpperCase().replace(/[°º]/g, ' ').replace(/[′']/g, ' ').replace(/["″]/g, ' ');
+  const parts = s.split(/[,;]|\s+(?=[-+]?\d)/).map((x) => x.trim()).filter(Boolean);
+  if (parts.length !== 2) return null;
+  const one = (p, pos, neg) => {
+    const hem = p.match(/[NSEW]$/)?.[0] || p.match(/^[NSEW]/)?.[0];
+    const nums = p.replace(/[NSEW]/g, ' ').trim().split(/\s+/).map(Number);
+    if (!nums.length || nums.some(isNaN)) return NaN;
+    let v = Math.abs(nums[0]) + (nums[1] || 0) / 60 + (nums[2] || 0) / 3600;
+    if (nums[0] < 0 || hem === neg) v = -v;
+    if (hem && hem !== pos && hem !== neg) return NaN;
+    return v;
+  };
+  const lat = one(parts[0], 'N', 'S'), lon = one(parts[1], 'E', 'W');
+  return isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? [lat, lon] : null;
+}
+
+const ecv = $('earth'), ectx = ecv.getContext('2d'), eframe = $('eframe');
+let world = null, countries = null, eview = { k: 1, cx: 0, cy: 0 }, marker = null, picked = null;
+const OCEANS = (lat, lon) => (lat < -60 ? 'the Southern Ocean' : lat > 66 ? 'the Arctic Ocean' : (lon > -70 && lon < 20 && lat > -60) ? 'the Atlantic Ocean' : (lon >= 20 && lon < 120 && lat < 25) ? 'the Indian Ocean' : 'the Pacific Ocean');
+const areaOf = (lat, lon) => { if (!countries) return ''; const f = countries.features.find((c) => d3.geoContains(c, [lon, lat])); return f ? f.properties.name : OCEANS(lat, lon); };
+function drawEarth() {
+  if ($('v-earth').hidden || !world) return;
+  const r = eframe.getBoundingClientRect(), dp = devicePixelRatio || 1, w = r.width, h = r.height;
+  ecv.width = w * dp; ecv.height = h * dp; ectx.setTransform(dp, 0, 0, dp, 0, 0);
+  const pr = d3.geoEquirectangular().fitSize([w, h], { type: 'Sphere' });
+  pr.scale(pr.scale() * eview.k).rotate([-eview.cx, 0]).center([0, eview.cy]).translate([w / 2, h / 2]);
+  const path = d3.geoPath(pr, ectx);
+  ectx.fillStyle = '#0B2740'; ectx.fillRect(0, 0, w, h);
+  ectx.beginPath(); path({ type: 'Sphere' }); ectx.fillStyle = '#0F3352'; ectx.fill();
+  ectx.beginPath(); path(d3.geoGraticule10()); ectx.strokeStyle = 'rgba(237,230,211,.08)'; ectx.lineWidth = 1; ectx.stroke();
+  ectx.beginPath(); path(world); ectx.fillStyle = '#3E5A3E'; ectx.fill(); ectx.strokeStyle = 'rgba(237,230,211,.35)'; ectx.lineWidth = .7; ectx.stroke();
+  ectx.beginPath(); path(countries); ectx.strokeStyle = 'rgba(237,230,211,.12)'; ectx.stroke();
+  for (const p of PHOTOS) { const xy = pr([p.lon, p.lat]); ectx.fillStyle = p === picked ? '#F2D48A' : 'rgba(242,212,138,.6)'; ectx.beginPath(); ectx.arc(xy[0], xy[1], p === picked ? 5 : 3.5, 0, 7); ectx.fill(); }
+  if (marker) {
+    const [x, y] = pr([marker[1], marker[0]]);
+    ectx.strokeStyle = '#F2D48A'; ectx.lineWidth = 2; ectx.beginPath(); ectx.arc(x, y, 11, 0, 7); ectx.stroke();
+    ectx.beginPath(); ectx.moveTo(x - 18, y); ectx.lineTo(x - 6, y); ectx.moveTo(x + 6, y); ectx.lineTo(x + 18, y); ectx.moveTo(x, y - 18); ectx.lineTo(x, y - 6); ectx.moveTo(x, y + 6); ectx.lineTo(x, y + 18); ectx.stroke();
+  }
+  eframe._pr = pr;
+}
+const dist = (a, b) => d3.geoDistance([a[1], a[0]], [b[1], b[0]]) * 6371;
+function listNear(lat, lon) {
+  const list = lat == null ? PHOTOS.slice() : PHOTOS.map((p) => ({ ...p, km: dist([lat, lon], [p.lat, p.lon]) })).sort((a, b) => a.km - b.km).slice(0, 4);
+  $('nearHead').textContent = lat == null ? 'Space station photos' : 'Space station photos nearest to here';
+  $('nearNote').textContent = lat == null ? 'The newest photos; type coordinates to see the ones taken nearest to them.' : 'Sorted by distance from the point on the map.';
+  $('near').innerHTML = list.map((p) => `<li><button type="button" data-id="${p.id}" aria-pressed="${picked && picked.id === p.id}"><i style="background:${p.bg}"></i><span><strong>${esc(p.place)}</strong><span>${esc(p.area)} · ${p.date}${p.km != null ? ' · <span class="km">' + (p.km < 1 ? 'right here' : fmt(Math.round(p.km)) + ' km away') + '</span>' : ''}</span></span></button></li>`).join('');
+  $('near').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { const p = PHOTOS.find((x) => x.id === b.dataset.id); goTo(p.lat, p.lon, p); }));
+}
+goTo = (lat, lon, photo) => {
+  marker = [lat, lon]; picked = photo || null;
+  $('coord').value = `${lat.toFixed(2)}, ${lon.toFixed(2)}`;
+  $('coordHint').classList.remove('bad'); $('coordHint').innerHTML = 'Latitude, then longitude: <i>-34.4, -72.5</i> or <i>34.4 S, 72.5 W</i>.';
+  $('here').hidden = false;
+  const area = photo ? photo.area : areaOf(lat, lon);
+  $('hereArea').textContent = area ? area.charAt(0).toUpperCase() + area.slice(1) : 'Here';
+  $('hereCoord').textContent = fmtCoord(lat, lon) + (photo ? ` · photo ${photo.id}, ${photo.date}` : '');
+  if (photo) $('eDate').textContent = photo.date;
+  listNear(lat, lon);
+  const from = { ...eview }, to = { k: 5, cx: lon, cy: lat }, t0 = performance.now(), dur = still ? 0 : 900;
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  const step = (t) => { const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = ease(k);
+    eview = { k: from.k + (to.k - from.k) * e, cx: from.cx + (to.cx - from.cx) * e, cy: from.cy + (to.cy - from.cy) * e }; drawEarth(); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+$('coordForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const v = parseCoord($('coord').value);
+  if (!v) { $('coordHint').classList.add('bad'); $('coordHint').textContent = 'Those coordinates could not be read. Try 34.4 S, 72.5 W or -34.4, -72.5.'; return; }
+  goTo(v[0], v[1], null);
+});
+$('hereCopy').addEventListener('click', () => marker && copy(fmtCoord(marker[0], marker[1])));
+$('hereClear').addEventListener('click', () => { marker = null; picked = null; $('here').hidden = true; $('coord').value = ''; listNear(null); eview = { k: 1, cx: 0, cy: 0 }; drawEarth(); });
+$('ezin').addEventListener('click', () => { eview.k = Math.min(12, eview.k * 1.5); drawEarth(); });
+$('ezout').addEventListener('click', () => { eview.k = Math.max(1, eview.k / 1.5); drawEarth(); });
+$('ereset').addEventListener('click', () => { eview = { k: 1, cx: 0, cy: 0 }; drawEarth(); });
+ecv.addEventListener('click', (e) => { const pr = eframe._pr; if (!pr) return; const r = eframe.getBoundingClientRect(); const ll = pr.invert([e.clientX - r.left, e.clientY - r.top]); if (ll && Math.abs(ll[1]) <= 90) goTo(ll[1], ((ll[0] + 540) % 360) - 180, null); });
+new ResizeObserver(() => drawEarth()).observe(eframe);
+earthReady = async () => {
+  if (!world) {
+    try { const t = await (await fetch('2026-12-03 - World borders (world-atlas, ISC).json')).json(); world = topojson.feature(t, t.objects.land); countries = topojson.feature(t, t.objects.countries); }
+    catch { world = { type: 'Sphere' }; }
+    listNear(null);
+  }
+  requestAnimationFrame(drawEarth);
+};
+}
+</script>
+</body>
+</html>
