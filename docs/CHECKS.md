@@ -366,3 +366,8 @@ correct.md`).
    digits and commas in every typeface. Planetary Maps' line "Curiosity to sol …" held one space too many per number;
    with the narrower serif of GitHub's computers (Liberation Serif in place of Georgia) the line lost a row when the
    data arrived and the page moved (layout shift 0.108 on GitHub, none locally). Fixed Dec 3, 2026.
+10. **A box and what follows it never touch** (auto: touching, in the page check). A group of boxes (cards, steps,
+    panels, a split, tables, figures) keeps a gap from the text or box after it, given by the shared rule in
+    `shared/theme.css`; parts of one box (a panel's head, body and foot), a label above its control and a reading above
+    its chart are joined on purpose. Found Dec 3, 2026 on Planetary Maps (its steps ran into its rules panel), the
+    Control room, Exoplanets and the component page.

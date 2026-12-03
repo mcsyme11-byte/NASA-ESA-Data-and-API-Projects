@@ -251,6 +251,11 @@ figure.panel { margin: 0; }
 :is(.panels, .grid2, .split, .maplayout, .mapside, .cards, .grid, .two, .row) > .panel + .panel { margin-top: 0; }
 :where(section, div, article, main) > :is(.panel, .tablewrap, .panels, .grid2) + :is(p, h3) { margin-top: var(--sp5); }
 :where(section, div, article, main) > :is(.stats, .tiles) + :is(.panel, .mapcard) { margin-top: var(--sp5); }
+/* (Dec 3, 2026) a group of boxes and the text or box after it never touch: Planetary Maps' steps and its rules panel,
+   the Control room's tables and the line after them, Exoplanets' method cards and their caption. The page check
+   measures every such pair (touching). */
+:where(section, div, article, main) > :is(.panels, .cards, .steps, .split, .tablewrap, .stats, .tiles, .grid2) + :is(p, .prose, .panel, .notice, details, .cards, figure, .stats) { margin-top: var(--sp5); }
+.seg + .stats { margin-top: var(--sp4); }
 .frame { overflow: hidden; }
 .panel > .ph { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--sp1) var(--sp4);
   padding: var(--sp4) var(--sp5) 0; }

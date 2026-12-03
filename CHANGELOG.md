@@ -2,6 +2,17 @@
 
 # Change log
 
+## December 3, 2026 (afternoon) — Boxes that touched
+
+- **Fixed:** a group of boxes ran straight into what followed it on four pages: Planetary Maps' steps into its rules
+  panel, the Control room's tables into the line after them, Exoplanets' method cards into their caption (and its
+  transit maker's choices into its reading), and two places on the component page. One shared rule in
+  `shared/theme.css` now keeps the gap everywhere.
+- **Check:** the page check measures every box and what follows it (touching), so a box that touches the next thing
+  on a page no longer gets through (`docs/CHECKS.md`, rule 10 of Dec 2–3).
+- **Mock-up for approval:** the menus (one sheet under the bar on every page), motion while scrolling and the footer's
+  NEDAP line; see `docs/ROADMAP.md`.
+
 ## December 3, 2026 — An emergency fix, one search for everything, a new frame, and checks that run every time
 
 - **Fixed:** the overview cards of the Asteroid Tracker, Exoplanets, Mars Data and Orbit Watch broke apart on the live

@@ -298,6 +298,22 @@ JS = r"""
   // (Nov 20, 2026) the detailed credit lines fold into "Credits" (shared/footer.js); the GIBS acknowledgement stays open
   for (const p of document.querySelectorAll('main p.srcline')) if (vis(p) && !p.closest('details') && !/Global Imagery Browse Services/.test(p.textContent))
     (out.srcopen = out.srcopen || []).push(desc(p).slice(0, 60));
+  // (Dec 3, 2026) a box and what follows it in the page never touch (Planetary Maps' steps ran into its rules panel; the
+  // Control room's tables into the line after them). Parts of one box (a panel's head, body and foot), a label above
+  // its control and a reading above its chart are joined on purpose and left out.
+  {
+    const BOX = '.panel, .mapcard, .notice, .tablewrap, .frame, .stats, .tiles, .cards, .grid2, .split, .panels, .steps, figure, .scrollbox';
+    const flow = (e) => { const r = e.getBoundingClientRect(), st = getComputedStyle(e); return r.height > 0 && st.display !== 'none' && st.visibility !== 'hidden' && st.position !== 'absolute' && st.position !== 'fixed'; };
+    for (const e of document.querySelectorAll('main *')) {
+      if (!flow(e) || !['block', 'flow-root'].includes(getComputedStyle(e.parentElement).display)) continue;
+      if (e.parentElement.closest('.panel, .mapcard, .frame, footer, .card, .notice, .callout, dialog')) continue;
+      let pr = e.previousElementSibling; while (pr && !flow(pr)) pr = pr.previousElementSibling;
+      if (!pr || pr.matches('.sr, script, style, .backlink, .crumbs, .pagehead') || !(e.matches(BOX) || pr.matches(BOX))) continue;
+      if (e.matches('svg.chart, .seg, .chips') || (pr.matches('.caption, .label') && e.matches('.seg, .chips'))) continue;
+      const gap = e.getBoundingClientRect().top - pr.getBoundingClientRect().bottom;
+      if (gap < 8 && gap > -2) (out.touching = out.touching || []).push(desc(pr).slice(0, 40) + ' and ' + desc(e).slice(0, 40) + ' touch (' + Math.round(gap) + 'px)');
+    }
+  }
   // (Dec 3, 2026) a link or a button inside another, in the HTML or built by a script: the browser ends the outer one
   // early and the rest of it spills across the page (the cards of Dec 2, 2026); dev/check_html.py checks the HTML files
   for (const e of document.querySelectorAll('a a, a button, button a, button button, a select, a input, button input, a details, summary a, summary button, label label'))
@@ -441,7 +457,7 @@ async def run(outdir, widths, only):
         issues = {x: r.get(x) for x in ('clip', 'svgclip', 'nofade', 'offscreen', 'overlap', 'tap', 'tiny', 'noname', 'noalt',
                                         'dupid', 'nolabel', 'errors', 'bad') if r.get(x)}
         for x in ('headings', 'nolabelcell', 'plainlink', 'scrolled', 'aria', 'staleview', 'brokenimg', 'jumplink', 'cramped',
-                  'squeezed', 'map', 'longlist', 'srcopen', 'segcut', 'msgnarrow', 'contrast', 'topline', 'nested', 'finder'):
+                  'squeezed', 'map', 'longlist', 'srcopen', 'segcut', 'msgnarrow', 'contrast', 'topline', 'nested', 'finder', 'touching'):
             if r.get(x):
                 issues[x] = r[x]
         if r.get('cls', 0) > CLS_MAX:
