@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Header, motion and footer mock-up</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<style>
+/* VOICE: the site itself (NEDAP's navy, brass and cream), so the mock-up reads as the real page.
+   IDEA: a project page of the site, with the new header, the motion and the new footer working.
+   PICTURE: the menu sheet dropping under the top bar, over a blurred page.
+   COLOUR and TYPE: the site's own tokens from theme.css; the frame in the interface type.
+   LAYOUT: a mock-up strip above the site, then the Asteroid Tracker overview, then the footer. */
+
+/* ---------- the mock-up's own strip (not part of the design) */
+.mk-strip { position: relative; z-index: 80; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px max(4vw, 16px);
+  background: var(--brass); color: #141b26; font: 500 14px/1.4 var(--ui); }
+.mk-strip b { font-weight: 650; }
+.mk-strip .sp { flex: 1; }
+.mk-strip button { min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(20, 27, 38, .45); background: transparent; color: inherit; font: 500 13.5px/1 var(--ui); cursor: pointer; }
+.mk-strip button[aria-pressed="true"] { background: #141b26; color: var(--brass-bright); border-color: #141b26; }
+
+/* ---------- 1. The top bar: clearer when the page is scrolled (a hairline and a little more cover) */
+.topbar.mk { transition: background-color .25s ease, box-shadow .25s ease; box-shadow: none; border-bottom-color: transparent; }
+.topbar.mk.scrolled { background: color-mix(in srgb, var(--bg2) 90%, transparent); border-bottom-color: var(--line); }
+.mk .nav > a.on-open { color: var(--ink); }
+.mk .nav > a.on-open::after { background: var(--line2); }
+
+/* ---------- 2. The menu sheet: one full-width sheet under the bar, opaque, whose height glides between sections */
+.gn-sheet { position: absolute; left: 0; right: 0; top: 100%; height: 0; overflow: hidden; background: var(--bg2);
+  border-bottom: 1px solid transparent; transition: height .34s cubic-bezier(.32, .72, 0, 1), border-color .2s; }
+.gn-sheet.open { border-bottom-color: var(--line); }
+.gn-in { max-width: 1240px; margin: 0 auto; padding: 28px max(4vw, 24px) 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 32px 56px; }
+.gn-lead h2 { margin: 0 0 8px; font: 600 28px/1.15 var(--ui); letter-spacing: -.01em; color: var(--ink); }
+.gn-lead p { margin: 0 0 16px; font: 400 15px/1.5 var(--ui); color: var(--ink2); }
+.gn-lead a { font: 500 15px/1 var(--ui); color: var(--brass-bright); text-decoration: none; }
+.gn-links a, .gn-links a * { text-decoration: none; }
+.gn-lead a::after { content: " ›"; }
+.gn-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px; align-content: start; }
+.gn-links a { display: block; padding: 10px 12px; margin: 0 -12px; border-radius: 10px; color: var(--ink); text-decoration: none; }
+.gn-links a strong { display: block; font: 500 17px/1.3 var(--ui); }
+.gn-links a span { display: block; margin-top: 3px; font: 400 13.5px/1.4 var(--ui); color: var(--muted); }
+.gn-links a:hover, .gn-links a:focus-visible { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.gn-links a[aria-current] strong { color: var(--brass-bright); }
+/* the items arrive one after another, 25 ms apart, from 6 px above */
+.gn-in > *, .gn-links li { opacity: 0; transform: translateY(-6px); transition: opacity .24s ease, transform .3s cubic-bezier(.2, .8, .2, 1); }
+.gn-sheet.shown .gn-in > *, .gn-sheet.shown .gn-links li { opacity: 1; transform: none; }
+.menubtn { margin-left: auto; }
+@media (max-width: 760px) { .gn-in { grid-template-columns: minmax(0, 1fr); } .gn-links { grid-template-columns: minmax(0, 1fr); } }
+/* phones: the Menu button opens the same sheet over the whole screen, every part of the site in one list */
+.gn-sheet.all { overflow-y: auto; overscroll-behavior: contain; }
+.gn-all { grid-column: 1 / -1; }
+.gn-all h3 { margin: 18px 0 2px; font: 600 13px/1.4 var(--ui); color: var(--muted); }
+.gn-all h3:first-child { margin-top: 0; }
+.gn-all .gn-links { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.gn-all .gn-links a { padding: 8px 12px; }
+.gn-all .gn-links a strong { font-size: 19px; font-weight: 600; }
+/* the page behind: dimmed and blurred, so the open sheet reads on its own */
+.gn-curtain { position: fixed; inset: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 45%, transparent);
+  backdrop-filter: blur(14px) saturate(120%); -webkit-backdrop-filter: blur(14px) saturate(120%); opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s .2s; }
+.gn-curtain.on { opacity: 1; visibility: visible; transition: opacity .2s ease; }
+
+/* ---------- 3. Motion while scrolling: boxes and pictures rise 16 px and fade in, once; text never waits */
+.js .rv { opacity: 0; transform: translateY(16px); }
+.js .rv.in { opacity: 1; transform: none; transition: opacity .45s ease-out, transform .5s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
+.ph-photo { display: block; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--deep); }
+.ph-photo i { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .5s ease; }
+.ph-photo.loaded i { opacity: 1; }
+.chartline { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+.chartline.drawn { stroke-dashoffset: 0; transition: stroke-dashoffset .9s cubic-bezier(.3, .6, .2, 1); }
+/* reduced motion (the device's setting, or the strip's button): everything is simply there */
+.still .rv, .still .gn-in > *, .still .gn-links li { opacity: 1 !important; transform: none !important; transition: none !important; }
+.still .gn-sheet, .still .gn-curtain { transition: none !important; }
+.still .chartline { stroke-dashoffset: 0; transition: none; }
+.still .ph-photo i { opacity: 1; transition: none; }
+
+/* ---------- 4. The footer: NEDAP on its own line under the title */
+.fbrand .fname.mk2 small { display: none; }
+.fshort { display: block; margin-top: 6px; font: 600 11.5px/1 var(--ui); letter-spacing: .16em; color: var(--brass); }
+
+/* notes on the mock-up */
+.mk-notes { margin-top: var(--sp7); }
+.mk-notes ol { margin: 0; padding-left: 1.2em; color: var(--ink2); font-size: 15.5px; }
+.mk-notes li + li { margin-top: 8px; }
+.sample { font: 400 12.5px/1.4 var(--ui); color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="mk-strip" role="note">
+  <span><b>Mock-up</b> · menus, motion and footer on a project page. Point at a menu word (or Tab to it and press ↓), then scroll.</span>
+  <span class="sp"></span>
+  <span>Motion</span>
+  <button type="button" id="mFull" aria-pressed="true">Full</button>
+  <button type="button" id="mStill" aria-pressed="false">Reduced</button>
+</div>
+
+<header class="topbar mk" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="NASA and ESA Data Projects, home"><svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../../../shared/emblem.svg#e"/></svg><span class="bname">NASA and ESA Data Projects</span></a>
+    <nav class="nav" aria-label="Projects" id="gn">
+      <a href="#" data-s="0" aria-current="page" aria-expanded="false">Asteroids</a>
+      <a href="#" data-s="1" aria-expanded="false">Mars</a>
+      <a href="#" data-s="2" aria-expanded="false">Images</a>
+      <a href="#" data-s="3" aria-expanded="false">Space Watch</a>
+      <a href="#" data-s="4" aria-expanded="false">Learn</a>
+      <a href="#" data-s="5" aria-expanded="false">More</a>
+    </nav>
+    <button class="menubtn" type="button" id="mbtn" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+    <button class="navsearch" type="button"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>
+  </div>
+  <div class="gn-sheet" id="sheet" role="region" aria-label="Pages of this part of the site"><div class="gn-in" id="sheetIn"></div></div>
+</header>
+<div class="gn-curtain" id="curtain"></div>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="You are here"><a href="#">Home</a> / <span aria-current="page">Asteroid Tracker</span></nav>
+  <nav class="tabs bar" aria-label="Asteroid Tracker">
+    <a href="#" aria-current="page">Overview</a><a href="#">This week</a><a href="#">By year</a><a href="#">Impact risk</a><a href="#">Visible from here</a><a href="#">Within reach</a><a href="#">Map</a><a href="#">Search</a>
+  </nav>
+  <header class="pagehead compact">
+    <h1>Asteroid Tracker</h1>
+    <p class="lede">The asteroids passing Earth: which ones, how big, how close, whether any could ever hit, and which you can see from your own backyard, from NASA's and ESA's open data.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat rv"><div class="label">Potentially hazardous</div><div class="value" data-n="2501">2,501</div><div class="note">known, all on the map</div></div>
+    <div class="stat rv"><div class="label">Next 7 days</div><div class="value" data-n="14">14</div><div class="note">pass closer than ten Moon distances</div></div>
+    <div class="stat rv"><div class="label">Closest coming up</div><div class="value">0.8 LD</div><div class="note">within the next 30 days</div></div>
+    <div class="stat rv"><div class="label">On a risk list</div><div class="value" data-n="1912">1,912</div><div class="note">NASA Sentry and ESA together</div></div>
+  </div>
+  <p class="sample">Figures in this mock-up are examples; the real page reads them from the data files.</p>
+
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">Explore</div><h2>Open a part of the tracker</h2></div><a class="btn" href="#">Start with this week</a></div>
+    <div class="cards three">
+      <a class="card rv" href="#"><div class="kicker">Tracker</div><h3>This week</h3><p>Every asteroid passing Earth in the next seven days, by size and distance, with filters and a sortable list.</p><div class="foot"><span class="badge nasa">NASA</span><span class="go">Open</span></div></a>
+      <a class="card rv" href="#"><div class="kicker">Tracker</div><h3>By year</h3><p>All the close approaches of any year from 2000 to 2027: how many, how close, the biggest and the records.</p><div class="foot"><span class="badge nasa">NASA/JPL</span><span class="go">Open</span></div></a>
+      <a class="card rv" href="#"><div class="kicker">Tracker</div><h3>Impact risk</h3><p>NASA's Sentry list and ESA's risk list side by side, in plain odds, and where the two agencies differ.</p><div class="foot"><span class="badge esa">NASA · ESA</span><span class="go">Open</span></div></a>
+      <a class="card rv" href="#"><div class="kicker">Tracker</div><h3>Visible from here</h3><p>Which passes of the next 30 days rise in the dark over your town, how bright they get, and what you need to see them.</p><div class="foot"><span class="badge nasa">NASA/JPL</span><span class="go">Open</span></div></a>
+      <a class="card rv" href="#"><div class="kicker">Map</div><h3>The solar system</h3><p>Every known near-Earth object with the planets and spacecraft, on any date, from any angle.</p><div class="foot"><span class="badge nasa">NASA/JPL</span><span class="go">Open</span></div></a>
+      <a class="card rv" href="#"><div class="kicker">Search</div><h3>Any asteroid</h3><p>Find one by name or number and open its own page: its orbit, its passes, its size and its risk.</p><div class="foot"><span class="badge esa">NASA · ESA</span><span class="go">Open</span></div></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">This year</div><h2>Close approaches, month by month</h2></div></div>
+    <figure class="panel rv">
+      <div class="ph"><h3>Asteroids passing within ten Moon distances</h3><span class="sample">example figures</span></div>
+      <div class="pb"><svg id="ch" viewBox="0 0 800 220" width="100%" role="img" aria-label="A line rising from about 20 a month in January to about 40 in November">
+        <g stroke="var(--line)" stroke-width="1"><path d="M40 190H780M40 130H780M40 70H780"/></g>
+        <path class="chartline" id="line" fill="none" stroke="var(--brass)" stroke-width="2.5" stroke-linejoin="round" d="M40 160 L107 150 L174 152 L241 135 L308 128 L375 118 L442 120 L509 100 L576 96 L643 84 L710 70"/>
+        <g fill="var(--muted)" font-size="12" font-family="system-ui, sans-serif"><text x="40" y="210">Jan</text><text x="375" y="210">Jun</text><text x="700" y="210">Nov</text></g>
+      </svg></div>
+    </figure>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">Latest</div><h2>The Earth from the space station</h2></div></div>
+    <div class="rail">
+      <span class="shot rv"><span class="ph-photo"><i style="background:linear-gradient(160deg,#2b4a6b,#9cb7c9 60%,#e9e2cf)"></i></span><span class="cap">Over the Andes</span><span class="when">December 1</span></span>
+      <span class="shot rv"><span class="ph-photo"><i style="background:linear-gradient(200deg,#173048,#3f7a8c 55%,#d7c69a)"></i></span><span class="cap">Coast of Chile</span><span class="when">December 1</span></span>
+      <span class="shot rv"><span class="ph-photo"><i style="background:linear-gradient(140deg,#0e1a2a,#46607d 50%,#c8b98f)"></i></span><span class="cap">Night over Europe</span><span class="when">November 30</span></span>
+      <span class="shot rv"><span class="ph-photo"><i style="background:linear-gradient(190deg,#20384f,#7fa0b4 60%,#f1e8d2)"></i></span><span class="cap">The Sahara</span><span class="when">November 30</span></span>
+    </div>
+    <p class="sample">Coloured stand-ins: the real row shows the newest astronaut photos, which fade in as each finishes loading.</p>
+  </section>
+
+  <section class="section mk-notes">
+    <div class="section-head"><div><div class="kicker">The rules behind it</div><h2>What moves, and what never does</h2></div></div>
+    <ol>
+      <li><b>Menus:</b> one sheet under the bar for every part of the site, solid, with the page behind dimmed and blurred. It opens after a short pause on a word (about 0.2 s, so passing the mouse across the bar opens nothing), then moving along the bar swaps sections at once while the sheet glides to its new height. It closes a quarter second after the pointer leaves. Click, keyboard (↓, Esc) and touch all work, on every page.</li>
+      <li><b>Scrolling:</b> cards, figures, charts and photos rise 16 px and fade in as they come into view, in under half a second, a few at a time; a chart's line draws itself once.</li>
+      <li><b>Once only:</b> scrolling back up plays nothing again, and anything already on the screen when the page opens is simply there.</li>
+      <li><b>Never animated:</b> headings, running text, tables, maps, numbers you are reading and the controls of the tools, so nothing ever makes you wait to read.</li>
+      <li><b>Reduced motion:</b> with "Reduce motion" set on the phone or computer, all of it is off and every page is still; the strip's button above shows that state.</li>
+    </ol>
+  </section>
+
+  <p class="srcline">Data courtesy of NASA and ESA. This project is not endorsed by NASA or ESA.</p>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="fmap">
+      <div class="fband">
+        <div class="fbrand">
+          <a class="fhome" href="#" aria-label="Home"><img src="../../../brand/patch/nedap-mark.svg" width="44" height="44" alt=""></a>
+          <div class="fwho">
+            <a class="fname mk2" href="#">NASA and ESA Data Projects</a>
+            <span class="fshort">NEDAP</span>
+            <p class="ftag">Learning and exploring with open data from NASA and ESA.</p>
+            <ul class="ffacts"><li><strong>10</strong> projects and tools</li><li><strong>43</strong> pages</li><li><strong>5</strong> lessons</li><li><strong>9</strong> automatic data updates</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flegal"><p class="copy">© 2026 Malcolm Syme · mcsyme11@gmail.com</p></div>
+  </div>
+</footer>
+
+<script>
+{
+  const SECTIONS = [
+    ['Asteroid Tracker', 'Near-Earth objects by size and distance, from NASA and ESA.', [['This week', 'Every asteroid passing Earth in the next seven days', 1], ['Impact risk', "NASA's and ESA's risk lists, side by side"], ['Visible from here', 'Passes you could see from your own sky'], ['Within reach', 'What a spacecraft could reach, and what it is made of'], ['Solar system map', 'Every known near-Earth object among the planets']]],
+    ['Mars Data', 'Weather on Mars from two rovers, in figures.', [['Charts', 'Temperature, pressure, wind and dust, sol by sol'], ['How the data is made', "From the rovers' files to clean tables"]]],
+    ['Image Explorer', 'Imagery by date, place and mission.', [['Earth map', "Any day's satellite picture of the whole Earth"], ['Globe', 'The Earth turning, with storms, fires and volcanoes'], ['Picture library', "NASA's and ESA's pictures, by name, place or mission"]]],
+    ['Space Watch', 'Four tools on the space around Earth and beyond.', [['Orbit Watch', 'Satellites and space junk, live on a globe'], ['Space Weather', 'The Sun now: flares, storms and the aurora'], ['Exoplanets', 'Planets around other stars, and how they are found'], ['Planetary Maps', 'The Moon and Mars, with landing sites and routes']]],
+    ['Learn', 'Lessons with real data, and every word explained.', [['Lessons', 'Five short lessons with real data and a quiz each'], ['Glossary', 'Every word and unit the site uses, explained'], ['Compare worlds', 'Two planets, moons or asteroids side by side'], ['Timeline', 'Missions and discoveries, from 1958 to today']]],
+    ['More', 'Tools, news and the site itself.', [['Sky Finder', "Point your phone at tonight's passing asteroid"], ['Spacecraft map', 'Where the active spacecraft are right now'], ["What's new", 'Every addition to the site, newest first'], ['How the data is collected', 'The automatic jobs that keep the data fresh'], ['About', 'What this project is and who made it'], ['Contact', 'Questions, ideas and corrections']]],
+  ];
+  const $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const root = document.documentElement, bar = $('bar'), sheet = $('sheet'), inner = $('sheetIn'), curtain = $('curtain'), nav = $('gn');
+  const words = [...nav.querySelectorAll('a[data-s]')];
+  const osStill = matchMedia('(prefers-reduced-motion: reduce)');
+  let still = osStill.matches;
+  const paintMotion = () => { root.classList.toggle('still', still); $('mFull').setAttribute('aria-pressed', String(!still)); $('mStill').setAttribute('aria-pressed', String(still)); };
+  $('mFull').onclick = () => { still = false; paintMotion(); };
+  $('mStill').onclick = () => { still = true; paintMotion(); };
+  paintMotion();
+  root.classList.add('js');
+
+  // ---- the menu sheet
+  let cur = -1, openT = 0, closeT = 0;
+  const fill = (i) => {
+    const [name, line, links] = SECTIONS[i];
+    inner.innerHTML = `<div class="gn-lead"><h2>${esc(name)}</h2><p>${esc(line)}</p>${i < 5 ? `<a class="pl" href="#">Open the overview</a>` : ''}</div>`
+      + `<ul class="gn-links">${links.map(([t, d, here]) => `<li><a class="pl" href="#"${here ? ' aria-current="page"' : ''}><strong>${esc(t)}</strong><span>${esc(d)}</span></a></li>`).join('')}</ul>`;
+    [...inner.querySelectorAll('.gn-in > *, .gn-links li')].forEach((el, k) => { el.style.transitionDelay = still ? '0s' : (0.04 + k * 0.025) + 's'; });
+  };
+  const show = (i) => {
+    clearTimeout(closeT);
+    if (i === cur) return;
+    const was = cur; cur = i;
+    words.forEach((w, k) => { w.classList.toggle('on-open', k === i); w.setAttribute('aria-expanded', String(k === i)); });
+    sheet.classList.remove('shown');
+    const go = () => {
+      fill(i);
+      sheet.classList.add('open');
+      sheet.style.height = inner.offsetHeight + 'px';
+      requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('shown')));
+      curtain.classList.add('on');
+    };
+    if (was >= 0 && !still) setTimeout(() => { if (cur === i) go(); }, 110); else go();   // the old section fades out first
+  };
+  const hide = () => {
+    clearTimeout(openT);
+    if (cur < 0) return;
+    cur = -1;
+    words.forEach((w) => { w.classList.remove('on-open'); w.setAttribute('aria-expanded', 'false'); });
+    sheet.classList.remove('shown');
+    setTimeout(() => { if (cur < 0) { sheet.style.height = '0px'; sheet.classList.remove('open'); curtain.classList.remove('on'); } }, still ? 0 : 90);
+  };
+  words.forEach((w, i) => {
+    // a pause before the first opening (passing across the bar opens nothing); once open, sections swap at once
+    w.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(openT); clearTimeout(closeT);
+      openT = setTimeout(() => show(i), cur >= 0 ? 60 : 200); });
+    w.addEventListener('pointerleave', () => clearTimeout(openT));
+    // touch: the first tap opens the sheet, a tap on the open word goes to the overview
+    w.addEventListener('click', (e) => { if (cur !== i) { e.preventDefault(); show(i); } });
+    w.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); show(i); setTimeout(() => inner.querySelector('a')?.focus(), still ? 0 : 140); }
+    });
+  });
+  bar.addEventListener('pointerleave', () => { clearTimeout(openT); closeT = setTimeout(hide, 250); });
+  bar.addEventListener('pointerenter', () => clearTimeout(closeT));
+  curtain.addEventListener('click', hide);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && cur >= 0) { const w = words[cur]; hide(); w.focus(); } });
+  bar.addEventListener('focusout', (e) => { if (!bar.contains(e.relatedTarget)) hide(); });
+  addEventListener('resize', () => { if (cur >= 0) sheet.style.height = inner.offsetHeight + 'px'; });
+
+  // ---- phones: the Menu button, the whole site in one sheet
+  const mb = $('mbtn');
+  mb.addEventListener('click', () => {
+    if (sheet.classList.contains('all')) { sheet.classList.remove('shown'); setTimeout(() => { sheet.style.height = '0px'; sheet.classList.remove('open', 'all'); curtain.classList.remove('on'); }, still ? 0 : 90); mb.setAttribute('aria-expanded', 'false'); return; }
+    inner.innerHTML = `<div class="gn-all">${SECTIONS.map(([n, , links], si) => `<h3>${esc(n)}</h3><ul class="gn-links">${(si < 5 ? [['Overview']] : []).concat(links).map(([t]) => `<li><a class="pl" href="#"><strong>${esc(t)}</strong></a></li>`).join('')}</ul>`).join('')}</div>`;
+    [...inner.querySelectorAll('h3, li')].forEach((el, k) => { el.style.transition = still ? 'none' : `opacity .24s ease ${0.03 + k * 0.015}s, transform .3s cubic-bezier(.2,.8,.2,1) ${0.03 + k * 0.015}s`; el.style.opacity = 0; el.style.transform = 'translateY(-6px)'; });
+    sheet.classList.add('open', 'all');
+    sheet.style.height = (innerHeight - bar.getBoundingClientRect().bottom) + 'px';
+    curtain.classList.add('on'); mb.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => requestAnimationFrame(() => { sheet.classList.add('shown'); inner.querySelectorAll('h3, li').forEach((el) => { el.style.opacity = 1; el.style.transform = 'none'; }); }));
+  });
+
+  // ---- the top bar after scrolling
+  const onScroll = () => bar.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // ---- motion while scrolling: once, a few at a time, never for what is already on the screen
+  const countUp = (el) => {
+    const n = +el.dataset.n; if (!n || still) return;
+    const t0 = performance.now(), dur = 600;
+    const step = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(n * e).toLocaleString('en'); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const line = $('line');
+  line.style.setProperty('--len', line.getTotalLength());
+  const io = new IntersectionObserver((list) => {
+    let k = 0;
+    for (const en of list) {
+      if (!en.isIntersecting) continue;
+      const el = en.target;
+      el.style.setProperty('--d', Math.min(k++, 5) * 0.06 + 's');
+      el.classList.add('in');
+      el.querySelectorAll('[data-n]').forEach(countUp);
+      if (el.querySelector('#line')) setTimeout(() => line.classList.add('drawn'), 150);
+      const ph = el.querySelector('.ph-photo'); if (ph) setTimeout(() => ph.classList.add('loaded'), 250 + Math.random() * 300);
+      io.unobserve(el);
+    }
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+  for (const el of document.querySelectorAll('.rv')) {
+    const r = el.getBoundingClientRect();
+    if (r.top < innerHeight * 0.9) { el.classList.add('in'); el.style.transition = 'none'; el.querySelector('.ph-photo')?.classList.add('loaded'); if (el.querySelector('#line')) line.classList.add('drawn'); }
+    else io.observe(el);
+  }
+}
+</script>
+</body>
+</html>

@@ -128,7 +128,9 @@ function buildFooter() {
   who.innerHTML = '<a class="fname"></a><p class="ftag">Learning and exploring with open data from NASA and ESA.</p>';
   const name = who.querySelector('.fname');
   name.href = root.href;
-  name.innerHTML = 'NASA and ESA Data Projects<small>NEDAP</small>';
+  name.textContent = 'NASA and ESA Data Projects';
+  // the short name on its own line under the full one (Dec 3, 2026)
+  name.after(Object.assign(document.createElement('span'), { className: 'fshort', textContent: 'NEDAP' }));
   // what the site holds, counted from SECTIONS and PAGES (the data jobs from the live status, once it has loaded)
   const sec = (n) => (SECTIONS.find(([t]) => t === n) || [, []])[1];
   const toolCount = 3 + sec('Space Watch').filter(([l]) => l !== 'Overview').length + 1
@@ -449,58 +451,134 @@ function pageList(items, cls) {
   }
   return ul;
 }
-function menuPanels(navEl) {
-  const folder = (href) => new URL(href, root).pathname.slice(root.pathname.length).split('/')[0];
-  const bySection = new Map(SECTIONS.map(([name, items]) => [folder(items[0][1]), [name, items]]));
-  let n = 0;
-  const panel = (name, items) => {
-    const d = document.createElement('div');
-    d.className = 'menupanel';
-    d.id = 'mp' + (++n);
-    const head = document.createElement('p');
-    head.className = 'mp-head';
-    head.textContent = name;
-    d.append(head, pageList(items, 'mp-list'));
-    return d;
-  };
-  for (const a of [...navEl.querySelectorAll(':scope > a')]) {
-    const hit = bySection.get(folder(a.getAttribute('href')));
-    if (!hit) continue;
-    const item = document.createElement('div');
-    item.className = 'navitem';
-    a.before(item);
-    item.append(a, panel(...hit));
+// The menu sheet (approved from a mock-up and built Dec 3, 2026, in the manner of Apple's own top menu): one opaque sheet
+// under the top bar for every part of the site, on every page, with the page behind dimmed and blurred (.gn-curtain).
+// It opens after a short pause on a word (0.2 s, so moving the mouse across the bar opens nothing); once open, moving
+// along the bar swaps the section at once while the sheet glides to its new height; it closes a quarter second after
+// the pointer leaves. Touch: the first tap on a word opens its section, a second goes to its overview. Keyboard: ↓ on a
+// word opens it and moves into it, Esc closes it. (Dec 3, 2026: the earlier panels were attached on the home page only,
+// because the menu's links on other pages start with "../" and were read from the site's top folder.)
+const SECTION_LINES = {
+  'Asteroid Tracker': 'Near-Earth objects by size and distance, from NASA and ESA.',
+  'Image Explorer': 'The Earth and space in pictures, by date, place and mission.',
+  'Mars Data': 'Weather on Mars from two rovers, in figures.',
+  'Space Watch': 'Four tools on the space around Earth and beyond.',
+  Learn: 'Lessons with real data, and every word explained.',
+  More: 'Tools, news and the site itself.',
+};
+const folderOfSite = (href) => new URL(href, root).pathname.slice(root.pathname.length).split('/')[0];   // a SECTIONS address
+const folderOfLink = (a) => new URL(a.href).pathname.slice(root.pathname.length).split('/')[0];            // a link on this page
+function menuSheet(navEl, bar) {
+  const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+  const bySection = new Map(SECTIONS.map((sec) => [folderOfSite(sec[1][0][1]), sec]));
+  const words = [];
+  for (const a of navEl.querySelectorAll(':scope > a')) {
+    const sec = bySection.get(folderOfLink(a));
+    if (sec && sec[0] !== 'More') words.push([a, sec]);
   }
   const more = SECTIONS.find(([name]) => name === 'More');
   if (more) {
-    const item = document.createElement('div');
-    item.className = 'navitem';
     const b = Object.assign(document.createElement('button'), { type: 'button', className: 'navmore', textContent: 'More' });
-    const p = panel('More', more[1]);
-    b.setAttribute('aria-expanded', 'false');
-    b.setAttribute('aria-controls', p.id);
     if (more[1].some(([, h]) => isHere(h))) b.classList.add('on');
-    b.addEventListener('click', () => { const open = !item.classList.contains('open'); item.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); });
-    item.append(b, p);
-    navEl.append(item);
+    navEl.append(b);
+    words.push([b, more]);
   }
-  // a panel closes with Escape, and when a click or the keyboard leaves it
+  const sheet = document.createElement('div');
+  sheet.className = 'gn-sheet';
+  sheet.id = 'gnSheet';
+  sheet.setAttribute('role', 'region');
+  sheet.setAttribute('aria-label', 'Pages of this part of the site');
+  const inner = document.createElement('div');
+  inner.className = 'gn-in';
+  sheet.append(inner);
+  sheet.inert = true;                  // closed: its links are out of the keyboard's and screen readers' way
+  bar.append(sheet);
+  const curtain = document.createElement('div');
+  curtain.className = 'gn-curtain';
+  curtain.setAttribute('aria-hidden', 'true');
+  document.body.append(curtain);
+  for (const [w, [name]] of words) { w.dataset.sec = name; w.setAttribute('aria-controls', 'gnSheet'); w.setAttribute('aria-expanded', 'false'); }
+
+  const fill = ([name, items]) => {
+    const live = items.filter(([, , o = {}]) => !o.soon);
+    const lead = document.createElement('div');
+    lead.className = 'gn-lead';
+    const h = Object.assign(document.createElement('p'), { className: 'gn-name', textContent: name });
+    const line = Object.assign(document.createElement('p'), { className: 'gn-line', textContent: SECTION_LINES[name] || '' });
+    lead.append(h, line);
+    let links = live;
+    if (name !== 'More') {
+      const ov = Object.assign(document.createElement('a'), { className: 'pl gn-over', href: new URL(live[0][1], root).href, textContent: 'Open the overview' });
+      if (isHere(live[0][1])) ov.setAttribute('aria-current', 'page');
+      lead.append(ov);
+      links = live.slice(1);
+    }
+    const ul = pageList(links, 'gn-links');
+    inner.replaceChildren(lead, ul);
+    [...inner.querySelectorAll('.gn-lead, .gn-links li')].forEach((el, k) => { el.style.transitionDelay = quiet.matches ? '0s' : (0.04 + k * 0.025) + 's'; });
+  };
+  let cur = null, openT = 0, closeT = 0, lastPointer = 'mouse', shownAt = 0;
+  const fit = () => { sheet.style.height = inner.offsetHeight + 'px'; };
+  const show = (i) => {
+    clearTimeout(closeT);
+    if (cur === i) return;
+    const was = cur;
+    cur = i;
+    shownAt = Date.now();
+    sheet.inert = false;
+    words.forEach(([w], k) => { w.classList.toggle('open', k === i); w.setAttribute('aria-expanded', String(k === i)); });
+    sheet.classList.remove('shown');
+    const go = () => {
+      if (cur !== i) return;
+      fill(words[i][1]);
+      sheet.classList.add('open');
+      fit();
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (cur === i) sheet.classList.add('shown'); }));
+      curtain.classList.add('on');
+    };
+    if (was !== null && !quiet.matches) setTimeout(go, 110); else go();   // the section shown fades out first
+  };
+  const hide = () => {
+    clearTimeout(openT);
+    if (cur === null) return;
+    cur = null;
+    words.forEach(([w]) => { w.classList.remove('open'); w.setAttribute('aria-expanded', 'false'); });
+    sheet.classList.remove('shown');
+    setTimeout(() => { if (cur === null) { sheet.style.height = '0px'; sheet.classList.remove('open'); curtain.classList.remove('on'); sheet.inert = true; } }, quiet.matches ? 0 : 90);
+  };
+  navEl.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType || 'mouse'; });
+  words.forEach(([w], i) => {
+    w.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(openT); clearTimeout(closeT);
+      openT = setTimeout(() => show(i), cur !== null ? 60 : 200);
+    });
+    w.addEventListener('pointerleave', () => clearTimeout(openT));
+    w.addEventListener('click', (e) => {
+      // More opens and closes on click; a click just after resting on it (which opened it) keeps it open
+      if (w.tagName === 'BUTTON') { if (cur === i && Date.now() - shownAt > 800) hide(); else show(i); return; }
+      if (lastPointer !== 'mouse' && cur !== i) { e.preventDefault(); show(i); }          // touch: first tap opens
+      lastPointer = 'mouse';
+    });
+    w.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      show(i);
+      setTimeout(() => inner.querySelector('a')?.focus(), quiet.matches || cur === i ? 130 : 0);
+    });
+  });
+  bar.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(openT); closeT = setTimeout(hide, 250); });
+  bar.addEventListener('pointerenter', () => clearTimeout(closeT));
+  bar.addEventListener('focusout', (e) => { if (!bar.contains(e.relatedTarget)) hide(); });
+  curtain.addEventListener('click', hide);
   addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    const open = navEl.querySelector('.navitem:focus-within, .navitem.open');
-    if (!open) return;
-    open.classList.remove('open');
-    open.querySelector('.navmore')?.setAttribute('aria-expanded', 'false');
-    open.querySelector(':scope > a, :scope > button').focus();
-    open.classList.add('shut');                   // stays shut until the pointer or the keyboard leaves it
-    const reopen = (ev) => { if (ev.type === 'mouseleave' || !open.contains(ev.relatedTarget)) { open.classList.remove('shut');
-      open.removeEventListener('focusout', reopen); open.removeEventListener('mouseleave', reopen); } };
-    open.addEventListener('focusout', reopen); open.addEventListener('mouseleave', reopen);
+    if (e.key !== 'Escape' || cur === null) return;
+    const w = words[cur][0];
+    hide();
+    w.focus();
   });
-  addEventListener('click', (e) => {
-    for (const it of navEl.querySelectorAll('.navitem.open')) if (!it.contains(e.target)) {
-      it.classList.remove('open'); it.querySelector('.navmore')?.setAttribute('aria-expanded', 'false'); }
-  });
+  addEventListener('resize', () => { if (cur !== null) fit(); });
+  addEventListener('pagehide', hide);
 }
 let drawer = null;
 function openDrawer(btn) {
@@ -539,6 +617,7 @@ function openDrawer(btn) {
       sec.append(h, pageList(items, 'md-list'));
       body.append(sec);
     }
+    [...body.children].forEach((el, k) => el.style.setProperty('--i', Math.min(k, 10)));   // one after another as it opens
     drawer.querySelector('.close').addEventListener('click', () => drawer.close());
     drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.close(); });
     drawer.addEventListener('close', () => { document.body.classList.remove('noscroll'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); });
@@ -555,7 +634,12 @@ function siteNav() {
   if (!wrap || wrap.dataset.sitenav) return;
   wrap.dataset.sitenav = '1';
   applyTheme(setting(), false);             // the line in <head> chose the colours; this marks the buttons and follows the device
-  if (navEl) try { menuPanels(navEl); } catch { /* the plain menu still works */ }
+  if (navEl) try { menuSheet(navEl, wrap.closest('.topbar')); } catch { /* the plain menu still works */ }
+  // the bar gains its hairline once the page is scrolled
+  const topbar = wrap.closest('.topbar');
+  const edge = () => topbar.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', edge, { passive: true });
+  edge();
   const end = document.createElement('div');
   end.className = 'topend';
   const tb = Object.assign(document.createElement('button'), { type: 'button', className: 'themebtn' });
@@ -657,15 +741,15 @@ function newDots() {
     localStorage.setItem('nedap-last', new Date().toISOString().slice(0, 10));
   } catch { return; }
   if (!prev) return;
-  const folderOf = (href) => new URL(href, root).pathname.slice(root.pathname.length).split('/')[0];
+  // the menu's words only (Dec 3, 2026: the links inside the menu's panels were given dots too), matched by the part of
+  // the site each word opens (shared/footer.js, menuSheet)
   const fresh = new Set();
-  for (const [, items] of SECTIONS) {
-    const newer = items.some(([, , o]) => o && o.added && o.added > prev && !o.soon);
-    if (newer) fresh.add(folderOf(items[0][1]));
+  for (const [name, items] of SECTIONS) {
+    if (items.some(([, , o]) => o && o.added && o.added > prev && !o.soon)) fresh.add(name);
   }
-  for (const a of document.querySelectorAll('.topbar .nav a')) {
-    if (!fresh.has(folderOf(a.getAttribute('href'))) || a.querySelector('.newdot')) continue;
-    a.insertAdjacentHTML('beforeend', '<span class="newdot" aria-hidden="true"></span><span class="sr"> (new since your last visit)</span>');
+  for (const w of document.querySelectorAll('.topbar .nav > [data-sec]')) {
+    if (!fresh.has(w.dataset.sec) || w.querySelector('.newdot')) continue;
+    w.insertAdjacentHTML('beforeend', '<span class="newdot" aria-hidden="true"></span><span class="sr"> (new since your last visit)</span>');
   }
 }
 

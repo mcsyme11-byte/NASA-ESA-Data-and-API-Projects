@@ -2,6 +2,26 @@
 
 # Change log
 
+## December 3, 2026 (evening) — The menu sheet, motion while scrolling, and the footer's NEDAP line
+
+Approved by the developer from a mock-up the same day (`docs/documents/source/2026-12-03 - Menus, motion and footer
+mock-up.html`).
+
+- **The menu:** one opaque sheet under the top bar for every part of the site, on every page, with the part's name, a
+  line on it, its overview and its pages, and the page behind dimmed and blurred. It opens after 0.2 s on a word,
+  swaps sections at once while gliding to its new height, and closes a quarter second after the pointer leaves; a
+  first tap on a touch screen opens it, ↓ moves into it, Esc closes it. The top bar gains its hairline once the page is
+  scrolled. On phones the Menu button opens the whole screen, names only, arriving one after another.
+- **Fixed:** the menu's panels opened on the home page only: on every other page the menu's links start with "../",
+  which the code read from the site's top folder, so no panel was attached. The dots for new pages were also put on
+  every link inside the panels instead of the menu's words alone; and the panels let the page show through.
+- **Motion while scrolling** (`shared/motion.js`): cards, stat tiles, figures and photos rise and fade in once as they
+  come into view, in under half a second, a few at a time; a chart's line draws itself; the space station photos fade
+  in as they load; tile numbers count up in 0.6 s. Headings, text, tables, maps and controls never move, and nothing
+  moves with "Reduce motion" set. This replaced whole sections (text included) that rose over 0.7 s.
+- **Footer:** "NEDAP" on its own line under the title.
+- **Check:** the page check opens the top menu on every page at 1024 px and wider (menu).
+
 ## December 3, 2026 (afternoon) — Boxes that touched
 
 - **Fixed:** a group of boxes ran straight into what followed it on four pages: Planetary Maps' steps into its rules

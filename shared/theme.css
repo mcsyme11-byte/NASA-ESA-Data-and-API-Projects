@@ -114,18 +114,18 @@ h4 { font-size: 17px; line-height: 1.35; }
 /* the NEDAP mark (the small version of the mission patch, shared/emblem.svg) */
 .brand .emblem { width: 32px; height: 32px; flex: none; }
 .nav { display: flex; align-items: stretch; gap: var(--sp1); margin-left: auto; }
-.nav > a, .nav > .navitem > a, .navmore { position: relative; display: flex; align-items: center; min-height: var(--bar); padding: 0 14px;
+.nav > a, .navmore { position: relative; display: flex; align-items: center; min-height: var(--bar); padding: 0 14px;
   font: 400 15px/1 var(--ui); letter-spacing: -.005em; text-transform: none; color: var(--ink2); white-space: nowrap; background: none; border: 0; cursor: pointer; }
-.nav > a::after, .nav > .navitem > a::after, .navmore::before { content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px;
+.nav > a::after, .navmore::before { content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px;
   border-radius: 2px; background: transparent; transition: background-color .18s var(--ease); }
-.nav > a:hover, .nav > .navitem > a:hover, .navmore:hover, .navitem.open .navmore { color: var(--ink); }
-.nav > a:hover::after, .nav > .navitem > a:hover::after, .navmore:hover::before { background: var(--line2); }
-.nav > a[aria-current], .nav > .navitem > a[aria-current], .navmore.on { color: var(--ink); }
-.nav > a[aria-current]::after, .nav > .navitem > a[aria-current]::after, .navmore.on::before { background: var(--brass); }
+.nav > a:hover, .navmore:hover { color: var(--ink); }
+.nav > a:hover::after, .navmore:hover::before { background: var(--line2); }
+.nav > a[aria-current], .navmore.on { color: var(--ink); }
+.nav > a[aria-current]::after, .navmore.on::before { background: var(--brass); }
 /* Every menu label stays on one line: the site's name beside the mark shows from 1181 px; up to 900 px the labels give
    way to the Menu button (Dec 1, 2026). */
 @media (max-width: 1180px) { .brand .bname { display: none; } }
-@media (max-width: 1040px) { .nav > a, .nav > .navitem > a, .navmore { padding: 0 10px; font-size: 14.5px; } .nav > a::after, .nav > .navitem > a::after, .navmore::before { left: 10px; right: 10px; } }
+@media (max-width: 1040px) { .nav > a, .navmore { padding: 0 10px; font-size: 14.5px; } .nav > a::after, .navmore::before { left: 10px; right: 10px; } }
 
 /* ============================================================== page header: one pattern for every page */
 .pagehead, .phead { padding: var(--sp6) 0 var(--sp6); }
@@ -732,8 +732,8 @@ details.howto.sourcefold > .sources .s { padding-left: var(--sp5); padding-right
 .fbrand .fwho { min-width: 0; padding-top: 2px; }
 .fbrand .fname { display: block; font: 400 19px/1.25 var(--font); color: var(--ink); }
 .fbrand .fname:hover { color: var(--brass-bright); }
-.fbrand .fname small { margin-left: var(--sp2); font: 600 11px/1 var(--ui); letter-spacing: .14em; color: var(--brass); vertical-align: 2px; }
-@media (max-width: 760px) { .fbrand .fname { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--sp2); min-height: 40px; } .fbrand .fname small { margin-left: 0; } }
+.fbrand .fshort { display: block; margin-top: 6px; font: 600 11.5px/1 var(--ui); letter-spacing: .16em; color: var(--brass); }   /* the short name, on its own line under the title (Dec 3, 2026) */
+@media (max-width: 760px) { .fbrand .fname { display: flex; align-items: center; min-height: 40px; } .fbrand .fshort { margin-top: 0; } }
 .fbrand .ftag { margin: 4px 0 0; font-size: 14px; color: var(--ink2); }
 .ffacts { display: flex; flex-wrap: wrap; gap: 2px 0; list-style: none; margin: var(--sp2) 0 0; padding: 0; font-size: 13px; color: var(--muted); }
 .ffacts li:not(:last-child)::after { content: "·"; margin: 0 8px; color: var(--faint); }
@@ -1070,9 +1070,12 @@ a, button, .btn, .chip, .badge, input, select, summary, .backlink, .back, .nav a
 .tabs.glides > .glide { position: absolute; left: 0; top: 0; height: 2px; width: 0; pointer-events: none; background: var(--brass);
   box-shadow: 0 0 8px color-mix(in srgb, var(--brass) 50%, transparent);
   transition: transform .35s var(--ease), width .35s var(--ease), opacity .2s var(--ease); }
-.section.reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-.section.reveal.shown { opacity: 1; transform: none; }
-@media print { .readbar, .totop { display: none; } .section.reveal { opacity: 1; transform: none; } }
+/* Motion while scrolling (Dec 3, 2026; approved from a mock-up; shared/motion.js): cards, stat tiles, figures and photos
+   below the first screen rise 16 px and fade in once, in under half a second, a few at a time (--d); a chart's line
+   draws itself once. Headings, running text, tables, maps and controls never move; nothing moves with "Reduce motion". */
+.rv { opacity: 0; transform: translateY(16px); }
+.rv.in { opacity: 1; transform: none; transition: opacity .45s ease-out var(--d, 0s), transform .5s cubic-bezier(.2, .7, .2, 1) var(--d, 0s); }
+@media print { .readbar, .totop { display: none; } .rv { opacity: 1; transform: none; } }
 
 /* "Updated 13:20": a small notice at the bottom left after live data refreshes (toast() in shared/motion.js) */
 .toasts { position: fixed; z-index: 46; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
@@ -1137,8 +1140,8 @@ img.medal.egg-turn { animation: egg-turn 1.2s var(--ease); }
 .finstall[hidden] { display: none; }
 
 /* ============================================================== the menu, the phone menu and light/dark (Dec 1, 2026)
-   Added by shared/footer.js (siteNav). Each part of the site in the menu opens a panel of its pages (.menupanel);
-   "More" holds the rest. Up to 900 px the menu's labels give way to one Menu button and its panel (.menudlg). The
+   Added by shared/footer.js (siteNav). Each part of the site in the menu opens a sheet of its pages (.gn-sheet);
+   "More" holds the rest (since Dec 3, 2026 one sheet, .gn-sheet, below). Up to 900 px the menu's labels give way to one Menu button and its panel (.menudlg). The
    trail above every page heading (.crumbs) replaced the Back link. */
 .topend { display: flex; align-items: center; gap: var(--sp2); margin-left: var(--sp2); }
 .topend .navsearch { margin-left: 0; }
@@ -1150,29 +1153,53 @@ img.medal.egg-turn { animation: egg-turn 1.2s var(--ease); }
 .themebtn .t { display: none; }
 .menubtn { display: none; padding: 0 14px 0 12px; }
 @media (max-width: 900px) { .nav { display: none; } .menubtn { display: inline-flex; } }
-.navitem { position: relative; display: flex; }
 .navmore::after { content: ""; width: 5px; height: 5px; margin: -3px 0 0 7px; border: solid currentColor; border-width: 0 1.2px 1.2px 0; transform: rotate(45deg); opacity: .7; }
-.menupanel { position: absolute; top: 100%; left: 50%; z-index: 60; width: 360px; margin-top: 6px; padding: var(--sp2);
-  background: color-mix(in srgb, var(--bg2) 92%, transparent); -webkit-backdrop-filter: saturate(170%) blur(24px); backdrop-filter: saturate(170%) blur(24px);
-  border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, .38); font-family: var(--ui); opacity: 0; visibility: hidden; transform: translate(-50%, -6px);
-  transition: opacity .16s var(--ease), transform .16s var(--ease), visibility 0s linear .16s; }
-.navitem:last-child .menupanel { left: auto; right: 0; transform: translateY(-6px); }
-@media (hover: hover) { .navitem:not(.shut):hover .menupanel { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: .12s, .12s, 0s; } }
-.navitem:not(.shut):focus-within .menupanel, .navitem.open .menupanel { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
-.navitem:last-child:not(.shut):is(:focus-within, .open) .menupanel { transform: none; }
-@media (hover: hover) { .navitem:last-child:not(.shut):hover .menupanel { transform: none; } }
-.mp-head { margin: var(--sp2) var(--sp3) var(--sp1); font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
-.mp-list, .md-list { list-style: none; margin: 0; padding: 0; }
-.mp-list a, .md-list a { display: block; text-decoration: none; padding: 9px var(--sp3); border-radius: 9px; color: var(--ink); }
-.mp-list a strong, .md-list a strong { display: block; font-weight: 500; font-size: 15px; }
-.mp-list a span, .md-list a span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--muted); }
-.mp-list a:hover, .md-list a:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
-.mp-list a:hover strong, .md-list a:hover strong { color: var(--ink); }
-.mp-list a[aria-current] strong, .md-list a[aria-current] strong { color: var(--brass); }
-.mp-list a[aria-current], .md-list a[aria-current] { background: color-mix(in srgb, var(--brass) 12%, transparent); }
+.nav > a.open, .navmore.open { color: var(--ink); }
+.nav > a.open:not([aria-current])::after, .navmore.open:not(.on)::before { background: var(--line2); }
+/* The menu sheet (Dec 3, 2026; approved from a mock-up): one opaque sheet under the top bar for every part of the site,
+   its height gliding between sections; its items arrive one after another, 25 ms apart, from 6 px above; the page
+   behind is dimmed and blurred (.gn-curtain, outside the bar, so its blur works). */
+.gn-sheet { position: absolute; left: 0; right: 0; top: 100%; height: 0; overflow: hidden; background: var(--bg2); font-family: var(--ui);
+  border-bottom: 1px solid transparent; transition: height .34s cubic-bezier(.32, .72, 0, 1), border-color .2s; }
+.gn-sheet.open { border-bottom-color: var(--line); box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .5); }
+.gn-in { max-width: var(--max); margin: 0 auto; padding: var(--sp6) var(--gutter) var(--sp7); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: var(--sp6) var(--sp8); }
+.gn-name { margin: 0 0 var(--sp2); font: 600 28px/1.15 var(--ui); letter-spacing: -.01em; color: var(--ink); }
+.gn-line { margin: 0 0 var(--sp4); font: 400 15px/1.5 var(--ui); color: var(--ink2); }
+.gn-over { display: inline-flex; align-items: center; min-height: 40px; font: 500 15px/1 var(--ui); color: var(--brass-bright); text-decoration: none; }
+.gn-over::after { content: "›"; margin-left: 6px; }
+.gn-over:hover { color: var(--ink); }
+.gn-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px var(--sp5); align-content: start; }
+.gn-links a { display: block; margin: 0 calc(-1 * var(--sp3)); padding: 10px var(--sp3); border-radius: 10px; color: var(--ink); text-decoration: none; }
+.gn-links a strong { display: block; font: 500 17px/1.3 var(--ui); }
+.gn-links a span { display: block; margin-top: 3px; font: 400 13.5px/1.4 var(--ui); color: var(--muted); }
+.gn-links a:hover, .gn-links a:focus-visible { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.gn-links a[aria-current] strong, .gn-over[aria-current] { color: var(--brass-bright); }
+.gn-lead, .gn-links li { opacity: 0; transform: translateY(-6px); transition: opacity .24s ease, transform .3s cubic-bezier(.2, .8, .2, 1); }
+.gn-sheet.shown .gn-lead, .gn-sheet.shown .gn-links li { opacity: 1; transform: none; }
+@media (max-width: 1100px) { .gn-in { gap: var(--sp5) var(--sp6); } }
+.gn-curtain { position: fixed; inset: 0; z-index: 48; background: color-mix(in srgb, var(--bg) 45%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(120%); backdrop-filter: blur(14px) saturate(120%); opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }
+.gn-curtain.on { opacity: 1; visibility: visible; transition: opacity .2s ease; }
+@media (max-width: 900px) { .gn-sheet, .gn-curtain { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gn-sheet, .gn-curtain, .gn-lead, .gn-links li { transition: none !important; } }
+/* the bar gains its hairline once the page is scrolled (Dec 3, 2026) */
+.topbar:not(.scrolled) { border-bottom-color: transparent; }
+.topbar { transition: border-color .25s ease; }
+.md-list { list-style: none; margin: 0; padding: 0; }
+.md-list a { display: block; text-decoration: none; padding: 9px var(--sp3); border-radius: 9px; color: var(--ink); }
+.md-list a strong { display: block; font-weight: 500; font-size: 15px; }
+.md-list a span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.md-list a:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.md-list a:hover strong { color: var(--ink); }
+.md-list a[aria-current] strong { color: var(--brass); }
+.md-list a[aria-current] { background: color-mix(in srgb, var(--brass) 12%, transparent); }
 /* the phone menu: every part of the site, with search and light/dark at the top */
-dialog.dlg.menudlg { margin: 0 0 0 auto; width: min(420px, 100vw); height: 100dvh; max-height: 100dvh; border-radius: 0;
-  border-width: 0 0 0 1px; }
+/* (Dec 3, 2026) the whole screen, like the menu sheet on a computer: large names, one after another as it opens */
+dialog.dlg.menudlg { margin: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; border: 0; box-shadow: none; background: var(--bg2); font-family: var(--ui); }
+dialog.dlg.menudlg::backdrop { background: transparent; }
+.menudlg[open] .sbody > * { animation: mdIn .32s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 28ms); }
+@keyframes mdIn { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .menudlg[open] .sbody > * { animation: none; } }
 dialog.dlg.menudlg .sbody { padding: var(--sp3) var(--sp4) var(--sp6); }
 .menudlg a { text-decoration: none; }
 .md-tools { display: flex; gap: var(--sp2); margin-bottom: var(--sp3); }
@@ -1186,8 +1213,10 @@ dialog.dlg.menudlg .sbody { padding: var(--sp3) var(--sp4) var(--sp6); }
 .md-home { display: block; padding: 10px var(--sp3); margin: var(--sp2) 0 0; font-size: 17px; color: var(--ink); border-radius: var(--r-sm); }
 .md-home[aria-current] { color: var(--brass); box-shadow: inset 2px 0 0 var(--brass); }
 .md-sec { margin-top: var(--sp4); padding-top: var(--sp3); border-top: 1px solid var(--line); }
-.md-sec h3 { margin: 0 var(--sp3) var(--sp1); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); font-weight: 400; }
+.md-sec h3 { margin: 0 var(--sp3) var(--sp1); font: 600 13px/1.4 var(--ui); color: var(--muted); }
 .md-list a { padding: 8px var(--sp3); }
+.md-list a strong { font-size: 19px; font-weight: 600; }
+.md-list a span { display: none; }   /* names only, as the approved mock-up */
 /* the trail of pages above a page's heading: where this page is, each step a link (on phones the page itself, named by
    its heading just below, is left out) */
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp2); min-height: 56px; margin: 0; padding-top: var(--sp4);   /* padding, not margin: a margin would pass through to the page and move it */
@@ -1316,7 +1345,7 @@ html[data-theme="light"] .starfield { display: none; }
 
 html[data-theme="light"] .totop { background: rgba(251, 248, 242, .95); }
 html[data-theme="light"] :is(.seg button:hover, .seg a:hover, .seg > .chip:hover, .table tbody tr:hover, .job:hover) { background: rgba(27, 35, 51, .045); }
-html[data-theme="light"] .menupanel { box-shadow: 0 18px 40px rgba(27, 35, 51, .14); }
+html[data-theme="light"] .gn-sheet.open { box-shadow: 0 24px 40px -24px rgba(27, 35, 51, .2); }
 html[data-theme="light"] dialog.dlg { box-shadow: 0 24px 60px rgba(27, 35, 51, .25); }
 html[data-theme="light"] dialog.dlg::backdrop { background: rgba(27, 35, 51, .35); }
 html[data-theme="light"] .card:hover { box-shadow: 0 10px 28px rgba(27, 35, 51, .08); }
@@ -1438,6 +1467,9 @@ button.dl[aria-busy="true"] { opacity: .6; cursor: progress; }
 .shot .pic { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; background: var(--deep); }
 .shot .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease), filter .3s var(--ease); }
 .shot:hover .pic img { transform: scale(1.03); filter: brightness(1.08); }
+.shot .pic img { opacity: 0; }
+.shot .pic img.ok { opacity: 1; transition: opacity .5s ease, transform .4s var(--ease), filter .3s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .shot .pic img.ok { transition: none; } }
 .shot .cap { display: block; margin-top: var(--sp2); font: 500 14.5px/1.35 var(--ui); color: var(--ink); }
 .shot .when { display: block; margin-top: 2px; font: 400 13px/1.4 var(--ui); color: var(--muted); }
 .shot.skel-shot { cursor: default; }

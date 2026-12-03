@@ -20,14 +20,9 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   project page, Compare worlds (an asteroid and a planet around another star), the timeline's filters, a chart and a
   table downloaded (opened in a spreadsheet), "Today in space" on the home page, and installing the site (iPhone: Share,
   Add to Home Screen; Android or computer: "Install the app") then opening a page once without a connection.
-- [ ] Awaiting the developer's approval of the mock-up of Dec 3, 2026 (menus, motion while scrolling, footer): one
-  opaque menu sheet under the top bar for every part of the site, on every page, opening after a short pause and
-  gliding between sections, with the page behind dimmed and blurred, and the same sheet over the whole screen from
-  the Menu button on phones; boxes, charts and photos that rise and fade in once as they come into view (never text,
-  tables, maps or controls; nothing with "Reduce motion" set); "NEDAP" on its own line under the footer's title. The
-  build also fixes the two faults of the live menus: their panels are attached on the home page only (the links on
-  other pages start with "../", read against the site's top folder), and the dots for new pages are added to every
-  link in the panels as well as the menu words.
+- [ ] Developer testing of the menu sheet and motion of Dec 3, 2026: point at each menu word on a project page and
+  slide along the bar; tap a word on a tablet; the Menu button on a phone; scroll a project overview and the home
+  page (cards, charts and photos rise once); with "Reduce motion" set on the device, nothing moves.
 - [ ] Developer testing of the changes of Dec 3, 2026, on a phone and a computer: the home page's large search (type
   a planet, an asteroid, "aurora", a mission; ↑ ↓ and Enter; the pictures row and its link to the Image Explorer),
   the search panel on another page, the space station photos (one opened large, its link to NASA), the top bar's

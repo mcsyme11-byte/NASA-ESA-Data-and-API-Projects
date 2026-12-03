@@ -428,6 +428,28 @@ async def run(outdir, widths, only):
                         report[f'{w}{"-light" if theme == "light" else ""} {u or "/"}']['finder'] = probe
                 except Exception as e:
                     report[f'{w}{"-light" if theme == "light" else ""} {u or "/"}']['finder'] = ['the search check failed: ' + str(e)[:100]]
+                # (Dec 3, 2026) the menu opens on every page: pointing at a word of the top menu opens the sheet of
+                # its part of the site, solid, with its pages (the earlier panels were attached on the home page only)
+                if w >= 1024:
+                    try:
+                        word = await pg.query_selector('.topbar .nav > a[data-sec]')
+                        if not word:
+                            report[f'{w}{"-light" if theme == "light" else ""} {u or "/"}']['menu'] = ['the top menu has no word that opens a sheet']
+                        else:
+                            await word.hover()
+                            await pg.wait_for_timeout(700)
+                            got = await pg.evaluate("""() => { const s = document.querySelector('.gn-sheet'); if (!s) return 'no sheet';
+                              const r = s.getBoundingClientRect(), bg = getComputedStyle(s).backgroundColor, n = s.querySelectorAll('a').length;
+                              if (r.height < 60) return 'the sheet did not open (' + Math.round(r.height) + ' px)';
+                              if (!n) return 'the sheet has no links';
+                              const a = bg.match(/rgba?\\(([^)]+)\\)/); if (a && a[1].split(',').length === 4 && parseFloat(a[1].split(',')[3]) < 1) return 'the sheet is see-through (' + bg + ')';
+                              return ''; }""")
+                            await pg.mouse.move(5, 880)
+                            await pg.wait_for_timeout(500)
+                            if got:
+                                report[f'{w}{"-light" if theme == "light" else ""} {u or "/"}']['menu'] = [got]
+                    except Exception as e:
+                        report[f'{w}{"-light" if theme == "light" else ""} {u or "/"}']['menu'] = ['the menu check failed: ' + str(e)[:100]]
                 # (Nov 20, 2026) every link of an "On this page" bar leads to a section of this same page
                 try:
                     links = await pg.evaluate("[...document.querySelectorAll('nav[data-spy] a[href]')].map((a) => a.getAttribute('href'))")
@@ -457,7 +479,7 @@ async def run(outdir, widths, only):
         issues = {x: r.get(x) for x in ('clip', 'svgclip', 'nofade', 'offscreen', 'overlap', 'tap', 'tiny', 'noname', 'noalt',
                                         'dupid', 'nolabel', 'errors', 'bad') if r.get(x)}
         for x in ('headings', 'nolabelcell', 'plainlink', 'scrolled', 'aria', 'staleview', 'brokenimg', 'jumplink', 'cramped',
-                  'squeezed', 'map', 'longlist', 'srcopen', 'segcut', 'msgnarrow', 'contrast', 'topline', 'nested', 'finder', 'touching'):
+                  'squeezed', 'map', 'longlist', 'srcopen', 'segcut', 'msgnarrow', 'contrast', 'topline', 'nested', 'finder', 'touching', 'menu'):
             if r.get(x):
                 issues[x] = r[x]
         if r.get('cls', 0) > CLS_MAX:

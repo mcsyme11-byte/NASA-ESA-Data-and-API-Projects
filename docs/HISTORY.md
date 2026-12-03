@@ -229,3 +229,6 @@ comparison with the live site, and a fresh reviewer for wide changes.
 - Decided: one search engine for the whole site, with a large search on the home page that fills in as you type
   (pages, words, asteroids, planets, spacecraft and NASA's pictures); the home page also shows the newest photos from
   the space station and four ways into the site.
+- Decided (evening): the top menu is one opaque sheet under the bar on every page, in the manner of Apple's own top
+  menu, approved from a mock-up; motion while scrolling moves only boxes, charts and photos, once, never text, and
+  never with "Reduce motion"; "NEDAP" stands on its own line under the footer's title.

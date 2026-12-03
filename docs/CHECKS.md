@@ -96,7 +96,8 @@ Since Nov 18, 2026 it also reports skipped heading levels, table values shown as
 links in running text that are not underlined, rows scrolled sideways on arrival for no reason, misused `aria-`
 attributes, layout shift above 0.1 as the page loads (Google's "good" limit), and pages that load more than their
 weight budget on arrival (`WEIGHT_KB` and `WEIGHT_OK` in the script). Screenshots are taken with reduced motion, so
-sections that rise into view are in them.
+everything that rises into view is in them. Since Dec 3, 2026 it also opens the top menu on every page at 1024 px and
+wider and checks that the sheet opens, solid, with its pages (menu).
 
 Every finding is fixed or explained. Known and accepted: `bad: 404 …/data/…` for a data job that has not run yet
 (reported to the Data updates chat). The screenshots of every new or changed page are looked at, at 375 and 1280 px:
@@ -205,7 +206,7 @@ enforces the ones marked (auto).
 
 **The checks themselves**
 18. The page check measures each page fresh (a change of `#view` alone does not reload a page) and with reduced
-    motion (sections that rise into view are otherwise empty in the screenshots).
+    motion (boxes that rise into view are otherwise empty in the screenshots).
 19. Whatever marks the current page or view (the footer, a tab bar) follows a switch of view inside the page, not only
     the address the page was opened at (auto: the page check switches views and compares the footer's mark).
 
@@ -358,7 +359,7 @@ correct.md`).
    and Video Library, the asset list at `images-api.nasa.gov/asset/<id>`) and shows the first that exists.
 7. **Both searches work** (auto: finder): the home page's large search gives results for a common word inside the
    window, and the search panel opens and gives results on every page.
-8. **One look for the site's frame**: the top bar, the menu panels, the tab bars, the search and the footer use the
+8. **One look for the site's frame**: the top bar, the menu sheet, the tab bars, the search and the footer use the
    interface type (`--ui`), sentence case, one hover (a faint line) and one mark for the page shown (the brass line);
    none of them uses spaced capitals (`docs/DESIGN.md`, "The frame").
 9. **Room kept for a number is kept in its exact width:** a placeholder in text written before the data arrives uses
@@ -371,3 +372,7 @@ correct.md`).
     `shared/theme.css`; parts of one box (a panel's head, body and foot), a label above its control and a reading above
     its chart are joined on purpose. Found Dec 3, 2026 on Planetary Maps (its steps ran into its rules panel), the
     Control room, Exoplanets and the component page.
+11. **The menu works on every page, not only the one it was tried on** (auto: menu). The panels of Dec 1, 2026 were
+    tried on the home page only; on every other page the menu's links start with "../", which the code read from the
+    site's top folder, so no panel was attached, and the dots for new pages were put on every link inside the panels.
+    A shared script is tried on a page in a sub-folder as well as on the home page before it is pushed.

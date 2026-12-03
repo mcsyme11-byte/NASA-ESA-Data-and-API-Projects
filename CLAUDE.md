@@ -141,8 +141,11 @@ inside its own folder.
   more than about fifteen rows scrolls inside a `.scrollbox`. Detailed credits stay plain `p.srcline` lines, which
   `shared/footer.js` folds into "Credits". The page check enforces all three (`docs/CHECKS.md`, "Rules learned from
   the formatting review of Nov 20, 2026").
-- **Navigation and light mode (decided Dec 1, 2026):** the top menu opens a panel of each part of the site's pages
-  (from `SECTIONS`), with "More" for the rest; up to 900 px one Menu button opens it all. A page has one tab bar at
+- **Navigation and light mode (decided Dec 1, 2026):** the top menu opens a sheet of each part of the site's pages
+  (from `SECTIONS`; since Dec 3, 2026 one opaque sheet under the bar on every page, `docs/DESIGN.md` "Top bar"), with
+  "More" for the rest; up to 900 px one Menu button opens it all, over the whole screen. Motion while scrolling
+  (`shared/motion.js`, Dec 3, 2026) moves only cards, stat tiles, figures and photos, once, and nothing with "Reduce
+  motion". A page has one tab bar at
   most. The trail above each page heading (`PAGES` in `shared/footer.js`) replaced the Back link. The colours
   button steps through dark (the default), light and the device's own setting; colours come only from the tokens in
   `shared/theme.css`, so both modes follow by themselves, and maps and charts keep dark panels in both

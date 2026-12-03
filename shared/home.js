@@ -99,7 +99,12 @@ if (rail) {
       + `<span class="cap">${esc(placeOf(p, i))}</span><span class="when">${esc(day(p[i.date]))}${p[i.time] ? ', ' + esc(p[i.time]) + ' UTC' : ''}</span></button>`).join('');
     rail.addEventListener('click', (e) => { const b = e.target.closest('.shot[data-n]'); if (b) viewer(photos[+b.dataset.n], i); });
     // a photo that does not load keeps its place (an empty frame), so nothing on the page moves
-    for (const im of rail.querySelectorAll('img')) im.addEventListener('error', () => { im.hidden = true; }, { once: true });
+    for (const im of rail.querySelectorAll('img')) {
+      im.addEventListener('error', () => { im.hidden = true; }, { once: true });
+      // each photo fades in as it finishes loading (Dec 3, 2026)
+      const ok = () => im.classList.add('ok');
+      if (im.complete && im.naturalWidth) ok(); else im.addEventListener('load', ok, { once: true });
+    }
     $('photoNote').textContent = `Taken by astronauts on the International Space Station; the newest on ${day(photos[0][i.date])}. Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center.`;
   }).catch(() => {
     rail.innerHTML = '<p class="state">The photos could not be loaded just now. The <a href="image-explorer/explore.html#globe">globe</a> shows them all.</p>';

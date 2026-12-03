@@ -5,7 +5,8 @@
 //   2. Back to top: a round button that appears once the visitor has scrolled a screen and a half down, with a ring
 //      that fills with the same progress.
 //   3. Gliding tabs: on every row of tabs (`.tabs`), one brass underline glides to the current tab instead of jumping.
-//   4. Sections that rise into view: each `.section` below the first screen fades up gently the first time it shows.
+//   4. Motion while scrolling: cards, stat tiles, figures and photos below the first screen rise and fade in once, and a
+//      chart's line draws itself (since Dec 3, 2026; whole sections rose before).
 //   5. Numbers that count up: the number in each stat tile (`.stat .value`, `.tile .value`) counts up from zero the
 //      first time it shows with a number in it; later changes (live updates) are shown as they are, without counting.
 //   6. The pointer's glow: on a computer, a soft brass glow follows the pointer over cards and panels.
@@ -91,18 +92,48 @@ function tabs() {
     .observe(document.body, { childList: true, subtree: true });
 }
 
-// sections below the first screen rise into view once
+// Motion while scrolling (Dec 3, 2026; approved from a mock-up, replacing whole sections that rose into view): cards,
+// stat tiles, figures and photos below the first screen rise 16 px and fade in once as they come into view, a few at a
+// time (60 ms apart, at most five); a chart's line draws itself once. Headings, running text, tables, maps and controls
+// never move (Nielsen Norman Group: animate secondary content, never the main text, and only the first time). Anything
+// on the screen when the page opens, or added later by a page's script, is simply there.
+const ITEMS = 'main :is(.cards > .card, .stats > .stat, .tiles > .tile, figure.panel, .rail > .shot)';
+const NOT = '.mapcard, canvas, .mapframe, .ol-viewport, table, .scrollbox';
+function drawLines(fig) {
+  for (const p of [...fig.querySelectorAll('svg path')].slice(0, 6)) {
+    const cs = getComputedStyle(p);
+    if (cs.fill !== 'none' || cs.stroke === 'none' || cs.strokeDasharray !== 'none') continue;
+    let len = 0;
+    try { len = p.getTotalLength(); } catch { continue; }
+    if (len < 150) continue;
+    p.style.strokeDasharray = len;
+    p.style.strokeDashoffset = len;
+    p.getBoundingClientRect();
+    p.style.transition = 'stroke-dashoffset .9s cubic-bezier(.3, .6, .2, 1) .15s';
+    p.style.strokeDashoffset = '0';
+    setTimeout(() => { p.style.transition = p.style.strokeDasharray = p.style.strokeDashoffset = ''; }, 1200);
+  }
+}
 function reveal() {
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('shown');
-    io.unobserve(e.target);
-  }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('main .section').forEach((s) => {
-    if (s.getBoundingClientRect().top < innerHeight) return;   // already on screen: left as it is
-    s.classList.add('reveal');
-    io.observe(s);
-  });
+  const io = new IntersectionObserver((es) => {
+    let k = 0;
+    for (const e of es) {
+      if (!e.isIntersecting) continue;
+      const el = e.target;
+      io.unobserve(el);
+      el.style.setProperty('--d', Math.min(k++, 5) * 0.06 + 's');
+      el.classList.add('in');
+      if (el.matches('figure.panel')) drawLines(el);
+      // afterwards the element is left exactly as the page made it (its own hover and transforms)
+      setTimeout(() => { el.classList.remove('rv', 'in'); el.style.removeProperty('--d'); }, 1000);
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  for (const el of document.querySelectorAll(ITEMS)) {
+    if (el.matches(NOT) || el.querySelector(NOT)) continue;
+    if (el.getBoundingClientRect().top < innerHeight) continue;       // already on screen: left as it is
+    el.classList.add('rv');
+    io.observe(el);
+  }
 }
 
 // numbers that count up, once per tile, the first time each shows with a number in it
@@ -119,7 +150,7 @@ function countUp() {
     const target = Number(m[2].replace(/,/g, '') + (m[3] ? '.' + m[3] : '')), dp = m[3] ? m[3].length : 0;
     const grouped = m[2].includes(',') || target >= 10000, sign = m[1];
     if (target === 0) return;
-    const t0 = performance.now(), dur = 900;
+    const t0 = performance.now(), dur = 600;
     let wrote = null;
     const step = () => {
       if (wrote !== null && node.textContent !== wrote) return;   // the page changed it meanwhile: stop
