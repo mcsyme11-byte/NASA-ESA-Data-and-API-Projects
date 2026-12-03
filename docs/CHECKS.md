@@ -379,5 +379,6 @@ correct.md`).
 12. **Pages that show the state of the data are checked in their bad states too** (auto: failcls). The Data collection
     page moved on phones when a source was failing (its message under the headline took a second line), and every
     check of the day had run while all sources were up to date; it showed only on GitHub's computers. The page check
-    now loads the Data collection and Control room pages a second time with a source marked as failing, and the line
-    under the headline keeps room for two lines on phones.
+    now loads the Data collection page a second time with a source marked as failing, and the line under the headline
+    keeps room for two lines on phones. The Control room is left out: its message for the Data updates chat appears
+    only when a source fails, on purpose, and moves that page by design.

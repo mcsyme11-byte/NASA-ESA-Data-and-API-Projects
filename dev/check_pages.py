@@ -472,9 +472,11 @@ async def run(outdir, widths, only):
                 except Exception:
                     pass
             await ctx.close()
-        # (Dec 3, 2026) the live status pages also as they are when a data source is failing: the longer message pushed
+        # (Dec 3, 2026) the live status page also as it is when a data source is failing: the longer message pushed
         # the Data collection page down on phones, and every check of the day ran while all sources were up to date
-        for u in [x for x in ('data-collection/', 'control-room/') if x in todo]:
+        # (the Control room, the developer's own page, is left out: its message for the Data updates chat appears only when
+        # a source fails, on purpose, and moves the page by design)
+        for u in [x for x in ('data-collection/',) if x in todo]:
             for w in [x for x in widths if x in (375, 1280)]:
                 key = f'{w} {u}'
                 if key not in report:
