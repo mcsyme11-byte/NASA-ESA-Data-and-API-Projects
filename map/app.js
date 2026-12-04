@@ -845,6 +845,15 @@ function linksOf(c) {
   links.push(c.past || !c.rec ? { label: 'NASA/JPL Horizons: its ' + (c.past ? 'route' : 'position') + ' data', url: 'https://ssd.jpl.nasa.gov/horizons/' } : { label: 'CelesTrak: its orbital elements', url: 'https://celestrak.org/' });
   return `<p class="lbl">Read more</p><ul class="cc-links">${links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <span class="ext">↗</span></a></li>`).join('')}</ul>`;
 }
+// "See all its pictures" (Dec 4, 2026): the spacecraft whose pictures NASA's library (and ESA's for Webb and Hubble)
+// files by name open the Image Explorer's picture library with the Spacecraft filter set (image-explorer/craft-pictures.json).
+let picCraft = null;
+fetch('../image-explorer/craft-pictures.json').then(r => (r.ok ? r.json() : null)).then(j => {
+  if (!j) return;
+  picCraft = new Set(Object.entries(j.craft).flatMap(([k, v]) => [k, ...(v.also || [])]));
+  if (selected && selected.kind === 'craft' && picCraft.has(selected.key)) showCard(true);
+}).catch(() => {});
+const picsLink = (c) => (picCraft && picCraft.has(c.key) ? `<a class="btn ghost" href="../image-explorer/explore.html?craft=${encodeURIComponent(c.key)}#library">See all its pictures</a>` : '');
 function craftCard(c) {
   const i = c.info, el = $('card'), today = new Date(msFromJd(map.jd)).toISOString().slice(0, 7);
   el.innerHTML = cardTop(`${i.agencies.join(' · ')} · ${kindWord(i)}${(i.tags || []).includes('military') ? ' · military' : ''}`, i.name, i.full) +
@@ -855,7 +864,7 @@ function craftCard(c) {
     `<div class="cc-act"><button class="btn" type="button" id="ccFollow" aria-pressed="${!!(map.center && map.center.craft === c.key)}">Follow it</button>
       <button class="btn ghost" type="button" id="ccPath" aria-pressed="${map.showPath}">Show its path</button>
       <button class="btn ghost" type="button" id="ccShare">Share</button>
-      ${c.key === 'iss' || c.key === 'tiangong' ? `<a class="btn ghost" href="../sky-finder/?find=${c.key}">See it from here</a>` : ''}</div>
+      ${picsLink(c)}${c.key === 'iss' || c.key === 'tiangong' ? `<a class="btn ghost" href="../sky-finder/?find=${c.key}">See it from here</a>` : ''}</div>
     <p class="sharemsg" id="ccShareMsg" hidden></p>
     <p class="cc-src">Position: ${c.rec ? `CelesTrak orbital elements of ${esc(c.tle.epoch)} UTC, worked out in your browser (SGP4)` : 'NASA/JPL Horizons'}. Mission facts: ${esc(i.agencies.slice(0, 2).join(' and '))}.</p>`;
   el.hidden = false;
@@ -878,7 +887,7 @@ function pastCard(c) {
     `<p class="cc-about">${esc(i.about)}</p><div class="cc-end"><span class="lbl">How it ended</span>${esc(i.end)}</div>` +
     (i.timeline && i.timeline.length ? `<p class="lbl">Timeline</p><ol class="cc-tl">${i.timeline.map(([d, t]) => `<li><span>${esc(monthText(d))}</span>${esc(t)}</li>`).join('')}</ol>` : '') +
     linksOf(c) +
-    `<div class="cc-act">${c.route ? `<button class="btn" type="button" id="ccReplay" aria-pressed="${!!(rp && rp.c === c)}">Replay its route</button>` : ''}<button class="btn ghost" type="button" id="ccShare">Share</button></div>
+    `<div class="cc-act">${c.route ? `<button class="btn" type="button" id="ccReplay" aria-pressed="${!!(rp && rp.c === c)}">Replay its route</button>` : ''}<button class="btn ghost" type="button" id="ccShare">Share</button>${picsLink(c)}</div>
     <p class="sharemsg" id="ccShareMsg" hidden></p>
     <p class="cc-src">${c.route ? 'Route: NASA/JPL Horizons. ' : ''}${c.rest ? 'Drawn in grey ' + (c.rest.samples ? 'where Horizons places it today.' : 'where it rests now.') : 'Not drawn on the map now: ' + esc(i.end_word) + '.'} Mission facts: ${esc(i.agencies.slice(0, 2).join(' and '))}.</p>`;
   el.hidden = false;

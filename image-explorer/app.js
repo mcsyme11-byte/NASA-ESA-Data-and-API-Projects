@@ -719,7 +719,7 @@ $('gallery').addEventListener('click', e => { const b = e.target.closest('.pic')
 $('vClose').addEventListener('click', () => $('viewer').close());
 $('viewer').addEventListener('click', e => { if (e.target === $('viewer')) $('viewer').close(); });
 $('libClear').addEventListener('click', () => { $('libQ').value = ''; closeLib(); libSearch(); $('libQ').focus(); });
-for (const c of document.querySelectorAll('.popular .chip')) c.addEventListener('click', () => { $('libQ').value = c.textContent; closeLib(); libSearch(false, { exact: true }); });
+for (const c of document.querySelectorAll('.popular .chip')) c.addEventListener('click', () => { $('libQ').value = c.textContent; $('libCraft').value = ''; keepCraft(); closeLib(); libSearch(false, { exact: true }); });
 
 const API = 'https://images-api.nasa.gov/search';
 async function search(params) {
@@ -1056,6 +1056,26 @@ const lib = { page: 1, q: '', st: null, busy: false, seq: 0 };
 const libSel = document.querySelectorAll('.libfilters select');
 const typeChips = document.querySelectorAll('.libfilters .seg.type .chip');
 const fromChips = document.querySelectorAll('.libfilters .seg.from .chip');
+/* ---------- one spacecraft's pictures (Dec 4, 2026) ----------
+ * craft-pictures.json maps each spacecraft of the solar system map (its key in spacecraft/catalogue.json or past.json)
+ * to the keyword NASA's library files its pictures under (checked against the library on Dec 4, 2026), or to a mission
+ * button's phrasings; Webb and Hubble also list ESA's archive. The Spacecraft filter, and explore.html?craft=<key>#library
+ * (the map's "See all its pictures"), search them. Launches, testing and events go under "Behind the scenes" as usual. */
+const craftSel = $('libCraft'), CRAFT = {}, ALSO = {};
+const craftReady = fetch('craft-pictures.json').then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then(j => {
+  Object.assign(CRAFT, j.craft);
+  for (const [k, c] of Object.entries(CRAFT)) for (const a of c.also || []) ALSO[a] = k;
+  const group = past => Object.entries(CRAFT).filter(([, c]) => !!c.past === past).sort((a, b) => a[1].name.localeCompare(b[1].name))
+    .map(([k, c]) => `<option value="${esc(k)}">${esc(c.name)}</option>`).join('');
+  craftSel.insertAdjacentHTML('beforeend', `<optgroup label="Working now">${group(false)}</optgroup><optgroup label="Past missions">${group(true)}</optgroup>`);
+}).catch(() => { $('craftPick').hidden = true; });
+const craftOf = () => CRAFT[craftSel.value] || null;
+function keepCraft() {                             /* the address keeps the spacecraft, so the page can be shared */
+  const u = new URL(location.href);
+  if (craftSel.value) u.searchParams.set('craft', craftSel.value); else u.searchParams.delete('craft');
+  try { history.replaceState(history.state, '', u); } catch { /* address bar left as it is */ }
+}
+craftSel.addEventListener('change', keepCraft);
 const cache = new Map();                           /* the same request is asked once per visit */
 function cached(params) {
   const k = JSON.stringify(params);
@@ -1148,11 +1168,16 @@ async function mixedPics(term, n = 6) {
 /* one page of a search: NASA's library (a mission's several phrasings asked together) and ESA's two archives, merged.
    Pictures are sorted by score, taking turns between the libraries within the same score. */
 async function runSearch(q, page, st) {
-  const f = filters(), from = fromSel(), key = fold(q);
-  const terms = PRESETS[key] || [q], size = terms.length > 1 ? 18 : 24, words = PRESETS[key] ? null : wordsOf(q);
+  const f = filters(), from = fromSel(), key = fold(q), c = craftOf();
+  let terms = PRESETS[key] || [q], words = PRESETS[key] ? null : wordsOf(q);
+  let esaBase = ESA_PRESETS[key] || (PRESETS[key] ? [] : Object.keys(ESA).map(k => [k, q]));
+  if (c) {                                         /* a spacecraft chosen: its pictures, narrowed by any words typed */
+    if (c.kw) { f.keywords = c.kw; terms = [[c.q, q].filter(Boolean).join(' ')]; } else terms = q ? [`${c.preset} ${q}`] : PRESETS[c.preset];
+    words = q ? wordsOf(q) : null; esaBase = c.esa ? [[c.esa, q]] : [];
+  }
+  const size = terms.length > 1 ? 18 : 24;
   const kinds = { image: ['images'], 'image,video': ['images', 'videos'], video: ['videos'] }[f.media_type] || ['images'];
-  const esaAsk = from === 'nasa' ? [] : (ESA_PRESETS[key] || (PRESETS[key] ? [] : Object.keys(ESA).map(k => [k, q])))
-    .flatMap(([k, w]) => kinds.map(kind => [k, w, kind]));
+  const esaAsk = from === 'nasa' ? [] : esaBase.flatMap(([k, w]) => kinds.map(kind => [k, w, kind]));
   const slot = ([k, , kind]) => `${k} ${kind}`;
   const jobs = [];
   if (from !== 'esa') terms.forEach((t, i) => {
@@ -1207,10 +1232,12 @@ function resetLib(text) {
   $('libCount').textContent = ''; $('libFix').hidden = true; document.querySelector('.more').hidden = true;
 }
 async function libSearch(append = false, opt = {}) {
-  const typed = lq.value.trim();
+  const typed = lq.value.trim(), c = craftOf();
   if (append && lib.busy) return;
   const my = ++lib.seq;
-  if (!typed) { resetLib('Type a mission, a planet, a galaxy or a place, or pick a mission. Results appear as you type.'); return; }
+  $('craftNote').hidden = !c;
+  if (c) $('craftNote').innerHTML = `Pictures of <b>${esc(c.name)}</b>: NASA’s library${c.kw ? ` (filed under “${esc(c.kw)}”)` : ''}${c.esa ? ` and ${ESA[c.esa].name}’s archive` : ''}. Launches, testing and events are under Behind the scenes.`;
+  if (!typed && !c) { resetLib('Type a mission, a planet, a galaxy or a place, or pick a mission. Results appear as you type.'); return; }
   lib.busy = true;
   const page = append ? lib.page + 1 : 1, q = append ? lib.q : typed;
   if (!append) {                                   /* names the libraries the From setting asks */
@@ -1220,7 +1247,7 @@ async function libSearch(append = false, opt = {}) {
   try {
     let r = await runSearch(q, page, append ? lib.st : null), used = q, fixed = false;
     if (my !== lib.seq) return;
-    if (!append && !opt.exact && r.total < 3) {                  /* few or no results: try the nearest known spelling */
+    if (!append && !opt.exact && typed && r.total < 3) {                  /* few or no results: try the nearest known spelling */
       await loadVocab();
       const c = correction(typed);
       if (c && fold(c) !== fold(typed)) {
@@ -1236,7 +1263,8 @@ async function libSearch(append = false, opt = {}) {
     } else if (!append) $('libFix').hidden = true;
     render(append, r.list);
     const main = $('gallery').querySelectorAll('.pic').length, back = $('gallery2').querySelectorAll('.pic').length;
-    if (!append && !r.list.length) say($('gallery'), `Nothing found for “${esc(typed)}”. Try fewer words, another spelling, or pictures and videos.`);
+    if (!append && !r.list.length) say($('gallery'), c ? `No pictures of ${esc(c.name)} found${typed ? ` for “${esc(typed)}”` : ''}${fromSel() === 'esa' && !c.esa ? ' in ESA’s archives; its pictures are in NASA’s library' : ''}. Try fewer words, another library, or pictures and videos.`
+      : `Nothing found for “${esc(typed)}”. Try fewer words, another spelling, or pictures and videos.`);
     else if (!main) say($('gallery'), 'Only behind-the-scenes pictures match so far. They are shown below; Show more looks further.');
     $('bts').hidden = !back; $('btsToggle').textContent = `Behind the scenes (${back})`;
     if (!append) setBts(!main && back > 0);
@@ -1262,6 +1290,10 @@ update();
 /* Dec 3, 2026: a search started elsewhere (the site search, the home page's search) opens the picture library with
    its words: explore.html?q=<words>#library */
 {
-  const asked = new URLSearchParams(location.search).get('q');
-  if (asked) window.addEventListener('DOMContentLoaded', () => { $('libQ').value = asked; show('library'); libSearch(false, { exact: true }); });
+  const p = new URLSearchParams(location.search), asked = p.get('q'), craft = p.get('craft');
+  if (asked || craft) window.addEventListener('DOMContentLoaded', async () => {
+    if (craft) { await craftReady; const k = CRAFT[craft] ? craft : ALSO[craft]; if (k) craftSel.value = k; if (k !== craft) keepCraft(); }
+    if (asked) $('libQ').value = asked;
+    show('library'); libSearch(false, { exact: true });
+  });
 }

@@ -481,6 +481,15 @@ The eight layers chosen (Nov 9, 2026), with their tile sets in `epsg4326` and fi
 - `https://images-api.nasa.gov/search?q=...&media_type=image` (no key).
 - Filters: `q` (keywords), `center` (for example JPL, GSFC), `year_start`, `year_end`, `keywords`, `page`.
 - Each result has a title, description, date, NASA centre and keywords; `asset/{nasa_id}` lists the image sizes.
+- **`keywords`, checked Dec 4, 2026** (used by the Spacecraft filter, `image-explorer/craft-pictures.json`): a
+  mission's pictures are filed under its mission name, which is not always the spacecraft's own name. Pictures found
+  with `keywords=` on Dec 4, 2026: Juno 857, Cassini 3,341, Mars Reconnaissance Orbiter 1,707, Mars 2020
+  (Perseverance) 1,311, Mars Science Laboratory (Curiosity) 1,168, Mars Exploration Rover (Spirit and Opportunity)
+  1,952, Mars Odyssey 5,486, Lunar Reconnaissance Orbiter 241, New Horizons 418, Solar Dynamics Observatory 144,
+  Hubble 1,111, James Webb Space Telescope 412, Voyager 650, Galileo 696, MESSENGER 1,300, Dawn 1,166, Spitzer 515,
+  Kepler 340, Parker Solar Probe 298, Landsat 623, OSIRIS-REx 161, Rosetta 63, Phoenix 396, Deep Impact 59, InSight
+  445, Chandra X-ray Observatory 69. "Curiosity" alone finds 201, mostly wheel mock-ups, and "SOHO" 19, so those
+  names are not used. Each set includes launches and testing, which the page's ranking puts under "Behind the scenes".
 
 Checked Nov 9, 2026 (live requests from the published site):
 - **Browsers may call it** (CORS allowed), for searches, `asset/{nasa_id}` and the image files. One search request

@@ -33,7 +33,9 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   worlds' new sections (with the NASA photographs, which only a visitor's browser loads); "Add to calendar" opened in
   the phone's calendar; the installed app's bar on an iPhone; tapping a text field no longer zooming the page; and
   the afternoon's: questions in the search (with the answers worked out from the site's data), the top bar's search
-  field, the NEDAP name in the top bar, the Compare worlds photographs at one size.
+  field, the NEDAP name in the top bar, the Compare worlds photographs at one size; and the evening's: "See all its
+  pictures" on a spacecraft's card on the map, and the picture library's Spacecraft filter (a few spacecraft, with and
+  without words typed, and with the NASA or ESA library chosen).
 - [ ] Developer testing of the menu sheet and motion of Dec 3, 2026: point at each menu word on a project page and
   slide along the bar; tap a word on a tablet; the Menu button on a phone; scroll a project overview and the home
   page (cards, charts and photos rise once); with "Reduce motion" set on the device, nothing moves.

@@ -2,6 +2,18 @@
 
 # Change log
 
+## December 4, 2026 (evening) — A spacecraft's pictures
+
+Decided by the developer the same day.
+
+- **"See all its pictures"** on the solar system map's card of a spacecraft (31 spacecraft, working and past) opens
+  the Image Explorer's picture library with that spacecraft chosen (`image-explorer/explore.html?craft=<key>#library`).
+- **The picture library's Spacecraft filter** shows only the pictures of one spacecraft: NASA's library is asked for
+  the keyword it files the spacecraft's pictures under (for example "Mars 2020" for Perseverance and "Mars Science
+  Laboratory" for Curiosity, checked against the library on Dec 4, 2026), with ESA's archive as well for Webb and
+  Hubble; words typed narrow it further. The list is `image-explorer/craft-pictures.json`; the address keeps the
+  spacecraft, so the search can be shared. Launches, testing and events go under "Behind the scenes" as before.
+
 ## December 4, 2026 (afternoon) — Questions in the search, the top bar's search field, the NEDAP name, the photographs
 
 Decided by the developer the same day.

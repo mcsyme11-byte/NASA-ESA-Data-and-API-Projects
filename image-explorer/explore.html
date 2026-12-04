@@ -301,6 +301,7 @@
         </label>
         <label>From <select><option>Any year</option><option>1960</option><option>1980</option><option>2000</option><option>2020</option></select></label>
         <label>To <select><option>Any year</option><option>2026</option><option>2020</option><option>2000</option></select></label>
+        <label id="craftPick">Spacecraft <select id="libCraft" aria-label="Spacecraft: only the pictures of one spacecraft"><option value="">Any</option></select></label>
         <div class="seg type" role="group" aria-label="Type">
           <button class="chip" aria-pressed="true">Pictures</button>
           <button class="chip" aria-pressed="false">Pictures and videos</button>
@@ -308,6 +309,7 @@
         </div>
       </div>
 
+      <p class="note" id="craftNote" hidden></p>
       <div class="section-head sub"><h2>Results</h2><span class="aside" id="libCount"></span></div>
       <div class="gallery" id="gallery"><div class="state small wide">Type a mission, a planet, a galaxy or a place, or pick a mission. Results appear as you type.</div></div>
       <div class="more" hidden><button class="btn outline" type="button">Show more</button></div>
