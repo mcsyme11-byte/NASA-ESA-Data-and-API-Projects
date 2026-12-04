@@ -79,7 +79,6 @@ asteroid-tracker/
 ├── kepler.js                    the map's orbit solving, shared by the page and the background thread
 ├── orbitworker.js               the background thread (Web Worker) that solves the orbits while the map plays
 ├── back.js                      the "‹ Back" buttons and keeping a page's place when returning to it
-├── preview.js                   the home page's live preview of the map
 ├── mapdata.js                   loads the search's data file (data/neos.json)
 ├── search.js                    search over every name, ids, name decoding, result cards
 ├── searchview.js                the Search tab

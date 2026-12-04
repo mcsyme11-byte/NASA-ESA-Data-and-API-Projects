@@ -65,9 +65,6 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   row of names in the camera view; the ISS or Tiangong passes.
 - [ ] ESA NEOCC's answer on the credit line and on downloading the risk list twice a day: email to `neocc@esa.int`
   drafted Nov 19, 2026, sent by the developer; record the answer in `docs/DATA-SOURCES.md`.
-- [ ] Asteroid Tracker chat (hand-off of Dec 4, 2026): remove `asteroid-tracker/preview.js`, no longer used by any
-  page, and show the home page's closest pass (`soon.js`) without the source's brackets, "(2026 WZ4)"; add "Add to
-  calendar" (`shared/ics.js`) to the tracker's passes and to Sky Finder's space station passes.
 
 ## 2. Image Explorer (version 1 live Nov 9, 2026; home page Nov 12)
 

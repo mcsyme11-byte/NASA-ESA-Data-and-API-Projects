@@ -16,7 +16,7 @@
 //     from the spacecraft catalogue, checked by hand) and a NASA photograph of each.
 
 import { fmt, sig, sci, esc } from './learn.js';
-import { LAYERS, AIR, GAS_COLOUR, SKY, MOONS, PHOTOS, photoAssets, photoPage, ARRIVE_NAMES, EXTRA_NAMES } from './worlds.js?v=2026120403';
+import { LAYERS, AIR, GAS_COLOUR, SKY, MOONS, PHOTOS, photoAssets, photoPage, ARRIVE_NAMES, EXTRA_NAMES } from './worlds.js?v=2026120404';
 
 const $ = (id) => document.getElementById(id);
 const EARTH_D = 12756, R_EARTH_KM = 6371, PC_LY = 3.26156;

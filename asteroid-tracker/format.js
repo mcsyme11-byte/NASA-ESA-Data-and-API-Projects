@@ -14,6 +14,8 @@ import { fmt } from '../shared/nasa.js';
 export { fmt };
 
 export const LD_KM = 384400;
+// NASA's names as the solar system map shows them: "(2026 WZ4)" -> "2026 WZ4", "99942 Apophis (2004 MN4)" -> "99942 Apophis"
+export const plainName = (n) => String(n || '').replace(/^\((.*)\)$/, '$1').replace(/\s+\([^)]*\)$/, '');
 export const AU_KM = 149597870.7;
 export const DAY_MS = 86400000;
 

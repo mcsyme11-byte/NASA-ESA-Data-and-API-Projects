@@ -8,7 +8,8 @@
 
 import { currentPlace, locate, searchPlaces, setPlace, forgetPlace } from '../shared/place.js';
 import { loadSky, resetSky, tonightList, dirText } from './targets.js';
-import { reloadPage } from '../shared/reload.js?v=2026120403';
+import { reloadPage } from '../shared/reload.js?v=2026120404';
+import { downloadIcs } from '../shared/ics.js?v=2026120404';
 import { openFromTap } from './view.js';
 
 const $ = (s) => document.querySelector(s);
@@ -163,9 +164,26 @@ function render() {
   let extra = '';
   if (sky.errors.tle) extra = `<p class="sfnote">The space stations' orbits could not be loaded just now.</p>`;
   else if (sky.sats.length && !list.stations.length) extra = `<p class="sfnote">No space station passes you can see tonight.</p>`;
+  if (list.stations.length) extra += `<p class="sfnote"><button class="btn outline small" type="button" id="stCal" title="A calendar file with these passes; nothing is sent anywhere">Add the space station passes to your calendar</button></p>`;
   $('#alsoList').innerHTML = (also.join('') || `<div class="state small">${n.noDark ? 'The sky does not get dark tonight.' : 'Nothing bright is up tonight apart from the stars.'}</div>`) + extra;
+  if ($('#stCal')) $('#stCal').addEventListener('click', () => stationsToCalendar(list.stations));
   if (find) { const el = document.querySelector(`[data-t="${CSS.escape(find)}"]`); if (el && !render.scrolled) { render.scrolled = true; el.scrollIntoView({ block: 'center' }); } }
   $('#point').textContent = chosen ? `Find ${chosenName()}` : 'Point at the sky';
+}
+// "Add to calendar" (Dec 4, 2026): each pass listed, from the moment the station rises above 10° to the moment it
+// sets, with its highest and brightest point in the description. The file is made here (shared/ics.js) and
+// downloaded; nothing is sent anywhere.
+function stationsToCalendar(stations) {
+  const events = [], place = currentPlace();
+  for (const s of stations) for (const q of s.passes.slice(0, 3)) {
+    events.push({
+      uid: `pass-${s.short.toLowerCase()}-${q.start.ms}@nedap`, start: q.start.ms, end: Math.max(q.end.ms, q.start.ms + 60000),
+      title: `${s.name} passes over`,
+      description: `A bright moving star. Comes into view to the ${dirText(q.start.az)}; highest and brightest at ${hhmm(q.top.ms)}, ${Math.round(q.top.alt)}° up to the ${dirText(q.top.az)}; leaves the view to the ${dirText(q.end.az)}. Worked out for ${place ? place.name : 'your place'} from CelesTrak's orbital elements (Sky Finder).`,
+      url: new URL('./', location.href).href,
+    });
+  }
+  if (events.length) downloadIcs('space-station-passes', events);
 }
 function chosenName() {
   if (!chosen) return '';

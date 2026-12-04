@@ -26,9 +26,9 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120403">
-  <script type="module" src="../shared/footer.js?v=2026120403"></script>
-  <link rel="stylesheet" href="tracker.css?v=2026120403">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120404">
+  <script type="module" src="../shared/footer.js?v=2026120404"></script>
+  <link rel="stylesheet" href="tracker.css?v=2026120404">
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -61,7 +61,7 @@
     <header class="pagehead compact">
       <h1>The tracker</h1>
       <p class="lede">Every near-Earth object passing us, sorted by size and distance, with graphs you can explore.</p>
-      <p class="meta"><span class="small">NASA and ESA data, copied twice a day</span>
+      <p class="meta"><span class="small">Copied twice a day</span>
         <button class="reload" type="button" id="reloadAll">Reload the data in the open view</button></p>
     </header>
 
@@ -76,6 +76,7 @@
         </div>
         <div class="period" aria-live="polite"><span class="lbl">Week of</span><strong id="weekLabel">Nov 29 – Dec 5, 2026</strong></div>
         <div class="grow"></div>
+        <button class="btn outline small" type="button" id="calWeek" title="A calendar file with every pass shown, at its moment of closest approach; nothing is sent anywhere">Add to calendar</button>
         <button class="btn outline small" id="shareWeek" title="A link that opens this week, with these filters and the open row">Share this week</button>
         <span class="sharemsg" id="shareWeekMsg" role="status" aria-live="polite" hidden></span>
       </div>

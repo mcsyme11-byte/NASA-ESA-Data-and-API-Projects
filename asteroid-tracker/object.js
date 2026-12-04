@@ -9,8 +9,9 @@
 import { backLink } from './back.js';
 import { nasaGet } from '../shared/nasa.js';
 import { neoCopy, forgetCopy } from './neows.js';
-import { reloadPage } from '../shared/reload.js?v=2026120403';
-import { mapFrame } from '../shared/mapframe.js?v=2026120403';
+import { passesToCalendar, desOf, fileName } from './calendar.js';
+import { reloadPage } from '../shared/reload.js?v=2026120404';
+import { mapFrame } from '../shared/mapframe.js?v=2026120404';
 import { fmt, sizeText, dateText, sizePicture, LD_KM } from './format.js';
 import { hoverTip, tipApi, hideTip } from './charts.js';
 import { asteroidElements, asteroidPosition, planetPosition, jdFromMs, msFromJd, dist, LD_AU, AU_KM, wrap180 } from './orbit.js';
@@ -117,6 +118,13 @@ function render() {
   state.approaches = (n.close_approach_data || []).filter((c) => c.orbiting_body === 'Earth').map((c) => ({
     t: c.epoch_date_close_approach, ld: Number(c.miss_distance.lunar), km: Number(c.miss_distance.kilometers), v: Number(c.relative_velocity.kilometers_per_second),
   })).sort((a, b) => a.t - b.t);
+
+  // "Add to calendar" (Dec 4, 2026; calendar.js): the next pass by Earth after now
+  const coming = state.approaches.find((a) => a.t > Date.now());
+  $('#caCal').disabled = !coming;
+  $('#caCalNote').textContent = coming ? `${dateText(coming.t)} ${new Date(coming.t).getUTCFullYear()}, ${fmt(coming.ld, 1)} Moon distances, the moment of closest approach as a half-hour event`
+    : 'NASA/JPL list no pass by Earth still to come';
+  state.coming = coming;
 
   // the starting date: the approach given in the link, else the next one in the diagram's range, else today
   const now = Date.now(), tParam = Number(params.get('t'));
@@ -346,6 +354,7 @@ function approachTable() {
 }
 $('#caTable tbody').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-i]'); if (tr) selectApproach(state.approaches[Number(tr.dataset.i)]); });
 $('#caTable tbody').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr[data-i]')) { e.preventDefault(); selectApproach(state.approaches[Number(e.target.dataset.i)]); } });
+$('#caCal').addEventListener('click', () => { if (state.coming && state.neo) passesToCalendar([{ ...state.coming, name: state.neo.name }], `asteroid-pass-${fileName(desOf(state.neo.name))}`); });
 $('#caMoreBtn').addEventListener('click', () => { state.showAll = !state.showAll; approachTable(); });
 
 function renderAbout() {

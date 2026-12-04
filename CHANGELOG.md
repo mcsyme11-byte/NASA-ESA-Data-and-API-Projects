@@ -2,6 +2,27 @@
 
 # Change log
 
+## December 4, 2026 — Asteroid Tracker and Sky Finder: add to calendar, tap targets, tidy-up
+
+- **Add to calendar** (`shared/ics.js`; the file is made in the browser and nothing is sent anywhere):
+  - the tracker's week: "Add to calendar" beside "Share this week" (every pass shown, with the filters), and in an
+    open row (that pass);
+  - an asteroid's page: "Add the next pass to your calendar", under the list of close approaches;
+  - each pass is the moment of closest approach as a half-hour event, with the distance and a link to the solar system
+    map (`asteroid-tracker/calendar.js`, as the map's own);
+  - Sky Finder: "Add the space station passes to your calendar", under tonight's list: each pass from the moment the
+    station comes into view to the moment it leaves it, with its highest and brightest point in the description
+    (`shared/ics.js` is in Sky Finder's offline copy).
+- **Tap targets:** on phones the row under an asteroid's name ("Show on the solar system map", "JPL's page" and the
+  plain tags beside them) is 40 px tall.
+- **Home page:** "Closest pass, next 7 days" shows the name without the source's brackets ("2026 WZ4"), as the map
+  does (`plainName` in `format.js`).
+- **Removed:** `asteroid-tracker/preview.js` (no page used it since the home page shows `map/preview.js`) and the old
+  asteroid map's rules in `tracker.css` (`#map`, `.tourbanner`, `.mapbar.years`, the year controls, `.classlist`,
+  `.craftlist`, `.craftbox`, `.tourcard`); `.tags`, `dl.mini`, `.result h3`, `.decode` and `.sharemsg` stay.
+- The tracker's line under the title reads "Copied twice a day", so it and the reload button fit one line at 320 px
+  (the line wrapped once the reload button was drawn, a layout shift of 0.12). Version tag 2026120404.
+
 ## December 4, 2026 — Space Weather: the page no longer moves when NASA is out of reach
 
 - The notice above "Right now", which appeared only once a NASA request had failed and pushed the page down (layout

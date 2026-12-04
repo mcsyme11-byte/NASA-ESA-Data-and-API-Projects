@@ -93,6 +93,8 @@ th[tabindex]:focus-visible, tr[tabindex]:focus-visible { outline: 2px solid var(
 /* ============================================================== one asteroid (object.html) */
 .pagehead .decode { font-size: 14.5px; font-style: italic; color: var(--muted); margin: var(--sp3) 0 0; }
 .pills { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp2); margin-top: var(--sp4); }
+/* on phones the row under an asteroid's name has 40 px tap targets (its two links), the plain tags matching them (Dec 4, 2026) */
+@media (max-width: 760px) { .pills .tag { min-height: 40px; padding: 0 14px; } }
 #facts { margin-bottom: var(--sp6); }
 .orbitbar, .timebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp3); }
 .timebar { margin: var(--sp3) 0 0; }
@@ -146,71 +148,16 @@ svg.orbit text { paint-order: stroke; stroke: #0C1119; stroke-width: 3.5px; stro
   .orbitside .legend { display: grid; grid-template-columns: 1fr; gap: 6px; }
 }
 
-/* ============================================================== the solar system map (map.html)
-   The map card around it (.mapcard, .mapframe, the overlays, .mapbar, .mapside, .selcard, .legendbox) is the shared
-   one in shared/theme.css since Nov 19, 2026; what follows is the inside of the map. */
-#map { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; outline: none; }
-#map.dragging { cursor: grabbing; }
-#map.panning, #map.panmode { cursor: move; }
-#map:focus-visible { box-shadow: inset 0 0 0 2px var(--brass); }
-.tourbanner { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: rgba(12, 17, 25, .92); border: 1px solid var(--brass-dim);
-  border-radius: var(--r-pill); padding: 6px 16px; font-size: 14px; color: var(--brass-bright); pointer-events: none; white-space: nowrap; }
-/* the found-by-year and close-in-a-year row under the map */
-.mapbar.years { padding-top: var(--sp3); border-top: 1px solid var(--line); align-items: flex-start; gap: var(--sp4) var(--sp6); }
-.yearctl { display: flex; flex-direction: column; gap: 6px; min-width: 340px; flex: 1; }   /* button, slider and year need about 340 px */
-.yearctl .barlbl { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-.yearctl .note { margin: 0; }
-.yearrow { display: flex; align-items: center; gap: var(--sp3); }
-.yearrow input[type=range] { flex: 1; min-width: 120px; height: 32px; }
-.yearrow strong { font-weight: 400; font-size: 20px; min-width: 3.2em; text-align: right; }
-.yearrow select { width: auto; min-width: 160px; }
-#watch { white-space: nowrap; }
-/* the contents of the column beside the map, and of the orbit diagram's */
+/* ============================================================== shared by the orbit diagram and the search
+   (the old asteroid map's own rules were removed on Dec 4, 2026: the solar system map is map/, with its own styles) */
 .orbitmain, .orbitside { min-width: 0; }
 .result h3 { font-size: 19px; margin: 6px 0 4px; }
-.craftbox .label { font-size: 11px; text-transform: uppercase; letter-spacing: .22em; color: var(--brass); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 dl.mini { margin: var(--sp2) 0 0; display: grid; gap: 6px; }
 dl.mini div { display: grid; grid-template-columns: 110px 1fr; gap: var(--sp2); font-size: 14.5px; }
 dl.mini dt { color: var(--muted); font-size: 13px; font-style: italic; }
 dl.mini dd { margin: 0; }
-#mSub.live { color: var(--green); font-style: normal; letter-spacing: .04em; }
-#mSub.live::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--green); margin-right: 6px; vertical-align: 1px; }
-.classlist, .craftlist { list-style: none; margin: var(--sp2) 0; padding: 0; display: grid; gap: var(--sp2); font-size: 14.5px; }
-.classlist li { display: flex; gap: var(--sp3); align-items: flex-start; }
-.classlist i { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; }
-.classlist i.ring { background: none; border: 1.5px solid var(--brass-bright); }
-.classlist i.diamond { background: rgb(236, 122, 166); }
-.classlist b, .craftlist b { font-weight: 400; color: var(--ink); }
-.craftlist li { display: grid; grid-template-columns: auto 1fr; column-gap: var(--sp3); align-items: baseline; }
-.craftlist li::before { content: "✛"; color: var(--ink2); font-size: 12px; grid-row: span 2; }
-.craftlist .note { grid-column: 2; font-size: 13.5px; }
-.craftlist .linkbtn { text-align: left; padding: 0; }
-/* the spacecraft: a full-width card under the map, in as many columns as fit */
-.craftbox { margin-top: var(--sp4); }
-.craftbox .label .aside { margin-left: 10px; letter-spacing: .04em; text-transform: none; }
-.craftbox .craftlist { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: var(--sp3) var(--sp5); margin: var(--sp3) 0 10px; }
-/* a famous close pass, told beside the map */
-.tourcard h3 { margin-bottom: 2px; }
-.tourcard .when { font-size: 13.5px; color: var(--muted); font-style: italic; margin: 0 0 var(--sp2); }
-.mapside dd .cmp { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.35; margin-top: 2px; }
-.tourcard .story { font-size: 15px; color: var(--ink2); margin: 10px 0 0; }
-.tourcard .story + .story { margin-top: var(--sp2); }
-.tourcard .facts { margin-top: 10px; }
-.tourcard .facts dd b { font-weight: 400; color: var(--brass-bright); }
-.tourcard .src { font-size: 13px; color: var(--muted); font-style: italic; margin: 10px 0 0; }
 .decode { font-size: 13.5px; font-style: italic; color: var(--muted); margin: 4px 0 6px; }
-@media (max-width: 1100px) {
-  .mapside .classlist { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px var(--sp5); }
-  .selcard dl.mini { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); column-gap: var(--sp5); }
-}
-@media (max-width: 760px) {
-  .yearctl { min-width: 0; flex: 1 1 100%; }
-  .yearrow { flex-wrap: wrap; }
-  .yearrow select { flex: 1; min-width: 0; }
-  #watch { flex: 1 1 100%; justify-content: center; }
-  .tourbanner { top: auto; bottom: 64px; font-size: 13px; }
-}
 
 /* ============================================================== search */
 .searchhead { margin-bottom: var(--sp5); }

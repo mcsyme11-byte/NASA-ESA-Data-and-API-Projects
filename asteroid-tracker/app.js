@@ -18,10 +18,11 @@ import { neowsId } from './search.js';
 import { placeKeeper, scrollBack } from './back.js';
 import { takeShared, linkWith, shareButton } from './share.js';
 import { weekCopy, forgetCopy } from './neows.js';
-import { reloadPage } from '../shared/reload.js?v=2026120403';
+import { reloadPage } from '../shared/reload.js?v=2026120404';
 import { mountRisk, chanceText } from './risk.js';
 import { mountVisible } from './visible.js';
 import { esaApproach, riskOf } from './esa.js';
+import { passesToCalendar, desOf, fileName } from './calendar.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -202,7 +203,7 @@ function detailHtml(o) {
   return `<div class="dwrap"><div class="tiles">${t.map((x) => `<div class="tile"><div class="label">${x.label}</div><div class="value">${x.value}</div><div class="note">${x.note}</div></div>`).join('')}</div>
     <div class="tiles esa-tiles" data-esa-name="${esc(o.name)}" data-esa-t="${o.t}" data-esa-ld="${o.ld}" hidden></div>
     <p class="note">Sizes are estimates from how bright the object looks: a dark object is larger than a shiny one of the same brightness, so NASA gives a range.</p>
-    <p class="dlinks"><a class="btn" href="object.html?id=${encodeURIComponent(o.id)}&amp;t=${o.t}">Open its page ›</a><span class="note">its orbit around the Sun and every pass by Earth</span></p></div>`;
+    <p class="dlinks"><a class="btn" href="object.html?id=${encodeURIComponent(o.id)}&amp;t=${o.t}">Open its page ›</a><button class="btn outline" type="button" data-cal="${esc(o.id)}" title="A calendar file for the moment of closest approach; nothing is sent anywhere">Add to calendar</button><span class="note">its orbit around the Sun and every pass by Earth</span></p></div>`;
 }
 
 // ESA's figures for the open row, added when ESA's file has loaded: its distance for the same pass, and the
@@ -516,6 +517,18 @@ if (sharedWeek) {
 }
 loadWeek();
 setView(hashView(), hashYear());
+// "Add to calendar" (Dec 4, 2026; calendar.js): one pass from the open row, or every pass shown this week
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-cal]');
+  if (!b || !state.week) return;
+  const o = state.week.find((x) => String(x.id) === b.dataset.cal);
+  if (o) passesToCalendar([o], `asteroid-pass-${fileName(desOf(o.name))}`);
+});
+$('#calWeek').addEventListener('click', () => {
+  const list = state.week ? filtered() : [];
+  if (list.length) passesToCalendar(list, `asteroid-passes-week-of-${isoDate(new Date(state.weekStart))}`);
+});
+
 shareButton($('#shareWeek'), $('#shareWeekMsg'), () => linkWith({
   week: isoDate(new Date(state.weekStart)), open: state.selected || '', haz: state.filter.haz ? '1' : '',
   size: state.filter.size || '', dist: Number.isFinite(state.filter.dist) ? state.filter.dist : '',
