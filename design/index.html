@@ -27,8 +27,8 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120402">
-  <script type="module" src="../shared/footer.js?v=2026120402"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120403">
+  <script type="module" src="../shared/footer.js?v=2026120403"></script>
 </head>
 <body>
   <header class="topbar">
@@ -376,7 +376,7 @@
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Updated" data-demo-icon></button><span class="rnote ok">Updated 13:05</span></span> ·
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Failed" data-demo-icon></button><span class="rnote fail">Couldn’t reload, try again</span></span></p>
       <script type="module">
-        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026120402';
+        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026120403';
         const demo = () => new Promise((ok) => setTimeout(() => ok(true), 1000));
         for (const b of document.querySelectorAll('[data-demo-part]')) reloadPart(b, demo);
         reloadPage(document.getElementById('demoReloadAll'), demo);
@@ -427,6 +427,14 @@
         <div class="panel"><div class="pb"><div class="skel rows" aria-hidden="true"></div><span class="sr">Loading the table…</span></div></div>
         <div class="panel"><div class="pb"><div class="skel line" aria-hidden="true"></div><div class="skel num" aria-hidden="true"></div><span class="sr">Loading the figure…</span></div></div>
       </div>
+      <div class="section-head sub"><h2>The app bar and Add to calendar</h2></div>
+      <p class="caption">Added Dec 4, 2026. When the site runs as the installed app on a phone, <code>shared/footer.js</code> adds a bar of four at the foot of the screen (<code>nav.appbar</code>), with the part shown in brass; in a browser tab it is not shown. Shown here in place (<code>.appbar.demo</code>). “Add to calendar” is a <code>.btn.ghost</code> that saves a calendar file made by <code>shared/ics.js</code>.</p>
+      <nav class="appbar demo" aria-label="Example: the app bar">
+        <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Home</span></a>
+        <a href="../map/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20.2" cy="10.6" r="1.4" fill="currentColor"/></svg><span>Map</span></a>
+        <button type="button" data-demo-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Search</span></button>
+        <a href="../learn/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5c3-1.2 5.6-1 8 .8 2.4-1.8 5-2 8-.8V18c-3-1.2-5.6-1-8 .8-2.4-1.8-5-2-8-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.3v11.5" stroke="currentColor" stroke-width="1.5"/></svg><span>Learn</span></a>
+      </nav>
       <div class="section-head sub"><h2>The menu, the trail and light mode</h2></div>
       <p class="caption">Added Dec 1, 2026, by <code>shared/footer.js</code> on every page: each part of the site in the top menu opens a panel listing its pages; up to 900 px a Menu button opens every part of the site at once. The trail above each page heading (<code>.crumbs</code>, in place of the Back link) shows where the page is. The sun and moon button switches the site between dark and light; maps and charts keep their dark panels in both.</p>
       <div class="section-head sub"><h2>Today in space, glossary words and downloads</h2></div>
@@ -474,8 +482,8 @@
   </main>
   <script type="module">
     // the example button opens the real site search
-    import { openSearch } from '../shared/footer.js?v=2026120402';
-    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026120402';
+    import { openSearch } from '../shared/footer.js?v=2026120403';
+    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026120403';
     document.getElementById('demoSearch').addEventListener('click', () => openSearch());
     // the example map gets the same controls as every map of the site
     const demo = document.getElementById('demoMap');

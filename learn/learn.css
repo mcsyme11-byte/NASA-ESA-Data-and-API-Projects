@@ -113,14 +113,44 @@
 .cmp-draw text { font-family: var(--font); font-size: 15px; fill: var(--ink); paint-order: stroke; stroke: var(--deep); stroke-width: 4px; }
 .cmp-draw text.s { font-size: 12.5px; fill: var(--ink2); }
 .cmp-fit { margin: 0; font-size: 18px; color: var(--ink); }
+/* more about the two (Dec 4, 2026): bars, the cut-aways and their air, moons and rings, photographs */
+.cmp-bars, .cmp-inside, .cmp-moons { display: block; width: 100%; height: auto; }
+.cmp-bars text, .cmp-inside text, .cmp-moons text { font-family: var(--font); paint-order: stroke; stroke: var(--deep); stroke-width: 3px; }
+.cmp-bars text.lb, .cmp-inside text.lb, .cmp-moons text.lb { font-size: 15px; fill: var(--ink); }
+.cmp-bars text.s, .cmp-inside text.s, .cmp-moons text.s { font-size: 12.5px; fill: var(--ink2); }
+.cmp-bars text.x { font-size: 13px; fill: var(--brass); }
+.cmp-inside .skin { stroke: var(--deep); stroke-width: 1.5px; }
+.cmp-inside .shade { fill: #000; fill-opacity: .38; stroke: var(--deep); stroke-width: 1.5px; }
+#go .panel + .panel { margin-top: var(--sp4); }
+.cmp-moons .axis { stroke: var(--line2); stroke-width: 1; stroke-dasharray: 2 4; }
+.cmp-moons .ringband { fill: var(--brass); fill-opacity: .32; fill-rule: evenodd; }
+.cmp-moons .moon { fill: var(--ink2); }
+@media (max-width: 660px) { .cmp-bars text.lb, .cmp-inside text.lb, .cmp-moons text.lb { font-size: 16px; } .cmp-bars text.s, .cmp-inside text.s, .cmp-moons text.s { font-size: 13px; } }
+.cmp-photo { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #000; border-radius: var(--r); }
+#go .table { margin-top: var(--sp4); }
 
 /* ---------------------------------------------------------------- the timeline */
 .tl-tools { display: grid; gap: var(--sp3); margin-bottom: var(--sp6); }
 .tl-count { font-size: 14.5px; color: var(--muted); font-style: italic; min-height: 1.6em; margin: 0; }
 .tl { list-style: none; margin: 0; padding: 0; position: relative; min-height: 60vh; }
 .tl::before { content: ""; position: absolute; left: 6.5em; top: 0; bottom: 0; width: 1px; background: var(--line2); }
-.tl .yr { position: relative; display: grid; grid-template-columns: 6.5em minmax(0, 1fr); padding-top: var(--sp5); scroll-margin-top: 90px; }
-.tl .yr > h2 { margin: 0; font-size: 24px; line-height: 1.2; color: var(--brass); padding-right: var(--sp4); position: sticky; top: 80px; align-self: start; }
+.tl .yr { position: relative; display: grid; grid-template-columns: 6.5em minmax(0, 1fr); padding-top: var(--sp5); scroll-margin-top: calc(var(--tl-top, calc(var(--bar) + 49px)) + 60px + 8px); }
+.tl .yr > h2 { margin: 0; font-size: 24px; line-height: 1.2; color: var(--brass); padding-right: var(--sp4); position: sticky; top: calc(var(--tl-top, calc(var(--bar) + 49px)) + 60px + 16px); align-self: start; }
+/* the player (Dec 4, 2026): Play, a slider to any year and the year in view, held under the top bar and the tab bar */
+.tl-player { position: sticky; top: var(--tl-top, calc(var(--bar) + 49px)); z-index: 30; display: flex; align-items: center; gap: var(--sp4); height: 60px;
+  margin: 0 calc(-1 * var(--gutter)) var(--sp2); padding: 0 var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line); }
+.tl-player input[type="range"] { flex: 1; min-width: 0; }
+.tl-player .btn { flex: none; min-width: 84px; }
+.tl-now { flex: none; min-width: 2.6em; text-align: right; font-size: 26px; line-height: 1; color: var(--brass); font-variant-numeric: tabular-nums; }
+/* the line fills with brass as the page is read; events below the screen appear as they come into view */
+.tl::after { content: ""; position: absolute; left: 6.5em; top: 0; height: 100%; width: 1px; background: var(--brass); transform-origin: top; transform: scaleY(var(--tlp, 0)); pointer-events: none; }
+.tl.anim .ev:not(.seen) { opacity: 0; transform: translateX(-10px); }
+.tl.anim .ev.seen { transition: opacity .5s ease-out, transform .55s cubic-bezier(.2, .7, .2, 1); }
+.tl.anim .ev.seen::before { animation: tl-dot .6s ease-out; }
+@keyframes tl-dot { from { transform: scale(.3); box-shadow: 0 0 0 6px rgba(192, 160, 98, .35); } to { transform: none; box-shadow: 0 0 0 0 rgba(192, 160, 98, 0); } }
+.tl .ev .what a.tl-map { margin-left: 6px; font-family: var(--ui); font-size: 12.5px; color: var(--brass); white-space: nowrap; }
+.tl .ev .what a.tl-map:hover { color: var(--brass-bright); }
+@media (prefers-reduced-motion: reduce) { .tl::after { display: none; } }
 .tl .yr > ol { list-style: none; margin: 0; padding: 0 0 0 var(--sp5); display: grid; gap: var(--sp3); }
 .tl .ev { position: relative; display: grid; gap: 2px; }
 .tl .ev::before { content: ""; position: absolute; left: calc(-1 * var(--sp5) - 4px); top: .55em; width: 7px; height: 7px; border-radius: 50%;
@@ -136,7 +166,11 @@
 .tl .ev .what a:hover { color: var(--brass-bright); }
 .tl .ev .badges { margin-top: 2px; }
 @media (max-width: 760px) {
-  .tl::before { left: 0; }
+  .tl::before, .tl::after { left: 0; }
+  .tl-player { height: 56px; gap: var(--sp3); }
+  .tl-player .btn { min-width: 72px; }
+  .tl-now { font-size: 22px; }
+  .tl .yr { scroll-margin-top: calc(var(--tl-top, calc(var(--bar) + 45px)) + 56px + 8px); }
   .tl .yr { grid-template-columns: minmax(0, 1fr); padding-left: var(--sp4); }
   .tl .yr > h2 { position: static; margin-bottom: var(--sp2); font-size: 22px; }
   .tl .yr > ol { padding-left: 0; }

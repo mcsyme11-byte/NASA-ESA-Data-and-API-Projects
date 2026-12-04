@@ -899,9 +899,32 @@ function offlineCopy() {
 }
 addEventListener('appinstalled', () => { installEvent = null; document.querySelector('.finstall')?.setAttribute('hidden', ''); });
 
+// The installed app on a phone (Dec 4, 2026): a bar of four at the foot of the screen (Home, Map, Search, Learn), as
+// apps have; shown only when the site runs as the installed app and the screen is a phone's (shared/theme.css).
+const ICON_BAR = {
+  home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  map: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20.2" cy="10.6" r="1.4" fill="currentColor"/></svg>',
+  search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  learn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5c3-1.2 5.6-1 8 .8 2.4-1.8 5-2 8-.8V18c-3-1.2-5.6-1-8 .8-2.4-1.8-5-2-8-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.3v11.5" stroke="currentColor" stroke-width="1.5"/></svg>',
+};
+function appBar() {
+  if (!standalone() || !document.querySelector('.topbar') || document.querySelector('nav.appbar:not(.demo)')) return;
+  const here = location.pathname.replace(/index\.html$/, '');
+  const at = (path) => { const p = new URL(path, root).pathname; return path ? here.startsWith(p) : here === p; };
+  const nav = document.createElement('nav');
+  nav.className = 'appbar';
+  nav.setAttribute('aria-label', 'App');
+  const link = (key, label, path) => `<a href="${new URL(path, root).href}"${at(path) ? ' aria-current="page"' : ''}>${ICON_BAR[key]}<span>${label}</span></a>`;
+  nav.innerHTML = link('home', 'Home', '') + link('map', 'Map', 'map/')
+    + `<button type="button">${ICON_BAR.search}<span>Search</span></button>` + link('learn', 'Learn', 'learn/');
+  nav.querySelector('button').addEventListener('click', () => openSearch());
+  document.body.append(nav);
+  document.documentElement.classList.add('has-appbar');
+}
+
 function siteTools() {
   try { searchButtons(); shortcuts(); sectionLinks(); newDots(); spy(); } catch { /* the page works without them */ }
-  try { termTips(); downloads(); installButton(); offlineCopy(); } catch { /* the page works without them */ }
+  try { termTips(); downloads(); installButton(); offlineCopy(); appBar(); } catch { /* the page works without them */ }
 }
 
 function start() { try { creditFolds(); } catch { document.documentElement.classList.add('folded'); } buildFooter(); crumbs(); siteNav(); wireScrollRows(); addLiveStatus(); addMotion(); failedEarly(); siteTools(); }

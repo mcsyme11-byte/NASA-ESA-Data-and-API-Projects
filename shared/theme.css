@@ -330,6 +330,7 @@ details.howto b { color: var(--ink); font-weight: 400; }
 .reload.small::after { width: 13px; height: 13px; }
 .reload::before { content: ""; position: absolute; inset: -5px; }                 /* a 40 px tap target */
 .reload.small::before { inset: -7px; }
+@media (max-width: 760px) { .reload.small::before { inset: -8px; } }                  /* (Dec 4, 2026) 42 px on phones */
 .reloader .rnote { font-size: 13px; color: var(--muted); white-space: nowrap; transition: opacity .5s var(--ease); }
 .reloader .rnote.ok { color: var(--green); }
 .reloader .rnote.fail { color: var(--red); }
@@ -924,7 +925,7 @@ img.img-failed, figure:has(img.img-failed):not(:has(img:not(.img-failed))) { dis
 .mapframe.is-full { touch-action: none; }
 .mapframe > .mapsurface, .mapframe > canvas:first-child, .mapframe > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mapframe.space, .mapframe.space .loading { background: #05080D; }
-.mapframe:fullscreen { height: 100vh; border-radius: 0; border: 0; }
+.mapframe:fullscreen { height: 100vh; height: 100dvh; border-radius: 0; border: 0; }
 .mapframe.pseudo-full { position: fixed; inset: 0; z-index: 100; height: 100vh; height: 100dvh; border-radius: 0; border: 0; }
 body.noscroll { overflow: hidden; }
 .mapframe:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--brass); }
@@ -1026,6 +1027,8 @@ body.noscroll { overflow: hidden; }
 @media (max-width: 760px) {
   .seg button, .seg a, .seg > .chip, .chip, .btn.small { min-height: 40px; }
   input[type="range"] { min-height: 40px; }
+  /* (Dec 4, 2026) type of 16 px or more in every field: below that, iPhone Safari zooms the page in when one is tapped */
+  :is(input:not([type="range"], [type="checkbox"], [type="radio"], [type="color"]), select, textarea) { font-size: max(16px, 1em) !important; }
   .display-link { padding-top: 8px; }
   /* small links inside kickers, callout titles and asides: a taller tap area without moving the text */
   .kicker a, .callout :is(h3, h4) a, .aside a, a.aside, .notice .t a { display: inline-block; padding: 12px 0; margin: -12px 0; }
@@ -1068,6 +1071,22 @@ a, button, .btn, .chip, .badge, input, select, summary, .backlink, .back, .nav a
   opacity: 0; transform: translateY(10px) scale(.92); pointer-events: none;
   transition: opacity .25s var(--ease), transform .25s var(--ease), color .2s var(--ease); }
 .totop.on { opacity: 1; transform: none; pointer-events: auto; }
+/* the installed app on a phone (Dec 4, 2026): Home, Map, Search and Learn in a bar at the foot of the screen, added by
+   shared/footer.js only when the site runs as the installed app; the back-to-top button and notices sit above it.
+   .appbar.demo shows it in place on the component page */
+.appbar { display: none; background: var(--bg2); border-top: 1px solid var(--line); font-family: var(--ui); }
+.appbar.demo { display: flex; max-width: 420px; border: 1px solid var(--line); border-radius: var(--r); }
+.appbar a, .appbar button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 58px; padding: 0;
+  border: 0; background: none; color: var(--muted); font: 500 11.5px/1 var(--ui); text-decoration: none; cursor: pointer; transition: color .15s ease; }
+.appbar svg { width: 24px; height: 24px; }
+.appbar a[aria-current] { color: var(--brass-bright); }
+.appbar a:active, .appbar button:active { color: var(--ink); }
+@media (max-width: 760px) {
+  .has-appbar .appbar:not(.demo) { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 48; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  html.has-appbar body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  .has-appbar .totop { bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .has-appbar .toasts { bottom: calc(74px + env(safe-area-inset-bottom)); }
+}
 .totop:hover { color: var(--ink); }
 .totop:active { transform: scale(.94); }
 .totop > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
@@ -1485,9 +1504,9 @@ button.dl[aria-busy="true"] { opacity: .6; cursor: progress; }
 .shot .when { display: block; margin-top: 2px; font: 400 13px/1.4 var(--ui); color: var(--muted); }
 .shot.skel-shot { cursor: default; }
 .shot.skel-shot .ph { display: block; aspect-ratio: 4 / 3; border-radius: 14px; background: var(--card); }
-dialog.dlg.photo-dlg { width: min(1100px, calc(100vw - 24px)); max-height: calc(100vh - 24px); margin: auto; }
+dialog.dlg.photo-dlg { width: min(1100px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); margin: auto; }
 .photo-dlg .pbody { overflow: auto; background: var(--deep); display: grid; place-items: center; }
-.photo-dlg .pbody img { display: block; max-width: 100%; max-height: calc(100vh - 170px); object-fit: contain; }
+.photo-dlg .pbody img { display: block; max-width: 100%; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); object-fit: contain; }
 .photo-dlg .pfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp2) var(--sp4); padding: var(--sp3) var(--sp4);
   border-top: 1px solid var(--line); font: 400 13.5px/1.5 var(--ui); color: var(--muted); }
 .photo-dlg .pfoot a { color: var(--brass-bright); }

@@ -5,7 +5,8 @@
 # docs/DESIGN.md and reports what a visitor would see go wrong (added Nov 18, 2026; step 3 of docs/CHECKS.md):
 #   PAGE-WIDE  the page is wider than the screen (it scrolls sideways)
 #   offscreen  text running off the screen        clip     text cut off inside its box
-#   svgclip    chart labels cut off by the chart   overlap  two pieces of text on top of each other
+#   svgclip    chart labels cut off by the chart; since Dec 4, 2026 also any text or shape of a chart drawing (svg.chart)
+#              that reaches more than 2 px outside the drawing, on any side   overlap  two pieces of text on top of each other
 #   tap        a control under 40 px tall on a phone (inline links in text, and .reload, which has a 40 px tap area,
 #              are left out)
 #   tiny       text under 10.5 px                  nofade   a sideways-scrolling row without the edge fade
@@ -73,7 +74,9 @@ def _copied_asteroid():
     except (OSError, ValueError, KeyError, IndexError):
         return '2099942'
 EXTRA = ['asteroid-tracker/tracker.html#year', 'asteroid-tracker/tracker.html#search',
-         'asteroid-tracker/object.html?id=' + _copied_asteroid()]
+         'asteroid-tracker/object.html?id=' + _copied_asteroid(),
+         # (Dec 4, 2026) Compare worlds with its widest figures, rings and moons: the default pair fitted where these did not
+         'learn/compare.html?a=neptune&b=uranus', 'learn/compare.html?a=x:KELT-9%20b&b=saturn']
 
 
 def pages():
@@ -312,6 +315,21 @@ JS = r"""
       if (e.matches('svg.chart, .seg, .chips') || (pr.matches('.caption, .label') && e.matches('.seg, .chips'))) continue;
       const gap = e.getBoundingClientRect().top - pr.getBoundingClientRect().bottom;
       if (gap < 8 && gap > -2) (out.touching = out.touching || []).push(desc(pr).slice(0, 40) + ' and ' + desc(e).slice(0, 40) + ' touch (' + Math.round(gap) + 'px)');
+    }
+  }
+  // (Dec 4, 2026) the text and shapes of a chart drawing stay inside it (Compare worlds' rings and labels did not)
+  for (const svg of document.querySelectorAll('svg.chart')) {
+    if (!vis(svg)) continue;
+    const sr = svg.getBoundingClientRect();
+    for (const g of svg.querySelectorAll('text, circle, rect, path, line, ellipse, polyline, polygon')) {
+      if (g.closest('defs, clipPath, mask, marker, pattern, [clip-path]')) continue;          // clipped by the drawing itself
+      let hidden = false;                                                                       // a hover mark parked out of sight
+      for (let x = g; x && x !== svg; x = x.parentElement) { const cs = getComputedStyle(x); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0 || cs.clipPath !== 'none') { hidden = true; break; } }
+      if (hidden) continue;
+      const r = g.getBoundingClientRect();
+      if (!r.width && !r.height) continue;
+      if (r.left < sr.left - 2 || r.right > sr.right + 2 || r.top < sr.top - 2 || r.bottom > sr.bottom + 2)
+        { out.svgclip = (out.svgclip || []).concat([desc(g).slice(0, 50) + ' outside ' + desc(svg).slice(0, 30) + ` (${Math.round(r.left - sr.left)}/${Math.round(sr.right - r.right)}/${Math.round(r.top - sr.top)}/${Math.round(sr.bottom - r.bottom)})`]); }
     }
   }
   // (Dec 3, 2026) a link or a button inside another, in the HTML or built by a script: the browser ends the outer one

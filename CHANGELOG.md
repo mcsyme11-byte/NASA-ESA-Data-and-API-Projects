@@ -2,6 +2,26 @@
 
 # Change log
 
+## December 4, 2026 (night) — The animated timeline, more about each world, Add to calendar and the app bar
+
+Decided by the developer on Dec 4, 2026, built without a mock-up at his request.
+
+- **Timeline (Learn):** a player held under the tab bar (Play, which scrolls through the years until the reader takes
+  over; a slider to any year; the year in view), a brass line that fills as the page is read, events that appear as
+  they come into view (none of this moves with "Reduce motion"), and "On the map" beside each mission.
+- **Compare worlds:** how they measure up (bars, figure by figure); a NASA photograph of each world, with its credit;
+  if you stood there (weight, a jump, sunlight or starlight, air pressure, the sky); a cut-away of the layers and the
+  air by volume (layers measured for Earth, the Moon, Mercury and Mars; the others drawn as sketches and marked so);
+  moons and rings at true sizes and distances; getting there (light at the closest and farthest, an airliner, and
+  every mission in the spacecraft catalogue that reached the world, with how long it took); "Show both on the map".
+  Facts from the NSSDCA fact sheets, NASA Science, NASA/JPL Solar System Dynamics and the NASA Image and Video Library
+  (`learn/worlds.js`, `docs/DATA-SOURCES.md`).
+- **Add to calendar** (`shared/ics.js`): on the solar system map, an asteroid's next pass and all of "This week", as a
+  calendar file made in the browser (nothing is sent; Privacy page).
+- **The installed app on a phone:** a bar at the foot of the screen with Home, Map, Search and Learn (`nav.appbar`).
+- **Phones:** every text field and drop-down has 16 px type or more, so iPhone Safari no longer zooms in when one is
+  tapped.
+
 ## December 4, 2026 (evening) — The map in the top menu, its views, tours and measuring, and the map on the home page
 
 Decided by the developer the same day, built without a mock-up at his request.

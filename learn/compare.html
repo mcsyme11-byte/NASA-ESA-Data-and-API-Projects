@@ -26,10 +26,10 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120402">
-  <script type="module" src="../shared/footer.js?v=2026120402"></script>
-  <link rel="stylesheet" href="learn.css?v=2026120402">
-  <script type="module" src="compare.js"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120403">
+  <script type="module" src="../shared/footer.js?v=2026120403"></script>
+  <link rel="stylesheet" href="learn.css?v=2026120403">
+  <script type="module" src="compare.js?v=2026120403"></script>
 </head>
 <body>
   <header class="topbar">
@@ -133,6 +133,53 @@
       <p class="caption" id="cmpNote">For the planets around other stars, the temperature is the one worked out from the starlight they receive, without an atmosphere.</p>
     </section>
 
+    <section class="section" id="measure" aria-labelledby="hBars">
+      <figure class="panel">
+        <div class="ph"><h2 id="hBars">How they measure up</h2><span class="aside">each pair of bars to its own scale</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
+        <div class="pb chartframe"><svg class="chart cmp-bars" id="cmpBars" viewBox="0 0 800 420" role="img" aria-label="The two compared, figure by figure"></svg></div>
+        <figcaption class="pf"><div class="legend" id="cmpBarsKey"></div></figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="photos" aria-labelledby="hPhotos">
+      <div class="section-head"><div><h2 id="hPhotos">Photographs</h2></div><span class="aside">from NASA’s Image and Video Library</span></div>
+      <div class="panels">
+        <figure class="panel"><div class="ph"><h3 id="cmpPhotoHA">The first</h3></div><div class="pb" id="cmpPhotoA"><div class="skel cmp-photo" aria-hidden="true"></div></div></figure>
+        <figure class="panel"><div class="ph"><h3 id="cmpPhotoHB">The second</h3></div><div class="pb" id="cmpPhotoB"><div class="skel cmp-photo" aria-hidden="true"></div></div></figure>
+      </div>
+    </section>
+
+    <section class="section" id="stand" aria-labelledby="hStand">
+      <div class="section-head"><div><h2 id="hStand">If you stood there</h2></div><span class="aside">worked out from each world’s gravity and distance from the Sun</span></div>
+      <div class="panels">
+        <div class="panel"><div class="ph"><h3 id="cmpStandHA">The first</h3></div><div class="pb" id="cmpStandA"></div></div>
+        <div class="panel"><div class="ph"><h3 id="cmpStandHB">The second</h3></div><div class="pb" id="cmpStandB"></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="inside" aria-labelledby="hInside">
+      <figure class="panel">
+        <div class="ph"><h2 id="hInside">Inside, and the air</h2><span class="aside">the layers from the centre out; not to the same scale</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
+        <div class="pb chartframe"><svg class="chart cmp-inside" id="cmpInside" viewBox="0 0 800 380" role="img" aria-label="What the two are made of"></svg></div>
+        <figcaption class="pf"><p class="caption" id="cmpInsideNote"></p></figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="moons" aria-labelledby="hMoons">
+      <figure class="panel">
+        <div class="ph"><h2 id="hMoons">Moons and rings</h2><span class="aside">true sizes and true distances</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
+        <div class="pb chartframe"><svg class="chart cmp-moons" id="cmpMoons" viewBox="0 0 800 260" role="img" aria-label="The two worlds’ moons and rings"></svg></div>
+        <figcaption class="pf"><p class="caption" id="cmpMoonsNote"></p></figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="go" aria-labelledby="hGo">
+      <div class="section-head"><div><h2 id="hGo">Getting there</h2></div><a class="btn outline small" id="cmpMap" href="../map/" hidden>Show both on the map</a></div>
+      <div class="panel"><div class="ph"><h3 id="cmpGoHA">The first</h3></div><div class="pb" id="cmpGoA"><p class="state">Loading…</p></div></div>
+      <div class="panel"><div class="ph"><h3 id="cmpGoHB">The second</h3></div><div class="pb" id="cmpGoB"><p class="state">Loading…</p></div></div>
+      <p class="caption">From Earth. Light: at the closest and farthest the two can be, on orbits taken as circles. Missions: the first time each reached the world, from the solar system map’s spacecraft catalogue, checked by hand; a month-only date makes the time “about”.</p>
+    </section>
+
     <section class="section" aria-labelledby="hHow">
       <div class="section-head"><div><h2 id="hHow">How the comparison is worked out</h2></div></div>
       <div class="facts">
@@ -142,7 +189,7 @@
       </div>
     </section>
 
-    <p class="srcline">The Sun, planets, the Moon and Pluto: NASA Space Science Data Coordinated Archive (NSSDCA), Planetary Fact Sheets (David R. Williams, NASA Goddard Space Flight Center). Asteroids: NASA/JPL Small-Body Database. Planets around other stars: NASA Exoplanet Archive, which is operated by the California Institute of Technology under contract with NASA under the Exoplanet Exploration Program. Data courtesy of NASA.</p>
+    <p class="srcline">The Sun, planets, the Moon and Pluto: NASA Space Science Data Coordinated Archive (NSSDCA), Planetary Fact Sheets (David R. Williams, NASA Goddard Space Flight Center). Layers, air and sky: NASA Science (Earth, Moon and Mercury facts), the NSSDCA Planetary Fact Sheets and NASA/JPL (Mars Pathfinder and Curiosity). Moons: NASA/JPL Solar System Dynamics, planetary satellite physical parameters and mean elements; rings: NSSDCA ring fact sheets. Photographs: NASA Image and Video Library, each with its credit. Missions: the solar system map’s spacecraft catalogue. Asteroids: NASA/JPL Small-Body Database. Planets around other stars: NASA Exoplanet Archive, which is operated by the California Institute of Technology under contract with NASA under the Exoplanet Exploration Program. Data courtesy of NASA.</p>
     <footer class="footer">
       <div class="ftop"><p class="copy">© 2026 <strong>Malcolm Syme</strong> · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></p></div>
       <p class="fnote">Data courtesy of NASA and ESA. An independent project, not endorsed by NASA or ESA.</p>

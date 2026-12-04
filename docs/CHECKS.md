@@ -382,3 +382,9 @@ correct.md`).
     now loads the Data collection page a second time with a source marked as failing, and the line under the headline
     keeps room for two lines on phones. The Control room is left out: its message for the Data updates chat appears
     only when a source fails, on purpose, and moves that page by design.
+13. **A chart drawing keeps its text and shapes inside it, on every choice it can show** (auto: svgclip). Compare
+    worlds' rings reached into the row above and its values ran off a phone's screen for some pairs of worlds, while
+    the page check opened only the default pair, which fitted. Since Dec 4, 2026 the check looks at every text and
+    shape of each `svg.chart` (skipping what is hidden or clipped on purpose), on all four sides, and opens Compare
+    worlds with its widest pairs too (`EXTRA` in `dev/check_pages.py`). A page whose drawing changes with a choice is
+    tried with the choices that give the longest words and the largest shapes.

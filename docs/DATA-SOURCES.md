@@ -1226,6 +1226,43 @@ eol.jsc.nasa.gov, as the Image Explorer's globe already does) and `planet-maps/d
   Earth masses; Saturn 274 moons). The Sun: 1,392,000 km, 333,000 Earth masses (the Venus–Earth–Sun fact sheet).
 - **Terms and credit:** NASA material; credit "NASA NSSDCA Planetary Fact Sheets". No key, no limit, not called by
   the site.
+- **Added Dec 4, 2026 (Compare worlds, more about each world; `learn/worlds.js`):** from the same fact sheets, the
+  major gases of each atmosphere by volume and the surface pressure (Mars 6.36 mb, Venus 92 bar, Earth 1014 mb, Pluto
+  about 13 microbar, Mercury and the Moon close to a vacuum; the giants ">>1000 bars", no surface), the Sun's
+  photosphere (H 90.965 %, He 8.889 %), the Mars core radius (1,830 km; a footnote gives recent results of 1,650 to
+  1,675 km) and Earth's core radius (3,485 km); and the ring fact sheets (Jupiter's main ring 123,000–128,940 km;
+  Saturn's C, B and A rings 74,658–136,780 km; Uranus 41,837–51,149 km; Neptune's Galle and Adams rings, about 41,900
+  and 62,933 km), all from the planet's centre. Checked Dec 4, 2026.
+
+### NASA Science planet facts (Compare worlds), checked Dec 4, 2026
+
+- **What:** NASA Science's "Facts" pages: Earth (inner core about 1,221 km in radius, outer core about 2,300 km thick,
+  mantle about 2,900 km, crust about 30 km on land and 5 km under the oceans), the Moon (inner core 240 km in radius,
+  fluid outer core about 90 km thick, a partially molten layer about 150 km thick, crust about 70 km on the near side
+  and 150 km on the far side), Mercury (a metallic core about 2,074 km in radius, 85 % of the planet's). Mars's sky:
+  NASA/JPL, Mars Pathfinder's "Color Variations in the Sky at Sunset" (PIA00917) and Curiosity's blue sunset.
+- **Used:** the cut-aways (`LAYERS`) and the sky lines (`SKY`) in `learn/worlds.js`. Worlds whose layers have not been
+  measured (Venus, the Sun, the giants, Pluto) are drawn as sketches and marked so.
+- **Terms and credit:** NASA material, public.
+
+### NASA/JPL Solar System Dynamics, planetary satellites (Compare worlds), checked Dec 4, 2026
+
+- **What:** <https://ssd.jpl.nasa.gov/sats/phys_par/> (mean radii) and <https://ssd.jpl.nasa.gov/sats/elem/> (mean
+  orbital elements; the semi-major axis as the mean distance from the planet's centre).
+- **Used:** "Moons and rings" draws each system with its moons at true size and distance: the Moon; Phobos and Deimos;
+  Io, Europa, Ganymede and Callisto; Rhea, Titan and Iapetus; Miranda, Ariel, Umbriel, Titania and Oberon; Proteus and
+  Triton; Charon. Values written into `learn/worlds.js`.
+- **Terms and credit:** NASA data, public; credit "NASA/JPL Solar System Dynamics".
+
+### NASA Image and Video Library (Compare worlds photographs), checked Dec 4, 2026
+
+- **What:** one picture of each world, by its NASA ID, from images-assets.nasa.gov (already used by the Image Explorer
+  and the site search): PIA26681 (the Sun, SDO), PIA15160 (Mercury, MESSENGER), PIA23791 (Venus, Mariner 10),
+  as17-148-22727 (Earth, Apollo 17), GSFC_20171208_Archive_e000868 (the full Moon), PIA00407 (Mars, Viking), PIA02873
+  (Jupiter, Cassini), PIA06193 (Saturn, Cassini), PIA18182 (Uranus, Voyager 2), PIA01492 (Neptune, Voyager 2),
+  PIA19952 (Pluto, New Horizons). Each was confirmed through images-api.nasa.gov on Dec 4, 2026.
+- **Used:** the "Photographs" panels, with each picture's own credit line and a link to its page.
+- **Terms and credit:** NASA imagery, generally not under copyright; each credit as NASA gives it.
 
 ## Using NASA material
 

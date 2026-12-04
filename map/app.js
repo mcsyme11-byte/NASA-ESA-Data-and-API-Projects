@@ -27,9 +27,10 @@ import { riskDesignations, forgetLists } from '../asteroid-tracker/esa.js';
 import { takeShared, linkWith, shareButton } from '../asteroid-tracker/share.js';
 import { placeKeeper, scrollBack } from '../asteroid-tracker/back.js';
 import { satrecOf } from '../shared/sats.js';
-import { reloadPage } from '../shared/reload.js?v=2026120402';
-import { mapFrame } from '../shared/mapframe.js?v=2026120402';
-import { pageName } from '../shared/footer.js?v=2026120402';
+import { reloadPage } from '../shared/reload.js?v=2026120403';
+import { mapFrame } from '../shared/mapframe.js?v=2026120403';
+import { pageName } from '../shared/footer.js?v=2026120403';
+import { downloadIcs } from '../shared/ics.js?v=2026120403';
 
 const $ = (id) => document.getElementById(id);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -780,7 +781,7 @@ function showCard(full) {
     html = cardTop(comet ? 'Comet' : 'Asteroid', r[COL.name].trim()) +
       `<p class="tags">${ast.haz[s.k] ? '<span class="tag haz">Potentially hazardous</span>' : ''}${riskFlag && riskFlag[s.k] ? '<span class="tag haz">On a risk list</span>' : ''}<span class="tag">${esc(cls.name)}</span></p>` +
       (dec ? `<p class="cc-decode">${esc(dec)}</p>` : '') + figHtml(astFigs(s.k, where)) +
-      `<div class="cc-act"><a class="btn" href="${page}"${comet ? ' target="_blank" rel="noopener"' : ''}>${comet ? 'NASA/JPL\'s page ↗' : 'Open its page'}</a><button class="btn ghost" type="button" id="ccCentre">Centre on it</button></div>` +
+      `<div class="cc-act"><a class="btn" href="${page}"${comet ? ' target="_blank" rel="noopener"' : ''}>${comet ? 'NASA/JPL\'s page ↗' : 'Open its page'}</a><button class="btn ghost" type="button" id="ccCentre">Centre on it</button>${soon.has(s.k) ? '<button class="btn ghost" type="button" id="ccCal">Add the pass to a calendar</button>' : ''}</div>` +
       `<p class="cc-src">Orbit: NASA/JPL Small-Body Database. ${est[s.k] ? 'Size estimated from its brightness.' : ''}</p>`;
   } else {
     html = cardTop(s.kind === 'moon' ? 'Moon' : s.name === 'Earth' ? 'Our planet' : 'Planet', s.name) + figHtml(s.name === 'Earth' ? where.slice(0, 1) : where) +
@@ -788,6 +789,7 @@ function showCard(full) {
   }
   el.innerHTML = html; el.hidden = false;
   $('ccX').addEventListener('click', unselect);
+  if ($('ccCal')) $('ccCal').addEventListener('click', () => { const sn = soon.get(s.k); if (!sn) return; passesToCalendar([{ name: plainName(rows[s.k][COL.name]), des: pdesOf(s.k), t: sn.t, ld: sn.ld }]); });
   const cb = $('ccCentre');
   if (cb) cb.addEventListener('click', () => { if (s.kind === 'asteroid') centre({ asteroid: s.k }); else if (s.kind === 'moon') goTo('moon'); else if (['Earth', 'Mars'].includes(s.name)) centre(s.name); else { map.setView({ center: 'Sun' }); animateTo({ viewR: Math.max(1.7, Math.hypot(...selPos()) * 1.25), panX: 0, panY: 0 }); } });
 }
@@ -1201,11 +1203,25 @@ function showWeek() {
     (list.length ? `<ol class="sm-week">${list.map((v) => { const k = v.k, sz = k >= 0 ? size[k] : diameterM(v.h, 0.14);
       const line = `${esc(longDate(v.t))} · ${fmt(v.ld, 1)} Moon distances${Number.isFinite(sz) ? ` · about ${sizeTxt(Math.round(sz))}` : ''}${k < 0 ? ' · found too recently to be on the map yet' : ''}`;
       return k >= 0 ? `<li><button type="button" data-k="${k}"><strong>${esc(v.name)}</strong><span>${line}</span></button></li>` : `<li><div class="sm-wk"><strong>${esc(v.name)}</strong><span>${line}</span></div></li>`; }).join('')}</ol>` : '') +
+    (list.length ? '<div class="cc-act"><button class="btn ghost" type="button" id="wkCal">Add these passes to a calendar</button></div>' : '') +
     '<p class="cc-src">Close passes: NASA/JPL close-approach data. Distances from Earth\'s centre.</p>';
   $('card').hidden = false;
+  if ($('wkCal')) $('wkCal').addEventListener('click', () => passesToCalendar(list));
   $('ccX').addEventListener('click', () => { $('card').hidden = true; });
   $('card').querySelector('.sm-week')?.setAttribute('tabindex', '0');
   $('card').querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => select({ kind: 'asteroid', k: Number(b.dataset.k) })));
+}
+
+// "Add to calendar" (Dec 4, 2026): a calendar file made here and downloaded (shared/ics.js); nothing is sent anywhere.
+// Each pass is the moment of closest approach, as NASA/JPL's close-approach data gives it, with a half-hour event.
+function passesToCalendar(list) {
+  const site = new URL('../', location.href).href;
+  downloadIcs(list.length === 1 ? `asteroid-pass-${list[0].des.replace(/\W+/g, '-')}` : 'asteroid-passes-this-week', list.map((v) => ({
+    uid: `pass-${v.des.replace(/\W+/g, '')}-${v.t}@nedap`, start: v.t, end: v.t + 30 * 60000,
+    title: `Asteroid ${v.name} passes Earth, ${fmt(v.ld, 1)} Moon distances`,
+    description: `Closest approach to Earth: about ${fmt(v.ld, 1)} Moon distances (${fmt(v.ld * LD_KM / 1e6, 2)} million km), at about this time (NASA/JPL close-approach data). On the solar system map: ${site}map/?view=1&sel=a:${encodeURIComponent(v.des)}`,
+    url: `${site}map/?view=1&sel=a:${encodeURIComponent(v.des)}`,
+  })));
 }
 
 // ---------------------------------------------------------------- guided tours (Dec 4, 2026)

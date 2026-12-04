@@ -48,3 +48,12 @@ Both items are in `docs/ROADMAP.md`, section 0.
   2026). It may be removed, with its line in `asteroid-tracker/README.md`.
 - The home page's "Closest pass, next 7 days" (`asteroid-tracker/soon.js`) shows a provisional designation in the
   source's brackets, "(2026 WZ4)"; the map shows it without them.
+- "Add to calendar" (decided by the developer, Dec 4, 2026): `shared/ics.js` (`downloadIcs(name, events)`) makes an
+  iCalendar file in the browser and downloads it; nothing is sent anywhere (Privacy page). The solar system map uses it
+  for an asteroid's next pass and for all of "This week" (`passesToCalendar()` in `map/app.js`: the moment of closest
+  approach, a half-hour event, the distance and a link to the map). To add in this chat's files: the same button on
+  the tracker's passes (`asteroid-tracker/tracker.html`, `object.html`) and on Sky Finder's space station passes (the
+  rise time as the start, the set time as the end, with the brightest point in the description).
+- The phone sweep of Dec 4, 2026 (every page at 320 to 430 px, with an iPhone's screen and touch) found on an
+  asteroid's page (`asteroid-tracker/object.html`) two links styled as tags, "Show on the solar system map" and
+  "JPL's page", 24 px tall: under the 40 px tap target for phones (`tracker.css`, `a.tag`).

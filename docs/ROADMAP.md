@@ -29,7 +29,9 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   globe (the coordinates on the clipboard, the Earth map at the spot on the photo's day). Added the same evening: "Map"
   in the top menu and its views; "‹ Back to …" after opening the map from another page; the dark band behind every map
   card; "This week"; the four guided tours; measuring two objects; the home page's map and its six cards; the app
-  shortcut (a long press on the installed icon).
+  shortcut (a long press on the installed icon), and the night's additions: the timeline's player and animation; Compare
+  worlds' new sections (with the NASA photographs, which only a visitor's browser loads); "Add to calendar" opened in
+  the phone's calendar; the installed app's bar on an iPhone; tapping a text field no longer zooming the page.
 - [ ] Data updates (for its chat; handoff of Dec 4, 2026): `dev/data_jobs.json` still links the "Spacecraft data" job
   to `spacecraft/`, which now forwards to `map/` (link it to `map/`, named "The solar system map"); and no page reads
   `asteroid-tracker/data/spacecraft.json` any more (the solar system map uses `spacecraft/data/positions.json`), so
@@ -71,7 +73,8 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
 - [ ] ESA NEOCC's answer on the credit line and on downloading the risk list twice a day: email to `neocc@esa.int`
   drafted Nov 19, 2026, sent by the developer; record the answer in `docs/DATA-SOURCES.md`.
 - [ ] Asteroid Tracker chat (hand-off of Dec 4, 2026): remove `asteroid-tracker/preview.js`, no longer used by any
-  page, and show the home page's closest pass (`soon.js`) without the source's brackets, "(2026 WZ4)".
+  page, and show the home page's closest pass (`soon.js`) without the source's brackets, "(2026 WZ4)"; add "Add to
+  calendar" (`shared/ics.js`) to the tracker's passes and to Sky Finder's space station passes.
 
 ## 2. Image Explorer (version 1 live Nov 9, 2026; home page Nov 12)
 
@@ -170,6 +173,8 @@ collisions, Cleaning up; see `orbit-watch/README.md`).
 - [ ] Possible later: "Can I see it tonight?" for any object (Sky Finder predicts passes of the space stations only).
 
 **5b. Space Weather (`space-weather/`)**: live since Nov 17, 2026
+- [ ] The solar wind speed chart draws its line about 30 px past its left edge, left of the axis (found by the page
+  check's extended chart test, Dec 4, 2026; `dev/known_issues.json`; hand-off of Dec 4, 2026).
 - [ ] Developer testing of the reload buttons (added Nov 18, 2026): the page head's button and each panel's, on a
   phone and a computer.
 - [ ] The developer's own look on a phone, at his own pace (the live site was checked in a browser on Nov 18, 2026:

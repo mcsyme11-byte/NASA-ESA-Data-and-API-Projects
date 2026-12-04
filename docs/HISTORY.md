@@ -247,3 +247,5 @@ the spot where it was taken.
 - Decided (evening): the map gets its own word in the top menu; it returns visitors to the page they came from; every
   map card stands on a dark band across the whole window (option D), so every page's title stays the same; the home
   page shows the solar system map with cards for its views; guided tours, "This week" and measuring on the map.
+- Decided (night): the timeline animates as it is read, with a player; Compare worlds tells much more about each world;
+  "Add to calendar" for asteroid passes; a bar at the foot of the screen in the installed app on phones.

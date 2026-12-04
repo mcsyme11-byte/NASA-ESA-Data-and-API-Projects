@@ -17,8 +17,8 @@ keep and never changes them; it adds no data job.
 | `solar-storms.html` | Lesson 4, Storms from the Sun: flare classes, Kp and the G scale, the aurora's reach, a cloud's travel time | `space-weather/data/latest.json` |
 | `mars-weather.html` | Lesson 5, Weather on Mars: sols, Mars years, Ls, kelvin and pascals | `mars-data/data/summary.json` |
 | `glossary.html` | Every word and unit the site uses, with an example and links; filtered as you type | none (the words are written in the page) |
-| `compare.html` | Compare worlds: any two drawn to scale, their figures, how many of one fit inside the other | NSSDCA fact sheets (in `compare.js`); `asteroid-tracker/data/phys.json`; `exoplanets/data/planets.json` |
-| `timeline.html` | Missions and discoveries by year, filtered by kind and agency | `spacecraft/catalogue.json`, `past.json`; `exoplanets/data/summary.json` |
+| `compare.html` | Compare worlds: any two drawn to scale, their figures, how many of one fit inside the other; since Dec 4, 2026 also bars figure by figure, a NASA photograph of each, standing there (weight, a jump, sunlight, air, sky), a cut-away of the layers and the air by volume, moons and rings to scale, and getting there (light, an airliner, the missions that did it) | NSSDCA fact sheets (in `compare.js` and `worlds.js`); NASA Science facts; NASA/JPL Solar System Dynamics (moons); the NASA Image and Video Library; `asteroid-tracker/data/phys.json`; `exoplanets/data/planets.json`; `spacecraft/catalogue.json`, `past.json` |
+| `timeline.html` | Missions and discoveries by year, filtered by kind and agency; since Dec 4, 2026 a player held under the tab bar (Play, a slider to any year, the year in view), a brass line that fills as the page is read, events that appear as they come into view (not with "Reduce motion") and links to each mission on the solar system map | `spacecraft/catalogue.json`, `past.json`; `exoplanets/data/summary.json` |
 
 ## Files
 
@@ -28,6 +28,8 @@ keep and never changes them; it adds no data job.
   score of each lesson in local storage, `nedap-learn`), and number formatting.
 - One script per page: `distances.js`, `sizes.js`, `light-curves.js`, `solar-storms.js`, `mars-weather.js`,
   `glossary.js`, `compare.js`, `timeline.js`, `index.js`.
+- `worlds.js` (Dec 4, 2026): Compare worlds' facts about each world of the solar system (layers, air, sky, moons and
+  rings, photographs), each with its NASA source in the file's opening comment.
 
 ## Rules
 
