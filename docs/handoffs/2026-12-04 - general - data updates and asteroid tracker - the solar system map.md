@@ -38,8 +38,13 @@ Both items are in `docs/ROADMAP.md`, section 0.
 
 ## For the Asteroid Tracker chat
 
-- The tab bar's "Map" on every page of the project links to `../map/`; "Show on the map" (search results) and "Show on
+- Since the evening of Dec 4, 2026 the tab bar has no "Map" tab: the map is a word of its own in every page's top
+  menu (decided by the developer). Earlier note, kept for the links: the tab bar's "Map" on every page of the project linked to `../map/`; "Show on the map" (search results) and "Show on
   the solar system map" (an asteroid's page) link to `../map/?focus=<designation>`.
 - The map's rules on the "Map" styles in `tracker.css` (`#map`, `.tourbanner`, `.mapbar.years`, `.classlist`,
   `.craftlist`, `.tourcard`) no longer have a page that uses them; they may be removed with care, as some classes
   (`.tags`, `dl.mini`, `.sharemsg`) are used by the other pages.
+- `asteroid-tracker/preview.js` is no longer used by any page (the home page shows `map/preview.js` since Dec 4,
+  2026). It may be removed, with its line in `asteroid-tracker/README.md`.
+- The home page's "Closest pass, next 7 days" (`asteroid-tracker/soon.js`) shows a provisional designation in the
+  source's brackets, "(2026 WZ4)"; the map shows it without them.

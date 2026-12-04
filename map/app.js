@@ -18,7 +18,7 @@
 //   ../spacecraft/data/positions.json, routes.json   NASA/JPL Horizons; data/tle.json CelesTrak; data/links.json
 // How close each asteroid's orbit comes to Earth's is worked out here, in a background thread (moid.js).
 
-import { SpaceMap, relAt, R_EARTH, R_MOON, R_MARS, AU_KM, jdFromMs, msFromJd } from '../spacecraft/spacemap.js';
+import { SpaceMap, relAt, R_EARTH, R_MOON, R_MARS, AU_KM, jdFromMs, msFromJd, moonGeo } from '../spacecraft/spacemap.js';
 import { Asteroids, CLASSES, COL, classOf, COMET_CODES, hermiteAt, hermiteVel, wrap180 } from '../asteroid-tracker/skymap.js';
 import { planetPosition, dist, LD_AU } from '../asteroid-tracker/orbit.js';
 import { fmt, sizeText, sizePicture, diameterM, LD_KM } from '../asteroid-tracker/format.js';
@@ -27,8 +27,9 @@ import { riskDesignations, forgetLists } from '../asteroid-tracker/esa.js';
 import { takeShared, linkWith, shareButton } from '../asteroid-tracker/share.js';
 import { placeKeeper, scrollBack } from '../asteroid-tracker/back.js';
 import { satrecOf } from '../shared/sats.js';
-import { reloadPage } from '../shared/reload.js?v=2026120401';
-import { mapFrame } from '../shared/mapframe.js?v=2026120401';
+import { reloadPage } from '../shared/reload.js?v=2026120402';
+import { mapFrame } from '../shared/mapframe.js?v=2026120402';
+import { pageName } from '../shared/footer.js?v=2026120402';
 
 const $ = (id) => document.getElementById(id);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -49,6 +50,7 @@ const SIZE_ANY = SIZES.length - 1;
 const PASSES = [0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 50, 100, Infinity];
 const PASS_ANY = PASSES.length - 1;
 const ORBITS = ['IEO', 'ATE', 'APO', 'AMO', 'COM'];
+const CLASS_CODES = Object.keys(CLASSES);   // APO, ATE, AMO, IEO, COM: the index the renderer keeps for each asteroid
 const ORBIT_NAME = { IEO: 'Atira', ATE: 'Aten', APO: 'Apollo', AMO: 'Amor', COM: 'comets' };
 const AGENCIES = [['NASA', 'nasa'], ['ESA', 'esa'], ['JAXA', 'jaxa'], ['ISRO', 'isro'], ['CNSA', 'cnsa'], ['Other', 'other']];
 const MAIN_AGENCY = new Set(['NASA', 'ESA', 'JAXA', 'ISRO', 'CNSA']);
@@ -68,7 +70,7 @@ const ANGLES = { top: 0, tilt: 55, side: 86 };
 const START = { tilt: 0, spin: 0, ...GO.inner, panX: 0, panY: 0 };
 
 const DEF = () => ({ onA: true, onS: true, onP: true, sMin: 0, sMax: SIZE_ANY, pass: PASS_ANY, haz: false, risk: false, soon: false,
-  orbits: [...ORBITS], colour: 'risk', ag: AGENCIES.map((a) => a[0]), kinds: KINDS.map((k) => k[0]), crewed: false, past: false, fleet: false,
+  week: false, orbits: [...ORBITS], colour: 'risk', ag: AGENCIES.map((a) => a[0]), kinds: KINDS.map((k) => k[0]), crewed: false, past: false, fleet: false,
   pOrbits: true, pNames: true, pLine: false });
 let F = DEF();
 
@@ -76,6 +78,7 @@ let F = DEF();
 const map = new SpaceMap($('map'), { tilt: START.tilt, spin: START.spin, viewR: START.viewR });
 map.markStyle = 'dot';
 map.far = new Set(['voyager1', 'voyager2', 'newhorizons']);
+let soonAll = [];
 let rows = [], ast = null, byDes = new Map(), size = null, est = null, moid = null, riskFlag = null, soon = new Map();
 let craft = [], counts = { active: 0, past: 0, fleet: 0 }, broken = new Set(), craftUpdated = '';
 let selected = null, live = true, playing = false, rp = null, tour = null, famousData = null;
@@ -84,6 +87,11 @@ const mask = { a: null };
 
 // ---------------------------------------------------------------- loading
 async function start() {
+  if (/^#(week|tonight)$/.test(location.hash) && !shared && !place) {
+    $('card').classList.add('cc-week');
+    $('card').innerHTML = cardTop('Close passes', 'This week') + '<p class="cc-about">Loading the passes of the next seven days…</p><ol class="sm-week"></ol>';
+    $('card').hidden = false;
+  }
   let neos;
   try { neos = await getJson(AST_DATA + 'neos.json'); } catch {
     $('loading').innerHTML = '<span>The asteroid data could not be loaded. <button class="linkbtn" type="button" id="retry">Try again</button></span>';
@@ -105,16 +113,18 @@ async function start() {
   map.tonePal = TONES;
   workOutMoids();
   await loadCraft(false);
-  loadRisk(); loadSoon(false); setupYears();
+  loadRisk(); const passes = loadSoon(false).catch(() => false); setupYears();
   map.onFrame = afterFrame;
   map.onView = () => { syncButtons(); mapUi.used(); };
   map.onTap = tap;
   map.onHover = hover; map.onLeave = () => { $('tip').hidden = true; };
+  await passes;                      // the views and links below may need the passes of the coming days
   update();
   $('loading').hidden = true;
   const legacy = legacyLink();
   if (shared) restore(shared); else if (place) restore(place); else if (legacy) restore(legacy);
   else { setDate(Date.now(), true); syncButtons(); }
+  if (!shared && !place) fromHash();
   requestAnimationFrame(tick);
 }
 
@@ -217,13 +227,14 @@ async function loadSoon(fresh) {
   if (new Date(now + 30 * DAY).getUTCFullYear() > y) years.push(y + 1);
   const got = await Promise.all(years.map((yy) => getJson(`${AST_DATA}${yy}.json`, fresh).catch(() => null)));
   if (got.every((g) => !g)) return false;
-  const next = new Map();
+  const next = new Map(), all = [];
   for (const g of got) for (const r of g ? g.rows : []) {
     if (r[1] < now || r[1] > now + 30 * DAY) continue;
     const k = byDes.get(String(r[5]));
+    all.push({ k: k === undefined ? -1 : k, name: r[0].replace(/^\((.*)\)$/, '$1'), des: String(r[5]), t: r[1], ld: r[2], h: r[3] });
     if (k !== undefined && (!next.has(k) || next.get(k).t > r[1])) next.set(k, { t: r[1], ld: r[2] });
   }
-  soon = next;
+  soon = next; soonAll = all.sort((a, b) => a.t - b.t);
   map.highlight = new Set(soon.keys());
   update();
   return true;
@@ -239,7 +250,7 @@ function astShown(k) {
 }
 // the asteroid filters alone (not the years), for the counts beside the checks
 function astPasses(k, skip) {
-  if (!F.orbits.includes(ORBITS[ast.cls[k]])) return false;
+  if (!F.orbits.includes(CLASS_CODES[ast.cls[k]])) return false;     // ast.cls: the renderer's order of CLASSES
   const s = size[k];
   if (F.sMin > 0 && !(s >= SIZES[F.sMin])) return false;
   if (F.sMax < SIZE_ANY && !(s <= SIZES[F.sMax])) return false;
@@ -247,6 +258,7 @@ function astPasses(k, skip) {
   if (F.haz && skip !== 'haz' && !ast.haz[k]) return false;
   if (F.risk && skip !== 'risk' && !(riskFlag && riskFlag[k])) return false;
   if (F.soon && skip !== 'soon' && !soon.has(k)) return false;
+  if (F.week && !(soon.has(k) && soon.get(k).t <= Date.now() + 7 * DAY)) return false;
   return true;
 }
 // satellites in Earth orbit are worked out from orbital elements of the last few days (CelesTrak), which describe
@@ -346,6 +358,7 @@ function chips() {
     if (F.haz) c.push(['Potentially hazardous', () => { F.haz = false; }]);
     if (F.risk) c.push(['On a risk list', () => { F.risk = false; }]);
     if (F.soon) c.push(['Passing in the next 30 days', () => { F.soon = false; }]);
+    if (F.week) c.push(['Passing this week', () => { F.week = false; }]);
     if (F.orbits.length < ORBITS.length) c.push([F.orbits.length ? 'Orbits: ' + F.orbits.map((o) => ORBIT_NAME[o]).join(', ') : 'No orbit type', () => { F.orbits = [...ORBITS]; }]);
     if (foundMax < 9999) c.push([`Found by ${foundMax}`, () => { $('foundBy').value = $('foundBy').max; $('foundBy').dispatchEvent(new Event('input')); }]);
     if (closeSet) c.push([`Near Earth in ${closeYear}`, () => { $('closeIn').value = ''; $('closeIn').dispatchEvent(new Event('change')); }]);
@@ -361,7 +374,7 @@ function chips() {
   }
   if (!F.onP) c.push(['Planets hidden', () => { F.onP = true; }]);
   const row = $('chips');
-  row.innerHTML = c.length ? c.map(([t], k) => `<span class="fp-chip">${esc(t)}<button type="button" data-k="${k}" aria-label="Remove the filter: ${esc(t)}">×</button></span>`).join('') : '<span>No filters: everything is shown.</span>';
+  row.innerHTML = c.length ? c.map(([t], k) => `<button type="button" class="fp-chip" data-k="${k}" aria-label="Remove the filter: ${esc(t)}">${esc(t)}<span class="fp-x2" aria-hidden="true">×</span></button>`).join('') : '<span>No filters: everything is shown.</span>';
   row.querySelectorAll('button[data-k]').forEach((b) => b.addEventListener('click', () => { c[Number(b.dataset.k)][1](); markView(null); update(); }));
   $('nActive').textContent = c.length;
   $('reset').disabled = !c.length;
@@ -407,9 +420,10 @@ const VIEWS = {
   soon: () => { F = DEF(); F.soon = true; F.onS = false; },
   missions: () => { F = DEF(); F.onA = false; openGroup('bS'); },
   big: () => { F = DEF(); F.sMin = SIZES.indexOf(1000); F.onS = false; },
+  week: () => { F = DEF(); F.week = true; F.onS = false; },
 };
 const markView = (v) => $$('#views [data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
-$$('#views [data-view]').forEach((b) => b.addEventListener('click', () => { VIEWS[b.dataset.view](); markView(b.dataset.view); update(); }));
+$$('#views [data-view]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.view === 'week') { showWeek(); return; } VIEWS[b.dataset.view](); markView(b.dataset.view); update(); }));
 const changed = () => { markView(null); update(); };
 const onChange = (id, f) => $(id).addEventListener('change', (e) => { f(e.target.checked); changed(); });
 onChange('onA', (v) => { F.onA = v; }); onChange('onS', (v) => { F.onS = v; }); onChange('onP', (v) => { F.onP = v; });
@@ -591,7 +605,7 @@ const mapUi = mapFrame($('frame'), {
   reset: () => { map.setView({ center: 'Sun' }); animateTo({ tilt: START.tilt, spin: START.spin, viewR: START.viewR, panX: 0, panY: 0 }, 700); },
   pan: (dx, dy) => { map.panX += dx * 0.2 * map.viewR; map.panY -= dy * 0.2 * map.viewR; map.request(); syncButtons(); mapUi.used(); },
   resize: () => map.resize(),
-  extra: [$('recentre'), $('panBtn')],
+  extra: [$('recentre'), $('measureBtn'), $('panBtn')],
   hint: 'Drag to turn · right-drag or ✥ to move · scroll or pinch to zoom · tap anything',
   keys: false,
 });
@@ -605,6 +619,7 @@ function afterFrame(m) {
   $('scaleBar').style.width = Math.round(u * pxPerAu) + 'px';
   const nLd = Math.round(u / LD_AU);
   $('scaleLbl').textContent = u < LD_AU * 0.9 ? `${fmt(u * AU_KM)} km` : u < 0.05 ? `${fmt(nLd)} Moon distance${nLd === 1 ? '' : 's'}` : `${u} au · ${fmt(u * 149.6, u < 1 ? 1 : 0)} million km`;
+  if (measure.a && m.proj) drawMeasure(m);
   if (F.pLine && selected && m.proj) {
     const p = selPos(), e = m.earthAt(m.jd);
     if (p) {
@@ -619,6 +634,7 @@ function afterFrame(m) {
 function tap(e) {
   const b = map.pick(e.clientX, e.clientY, 14);
   if (!b) return;
+  if (measure.on && b.kind !== 'cluster') { measurePick(b); return; }
   if (b.kind === 'cluster') { goTo(b.group === 'Mars' ? 'mars' : map.viewR > 0.05 ? 'near' : 'orbit'); return; }
   if (b.kind === 'craft') selectCraft(b.key, false);
   else if (b.kind === 'asteroid') select({ kind: 'asteroid', k: b.k });
@@ -689,7 +705,8 @@ function found(h) {
 }
 
 // ---------------------------------------------------------------- selection and the card
-function select(s) {
+function select(s, fromGuide) {
+  if (guide && !fromGuide) endGuide(true);
   if (rp && !(s.kind === 'craft' && s.key === rp.c.key)) stopReplay(true);
   if (tour && !(s.kind === 'asteroid' && s.k === tour.k)) endTour(true);
   if (tour && s.kind === 'asteroid' && s.k === tour.k) s = { kind: 'tour', k: s.k };
@@ -742,11 +759,13 @@ function viewFor(c) {
   const p = map.pos(c), d = p ? Math.hypot(...p) : 6;
   return { go: 'inner', viewR: Math.min(240, Math.max(1.6, d * 1.25)) };
 }
-const cardTop = (kind, name, full) => `<div class="cc-top"><div><div class="cc-kind">${esc(kind)}</div><h3>${esc(name)}</h3>${full ? `<div class="cc-full">${esc(full)}</div>` : ''}</div>
+const cardTop = (kind, name, full) => `<div class="cc-top"><div><div class="cc-kind">${esc(kind)}</div><h2>${esc(name)}</h2>${full ? `<div class="cc-full">${esc(full)}</div>` : ''}</div>
   <button class="cc-x" type="button" id="ccX" aria-label="Close">×</button></div>`;
 const figHtml = (list, cls = '') => `<dl class="cc-fig${cls}" id="ccFig">${list.map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd>${v}${s ? `<span>${esc(s)}</span>` : ''}</dd></div>`).join('')}</dl>`;
 function distText(dAu) { return dAu < 0.26 ? `${fmt(dAu / LD_AU, 1)} Moon distances` : `${fmt(dAu, dAu < 10 ? 2 : 1)} au`; }
 function showCard(full) {
+  if (guide) { if (full) guideCard(); return; }
+  $('card').classList.remove('cc-week');
   const s = selected, el = $('card'); if (!s) return;
   if (s.kind === 'tour') { tourCard(full); return; }
   if (s.kind === 'craft') { const c = map.byKey(s.key); if (!c) return; if (full) (c.past ? pastCard : craftCard)(c); else figs(c); return; }
@@ -1035,7 +1054,7 @@ function state() {
     found: foundMax < 9999 ? String(foundMax) : '', close: closeYear,
     hide: [!F.onA && 'a', !F.onS && 's', !F.onP && 'p'].filter(Boolean).join(','),
     size: F.sMin !== 0 || F.sMax !== SIZE_ANY ? `${SIZES[F.sMin]}-${F.sMax === SIZE_ANY ? '' : SIZES[F.sMax]}` : '',
-    pass: F.pass !== PASS_ANY ? String(PASSES[F.pass]) : '', only: [F.haz && 'haz', F.risk && 'risk', F.soon && 'soon'].filter(Boolean).join(','),
+    pass: F.pass !== PASS_ANY ? String(PASSES[F.pass]) : '', only: [F.haz && 'haz', F.risk && 'risk', F.soon && 'soon', F.week && 'week'].filter(Boolean).join(','),
     orb: list(F.orbits, D.orbits), col: F.colour === 'risk' ? '' : F.colour, ag: list(F.ag, D.ag), kind: list(F.kinds, D.kinds),
     sc: [F.crewed && 'crewed', F.past && 'past', F.fleet && 'fleet'].filter(Boolean).join(','),
     pl: [!F.pOrbits && 'noorbits', !F.pNames && 'nonames', F.pLine && 'line'].filter(Boolean).join(','),
@@ -1062,7 +1081,7 @@ function restore(p) {
   F.onA = !hide.includes('a'); F.onS = !hide.includes('s'); F.onP = !hide.includes('p');
   if (p.size) { const [a, b] = p.size.split('-'); const i = SIZES.indexOf(Number(a)), j = b ? SIZES.indexOf(Number(b)) : SIZE_ANY; if (i >= 0) F.sMin = i; if (j > F.sMin) F.sMax = j; }
   if (p.pass) { const i = PASSES.indexOf(Number(p.pass)); if (i >= 0) F.pass = i; }
-  F.haz = only.includes('haz'); F.risk = only.includes('risk'); F.soon = only.includes('soon');
+  F.haz = only.includes('haz'); F.risk = only.includes('risk'); F.soon = only.includes('soon'); F.week = only.includes('week');
   if (p.orb) F.orbits = p.orb === '-' ? [] : p.orb.split(',').filter((o) => ORBITS.includes(o));
   if (['size', 'class'].includes(p.col)) F.colour = p.col;
   if (p.ag) F.ag = p.ag === '-' ? [] : p.ag.split(',').filter((a) => AGENCIES.some((x) => x[0] === a));
@@ -1081,7 +1100,7 @@ function restore(p) {
   // the picked object
   const sel = p.sel || (p.craft ? 's:' + p.craft : '');
   const m = /^([asp]):(.+)$/.exec(sel);
-  if (m && m[1] === 'a') { const k = kOf(m[2]); if (k >= 0) select({ kind: 'asteroid', k }); }
+  if (m && m[1] === 'a') { const k = kOf(m[2]); if (k >= 0) select({ kind: 'asteroid', k }); else banner(`${m[2]} was found too recently to be on the map yet`, 5000); }
   else if (m && m[1] === 's' && map.byKey(m[2])) {
     const c = map.byKey(m[2]);
     if (c.past) F.past = true; else if (c.info.fleet) F.fleet = true;
@@ -1115,6 +1134,203 @@ reloadPage($('reloadAll'), async () => {
   update();
   if (selected) showCard(true);
   return ok && risk !== false && passes;
+});
+
+// ---------------------------------------------------------------- views by address (map/#…), from the menu and the home page
+// #spacecraft #hazardous #soon #biggest #week (#tonight) set the filters; #tours and #famous bring their row into view
+const HASHES = { spacecraft: 'missions', hazardous: 'haz', soon: 'soon', biggest: 'big' };
+// before a view by address: any guided tour, famous pass or replay ends and the date returns to today (Dec 4, 2026)
+function clearModes() {
+  if (guide) { guide = null; $$('[data-guide]').forEach((b) => b.setAttribute('aria-pressed', 'false')); $('card').hidden = true; }
+  if (tour) endTour(true);
+  if (rp) stopReplay(true);
+  if (foundMax < 9999) { $('foundBy').value = $('foundBy').max; showFound($('foundBy').max, false); }
+  setDate(Date.now(), true);
+}
+function fromHash() {
+  const h = location.hash.slice(1);
+  if (!h || !ast) return false;
+  if (HASHES[h]) { clearModes(); VIEWS[HASHES[h]](); markView(HASHES[h]); update(); if (h === 'spacecraft') map.setView({ center: 'Sun', viewR: GO.jupiter.viewR, panX: 0, panY: 0 }); syncButtons(); return true; }
+  if (h === 'week' || h === 'tonight') { showWeek(); return true; }
+  if (h === 'tours' || h === 'famous') { $(h).scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); $(h).querySelector('button').focus({ preventScroll: true }); return true; }
+  return false;
+}
+let hashSteps = 0;                   // views opened by address since the page loaded, for "Back to …"
+addEventListener('hashchange', () => {
+  hashSteps++;
+  if (!ast) return;
+  if (location.hash.length > 1) { fromHash(); return; }
+  clearModes(); $('card').hidden = true; selected = null; map.selected = -1; map.sel = null;
+  F = DEF(); markView('all'); update();
+  map.setView({ center: 'Sun', panX: 0, panY: 0 }); animateTo({ viewR: START.viewR, tilt: START.tilt }, 800);
+});
+
+// ---------------------------------------------------------------- "Back to …" (Dec 4, 2026)
+// Opened from another page of the site, the trail ends with a link back to it, which returns to the same place on it.
+function backTo() {
+  const ref = document.referrer, name = ref && pageName(ref);
+  if (!name || new URL(ref).pathname === location.pathname) return;
+  let tries = 0;
+  const place = () => {
+    const nav = document.querySelector('nav.crumbs');
+    if (!nav) { if (++tries < 300) requestAnimationFrame(place); return; }
+    const a = Object.assign(document.createElement('a'), { className: 'sm-back', href: ref, textContent: `‹ Back to ${name.replace(/^The /, 'the ')}` });
+    // the browser's own Back returns to the same place on that page, unless views opened by address came in between
+    a.addEventListener('click', (e) => {
+      if (hashSteps || history.length < 2 || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); history.back();
+    });
+    nav.append(a);
+  };
+  place();
+}
+backTo();
+
+// ---------------------------------------------------------------- this week: what passes Earth in the next seven days
+const nextPass = () => { const v = soonAll[0]; return v ? ` The next is ${esc(v.name)}, on ${longDate(v.t)}, at ${fmt(v.ld, 1)} Moon distances.` : ''; };
+function showWeek() {
+  clearModes();
+  VIEWS.week(); markView('week'); update();
+  map.setView({ center: 'Earth', viewR: 0.035, tilt: ANGLES.top, panX: 0, panY: 0 }); syncButtons();
+  selected = null; map.selected = -1; map.sel = null;
+  // every pass of NASA/JPL's close-approach data; one found after the day's orbit list was copied cannot be drawn yet
+  const now = Date.now(), list = soonAll.filter((v) => v.t <= now + 7 * DAY);
+  $('card').classList.add('cc-week');
+  $('card').innerHTML = cardTop('Close passes', 'This week') +
+    `<p class="cc-about">${list.length ? `${list.length === 1 ? 'One asteroid passes' : `${list.length} asteroids pass`} within 10 Moon distances of Earth in the next seven days. The map shows Earth's neighbourhood: the grey ring is the Moon's orbit.` : `No known asteroid passes within 10 Moon distances of Earth in the next seven days.${nextPass()}`}</p>` +
+    (list.length ? `<ol class="sm-week">${list.map((v) => { const k = v.k, sz = k >= 0 ? size[k] : diameterM(v.h, 0.14);
+      const line = `${esc(longDate(v.t))} · ${fmt(v.ld, 1)} Moon distances${Number.isFinite(sz) ? ` · about ${sizeTxt(Math.round(sz))}` : ''}${k < 0 ? ' · found too recently to be on the map yet' : ''}`;
+      return k >= 0 ? `<li><button type="button" data-k="${k}"><strong>${esc(v.name)}</strong><span>${line}</span></button></li>` : `<li><div class="sm-wk"><strong>${esc(v.name)}</strong><span>${line}</span></div></li>`; }).join('')}</ol>` : '') +
+    '<p class="cc-src">Close passes: NASA/JPL close-approach data. Distances from Earth\'s centre.</p>';
+  $('card').hidden = false;
+  $('ccX').addEventListener('click', () => { $('card').hidden = true; });
+  $('card').querySelector('.sm-week')?.setAttribute('tabindex', '0');
+  $('card').querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => select({ kind: 'asteroid', k: Number(b.dataset.k) })));
+}
+
+// ---------------------------------------------------------------- guided tours (Dec 4, 2026)
+// Each step moves the map and tells one thing. The words are written here; the counts, distances and light times are
+// worked out from the map's own data when the step is shown, and Hera's arrival is read from the spacecraft catalogue.
+let guide = null;
+const craftName = (key) => { const c = map.byKey(key); return c ? c.info.name : key; };
+const lightFrom = (key) => { const c = map.byKey(key), p = c && map.pos(c); if (!p) return ''; const d = dist(p, map.earthAt(map.jd)) * AU_KM; return lightText(d); };
+const GUIDES = {
+  voyagers: { title: 'Where are the Voyagers?', steps: [
+    { go: { center: 'Sun', viewR: 1.7, tilt: 0 }, f: () => { F = DEF(); F.onA = false; }, text: () => 'The inner solar system today: the Sun, Mercury, Venus, Earth (the blue ring) and Mars. Earth\'s distance from the Sun, 1 astronomical unit (au), is about 150 million km.' },
+    { go: { center: 'Sun', viewR: 6, tilt: 0 }, text: () => 'Jupiter, about 5 au from the Sun. Juno has circled it since 2016, and JUICE, ESA\'s mission to its icy moons, arrives in 2031.' },
+    { go: { center: 'Sun', viewR: 34, tilt: 0 }, text: () => 'Neptune, about 30 au out. Voyager 2 is the only spacecraft to have visited it and Uranus, in 1989 and 1986.' },
+    { go: { center: 'Sun', viewR: 185, tilt: 0 }, sel: { kind: 'craft', key: 'voyager1' }, text: () => `Voyager 1, the farthest human-made object, in interstellar space since 2012; Voyager 2, heading another way, followed in 2018.${lightFrom('voyager1') ? ` A radio signal from Voyager 1 takes ${lightFrom('voyager1')} to reach Earth.` : ''}` },
+  ] },
+  defence: { title: 'Moving an asteroid', steps: [
+    { go: { center: 'Sun', viewR: 1.7, tilt: 0 }, f: () => { F = DEF(); }, sel: { kind: 'asteroid', des: '65803' }, text: () => `${astName('65803')}, about ${sizeOf('65803')} across, and its small moon Dimorphos. In 2022 NASA's DART spacecraft struck Dimorphos on purpose: the first test of moving an asteroid.` },
+    { go: { center: 'Sun', viewR: 1.7, tilt: 0 }, sel: { kind: 'craft', key: 'hera' }, text: () => `${craftName('hera')}, ESA's mission to the pair, launched in October 2024 to measure what DART did. Its own timeline: ${heraStep()}.` },
+    { go: { center: 'Sun', viewR: 1.7, tilt: 0 }, f: () => { F = DEF(); F.haz = true; F.onS = false; }, text: () => `The ${fmt(countHaz())} potentially hazardous asteroids: at least about 140 m across, on orbits that pass within 0.05 au (about 19.5 Moon distances) of Earth's. Being on this list means watching, not danger.` },
+    { go: { center: 'Sun', viewR: 1.7, tilt: 0 }, f: () => { F = DEF(); F.risk = true; F.onS = false; }, text: () => `The ${fmt(riskFlag ? riskFlag.reduce((a, b) => a + b, 0) : 0)} asteroids on NASA's or ESA's impact-risk list: each has some chance of hitting Earth one day that further observations have not yet ruled out. Most come off the lists as their orbits are measured better.` },
+  ] },
+  crowd: { title: 'The crowd near Earth', steps: [
+    { go: { center: 'Sun', viewR: 1.7, tilt: 0 }, f: () => { F = DEF(); F.onS = false; }, text: () => `Each dot is one of the ${fmt(ast.n)} known near-Earth asteroids and comets, where it is today: objects whose orbits bring them within about 1.3 au of the Sun.` },
+    { go: { center: 'Sun', viewR: 1.7, tilt: 0 }, f: () => { F = DEF(); F.onS = false; F.colour = 'class'; }, text: () => `Coloured by orbit: ${fmt(classCount('APO'))} Apollos and ${fmt(classCount('ATE'))} Atens cross Earth's orbit, ${fmt(classCount('AMO'))} Amors come close from outside it, and ${fmt(classCount('IEO'))} Atiras stay inside it.` },
+    { go: { center: 'Sun', viewR: 1.7, tilt: 0 }, found: 1995, f: () => { F = DEF(); F.onS = false; }, text: () => `Only those known by the end of 1995: before the 1990s few were known, until telescope surveys began searching the sky every night.` },
+    { go: { center: 'Earth', viewR: 0.035, tilt: 0 }, f: () => { F = DEF(); F.onS = false; F.soon = true; }, text: () => { const extra = soonAll.filter((v) => v.k < 0).length; return `Earth's neighbourhood: the ${fmt(soon.size)} asteroids that pass within 10 Moon distances in the next 30 days, ringed${extra ? ` (and ${fmt(extra)} found too recently to be drawn)` : ''}. The grey ring is the Moon's orbit.`; } },
+  ] },
+  mars: { title: 'At Mars today', steps: [
+    { go: { center: 'Mars', viewR: 0.00013, tilt: 0 }, f: () => { F = DEF(); F.onA = false; }, text: () => 'Mars and the spacecraft orbiting it, drawn as small pictures of what they look like; tap one for its story.' },
+    { go: { center: 'Mars', viewR: 0.00013, tilt: 0 }, sel: { kind: 'craft', key: 'curiosity' }, text: () => 'Curiosity, a car-sized rover in Gale crater since August 2012, climbing Mount Sharp and reading its layers of rock. Perseverance has worked in Jezero crater since February 2021, collecting samples.' },
+  ] },
+};
+const heraStep = () => { const c = map.byKey('hera'), t = c && c.info.timeline; const last = t && t[t.length - 1]; return last ? last[1].replace(/^./, (x) => x.toLowerCase()) : 'on its way'; };
+const astName = (des) => { const k = byDes.get(des); return k === undefined ? des : rows[k][COL.name].replace(/\s*\(.*\)$/, '').trim(); };
+const sizeOf = (des) => { const k = byDes.get(des); return k === undefined || !Number.isFinite(size[k]) ? 'an unknown size' : sizeTxt(Math.round(size[k] / 10) * 10); };
+const countHaz = () => { let n = 0; for (let k = 0; k < ast.n; k++) n += ast.haz[k]; return n; };
+const classCount = (code) => { const j = CLASS_CODES.indexOf(code); let n = 0; for (let k = 0; k < ast.n; k++) if (ast.cls[k] === j) n++; return n; };
+function startGuide(id, i = 0) {
+  if (tour) endTour(true); if (rp) stopReplay(true); stop();
+  guide = { id, i };
+  $$('[data-guide]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.guide === id)));
+  stepGuide();
+  const fr = $('frame').getBoundingClientRect();
+  if (!mapUi.isFull() && (fr.top < 64 || fr.bottom > innerHeight)) $('frame').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+function stepGuide() {
+  const G = GUIDES[guide.id], st = G.steps[guide.i];
+  if (st.f) st.f();
+  if (st.found || foundMax < 9999) { $('foundBy').value = st.found || $('foundBy').max; showFound($('foundBy').value, false); }
+  markView(null); update();
+  setDate(Date.now(), true);
+  if (st.sel && st.sel.kind === 'asteroid') { const k = byDes.get(st.sel.des); if (k !== undefined) select({ kind: 'asteroid', k }, true); }
+  else if (st.sel) { const c = map.byKey(st.sel.key); if (c) select(st.sel, true); }
+  else { selected = null; map.selected = -1; map.sel = null; }
+  if (map.center !== st.go.center) map.setView({ center: st.go.center, panX: 0, panY: 0 });
+  animateTo({ viewR: st.go.viewR, tilt: st.go.tilt, panX: 0, panY: 0 }, 1100);
+  guideCard();
+}
+function guideCard() {
+  const G = GUIDES[guide.id], n = G.steps.length, i = guide.i;
+  $('card').classList.remove('cc-week');
+  $('card').innerHTML = cardTop(`Guided tour · ${i + 1} of ${n}`, G.title) + `<p class="cc-about">${esc(G.steps[i].text())}</p>` +
+    `<div class="cc-act"><button class="btn ghost" type="button" id="gPrev"${i ? '' : ' disabled'}>‹ Back</button>${i < n - 1 ? '<button class="btn" type="button" id="gNext">Next ›</button>' : '<button class="btn" type="button" id="gDone">Finish</button>'}<button class="btn ghost" type="button" id="gEnd">End tour</button></div>`;
+  $('card').hidden = false;
+  $('ccX').addEventListener('click', () => endGuide());
+  $('gPrev').addEventListener('click', () => { guide.i--; guide.focus = 'gPrev'; stepGuide(); });
+  if ($('gNext')) $('gNext').addEventListener('click', () => { guide.i++; guide.focus = 'gNext'; stepGuide(); });
+  // the card is rebuilt at each step: the keyboard stays on the button pressed (or the one that took its place)
+  if (guide.focus) { const f = [$(guide.focus), $('gNext'), $('gDone'), $('gPrev')].find((b) => b && !b.disabled); if (f) f.focus({ preventScroll: true }); guide.focus = null; }
+  if ($('gDone')) $('gDone').addEventListener('click', () => endGuide());
+  $('gEnd').addEventListener('click', () => endGuide());
+}
+function endGuide(quiet) {
+  if (!guide) return;
+  guide = null;
+  $$('[data-guide]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  if (quiet) return;
+  $('card').hidden = true; selected = null; map.selected = -1; map.sel = null;
+  F = DEF(); if (foundMax < 9999) { $('foundBy').value = $('foundBy').max; showFound($('foundBy').max, false); }
+  markView('all'); update();
+  map.setView({ center: 'Sun', panX: 0, panY: 0 }); animateTo({ viewR: START.viewR, tilt: START.tilt }, 800);
+}
+$$('[data-guide]').forEach((b) => b.addEventListener('click', () => (guide && guide.id === b.dataset.guide ? endGuide() : startGuide(b.dataset.guide))));
+
+// ---------------------------------------------------------------- measuring: tap two objects (Dec 4, 2026)
+const measure = { on: false, a: null, b: null };
+function objPos(o) {
+  if (o.kind === 'asteroid') return map.asteroidPos(o.k);
+  if (o.kind === 'craft') { const c = map.byKey(o.key); return c ? map.pos(c) : null; }
+  if (o.kind === 'moon') { const e = map.earthAt(map.jd), m = moonGeo(map.jd); return [e[0] + m[0], e[1] + m[1], e[2] + m[2]]; }
+  return o.name === 'Earth' ? map.earthAt(map.jd) : planetPosition(o.name, map.jd);
+}
+const plainName = (n) => String(n || '').replace(/^\((.*)\)$/, '$1').replace(/\s+\([^)]*\)$/, '');
+function measurePick(b) {
+  const o = b.kind === 'asteroid' ? { kind: 'asteroid', k: b.k, name: plainName(b.name) } : b.kind === 'craft' ? { kind: 'craft', key: b.key, name: map.byKey(b.key) ? map.byKey(b.key).info.name : b.name } : { kind: b.kind, name: b.name };
+  if (!measure.a || measure.b) { measure.a = o; measure.b = null; } else measure.b = o;
+  measureText(); map.request();
+}
+function measureText() {
+  const el = $('meas');
+  if (!measure.on) { el.hidden = true; return; }
+  el.hidden = false;
+  // the line is a live region: written only when its words change, not at every frame while time runs
+  const say = (t) => { if (el.textContent !== t) el.textContent = t; };
+  if (!measure.a) { say('Measuring: tap an asteroid, a planet or a spacecraft'); return; }
+  if (!measure.b) { say(`From ${measure.a.name}: now tap a second object`); return; }
+  const p = objPos(measure.a), q = objPos(measure.b);
+  if (!p || !q) { say('One of the two has no position on this date'); return; }
+  const au = dist(p, q), km = au * AU_KM;
+  say(`${measure.a.name} to ${measure.b.name}: ${km < 1e7 ? fmt(km) + ' km' : fmt(au, au < 10 ? 3 : 1) + ' au · ' + fmt(km / 1e6) + ' million km'}${au < 0.26 ? ` · ${fmt(au / LD_AU, 1)} Moon distances` : ''} · light takes ${lightText(km)}`);
+}
+function drawMeasure(m) {
+  const p = objPos(measure.a), q = measure.b ? objPos(measure.b) : null;
+  if (!p) return;
+  const a = m.proj(p[0], p[1], p[2]), ctx = m.ctx, d = m.dpr;
+  ctx.save(); ctx.strokeStyle = '#E2C88E'; ctx.lineWidth = 1.4 * d;
+  ctx.beginPath(); ctx.arc(a[0], a[1], 7 * d, 0, 7); ctx.stroke();
+  if (q) { const b = m.proj(q[0], q[1], q[2]); ctx.setLineDash([5 * d, 4 * d]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); ctx.arc(b[0], b[1], 7 * d, 0, 7); ctx.stroke(); }
+  ctx.restore();
+  if (q && performance.now() - (drawMeasure.t || 0) > 400) { drawMeasure.t = performance.now(); measureText(); }
+}
+$('measureBtn').addEventListener('click', () => {
+  measure.on = !measure.on; measure.a = measure.b = null;
+  $('measureBtn').setAttribute('aria-pressed', String(measure.on)); $('map').classList.toggle('measuring', measure.on);
+  measureText(); map.request(); mapUi.used();
 });
 
 start();

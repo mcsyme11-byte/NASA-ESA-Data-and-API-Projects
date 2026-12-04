@@ -2,6 +2,30 @@
 
 # Change log
 
+## December 4, 2026 (evening) — The map in the top menu, its views, tours and measuring, and the map on the home page
+
+Decided by the developer the same day, built without a mock-up at his request.
+
+- **Top menu:** Asteroids, Mars, Images, Space Watch, Learn, **Map** on every page (added through an HTML parser); its
+  sheet lists ready-made views of the solar system map (`map/#spacecraft`, `#hazardous`, `#soon`, `#week`, `#tours`).
+  The Asteroid Tracker's tab bar no longer has a "Map" tab.
+- **Back to where you were:** opened from another page of the site, the map's trail ends with "‹ Back to …", which
+  returns to the same place on that page (`pageName()`, exported by `shared/footer.js`).
+- **Map cards stand on a full-width band** (option D): a dark band from one edge of the window to the other behind every
+  map card, so the wider map reads as its own section and every page's title stays the same.
+- **The solar system map:** "This week" (Earth's neighbourhood close up and every pass of the next seven days, including
+  objects found too recently to be drawn), four guided tours (Where are the Voyagers?, Moving an asteroid, The crowd near
+  Earth, At Mars today; their counts, distances and light times worked out from the map's own data), a measuring
+  tool (tap two objects: the distance and how long light takes), and views by address. A link to an asteroid not yet
+  in the day's orbit list says so.
+- **Fixed:** the orbit-type filter read each asteroid's orbit in a different order from the renderer's, so "Atira",
+  "Aten", "Apollo" and "Amor" switched off the wrong asteroids (comets were right). The "This week" view was shown
+  before the passes had loaded.
+- **Home page:** the solar system map's preview (the hazardous asteroids and the spacecraft, `map/preview.js`) in place
+  of the spacecraft map's, with six cards under it that open the map's views. "Today in space": the asteroid card
+  opens the map at the moment of the pass, and the photo card opens the Earth map where the photo was taken.
+- **App shortcut:** a long press on the installed app's icon offers the solar system map.
+
 ## December 4, 2026 — Data updates: a failed source is retried by the late run
 
 - **Alerts by email:** a source that fails two runs in a row is reported in the "Data alerts" issue (#6, label

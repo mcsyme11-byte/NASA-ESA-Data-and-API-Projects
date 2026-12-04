@@ -43,6 +43,9 @@ json('asteroid-tracker/data/soon.json').then((d) => {
   const who = name.startsWith('(') ? `Asteroid ${des || name.slice(1, -1)}` : name;
   const km = ld * LD_KM;
   fill('asteroid', fmt(ld, ld < 10 ? 1 : 0), 'Moon distances', `${who} passes on ${day(t)}, ${km >= 1e6 ? fmt(km / 1e6, 2) + ' million' : fmt(Math.round(km / 1000) * 1000)} km from the Earth.`);
+  // (Dec 4, 2026) the card opens the solar system map at the moment of the pass, around Earth, with the asteroid picked
+  const card = document.querySelector('[data-now="asteroid"]');
+  if (card && des) card.href = new URL(`map/?view=1&sel=a:${encodeURIComponent(des)}&c=Earth&r=${Math.max(0.01, ld * LD_KM / AU_KM * 2.5).toPrecision(3)}&date=${new Date(t).toISOString().slice(0, 16)}Z`, root).href;
 }).catch(failed('asteroid'));
 
 json('space-weather/data/latest.json').then((d) => {
@@ -72,6 +75,9 @@ json('image-explorer/data/astronaut.json').then((d) => {
   const lat = p[i('lat')], lon = p[i('lon')];
   const where = p[i('place')] || `${fmt(Math.abs(lat), 1)}° ${lat >= 0 ? 'N' : 'S'}, ${fmt(Math.abs(lon), 1)}° ${lon >= 0 ? 'E' : 'W'}`;
   fill('photo', fmt(week || rows.length), week ? 'photos this week' : 'photos', `The newest, taken on ${day(Date.parse(p[i('date (UTC)')]))} over ${where}.`);
+  // (Dec 4, 2026) the card opens the Earth map where the newest photo was taken, on its day
+  const pc = document.querySelector('[data-now="photo"]');
+  if (pc) pc.href = new URL(`image-explorer/explore.html?at=${lat.toFixed(4)},${lon.toFixed(4)}&photo=${encodeURIComponent(p[0])}#earth`, root).href;
   const img = document.querySelector('[data-now="photo"] .now-pic');
   if (img && p[i('small image')]) {
     img.onload = () => { img.hidden = false; };

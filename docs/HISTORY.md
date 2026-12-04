@@ -244,3 +244,6 @@ the spot where it was taken.
   stays separate, since it shows the Earth itself.
 - Decided: every photo with coordinates links to the Earth map at that spot ("Show where this was taken"), copying the
   coordinates, and names its general area (the country, or the ocean) from Natural Earth data the site already keeps.
+- Decided (evening): the map gets its own word in the top menu; it returns visitors to the page they came from; every
+  map card stands on a dark band across the whole window (option D), so every page's title stays the same; the home
+  page shows the solar system map with cards for its views; guided tours, "This week" and measuring on the map.

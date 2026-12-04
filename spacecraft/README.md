@@ -18,7 +18,6 @@ home page's preview of the spacecraft still comes from this folder. Created by M
 | `fetch_spacecraft.py` | The data job (workflow `spacecraft-data.yml`, twice a day): Horizons positions, CelesTrak orbital elements, past missions' routes, the link check. |
 | `data/positions.json`, `data/tle.json`, `data/routes.json`, `data/links.json` | What the job writes. `tle.json` (since Nov 19, 2026): CelesTrak's OMM fields for each craft in Earth orbit, with its two-line set when the catalogue number has five digits. `routes.json`: each past mission's whole route (600 equal steps, worked out once and kept while its entry is unchanged) and, for drifting craft, their positions around today. |
 | `spacemap.js` | The renderer of the solar system map (`map/`): a subclass of the asteroid map's `SolarMap`, with the craft, their icons (close to Earth, the Moon and Mars) or small diamonds in their agency's colour (further out), groups and paths. |
-| `preview.js` | The home page's preview. |
 
 ## Positions
 

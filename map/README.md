@@ -67,3 +67,22 @@ metres), `pass` (Moon distances), `only` (`haz`, `risk`, `soon`), `orb`, `col` (
 `map/?view=1&hide=a` (the spacecraft alone), `map/?view=1&sel=s:juice` (JUICE, picked), `map/?focus=99942` (Apophis).
 
 Not endorsed by NASA, ESA or any other agency; no agency's logo is used.
+
+## Added on the evening of Dec 4, 2026
+
+- **Views by address:** `map/#spacecraft`, `#hazardous`, `#soon`, `#biggest`, `#week` set the filters; `#tours` and
+  `#famous` bring their row into view. The top menu's "Map" sheet and the home page's cards use them.
+- **This week:** Earth's neighbourhood (0.035 au across from Earth) and every pass within 10 Moon distances in the next
+  seven days, from NASA/JPL's close-approach data; an object found after the day's orbit list was copied is listed but
+  cannot be drawn yet.
+- **Guided tours** (`GUIDES` in `app.js`): each step moves the map, sets the filters and tells one thing. The words
+  are written in `GUIDES`; the counts, distances and light times are worked out from the map's own data when the step
+  shows, and Hera's next step is read from `spacecraft/catalogue.json`.
+- **Measuring:** the ruler button beside the zoom buttons; two taps give the distance between the objects and how long
+  light takes, updated as time moves.
+- **Back to …:** opened from another page of the site, the trail ends with a link back to it (the browser's own Back,
+  so the page returns to where it was).
+- Hash views, tours, famous passes and replays exclude each other: opening a view by address ends any of them and
+  returns the date to today (`clearModes()`); emptying the address's hash returns to the whole map.
+- `preview.js`: the home page's preview (the potentially hazardous asteroids, `asteroid-tracker/data/preview.json`,
+  and the spacecraft).

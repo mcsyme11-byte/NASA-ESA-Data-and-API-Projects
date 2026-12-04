@@ -26,10 +26,10 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120401">
-  <script type="module" src="../shared/footer.js?v=2026120401"></script>
-  <link rel="stylesheet" href="map.css?v=2026120401">
-  <script type="module" src="app.js?v=2026120401"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120402">
+  <script type="module" src="../shared/footer.js?v=2026120402"></script>
+  <link rel="stylesheet" href="map.css?v=2026120402">
+  <script type="module" src="app.js?v=2026120402"></script>
 </head>
 <body>
   <header class="topbar">
@@ -42,6 +42,7 @@
         <a href="../image-explorer/">Images</a>
         <a href="../space-watch/">Space Watch</a>
         <a href="../learn/">Learn</a>
+        <a href="./" aria-current="page">Map</a>
       </nav>
     </div>
   </header>
@@ -68,9 +69,11 @@
             </div>
             <div class="ovl ovl-scale"><span id="scaleLbl"></span><i id="scaleBar"></i></div>
             <div class="tourbanner" id="tourBanner" hidden></div>
+            <div class="ovl sm-meas" id="meas" hidden aria-live="polite"></div>
             <div class="sm-state" id="state" hidden></div>
             <button class="fp-open" type="button" id="openSheet" aria-controls="fpanel" aria-expanded="false">Filters <b id="nActive">0</b></button>
             <button type="button" id="recentre" hidden title="Put the centre object back in the middle">Re-centre</button>
+            <button type="button" id="measureBtn" aria-pressed="false" aria-label="Measure: tap two objects for the distance between them" title="Measure: tap two objects"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 14.5 14.5 3l2.5 2.5L5.5 17z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.5 11.5l1.5 1.5M9 9l1.5 1.5M11.5 6.5 13 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
             <button type="button" id="panBtn" aria-pressed="false" aria-label="Drag moves the map instead of turning it" title="Drag moves the map (also: the right or middle button, or Shift)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 2v16M2 10h16M10 2 7.5 4.5M10 2l2.5 2.5M10 18l-2.5-2.5M10 18l2.5-2.5M2 10l2.5-2.5M2 10l2.5 2.5M18 10l-2.5-2.5M18 10l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <div class="loading" id="loading"><span>Loading 43,468 asteroids and the spacecraft…</span></div>
           </div>
@@ -114,7 +117,16 @@
               <button class="chip" type="button" data-a="side">The side</button>
             </div>
           </div>
-          <div class="mapbar famous">
+          <div class="mapbar famous" id="tours">
+            <span class="barlbl">Guided tours</span>
+            <div class="seg" role="group" aria-label="Guided tours" data-hscroll>
+              <button class="chip" type="button" aria-pressed="false" data-guide="voyagers">Where are the Voyagers?</button>
+              <button class="chip" type="button" aria-pressed="false" data-guide="defence">Moving an asteroid</button>
+              <button class="chip" type="button" aria-pressed="false" data-guide="crowd">The crowd near Earth</button>
+              <button class="chip" type="button" aria-pressed="false" data-guide="mars">At Mars today</button>
+            </div>
+          </div>
+          <div class="mapbar famous" id="famous">
             <span class="barlbl">Famous close passes</span>
             <div class="seg" role="group" aria-label="Famous close passes" id="famousBtns" data-hscroll>
               <button class="chip" type="button" data-pass="toutatis-2004">Toutatis · 2004</button>
@@ -157,6 +169,7 @@
                   <button class="fp-vchip" type="button" data-view="soon" aria-pressed="false">Passing soon</button>
                   <button class="fp-vchip" type="button" data-view="missions" aria-pressed="false">Active missions</button>
                   <button class="fp-vchip" type="button" data-view="big" aria-pressed="false">The biggest</button>
+                  <button class="fp-vchip" type="button" data-view="week" aria-pressed="false">This week</button>
                 </div>
               </div>
 

@@ -34,8 +34,8 @@
     toTracker();
     addEventListener('hashchange', toTracker);
   </script>
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120401">
-  <script type="module" src="../shared/footer.js?v=2026120401"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120402">
+  <script type="module" src="../shared/footer.js?v=2026120402"></script>
 </head>
 <body>
   <header class="topbar">
@@ -48,6 +48,7 @@
         <a href="../image-explorer/">Images</a>
         <a href="../space-watch/">Space Watch</a>
         <a href="../learn/">Learn</a>
+        <a href="../map/">Map</a>
       </nav>
     </div>
   </header>
@@ -61,7 +62,6 @@
       <a href="tracker.html#risk">Impact risk</a>
       <a href="tracker.html#visible">Visible from here</a>
       <a href="mining.html">Within reach</a>
-      <a href="../map/">Map</a>
       <a href="tracker.html#search">Search</a>
     </nav>
     <header class="pagehead compact">
@@ -184,7 +184,7 @@
 
   <script type="module">
     // NASA and ESA Data Projects · the headline numbers, from the tracker's own data files · © 2026 Malcolm Syme · mcsyme11@gmail.com
-    import { reloadPage } from '../shared/reload.js?v=2026120401';
+    import { reloadPage } from '../shared/reload.js?v=2026120402';
     const $ = (id) => document.getElementById(id);
     const fmt = (v, d = 0) => v.toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d });
     const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));

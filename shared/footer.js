@@ -35,8 +35,7 @@ const SECTIONS = [
     ['This week', 'asteroid-tracker/tracker.html', { d: 'Every asteroid passing Earth in the next seven days' }],
     ['Impact risk', 'asteroid-tracker/tracker.html#risk', { d: 'NASA\'s and ESA\'s risk lists, side by side' }],
     ['Visible from here', 'asteroid-tracker/tracker.html#visible', { d: 'Passes you could see from your own sky' }],
-    ['Within reach', 'asteroid-tracker/mining.html', { added: '2026-11-17', d: 'What a spacecraft could reach, and what it is made of' }],
-    ['Solar system map', 'map/', { d: 'Every known near-Earth object among the planets' }]]],
+    ['Within reach', 'asteroid-tracker/mining.html', { added: '2026-11-17', d: 'What a spacecraft could reach, and what it is made of' }]]],
   ['Image Explorer', [['Overview', 'image-explorer/', { d: 'The project at a glance, and every part of it' }],
     ['Earth map', 'image-explorer/explore.html#earth', { d: 'Any day\'s satellite picture of the whole Earth' }],
     ['Globe', 'image-explorer/explore.html#globe', { d: 'The Earth turning, with storms, fires and volcanoes' }],
@@ -54,8 +53,14 @@ const SECTIONS = [
     ['Glossary', 'learn/glossary.html', { added: '2026-12-02', d: 'Every word and unit the site uses, explained' }],
     ['Compare worlds', 'learn/compare.html', { added: '2026-12-02', d: 'Two planets, moons or asteroids side by side' }],
     ['Timeline', 'learn/timeline.html', { added: '2026-12-02', d: 'Missions and discoveries, from 1958 to today' }]]],
+  // (Dec 4, 2026) the solar system map has its own word in the top menu; its sheet offers ready-made views (map/#…)
+  ['Map', [['The solar system map', 'map/', { added: '2026-12-04', d: 'The planets, the asteroids and the spacecraft, on one map' }],
+    ['Spacecraft', 'map/#spacecraft', { added: '2026-12-04', d: 'Every active mission, from Earth orbit to the Voyagers' }],
+    ['Hazardous asteroids', 'map/#hazardous', { added: '2026-12-04', d: 'The potentially hazardous ones, and the risk lists' }],
+    ['Passing soon', 'map/#soon', { added: '2026-12-04', d: 'Asteroids passing Earth in the next 30 days' }],
+    ['This week', 'map/#week', { added: '2026-12-04', d: 'What is passing Earth in the next seven days, close up' }],
+    ['Tours', 'map/#tours', { added: '2026-12-04', d: 'Short guided stories on the map' }]]],
   ['More', [['Sky Finder', 'sky-finder/', { d: 'Point your phone at tonight\'s passing asteroid' }],
-    ['The solar system map', 'map/', { added: '2026-12-04', d: 'The planets, the asteroids and the spacecraft, on one map' }],
     ['What’s new', 'whats-new/', { added: '2026-12-02', d: 'Every addition to the site, newest first' }],
     ['How the data is collected', 'data-collection/', { d: 'The automatic jobs that keep the data fresh' }],
     ['About', 'about/', { d: 'What this project is and who made it' }], ['Contact', 'contact/', { d: 'Questions, ideas and corrections' }]]]
@@ -134,7 +139,7 @@ function buildFooter() {
   // what the site holds, counted from SECTIONS and PAGES (the data jobs from the live status, once it has loaded)
   const sec = (n) => (SECTIONS.find(([t]) => t === n) || [, []])[1];
   const toolCount = 3 + sec('Space Watch').filter(([l]) => l !== 'Overview').length + 1
-    + sec('More').filter(([l]) => /Sky Finder|The solar system map/.test(l)).length;
+    + sec('More').filter(([l]) => /Sky Finder/.test(l)).length + (sec('Map').length ? 1 : 0);
   const pageCount = Object.keys(PAGES).filter((k) => k !== '404.html').length;
   const lessons = Object.values(PAGES).filter((v) => v[2] === 'lesson').length;
   const facts = document.createElement('ul');
@@ -225,6 +230,15 @@ const PAGES = {
   '404.html': ['Lost in space', ''],
 };
 const here = () => norm(location.pathname.slice(root.pathname.length));
+// (Dec 4, 2026) the name of a page of this site from its address, or null (the solar system map's "Back to …")
+export function pageName(url) {
+  try {
+    const u = new URL(url);
+    if (u.origin !== location.origin || !u.pathname.startsWith(root.pathname)) return null;
+    const k = norm(u.pathname.slice(root.pathname.length));
+    return PAGES[k] ? PAGES[k][0] : null;
+  } catch { return null; }
+}
 function crumbs() {
   const el = document.getElementById('back');
   if (!el || !el.classList.contains('backlink')) return;
@@ -464,6 +478,7 @@ const SECTION_LINES = {
   'Mars Data': 'Weather on Mars from two rovers, in figures.',
   'Space Watch': 'Four tools on the space around Earth and beyond.',
   Learn: 'Lessons with real data, and every word explained.',
+  Map: 'The planets, every near-Earth asteroid and the spacecraft, on one map.',
   More: 'Tools, news and the site itself.',
 };
 const folderOfSite = (href) => new URL(href, root).pathname.slice(root.pathname.length).split('/')[0];   // a SECTIONS address

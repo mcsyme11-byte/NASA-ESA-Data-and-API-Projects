@@ -26,7 +26,10 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   pass; a past mission's route replay; "Copy a link to this view" opened in a new tab; the filter sheet on a phone; an
   old address (`asteroid-tracker/map.html?focus=99942`, `spacecraft/`) opening the new map; coordinates typed on the
   Earth map, a nearby photo opened from its list; "Show where this was taken" on a photo of the home page and of the
-  globe (the coordinates on the clipboard, the Earth map at the spot on the photo's day).
+  globe (the coordinates on the clipboard, the Earth map at the spot on the photo's day). Added the same evening: "Map"
+  in the top menu and its views; "‹ Back to …" after opening the map from another page; the dark band behind every map
+  card; "This week"; the four guided tours; measuring two objects; the home page's map and its six cards; the app
+  shortcut (a long press on the installed icon).
 - [ ] Data updates (for its chat; handoff of Dec 4, 2026): `dev/data_jobs.json` still links the "Spacecraft data" job
   to `spacecraft/`, which now forwards to `map/` (link it to `map/`, named "The solar system map"); and no page reads
   `asteroid-tracker/data/spacecraft.json` any more (the solar system map uses `spacecraft/data/positions.json`), so
@@ -67,6 +70,8 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   row of names in the camera view; the ISS or Tiangong passes.
 - [ ] ESA NEOCC's answer on the credit line and on downloading the risk list twice a day: email to `neocc@esa.int`
   drafted Nov 19, 2026, sent by the developer; record the answer in `docs/DATA-SOURCES.md`.
+- [ ] Asteroid Tracker chat (hand-off of Dec 4, 2026): remove `asteroid-tracker/preview.js`, no longer used by any
+  page, and show the home page's closest pass (`soon.js`) without the source's brackets, "(2026 WZ4)".
 
 ## 2. Image Explorer (version 1 live Nov 9, 2026; home page Nov 12)
 

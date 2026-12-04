@@ -26,8 +26,8 @@
   <link rel="manifest" href="site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="shared/theme.css?v=2026120401">
-  <script type="module" src="shared/footer.js?v=2026120401"></script>
+  <link rel="stylesheet" href="shared/theme.css?v=2026120402">
+  <script type="module" src="shared/footer.js?v=2026120402"></script>
 </head>
 <body>
   <svg class="starfield" aria-hidden="true" id="stars"></svg>
@@ -41,6 +41,7 @@
         <a href="image-explorer/">Images</a>
         <a href="space-watch/">Space Watch</a>
         <a href="learn/">Learn</a>
+        <a href="map/">Map</a>
       </nav>
     </div>
   </header>
@@ -75,11 +76,11 @@
         <span class="aside">from the site’s own copies of NASA, ESA, NOAA and CelesTrak data, updated through the day</span>
       </div>
       <div class="cards today" id="todayCards">
-        <a class="card now" href="asteroid-tracker/tracker.html" data-now="asteroid">
+        <a class="card now" href="map/#week" data-now="asteroid">
           <div class="kicker">Next close asteroid</div>
           <div class="now-v">&#8199;</div>
           <p>&#8199;</p>
-          <div class="foot"><span class="badges"><span class="badge nasa">NASA/JPL</span></span><span class="go">This week</span></div>
+          <div class="foot"><span class="badges"><span class="badge nasa">NASA/JPL</span></span><span class="go">On the map</span></div>
         </a>
         <a class="card now" href="space-weather/" data-now="sun">
           <div class="kicker">The Sun</div>
@@ -93,12 +94,12 @@
           <p>&#8199;</p>
           <div class="foot"><span class="badges"><span class="badge">CelesTrak</span></span><span class="go">Orbit Watch</span></div>
         </a>
-        <a class="card now" href="image-explorer/explore.html#globe" data-now="photo">
+        <a class="card now" href="image-explorer/explore.html#earth" data-now="photo">
           <img class="now-pic" alt="" width="64" height="64" hidden>
           <div class="kicker">From the space station</div>
           <div class="now-v">&#8199;</div>
           <p>&#8199;</p>
-          <div class="foot"><span class="badges"><span class="badge nasa">NASA</span></span><span class="go">The globe</span></div>
+          <div class="foot"><span class="badges"><span class="badge nasa">NASA</span></span><span class="go">Where it was taken</span></div>
         </a>
         <a class="card now" href="planet-maps/" data-now="mars">
           <div class="kicker">On Mars</div>
@@ -262,21 +263,53 @@
 
     <section class="section" id="live" aria-labelledby="liveTitle">
       <div class="section-head">
-        <div><div class="kicker">Right now</div><h2 id="liveTitle">Everything we have out there</h2></div>
-        <span class="aside">positions from NASA/JPL Horizons and CelesTrak, updated daily</span>
+        <div><div class="kicker">Right now</div><h2 id="liveTitle">The solar system map</h2></div>
+        <span class="aside">positions from NASA/JPL and CelesTrak, updated every day</span>
       </div>
       <div class="panel">
-        <div class="ph"><h3 id="liveCount">Active spacecraft and stations</h3><span class="aside" id="liveNote">from NASA, ESA, JAXA, ISRO, CNSA and others, from the space station to the Voyagers</span></div>
-        <div class="pb"><a class="stage" id="liveFrame" href="map/?view=1&amp;hide=a" aria-label="Open the solar system map with the spacecraft"><canvas id="preview" aria-hidden="true"></canvas></a></div>
+        <div class="ph"><h3 id="liveCount">The planets, the hazardous asteroids and the spacecraft, today</h3><span class="aside" id="liveNote">every near-Earth asteroid and every mission on the full map, with filters</span></div>
+        <div class="pb"><a class="stage" id="liveFrame" href="map/" aria-label="Open the solar system map"><canvas id="preview" aria-hidden="true"></canvas></a></div>
         <div class="pf callout">
           <div class="t" id="soon" hidden></div>
-          <a class="btn outline" id="liveBtn" href="map/?view=1&amp;hide=a">Explore the spacecraft</a>
+          <a class="btn outline" id="liveBtn" href="map/">Open the solar system map</a>
         </div>
+      </div>
+      <div class="cards three" role="group" aria-label="Ready-made views of the solar system map">
+        <a class="card" href="map/#spacecraft">
+          <div class="kicker">On the map</div><h3>The spacecraft</h3>
+          <p>Every active mission, from the space station to the Voyagers, in its agency's colour.</p>
+          <div class="foot"><span class="badges"><span class="badge nasa">NASA/JPL</span><span class="badge">CelesTrak</span></span><span class="go">Open</span></div>
+        </a>
+        <a class="card" href="map/#hazardous">
+          <div class="kicker">On the map</div><h3>Hazardous asteroids</h3>
+          <p>The potentially hazardous ones: at least about 140 m across, on orbits that come close to Earth's.</p>
+          <div class="foot"><span class="badges"><span class="badge nasa">NASA/JPL</span><span class="badge esa">ESA</span></span><span class="go">Open</span></div>
+        </a>
+        <a class="card" href="map/#soon">
+          <div class="kicker">On the map</div><h3>Passing soon</h3>
+          <p>The asteroids that pass within 10 Moon distances of Earth in the next 30 days, ringed.</p>
+          <div class="foot"><span class="badges"><span class="badge nasa">NASA/JPL</span></span><span class="go">Open</span></div>
+        </a>
+        <a class="card" href="map/#week">
+          <div class="kicker">On the map</div><h3>This week</h3>
+          <p>Earth's neighbourhood close up, with every pass of the next seven days in a list.</p>
+          <div class="foot"><span class="badges"><span class="badge nasa">NASA/JPL</span></span><span class="go">Open</span></div>
+        </a>
+        <a class="card" href="map/#tours">
+          <div class="kicker">On the map</div><h3>Guided tours</h3>
+          <p>Short stories told on the map: where the Voyagers are, moving an asteroid, the crowd near Earth, Mars today.</p>
+          <div class="foot"><span class="badges"><span class="badge">Tour</span></span><span class="go">Open</span></div>
+        </a>
+        <a class="card" href="map/#famous">
+          <div class="kicker">On the map</div><h3>Famous close passes</h3>
+          <p>Eight passes that made the news, replayed day by day, from Toutatis in 2004 to 2024 YR4’s pass by the Moon expected in 2032.</p>
+          <div class="foot"><span class="badges"><span class="badge nasa">NASA/JPL</span></span><span class="go">Open</span></div>
+        </a>
       </div>
     </section>
 
     <section class="section" aria-labelledby="hAlso">
-      <div class="section-head"><div><div class="kicker">Also</div><h2 id="hAlso">Two smaller tools</h2></div></div>
+      <div class="section-head"><div><div class="kicker">Also</div><h2 id="hAlso">Two more to try</h2></div></div>
       <div class="cards two">
         <a class="card" href="sky-finder/">
           <div class="kicker">Phone app</div>
@@ -284,11 +317,11 @@
           <p>Point your phone at the sky to find the asteroid passing tonight, with the Moon, planets and space stations to guide you. Pin it to your home screen.</p>
           <div class="foot"><span class="badge">Phone</span><span class="go">Open</span></div>
         </a>
-        <a class="card" href="map/">
-          <div class="kicker">Map</div>
-          <h3>The solar system map</h3>
-          <p>All 43,000 known near-Earth asteroids with the planets and spacecraft, on any date, with filters for everything on it.</p>
-          <div class="foot"><span class="badge nasa">NASA/JPL</span><span class="go">Open</span></div>
+        <a class="card" href="learn/compare.html">
+          <div class="kicker">Learn</div>
+          <h3>Compare worlds</h3>
+          <p>Any two planets, moons or asteroids side by side, to scale: what you would weigh there, how long a day lasts, and how to get there.</p>
+          <div class="foot"><span class="badge">Learn</span><span class="go">Open</span></div>
         </a>
       </div>
     </section>
@@ -301,22 +334,11 @@
   </main>
 
   <script type="module">
-    // the live preview of the spacecraft (spacecraft/preview.js); if its data cannot be loaded, the asteroids'
-    // preview (asteroid-tracker/preview.js) takes its place; the page works without either
-    import { mountCraftPreview } from './spacecraft/preview.js';
-    const $ = (id) => document.getElementById(id);
-    mountCraftPreview($('preview'), 'spacecraft/', {
-      onCount: (n) => { $('liveCount').textContent = n + ' spacecraft and stations'; },
-    }).catch(async () => {
-      const { mountPreview } = await import('./asteroid-tracker/preview.js');
-      $('liveFrame').href = 'map/'; $('liveFrame').setAttribute('aria-label', 'Open the solar system map');
-      $('liveTitle').textContent = 'The solar system, right now';
-      $('liveNote').textContent = 'and the inner planets, moving round the Sun';
-      $('liveBtn').textContent = 'Explore the solar system';
-      return mountPreview($('preview'), 'asteroid-tracker/data/preview.json', {
-        onCount: (n) => { $('liveCount').textContent = n.toLocaleString('en-CA') + ' potentially hazardous asteroids'; },
-      });
-    }).catch(() => { document.getElementById('live').hidden = true; });
+    // the live preview of the solar system map (map/preview.js, Dec 4, 2026): the hazardous asteroids and the spacecraft;
+    // the page works without it
+    import { mountMapPreview } from './map/preview.js';
+    mountMapPreview(document.getElementById('preview'), new URL('./', location.href).href)
+      .catch(() => { document.getElementById('liveFrame').hidden = true; });
   </script>
   <script type="module">
     // the closest asteroid pass of the coming week (asteroid-tracker/soon.js); hidden if the data cannot be loaded
@@ -324,7 +346,7 @@
     mountSoon(document.getElementById('soon'), 'asteroid-tracker/data/soon.json', 'asteroid-tracker/').catch(() => {});
   </script>
   <script type="module" src="shared/today.js"></script>
-  <script type="module" src="shared/home.js?v=2026120401"></script>
+  <script type="module" src="shared/home.js?v=2026120402"></script>
   <script type="module" src="shared/starfield.js"></script>
 </body>
 </html>

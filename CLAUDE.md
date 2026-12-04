@@ -22,7 +22,7 @@ and `dev/check_docs.py` refuses any that is missing):
 | Orbit & Space Watch | **Planetary Maps** | `planet-maps/` | Zoomable maps of the Moon and Mars with landing sites, rover routes and place names (NASA Solar System Treks) | Nov 17, 2026 |
 | Learn | **Learn** | `learn/` | Five lessons with real data and a quiz each, a glossary, Compare worlds and a timeline of missions (the data files of the projects; NASA NSSDCA fact sheets) | Dec 2, 2026 |
 | Utility | **Sky Finder** | `sky-finder/` | An installable phone web app that points to tonight's passing asteroid | Nov 12, 2026 |
-| Utility | **The solar system map** | `map/` | The planets, every near-Earth asteroid and comet, and the active spacecraft of NASA, ESA and others on one map, with filters for everything on it; it took the place of the Asteroid Tracker's map and the spacecraft map (`spacecraft/` keeps the spacecraft's facts in `catalogue.json`, checked by hand, their data job `spacecraft-data.yml` and the home page's preview) | Dec 4, 2026 |
+| Utility | **The solar system map** | `map/` | The planets, every near-Earth asteroid and comet, and the active spacecraft of NASA, ESA and others on one map, with filters for everything on it; it took the place of the Asteroid Tracker's map and the spacecraft map (`spacecraft/` keeps the spacecraft's facts in `catalogue.json`, checked by hand, their data job `spacecraft-data.yml` and the map's renderer `spacemap.js`; the home page's preview is `map/preview.js`, since Dec 4, 2026) | Dec 4, 2026 |
 
 Orbit & Space Watch was planned and published on Nov 17, 2026, one chat and folder per tool; the plan, the approved
 sources and what each reuses are in `docs/PROJECT-NOTES.md` and `docs/ROADMAP.md` (section 5). Site pages that are not
@@ -118,7 +118,7 @@ inside its own folder.
   its name and the page above it in the page trail (`PAGES`) of the same file. **Since Nov 19, 2026** a new page, or a page whose
   title or description changes, gets its preview card for shared links by running `python3 dev/build_social.py`
   (`dev/check_docs.py` refuses a page without it); the site search finds new pages by itself. Every page's menu is Asteroids, Mars, Images,
-  Space Watch, Learn (copy it from any page; Learn added Dec 2, 2026; the mark and name lead home, no "Home" item since Dec 3, 2026). **Since Nov 18, 2026** every page of a project with more than one page carries
+  Space Watch, Learn, Map (copy it from any page; Learn added Dec 2, 2026, Map, the solar system map, Dec 4, 2026; the mark and name lead home, no "Home" item since Dec 3, 2026). **Since Nov 18, 2026** every page of a project with more than one page carries
   the project's tab bar (`nav.tabs.bar`), since Dec 1, 2026 straight after the page trail and before the page head (Overview first, then every page; `docs/DESIGN.md`,
   "Project tab bar"): a new page is added to the bar on every page of its project in the same change, and a new project folder to
   `TAB_PROJECTS` in `dev/check_styles.py`. Every page head has the same frame and sizes, with no kicker (DESIGN.md, "Page head"). Pages with live or updated data
