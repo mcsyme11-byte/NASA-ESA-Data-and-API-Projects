@@ -108,7 +108,9 @@ about a minute. GitHub's own `schedule` stays in every workflow as the backup. S
 starts with a gate job (`python3 dev/datajob.py --gate <job> '<cron>'`): when GitHub starts a scheduled run late and
 the job has already run successfully since that cron time, the run's other jobs are skipped, so no source is asked
 twice for one slot. A run started by the clock, by hand or by a push always goes ahead; so does a late start when the
-on-time run failed or never came.
+on-time run failed or never came. Since Dec 4, 2026 a late start also goes ahead as the retry when the job's status
+file on main records any source as failed (read through GitHub's API, `failed_sources` in `dev/datajob.py`); Orbit
+and Spacecraft data still ask CelesTrak only when its two hours have passed.
 
 **CelesTrak's two-hour limit (decided Nov 20, 2026).** CelesTrak asks for its active list at most once in two hours and
 blocks addresses that ask more; on Nov 20, 2026 GitHub's late start of Orbit data came 72 minutes after Spacecraft

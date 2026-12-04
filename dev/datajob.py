@@ -194,8 +194,24 @@ def last_cron_time(cron, now):
     return None
 
 
+def failed_sources(job):
+    """The job's sources whose state is 'failed' in its status file on main (read through GitHub's API, since the gate
+    job checks out dev/ only); an empty list when the file cannot be read."""
+    url = 'https://api.github.com/repos/%s/contents/shared/data/status/%s.json?ref=main' % (
+        os.environ.get('GITHUB_REPOSITORY', ''), job)
+    try:
+        req = urllib.request.Request(url, headers={'Accept': 'application/vnd.github.raw+json',
+                                                   'Authorization': 'Bearer ' + os.environ.get('GITHUB_TOKEN', '')})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            sources = json.load(r).get('sources', {})
+    except Exception:
+        return []
+    return sorted(k for k, v in sources.items() if isinstance(v, dict) and v.get('state') == 'failed')
+
+
 def gate(job, cron):
-    """run=false for a late scheduled start when the slot has already had a successful run."""
+    """run=false for a late scheduled start when the slot has already had a successful run and no source of the job
+    is recorded as failed (a failed source makes the late start the retry)."""
     def answer(run, why):
         print(why)
         out = os.environ.get('GITHUB_OUTPUT')
@@ -221,6 +237,10 @@ def gate(job, cron):
     this = os.environ.get('GITHUB_RUN_ID', '')
     done = [x for x in runs if str(x.get('id')) != this and x.get('conclusion') == 'success']
     late = int((now - slot).total_seconds() // 60)
+    failed = failed_sources(job) if done else []
+    if failed:
+        return answer(True, 'The %s UTC slot ran at %s, but %s failed: this run (%d min late) goes ahead as the retry.'
+                      % (slot.strftime('%H:%M'), done[-1].get('run_started_at', '?')[11:16], ', '.join(failed), late))
     if done:
         return answer(False, 'The %s UTC slot already ran successfully at %s (%s); GitHub started this run %d min late, '
                       'so it is skipped.' % (slot.strftime('%H:%M'), done[-1].get('run_started_at', '?')[11:16],

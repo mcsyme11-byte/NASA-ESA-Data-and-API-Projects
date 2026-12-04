@@ -2,6 +2,14 @@
 
 # Change log
 
+## December 4, 2026 — Data updates: a failed source is retried by the late run
+
+- **The gate** (`dev/datajob.py --gate`): a late scheduled start, which was skipped whenever its slot had already run
+  successfully, now goes ahead as the retry when the job's status file on main records a source as failed
+  (`failed_sources`, read through GitHub's API). CelesTrak's two-hour guard still applies. Occasion: CelesTrak's
+  timeouts and HTTP 403 on Dec 3 and 4, 2026, and the astronaut photo site out of reach on Dec 3; documented in
+  `docs/DATA-UPDATES.md` ("The outside clock").
+
 ## December 4, 2026 — The solar system map, the Earth map's coordinates and the photo link
 
 Approved by the developer from a mock-up on Dec 3, 2026 (`docs/documents/source/2026-12-03 - Solar system map

@@ -121,6 +121,13 @@ one GitHub issue labelled `data-health`.
   on Dec 1 (checked Dec 2, 2026). The log then shows "famous.json written" or "famous.json: no change". Note for the
   Asteroid Tracker chat: when nothing changed, `updated` is not moved forward, so from then on every run asks Horizons
   for the famous passes again (twice a day) until a pass changes.
+- [ ] Confirm the retry of a failed source by the late scheduled run (added Dec 4, 2026, `failed_sources` in
+  `dev/datajob.py`): the next time a source fails, the gate of GitHub's late start says "goes ahead as the retry"
+  and the source is read again (CelesTrak only after its two hours). Occasion: on Dec 3, 2026 CelesTrak timed out for
+  every Orbit data request at 23:13 UTC and answered HTTP 403 for the active list at 02:18 UTC on Dec 4 (its
+  one-download-per-update rule, counted per address; GitHub's machines share addresses), and NASA's astronaut
+  photo site could not be reached at 19:13 UTC; the run by hand at 02:18 UTC read the photos, the catalogue, the
+  debris and the close passes, and the previous active list stayed on the site.
 - [ ] Confirm the first scheduled run of "Place and map lists" on January 2, 2027.
 - [ ] "Within reach" (monthly, since Nov 17, 2026): confirm its first scheduled run, due about December 15, 2026 (28
   days after the files were built by hand): the Asteroid data run's job "reach" ran, saved `reach.json` and
