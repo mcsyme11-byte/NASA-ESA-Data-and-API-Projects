@@ -10,7 +10,7 @@
 
 const VER = new URL(import.meta.url).search;
 const root = new URL('../', import.meta.url.split('?')[0]);
-import { areaOf, fmtLL, earthMapLink, copyThenGo } from './area.js?v=2026120404';
+import { areaOf, fmtLL, earthMapLink, copyThenGo } from './area.js?v=2026120405';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

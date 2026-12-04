@@ -36,7 +36,7 @@ SHARED = ['readbar', 'scrollbox', 'sourcefold', 'totop', 'glide', 'glides', 'rev
           'need', 'chart', 'chartcard', 'display-link', 'summary', 'updated', 'facts', 'light', 'livestatus',
           'levels', 'board', 'board-head', 'jobs', 'job', 'job-when', 'job-side', 'job-state', 'srcstate', 'ticks',
           'reload', 'reloader', 'rnote', 'phtitle', 'nowrap', 'img-failed', 'egg-turn', 'egg-comet',
-          'navsearch', 'fsearch', 'dlg', 'shead2', 'sbody', 'sfoot', 'hits', 'keylist', 'grouph', 'hlink', 'newdot', 'skel', 'hit', 'keyhint', 'mapsurface', 'ovl-title', 'mapkey',
+          'navsearch', 'fsearch', 'dlg', 'shead2', 'sbody', 'sfoot', 'hits', 'keylist', 'grouph', 'hlink', 'navfind', 'navfind-box', 'navfind-list', 'nf-close', 'fg-read', 'skel', 'hit', 'keyhint', 'mapsurface', 'ovl-title', 'mapkey',
           'now', 'now-v', 'now-pic', 'today', 'term', 'termtip', 'dlbar', 'dl', 'finstall', 'fband', 'ftools', 'ffacts', 'fsrc', 'fwho',
           'gn-sheet', 'gn-curtain', 'gn-links', 'rv', 'fshort', 'finder', 'rail', 'shot', 'ways']
 

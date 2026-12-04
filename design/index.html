@@ -27,14 +27,14 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120404">
-  <script type="module" src="../shared/footer.js?v=2026120404"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120405">
+  <script type="module" src="../shared/footer.js?v=2026120405"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap">
       <a class="brand" href="../" aria-label="NASA and ESA Data Projects, home">
-        <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../shared/emblem.svg#e"/></svg><span class="bname">NASA and ESA Data Projects</span></a>
+        <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../shared/emblem.svg#e"/></svg><span class="bname">NEDAP</span></a>
       <nav class="nav" aria-label="Projects">
         <a href="../asteroid-tracker/">Asteroids</a>
         <a href="../mars-data/">Mars</a>
@@ -376,7 +376,7 @@
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Updated" data-demo-icon></button><span class="rnote ok">Updated 13:05</span></span> ·
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Failed" data-demo-icon></button><span class="rnote fail">Couldn’t reload, try again</span></span></p>
       <script type="module">
-        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026120404';
+        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026120405';
         const demo = () => new Promise((ok) => setTimeout(() => ok(true), 1000));
         for (const b of document.querySelectorAll('[data-demo-part]')) reloadPart(b, demo);
         reloadPage(document.getElementById('demoReloadAll'), demo);
@@ -418,7 +418,7 @@
 
     <section class="section" aria-labelledby="h-tools">
       <div class="section-head"><div><div class="kicker">Section 12</div><h2 id="h-tools">Site tools</h2></div><p class="aside">Added Nov 19, 2026. Most are added by <code>shared/footer.js</code> on every page.</p></div>
-      <p class="caption">The search button (<code>.navsearch</code>, in the top bar from 761 px) and <code>.fsearch</code> (in the footer) open the site search, a <code>dialog.dlg</code> with <code>.shead2</code>, <code>.sbody</code> and <code>.sfoot</code>, results in <code>.hits</code>; the same panel lists the shortcuts in a <code>.keylist</code>. Keys are shown with <code>&lt;kbd&gt;</code>. A section heading gets <code>.hlink</code> (Copy link to this section); a menu item gets <code>.newdot</code> for a tool added since the last visit.</p>
+      <p class="caption">The search icon (<code>.navsearch</code>, in the top bar from 761 px) opens into a search field in the bar (<code>.navfind</code>, since Dec 4, 2026; try it above), with the results under it; <code>.fsearch</code> (in the footer) and phones open the site search, a <code>dialog.dlg</code> with <code>.shead2</code>, <code>.sbody</code> and <code>.sfoot</code>, results in <code>.hits</code>; the same panel lists the shortcuts in a <code>.keylist</code>. Keys are shown with <code>&lt;kbd&gt;</code>. A section heading gets <code>.hlink</code> (Copy link to this section). Every search box understands a question (<code>shared/ask.js</code>): its answer comes first, and <code>.fg-read</code> says what was searched for when a typing slip was put right.</p>
       <div class="actions"><button class="fsearch" type="button" id="demoSearch">Search the site</button> <span><kbd>/</kbd> <kbd>Ctrl</kbd> <kbd>K</kbd> <kbd>?</kbd> <kbd>1</kbd> <kbd>←</kbd> <kbd>→</kbd></span></div>
       <div class="section-head sub"><h2>Loading shapes</h2></div>
       <p class="caption">In place of <code>.loading</code>'s three lines when the shape of what loads is known: <code>.skel.chart</code>, <code>.skel.rows</code>, <code>.skel.num</code> and <code>.skel.line</code>, each with <code>aria-hidden="true"</code> and the words for screen readers beside it (<code>.sr</code>).</p>
@@ -482,8 +482,8 @@
   </main>
   <script type="module">
     // the example button opens the real site search
-    import { openSearch } from '../shared/footer.js?v=2026120404';
-    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026120404';
+    import { openSearch } from '../shared/footer.js?v=2026120405';
+    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026120405';
     document.getElementById('demoSearch').addEventListener('click', () => openSearch());
     // the example map gets the same controls as every map of the site
     const demo = document.getElementById('demoMap');

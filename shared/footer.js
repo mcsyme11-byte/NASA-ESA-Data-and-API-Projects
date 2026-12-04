@@ -65,8 +65,8 @@ const SECTIONS = [
     ['How the data is collected', 'data-collection/', { d: 'The automatic jobs that keep the data fresh' }],
     ['About', 'about/', { d: 'What this project is and who made it' }], ['Contact', 'contact/', { d: 'Questions, ideas and corrections' }]]]
 ];
-// `added` (YYYY-MM-DD): the day a page was published; the menu marks its part of the site with a small dot for visitors
-// who were last here before that day (newDots below). Give each new page its date when it is published.
+// `added` (YYYY-MM-DD): the day a page was published, kept as a record (the menu's dot that used it was removed on
+// Dec 4, 2026; What's new lists every addition). Give each new page its date when it is published.
 // the bottom row (Dec 1, 2026): Legal holds Privacy, Terms, Credits and the licence, so they are not repeated here
 const LEGAL = [['Legal', 'legal/'], ['Source code', REPO, { external: true }]];
 // the site's version, from this file's version tag (?v=YYYYMMDDNN, raised with every change of the shared files), linked
@@ -594,6 +594,7 @@ function menuSheet(navEl, bar) {
   });
   addEventListener('resize', () => { if (cur !== null) fit(); });
   addEventListener('pagehide', hide);
+  addEventListener('nedap:closemenu', hide);          // (Dec 4, 2026) the top bar's search, opening, closes the sheet
 }
 let drawer = null;
 function openDrawer(btn) {
@@ -674,7 +675,12 @@ const VER = new URL(import.meta.url).search;
 const shared = (f) => new URL(f + VER, import.meta.url).href;
 const ICON_SEARCH = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 const ICON_LINK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 014 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 01-4-4L5 7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
-export const openSearch = async (q = '') => (await import(shared('search.js'))).openSearch(q);
+// the top bar's search where the bar shows it (from 761 px, shared/navfind.js), else the search panel (shared/search.js)
+export const openSearch = async (q = '') => {
+  const nf = document.querySelector('.topbar .navfind');
+  if (nf && getComputedStyle(nf).display !== 'none') return (await import(shared('navfind.js'))).openNavFind(nf, q);
+  return (await import(shared('search.js'))).openSearch(q);
+};
 const openKeys = async () => (await import(shared('keys.js'))).openKeys();
 
 // typing in a box, or a control that uses the keys itself, keeps them
@@ -704,16 +710,20 @@ function shortcuts() {
   });
 }
 
-// the search button in the top bar (from 761 px) and "Search the site" in the footer (every width)
+// the search in the top bar (from 761 px: since Dec 4, 2026 a small icon that opens into a search field in the bar,
+// shared/navfind.js) and "Search the site" in the footer (every width)
 function searchButtons() {
   const wrap = document.querySelector('.topbar .wrap');
   if (wrap && !wrap.querySelector('.navsearch') && !document.body.hasAttribute('data-nosearch')) {
+    const nf = Object.assign(document.createElement('div'), { className: 'navfind' });
     const b = Object.assign(document.createElement('button'), { type: 'button', className: 'navsearch' });
-    b.innerHTML = ICON_SEARCH + '<span class="t">Search</span><kbd>/</kbd>';
-    b.setAttribute('aria-label', 'Search the site');
+    b.innerHTML = ICON_SEARCH;
+    b.setAttribute('aria-label', 'Search the site, or ask a question');
+    b.setAttribute('aria-expanded', 'false');
     b.addEventListener('click', () => openSearch());
+    nf.append(b);
     const end = wrap.querySelector('.topend');
-    if (end) end.prepend(b); else wrap.append(b);
+    if (end) end.prepend(nf); else wrap.append(nf);
   }
   const toolsRow = document.querySelector('footer.footer .ftools');
   if (toolsRow && !toolsRow.querySelector('.fsearch')) {
@@ -746,26 +756,10 @@ function sectionLinks() {
   }
 }
 
-// a dot in the menu beside each part of the site with a page published since the visitor's last visit (the date of the
-// last visit is kept in this browser only, never sent; Privacy page); nothing on a first visit
-function newDots() {
-  let prev;
-  try {
-    prev = sessionStorage.getItem('nedap-prev');
-    if (prev === null) { prev = localStorage.getItem('nedap-last') || ''; sessionStorage.setItem('nedap-prev', prev); }
-    localStorage.setItem('nedap-last', new Date().toISOString().slice(0, 10));
-  } catch { return; }
-  if (!prev) return;
-  // the menu's words only (Dec 3, 2026: the links inside the menu's panels were given dots too), matched by the part of
-  // the site each word opens (shared/footer.js, menuSheet)
-  const fresh = new Set();
-  for (const [name, items] of SECTIONS) {
-    if (items.some(([, , o]) => o && o.added && o.added > prev && !o.soon)) fresh.add(name);
-  }
-  for (const w of document.querySelectorAll('.topbar .nav > [data-sec]')) {
-    if (!fresh.has(w.dataset.sec) || w.querySelector('.newdot')) continue;
-    w.insertAdjacentHTML('beforeend', '<span class="newdot" aria-hidden="true"></span><span class="sr"> (new since your last visit)</span>');
-  }
+// (Dec 4, 2026) the menu's dot for parts of the site with new pages was removed (decided by the developer); the date of
+// the last visit it kept in this browser is deleted (Privacy page)
+function dropLastVisit() {
+  try { localStorage.removeItem('nedap-last'); sessionStorage.removeItem('nedap-prev'); } catch { /* nothing kept */ }
 }
 
 // "On this page" bars (nav.tabs[data-spy] with links to #sections): the section being read is marked
@@ -923,7 +917,7 @@ function appBar() {
 }
 
 function siteTools() {
-  try { searchButtons(); shortcuts(); sectionLinks(); newDots(); spy(); } catch { /* the page works without them */ }
+  try { searchButtons(); shortcuts(); sectionLinks(); dropLastVisit(); spy(); } catch { /* the page works without them */ }
   try { termTips(); downloads(); installButton(); offlineCopy(); appBar(); } catch { /* the page works without them */ }
 }
 

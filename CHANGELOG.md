@@ -2,6 +2,24 @@
 
 # Change log
 
+## December 4, 2026 (afternoon) — Questions in the search, the top bar's search field, the NEDAP name, the photographs
+
+Decided by the developer the same day.
+
+- **The search understands questions** (`shared/ask.js`, used by every search box through `shared/finder.js`): typing
+  slips are put right ("wjere", "astroid"), the question's own words are set aside ("I want to learn about the sun"
+  looks for "sun"), and an "Answer" group comes first, worked out in the browser from the site's own data: where the
+  International Space Station or Tiangong is now (its orbit from CelesTrak's elements, over which country or ocean),
+  the largest near-Earth asteroid known, the biggest and the closest asteroid passing soon, and the pages about a
+  world, the Sun, the Moon, the aurora or space junk. A result needs every word looked for, or, when none has them
+  all, most of them; words of three letters or fewer must start a word ("iss" is no longer found in "missions").
+- **The top bar's search** is a small icon that opens into a search field in the bar, with the results under it
+  (`shared/navfind.js`); `/` and Ctrl+K open it. On phones the search panel opens, as before.
+- **The top bar** names the site "NEDAP" beside the mark, at every width (every page, through an HTML parser).
+- **The menu's glowing dot** beside parts of the site with new pages was removed, and the date of the last visit it
+  kept in the browser is deleted (Privacy page).
+- **Compare worlds:** the photographs keep one size on every screen (up to 380 px), with their credit straight under
+  them.
 ## December 4, 2026 — Image Explorer: cataloged astronaut photos of the last three years
 
 - The astronaut photo job looks back three years for NASA's cataloged photos (none cataloged since Nov 19, 2025) and

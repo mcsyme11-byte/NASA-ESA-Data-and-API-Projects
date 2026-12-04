@@ -47,7 +47,7 @@ function build() {
   dlg.className = 'dlg searchdlg';
   dlg.setAttribute('aria-label', 'Search the site');
   dlg.innerHTML = '<div class="shead2"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
-    + '<input type="search" placeholder="Search pages, asteroids, planets, pictures…" aria-label="Search the site" autocomplete="off" spellcheck="false" aria-controls="sresults" role="combobox" aria-autocomplete="list" aria-expanded="true">'
+    + '<input type="search" placeholder="Search, or ask a question…" aria-label="Search the site, or ask a question" autocomplete="off" spellcheck="false" aria-controls="sresults" role="combobox" aria-autocomplete="list" aria-expanded="true">'
     + '<button type="button" class="close" aria-label="Close the search">×</button></div>'
     + '<div class="sbody fresults" id="sresults" role="listbox" aria-label="Results"></div>'
     + '<div class="sfoot"><span class="count" aria-live="polite"></span><span class="keyhint"><kbd>↑</kbd> <kbd>↓</kbd> to choose · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</span></div>';

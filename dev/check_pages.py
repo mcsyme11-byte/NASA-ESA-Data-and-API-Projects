@@ -435,7 +435,27 @@ async def run(outdir, widths, only):
                         if (chip) { chip.click(); await wait(1200);
                           if (!document.querySelectorAll('#finderResults a.hit').length) bad.push('the idea "' + chip.textContent + '" under the home search gave no results');
                           box.value = ''; box.dispatchEvent(new Event('input')); box.blur(); } }
-                      const open = document.querySelector('button.navsearch, button.fsearch');
+                      // (Dec 4, 2026) the top bar's search opens into a field in the bar (shared/navfind.js) where the bar
+                      // shows it; else, and from the footer, the search panel opens. Both answer a question.
+                      const nf = document.querySelector('.topbar .navfind'), nfShown = nf && getComputedStyle(nf).display !== 'none';
+                      if (nfShown) { nf.querySelector('button.navsearch').click(); await wait(600);
+                        const inp = nf.querySelector('.navfind-box input');
+                        if (!inp || !nf.classList.contains('open')) bad.push('the top bar search does not open');
+                        else { if (document.activeElement !== inp) bad.push('the top bar search does not take the keyboard when it opens');
+                          inp.value = 'wjere is the iss'; inp.dispatchEvent(new Event('input')); await wait(1500);
+                          const list = nf.querySelector('.navfind-list'), lr = list.getBoundingClientRect();
+                          if (nf.querySelectorAll('.navfind-list a.hit').length < 2) bad.push('the top bar search gave no results for "wjere is the iss"');
+                          if (!nf.querySelector('.navfind-list .fg-read')) bad.push('the top bar search did not put "wjere" right');
+                          if (lr.left < -1 || lr.right > innerWidth + 1) bad.push('the top bar search results run off the window');
+                          inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await wait(300);
+                          if (nf.classList.contains('open')) { bad.push('Esc does not close the top bar search'); nf.querySelector('.nf-close')?.click(); }
+                          const fs = document.querySelector('button.fsearch');
+                          if (fs) { fs.click(); await wait(500);
+                            if (!nf.classList.contains('open')) bad.push('"Search the site" in the footer does not open the top bar search');
+                            nf.querySelector('.nf-close')?.click(); await wait(200); } }
+                        if (document.querySelector('.topbar .nav')?.inert) bad.push('the top menu stays out of reach after the search closes'); }
+                      // the footer's "Search the site" opens the same field where the bar shows it, else the search panel
+                      const open = nfShown ? null : document.querySelector('button.fsearch');
                       if (open) { open.click(); await wait(500); const inp = document.querySelector('dialog.searchdlg input');
                         if (!inp) bad.push('the search panel does not open');
                         else { inp.value = 'aurora'; inp.dispatchEvent(new Event('input')); await wait(900);

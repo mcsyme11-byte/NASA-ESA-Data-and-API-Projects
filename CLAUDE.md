@@ -114,7 +114,7 @@ inside its own folder.
   credit lines in its own HTML (copy them from any page); it never adds links, a logo or other content to the footer.
   **A new page is listed by adding one line to its section in `SECTIONS`** (a page not live yet carries
   `{ soon: true }`, which keeps it out; remove it when the page is published, and give it `added: 'YYYY-MM-DD'`, the
-  day it is published, so the menu marks it as new), in the same change as the page, with
+  day it is published, kept as a record; the menu's dot for new pages was removed on Dec 4, 2026, and What's new lists them), in the same change as the page, with
   its name and the page above it in the page trail (`PAGES`) of the same file. **Since Nov 19, 2026** a new page, or a page whose
   title or description changes, gets its preview card for shared links by running `python3 dev/build_social.py`
   (`dev/check_docs.py` refuses a page without it); the site search finds new pages by itself. Every page's menu is Asteroids, Mars, Images,

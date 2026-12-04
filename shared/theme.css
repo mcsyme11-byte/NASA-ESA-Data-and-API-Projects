@@ -122,9 +122,9 @@ h4 { font-size: 17px; line-height: 1.35; }
 .nav > a:hover::after, .navmore:hover::before { background: var(--line2); }
 .nav > a[aria-current], .navmore.on { color: var(--ink); }
 .nav > a[aria-current]::after, .navmore.on::before { background: var(--brass); }
-/* Every menu label stays on one line: the site's name beside the mark shows from 1181 px; up to 900 px the labels give
-   way to the Menu button (Dec 1, 2026). */
-@media (max-width: 1180px) { .brand .bname { display: none; } }
+/* Every menu label stays on one line; up to 900 px the labels give way to the Menu button (Dec 1, 2026). Since Dec 4, 2026
+   the top bar names the site by its short name, NEDAP, beside the mark at every width (decided by the developer). */
+.brand .bname { letter-spacing: .06em; }
 @media (max-width: 1040px) { .nav > a, .navmore { padding: 0 10px; font-size: 14.5px; } .nav > a::after, .navmore::before { left: 10px; right: 10px; } }
 
 /* ============================================================== page header: one pattern for every page */
@@ -1152,15 +1152,33 @@ img.medal.egg-turn { animation: egg-turn 1.2s var(--ease); }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
 /* the search button in the top bar (added by shared/footer.js from 761 px; on phones the footer has "Search the site") */
-.navsearch { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; min-width: 168px; padding: 0 8px 0 12px; margin-left: var(--sp2);
+.navsearch { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; margin-left: var(--sp2);
   background: color-mix(in srgb, var(--ink) 7%, transparent); border: 1px solid transparent; border-radius: 10px; color: var(--muted);
-  font: 400 14px/1 var(--ui); cursor: pointer; transition: background-color .18s var(--ease), color .18s var(--ease); }
-.navsearch .t { margin-right: auto; }
-.navsearch:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 11%, transparent); }
-.navsearch svg { width: 15px; height: 15px; flex: none; }
-.navsearch kbd { margin-left: 2px; }
-@media (max-width: 1260px) { .navsearch .t, .navsearch kbd { display: none; } .navsearch { min-width: 40px; min-height: 40px; padding: 0 12px; } }
-@media (max-width: 760px) { .navsearch { display: none; } }
+  cursor: pointer; transition: background-color .18s var(--ease), color .18s var(--ease); }
+.navsearch:hover, .navsearch[aria-expanded="true"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 11%, transparent); }
+.navsearch svg { width: 16px; height: 16px; flex: none; }
+/* (Dec 4, 2026) the top bar's search (shared/navfind.js): the icon opens into a field over the menu's words, from the
+   icon leftwards, with the results in a panel under it; up to 760 px the search panel opens instead */
+.navfind { position: relative; display: flex; align-items: center; }
+.navfind-box { display: none; }
+.navfind.open .navfind-box { position: absolute; right: 0; top: 50%; z-index: 62; display: flex; align-items: center; gap: 10px;
+  width: min(460px, 56vw); height: 42px; padding: 0 4px 0 14px; transform: translateY(-50%); background: var(--bg2);
+  border: 1px solid var(--brass-dim); border-radius: 12px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--brass) 16%, transparent), 0 12px 30px rgba(0, 0, 0, .35);
+  animation: navfind-open .22s var(--ease); }
+@keyframes navfind-open { from { width: 40px; opacity: .4; } }
+.navfind-box svg { width: 16px; height: 16px; flex: none; color: var(--muted); }
+.navfind-box input { flex: 1; min-width: 0; height: 40px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 15px/1 var(--ui); outline: none; box-shadow: none; }
+.navfind-box input:focus { border: 0; box-shadow: none; }
+.navfind-box input::placeholder { color: var(--faint); }
+.navfind-box .nf-close { flex: none; width: 34px; height: 34px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: 20px/1 var(--ui); cursor: pointer; }
+.navfind-box .nf-close:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.navfind-list { position: absolute; right: 0; top: calc(100% + 14px); z-index: 61; width: min(580px, calc(100vw - 32px)); max-height: min(70vh, 640px);
+  overflow-y: auto; background: var(--card); border: 1px solid var(--line2); border-radius: 14px; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); overscroll-behavior: contain; }
+.navfind-list[hidden] { display: none; }
+.topbar .nav { transition: opacity .18s var(--ease); }
+.topbar .wrap:has(.navfind.open) .nav { opacity: 0; pointer-events: none; }   /* the menu's words give way while searching */
+@media (prefers-reduced-motion: reduce) { .navfind.open .navfind-box { animation: none; } }
+@media (max-width: 760px) { .navfind { display: none; } }
 .fsearch, .finstall { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px;
   background: color-mix(in srgb, var(--ink) 7%, transparent); border: 0; border-radius: 10px; color: var(--ink2); font: 400 14px/1 var(--ui); cursor: pointer;
   transition: background-color .18s var(--ease), color .18s var(--ease); }
@@ -1316,9 +1334,6 @@ dialog.dlg::backdrop { background: rgba(8, 11, 17, .72); -webkit-backdrop-filter
 :is(h2, h3):hover > .hlink { opacity: 1; }
 @media print { .hlink { display: none; } }
 
-/* a small dot in the menu beside a part of the site with a tool added since the visitor's last visit */
-.nav a .newdot { width: 6px; height: 6px; margin-left: 6px; border-radius: 50%; background: var(--brass-bright);
-  box-shadow: 0 0 8px var(--brass); flex: none; }
 
 /* loading shapes matched to what is loading (in place of .loading's three lines): a chart, rows of a table, a number.
    <div class="skel chart" aria-hidden="true"></div>, with the words for screen readers beside it */
@@ -1457,6 +1472,10 @@ button.dl[aria-busy="true"] { opacity: .6; cursor: progress; }
 .fg-head { margin: var(--sp2) var(--sp5) var(--sp1); font: 600 12px/1.4 var(--ui); color: var(--muted); }
 .fg-wait, .fg-none { margin: var(--sp1) var(--sp5) var(--sp2); font: 400 13.5px/1.5 var(--ui); color: var(--muted); }
 .fg-none { padding: var(--sp4) 0; }
+/* (Dec 4, 2026) the words searched for, when typing slips were put right ("wjere is the iss" → "where is the iss") */
+.fg-read { margin: var(--sp3) var(--sp5) 0; font: italic 400 13.5px/1.5 var(--ui); color: var(--muted); }
+/* the answer group: worked out from the site's data, in brass */
+.fgroup[aria-label="Answer"] .hk { color: var(--brass-bright); }
 .hits a.more .ht { color: var(--brass-bright); font-size: 14.5px; }
 .fpics { display: grid; grid-auto-flow: column; grid-auto-columns: 128px; gap: var(--sp2); overflow-x: auto; padding: var(--sp1) var(--sp5) var(--sp2);
   scrollbar-width: thin; overscroll-behavior-x: contain; }

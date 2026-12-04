@@ -34,14 +34,14 @@
     toTracker();
     addEventListener('hashchange', toTracker);
   </script>
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120404">
-  <script type="module" src="../shared/footer.js?v=2026120404"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120405">
+  <script type="module" src="../shared/footer.js?v=2026120405"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap">
       <a class="brand" href="../" aria-label="NASA and ESA Data Projects, home">
-        <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../shared/emblem.svg#e"/></svg><span class="bname">NASA and ESA Data Projects</span></a>
+        <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../shared/emblem.svg#e"/></svg><span class="bname">NEDAP</span></a>
       <nav class="nav" aria-label="Projects">
         <a href="./" aria-current="page">Asteroids</a>
         <a href="../mars-data/">Mars</a>
@@ -184,7 +184,7 @@
 
   <script type="module">
     // NASA and ESA Data Projects · the headline numbers, from the tracker's own data files · © 2026 Malcolm Syme · mcsyme11@gmail.com
-    import { reloadPage } from '../shared/reload.js?v=2026120404';
+    import { reloadPage } from '../shared/reload.js?v=2026120405';
     const $ = (id) => document.getElementById(id);
     const fmt = (v, d = 0) => v.toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d });
     const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));

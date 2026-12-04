@@ -126,7 +126,9 @@
 .cmp-moons .ringband { fill: var(--brass); fill-opacity: .32; fill-rule: evenodd; }
 .cmp-moons .moon { fill: var(--ink2); }
 @media (max-width: 660px) { .cmp-bars text.lb, .cmp-inside text.lb, .cmp-moons text.lb { font-size: 16px; } .cmp-bars text.s, .cmp-inside text.s, .cmp-moons text.s { font-size: 13px; } }
-.cmp-photo { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #000; border-radius: var(--r); }
+.cmp-photo { display: block; width: min(100%, 380px); margin: 0 auto; aspect-ratio: 1; object-fit: contain; background: #000; border-radius: var(--r); }
+/* (Dec 4, 2026) the photograph at one size on every screen, its credit straight under it */
+#photos .pb > .caption, #photos .pb > .state { max-width: 380px; margin: var(--sp3) auto 0; text-align: center; }
 #go .table { margin-top: var(--sp4); }
 
 /* ---------------------------------------------------------------- the timeline */

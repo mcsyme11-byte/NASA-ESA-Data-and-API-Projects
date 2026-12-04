@@ -10,9 +10,14 @@
 //   Pictures     NASA's Image and Video Library, as thumbnails               images-api.nasa.gov (once 3 letters are typed)
 // The first five are searched in the browser. For the pictures, the words typed are sent to NASA's library, the same
 // service the Image Explorer's picture library uses (the Privacy page says so); nothing else leaves the browser.
+// Since Dec 4, 2026 a question is understood as well as a word (shared/ask.js): typing slips are put right, the words
+// of the question are set aside ("I want to learn about the sun" looks for "sun"), and an "Answer" group above the
+// results answers it from the site's own data where it can (where the space station is now, the largest asteroid);
+// a result needs every word looked for, or, when none has them all, most of them.
 
 const root = new URL('../', import.meta.url.split('?')[0]);
 const VER = new URL(import.meta.url).search;
+const askP = import(new URL('ask.js' + VER, import.meta.url).href);
 
 export const fold = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’'‘ʻ]/g, '');
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -43,6 +48,13 @@ async function readBase() {
     for (const w of d.terms || []) base.terms.push({ t: w.t + (w.a ? ` (${w.a})` : ''), u: w.u, d: w.d, k: 'Glossary', hay: fold([w.t, w.a || '', w.d].join(' ')) });
     base.ok = true;
   } catch { /* the list could not be loaded: the groups stay empty */ }
+  // the site's own words, for putting typing slips right (shared/ask.js)
+  base.vocab = new Set();
+  const NOT = new Set(['home', 'what', 'where', 'this', 'with', 'from', 'about', 'every', 'their']);
+  for (const x of [...base.pages.filter((p) => p.page), ...base.terms, ...base.craft]) {
+    for (const w of fold(x.t).split(/[^a-z0-9]+/)) if (w.length >= 4 && !/\d/.test(w) && !NOT.has(w)) base.vocab.add(w);
+  }
+  for (const [n] of ASTEROIDS) base.vocab.add(fold(n));
   base.asteroids = ASTEROIDS.map(([n, num]) => ({ t: `${num} ${n}`, u: `asteroid-tracker/object.html?id=${2000000 + num}`,
     d: 'Near-Earth asteroid: its orbit, its passes, its size and its risk', k: 'Asteroid', hay: fold(`${n} ${num}`) }));
   return base;
@@ -62,7 +74,8 @@ function score(it, words, q) {
   const t = fold(it.t);
   let s = 0;
   for (const w of words) {
-    if (!it.hay.includes(w)) return 0;
+    // a word of three letters or fewer starts a word ("iss" is not found inside "missions")
+    if (w.length <= 3 ? !(' ' + it.hay).includes(' ' + w) : !it.hay.includes(w)) return 0;
     s += t.startsWith(w) ? 30 : (' ' + t).includes(' ' + w) ? 22 : t.includes(w) ? 14 : 4;
   }
   if (t === q) s += 60; else if (t.startsWith(q)) s += 25;
@@ -70,10 +83,19 @@ function score(it, words, q) {
   if (it.sub) s -= 3;
   return s;
 }
+// with several words and no result holding them all: the results holding most of them, ranked below (Dec 4, 2026)
+function scoreSome(it, words) {
+  const t = fold(it.t), long = words.filter((w) => w.length >= 3);
+  let s = 0, n = 0;
+  for (const w of long) if (w.length === 3 ? (' ' + it.hay).includes(' ' + w) : it.hay.includes(w)) { n++; s += (' ' + t).includes(' ' + w) ? 22 : 8; }
+  return long.length && n >= Math.max(1, Math.ceil(long.length / 2)) ? s - 10 : 0;
+}
 // the best n, each title shown once in its group (What's new names a project in several of its sections)
 const best = (list, words, q, n) => {
   const seen = new Set();
-  return list.map((x) => [score(x, words, q), x]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0])
+  let scored = list.map((x) => [score(x, words, q), x]).filter(([s]) => s > 0);
+  if (!scored.length && words.length > 1) scored = list.map((x) => [scoreSome(x, words), x]).filter(([s]) => s > 0);
+  return scored.sort((a, b) => b[0] - a[0])
     .filter(([, x]) => { const k = x.k + '|' + fold(x.t); if (seen.has(k)) return false; seen.add(k); return true; })
     .slice(0, n).map(([, x]) => x);
 };
@@ -112,28 +134,42 @@ export async function start() {
  */
 export function find(q, onUpdate, { pics = true, perGroup = 5 } = {}) {
   const ctl = new AbortController();
-  const text = q.trim(), qf = fold(text), words = qf.split(/\s+/).filter(Boolean);
+  const typed = q.trim();
   let stopped = false;
   (async () => {
-    const b = await loadBase();
+    const [b, ask] = await Promise.all([loadBase(), askP]);
     if (stopped) return;
+    // what was typed, understood: slips put right, the question's own words set aside
+    const u = ask.understand(typed, b.vocab), words = u.words, qf = words.join(' '), none = !words.length;
+    const text = u.has(['picture', 'pictures', 'photo', 'photos', 'image', 'images']) ? words.filter((w) => !/^(pictures?|photos?|images?)$/.test(w)).join(' ') || qf : qf;
     const groups = [
+      { key: 'answer', label: 'Answer', items: [], wait: true },
+    ].concat(none ? [] : [
       { key: 'pages', label: 'Pages', items: best(b.pages, words, qf, perGroup + 2) },
       { key: 'terms', label: 'Words, explained', items: best(b.terms, words, qf, 3) },
       { key: 'asteroids', label: 'Asteroids', items: best(b.asteroids, words, qf, 4) },
-      { key: 'planets', label: 'Planets around other stars', items: [], wait: words.length && text.length >= 2 },
+      { key: 'planets', label: 'Planets around other stars', items: [], wait: words.length && qf.length >= 2 },
       { key: 'craft', label: 'Spacecraft', items: best(b.craft, words, qf, 4) },
       { key: 'pics', label: 'Pictures from NASA’s library', items: [], wait: pics && text.length >= 3, more: text.length >= 3
         ? { t: `Search every NASA and ESA picture for “${text}”`, u: `image-explorer/explore.html?q=${encodeURIComponent(text)}#library` } : null },
-    ];
-    const send = (done) => { if (!stopped) onUpdate(groups.filter((g) => g.items.length || g.wait || g.more), done); };
+    ]);
+    const send = (done) => {
+      if (stopped) return;
+      // the answer group waits quietly (no "Looking…" line); the words read differently from what was typed, said above
+      const out = groups.filter((g) => g.items.length || (g.wait && g.key !== 'answer') || g.more);
+      out.marks = words;
+      if (u.fixed.length) out.readAs = u.all.join(' ');
+      onUpdate(out, done);
+    };
     send(false);
-    const jobs = [];
-    if (groups[3].wait) jobs.push(loadPlanets().then((list) => { groups[3].items = best(list, words, qf, 4); groups[3].wait = false; send(false); }));
-    if (groups[5].wait) {
+    const [A, , , , P, , G] = groups;
+    const jobs = [ask.answers(u, { asteroidName: (num) => (ASTEROIDS.find(([, n]) => n === num) || [])[0] })
+      .then((list) => { A.items = list; }).catch(() => {}).finally(() => { A.wait = false; send(false); })];
+    if (P && P.wait) jobs.push(loadPlanets().then((list) => { P.items = best(list, words, qf, 4); P.wait = false; send(false); }));
+    if (G && G.wait) {
       jobs.push(new Promise((r) => setTimeout(r, 280)).then(() => (stopped ? [] : pictures(text, ctl.signal)))
-        .then((list) => { groups[5].items = list; }).catch(() => { groups[5].failed = true; })
-        .finally(() => { groups[5].wait = false; send(false); }));
+        .then((list) => { G.items = list; }).catch(() => { G.failed = true; })
+        .finally(() => { G.wait = false; send(false); }));
     }
     await Promise.allSettled(jobs);
     send(true);
@@ -166,9 +202,10 @@ function mark(textIn, words) {
  *  with role="option" inside role="group" (the results box itself is the role="listbox" the search box controls);
  *  `ids` starts each result's id, so two result boxes on one page never share one. */
 export function draw(groups, q, ids = 'fh') {
-  const words = fold(q).split(/\s+/).filter(Boolean);
+  const words = groups.marks || fold(q).split(/\s+/).filter(Boolean);
   let n = 0;
-  return groups.map((g) => {
+  const read = groups.readAs ? `<p class="fg-read" aria-hidden="true">Searched for “${esc(groups.readAs)}”</p>` : '';
+  return read + groups.map((g) => {
     const head = `<p class="fg-head" aria-hidden="true">${esc(g.label)}</p>`, grp = `role="group" aria-label="${esc(g.label)}"`;
     if (g.key === 'pics') {
       const body = g.items.length
@@ -178,7 +215,7 @@ export function draw(groups, q, ids = 'fh') {
       return `<div class="fgroup pics" ${grp}>${head}${body}${more}</div>`;
     }
     const body = g.items.length ? `<ul class="hits" role="presentation">${g.items.map((x) => `<li role="presentation"><a class="hit" id="${ids}-${n++}" role="option" href="${esc(href(x.u))}">`
-      + `<span class="ht"><span class="hk">${esc(x.k)}</span>${mark(x.t, words)}</span>`
+      + `<span class="ht">${x.k ? `<span class="hk">${esc(x.k)}</span>` : ''}${mark(x.t, words)}</span>`
       + (x.d ? `<span class="hs">${mark(x.d, words)}</span>` : '') + '</a></li>').join('')}</ul>`
       : '<p class="fg-wait">Looking…</p>';
     return `<div class="fgroup" ${grp}>${head}${body}</div>`;

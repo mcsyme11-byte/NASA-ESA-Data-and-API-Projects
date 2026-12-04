@@ -26,15 +26,15 @@
   <link rel="manifest" href="site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="shared/theme.css?v=2026120404">
-  <script type="module" src="shared/footer.js?v=2026120404"></script>
+  <link rel="stylesheet" href="shared/theme.css?v=2026120405">
+  <script type="module" src="shared/footer.js?v=2026120405"></script>
 </head>
 <body>
   <svg class="starfield" aria-hidden="true" id="stars"></svg>
   <header class="topbar">
     <div class="wrap">
       <a class="brand" href="./" aria-label="NASA and ESA Data Projects, home">
-        <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="shared/emblem.svg#e"/></svg><span class="bname">NASA and ESA Data Projects</span></a>
+        <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="shared/emblem.svg#e"/></svg><span class="bname">NEDAP</span></a>
       <nav class="nav" aria-label="Projects">
         <a href="asteroid-tracker/">Asteroids</a>
         <a href="mars-data/">Mars</a>
@@ -62,10 +62,10 @@
       <div class="finder" id="finder">
         <label class="finder-box">
           <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <input id="finderQ" type="search" role="combobox" aria-autocomplete="list" placeholder="Search the whole site…" aria-label="Search the whole site" autocomplete="off" spellcheck="false" aria-controls="finderList" aria-expanded="false">
+          <input id="finderQ" type="search" role="combobox" aria-autocomplete="list" placeholder="Search, or ask a question…" aria-label="Search the whole site, or ask a question" autocomplete="off" spellcheck="false" aria-controls="finderList" aria-expanded="false">
           <kbd>/</kbd>
         </label>
-        <p class="finder-try"><span class="lbl">Try</span><button class="chip" type="button">Bennu</button><button class="chip" type="button">Aurora</button><button class="chip" type="button">Mars pressure</button><button class="chip" type="button">TRAPPIST-1</button><button class="chip" type="button">Jupiter</button><button class="chip" type="button">Space junk</button></p>
+        <p class="finder-try"><span class="lbl">Try</span><button class="chip" type="button">Where is the ISS right now?</button><button class="chip" type="button">Biggest asteroid</button><button class="chip" type="button">Bennu</button><button class="chip" type="button">Aurora</button><button class="chip" type="button">How far is Jupiter?</button><button class="chip" type="button">Space junk</button></p>
         <div class="finder-results" id="finderResults" hidden></div>
       </div>
     </section>
@@ -346,7 +346,7 @@
     mountSoon(document.getElementById('soon'), 'asteroid-tracker/data/soon.json', 'asteroid-tracker/').catch(() => {});
   </script>
   <script type="module" src="shared/today.js"></script>
-  <script type="module" src="shared/home.js?v=2026120404"></script>
+  <script type="module" src="shared/home.js?v=2026120405"></script>
   <script type="module" src="shared/starfield.js"></script>
 </body>
 </html>

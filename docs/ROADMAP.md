@@ -31,7 +31,9 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   card; "This week"; the four guided tours; measuring two objects; the home page's map and its six cards; the app
   shortcut (a long press on the installed icon), and the night's additions: the timeline's player and animation; Compare
   worlds' new sections (with the NASA photographs, which only a visitor's browser loads); "Add to calendar" opened in
-  the phone's calendar; the installed app's bar on an iPhone; tapping a text field no longer zooming the page.
+  the phone's calendar; the installed app's bar on an iPhone; tapping a text field no longer zooming the page; and
+  the afternoon's: questions in the search (with the answers worked out from the site's data), the top bar's search
+  field, the NEDAP name in the top bar, the Compare worlds photographs at one size.
 - [ ] Developer testing of the menu sheet and motion of Dec 3, 2026: point at each menu word on a project page and
   slide along the bar; tap a word on a tablet; the Menu button on a phone; scroll a project overview and the home
   page (cards, charts and photos rise once); with "Reduce motion" set on the device, nothing moves.

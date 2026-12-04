@@ -388,3 +388,9 @@ correct.md`).
     shape of each `svg.chart` (skipping what is hidden or clipped on purpose), on all four sides, and opens Compare
     worlds with its widest pairs too (`EXTRA` in `dev/check_pages.py`). A page whose drawing changes with a choice is
     tried with the choices that give the longest words and the largest shapes.
+14. **The top bar's search is tried as a visitor uses it** (auto: finder). Since Dec 4, 2026 the icon opens a field in
+    the bar (`shared/navfind.js`), not the search panel; the page check presses it, checks that the field takes the
+    keyboard, types a question with a typing slip ("wjere is the iss"), and expects results, the "Searched for" line,
+    the results inside the window, and Esc to close it. The footer's "Search the site" opens the same field where the
+    bar shows it (checked too), and the search panel on phones, where the panel is tried as before; the menu must be
+    within reach again once the search closes.
