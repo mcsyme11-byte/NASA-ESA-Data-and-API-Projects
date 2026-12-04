@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 4, 2026 — Space Weather: the solar wind charts start at their window
+
+- The solar wind speed and Bz charts draw only the readings inside their 24-hour window, so the line starts at the
+  axis; readings from before the window were drawn about 30 px past the drawing's left edge (found by the page
+  check's chart test of Dec 4, 2026). The entry in `dev/known_issues.json` and the roadmap item are removed.
+
 ## December 4, 2026 (night) — The animated timeline, more about each world, Add to calendar and the app bar
 
 Decided by the developer on Dec 4, 2026, built without a mock-up at his request.

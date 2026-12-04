@@ -173,8 +173,6 @@ collisions, Cleaning up; see `orbit-watch/README.md`).
 - [ ] Possible later: "Can I see it tonight?" for any object (Sky Finder predicts passes of the space stations only).
 
 **5b. Space Weather (`space-weather/`)**: live since Nov 17, 2026
-- [ ] The solar wind speed chart draws its line about 30 px past its left edge, left of the axis (found by the page
-  check's extended chart test, Dec 4, 2026; `dev/known_issues.json`; hand-off of Dec 4, 2026).
 - [ ] Developer testing of the reload buttons (added Nov 18, 2026): the page head's button and each panel's, on a
   phone and a computer.
 - [ ] The developer's own look on a phone, at his own pace (the live site was checked in a browser on Nov 18, 2026:

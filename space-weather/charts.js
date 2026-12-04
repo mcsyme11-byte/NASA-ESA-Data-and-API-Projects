@@ -113,6 +113,8 @@ export function timeline(box, ev, days, now = Date.now()) {
 export function line24(box, pts, o) {
   const H = 230, now = Date.now(), from = now - 24 * HOUR;
   const { svg, W, grid } = frame(box, H, o.label);
+  // only the readings inside the 24-hour window are drawn, so the line starts at the axis
+  pts = pts.filter((p) => p[0] >= from && p[0] <= now);
   if (pts.length < 2) { emptyBox(box, o.empty); return; }
   const L = 46, Rr = W - 12, T = 18, B = 196;
   const vals = pts.map((p) => p[1]);
