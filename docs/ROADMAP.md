@@ -40,9 +40,6 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   the search panel on another page, the space station photos (one opened large, its link to NASA), the top bar's
   hover and the part shown in both colour modes, the footer at a phone and a computer width, and a picture of the
   Image Explorer's library that showed "Picture unavailable" before.
-- [ ] Space Weather (for its chat): at 1024 px, with NASA out of reach, the notice above "Right now" and the figures'
-  notes arrive after the first frame and move the page (layout shift 0.14 to 0.16; found by the full page check of
-  Dec 2, 2026, present on main before that day; listed in `dev/known_issues.json`). Keep room for both from the start.
 - [ ] Mars Data (for its chat): in `mars-data/data/summary.json` 146 pairs of consecutive sols share one Earth date
   next to a skipped day (sols 4,838 and 4,839 both 2026-03-17; 2026-03-16 missing); the rule giving each sol its date
   is to be checked (found by the review of Dec 2, 2026; handoff of that day).

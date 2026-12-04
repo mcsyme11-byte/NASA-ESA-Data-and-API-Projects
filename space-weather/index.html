@@ -56,11 +56,9 @@
       <h1>Space Weather</h1>
       <p class="lede">What the Sun is doing now and over the last weeks: flares, clouds of solar gas, the <a class="term" href="../learn/glossary.html#solar-wind">solar wind</a> and the storms they stir up around Earth, with the chance of seeing the aurora where you are and what it all means for satellites, power grids, GPS, radio and astronauts.</p>
       <p class="meta badges"><span class="badge live">Live</span><span class="badge nasa">NASA</span><span class="badge esa">ESA</span><span class="badge">NOAA</span>
-        <span class="small" id="checked">Reading the latest measurements from NASA, ESA and NOAA · checked again every 5 minutes</span>
+        <span class="small" id="checked">Reading the latest measurements · checked every 5 minutes</span>
         <button class="reload" type="button" id="reloadAll">Reload all the readings and pictures on this page</button></p>
     </header>
-
-    <div id="notice" aria-live="polite"></div>
 
     <section class="section" id="now" data-jump aria-labelledby="hNow">
       <div class="section-head"><div><div class="kicker">Right now</div><h2 id="hNow">Reading the Sun…</h2></div>
@@ -69,8 +67,8 @@
         <div class="stat"><div class="label">Solar wind speed</div><div class="value" id="vSpeed"><span class="skel num" aria-hidden="true"></span></div><div class="note" id="nSpeed">&nbsp;</div></div>
         <div class="stat"><div class="label">Density</div><div class="value" id="vDens"><span class="skel num" aria-hidden="true"></span></div><div class="note" id="nDens">&nbsp;</div></div>
         <div class="stat"><div class="label">Field north–south (Bz)</div><div class="value" id="vBz"><span class="skel num" aria-hidden="true"></span></div><div class="note" id="nBz">&nbsp;</div></div>
-        <div class="stat"><div class="label">Kp, now</div><div class="value" id="vKp"><span class="skel num" aria-hidden="true"></span></div><div class="note" id="nKp">&nbsp;</div></div>
-        <div class="stat"><div class="label">Strongest flare, 24 hours</div><div class="value" id="vFlare"><span class="skel num" aria-hidden="true"></span></div><div class="note" id="nFlare">&nbsp;</div></div>
+        <div class="stat"><div class="label">Kp, now</div><div class="value" id="vKp"><span class="skel num" aria-hidden="true"></span></div><div class="note" id="nKp">&nbsp;<br>&nbsp;</div></div>
+        <div class="stat"><div class="label">Strongest flare, 24 hours</div><div class="value" id="vFlare"><span class="skel num" aria-hidden="true"></span></div><div class="note" id="nFlare">&nbsp;<br>&nbsp;</div></div>
       </div>
     </section>
 

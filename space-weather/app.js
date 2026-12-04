@@ -58,19 +58,22 @@ async function load(part) {
   return res.every((r) => r.status === 'fulfilled');     // for the reload buttons: true when every part was read live
 }
 
+// the status line under the page title: when the readings are to, or which parts NASA could not give and the saved
+// copy shown instead (the line is there from the first frame, so the page does not move; Reload beside it tries again)
 function showNotice() {
   const saved = Object.entries(S.from).filter(([, v]) => v === 'saved').map(([k]) => k);
   const none = Object.entries(S.from).filter(([, v]) => v === 'none').map(([k]) => k);
   const word = { ev: 'the events', wind: 'the solar wind', xray: 'the X-rays', kp: 'the Kp index' };
   const list = (a) => a.map((k) => word[k]).join(', ').replace(/, ([^,]*)$/, ' and $1');
-  let html = '';
-  if (none.length) html += `<div class="notice error"><span class="t">NASA's live service could not be reached for ${list(none)}. Check the internet connection; it is tried again every few minutes.</span><button class="btn small outline" type="button" data-retry>Try again</button></div>`;
-  if (saved.length) html += `<div class="notice warn"><span class="t">NASA's live service could not be reached for ${list(saved)}; showing the saved copy from ${S.savedAt ? utc(Date.parse(S.savedAt)) : 'earlier'}.</span><button class="btn small outline" type="button" data-retry>Try again</button></div>`;
-  $('#notice').innerHTML = html;
+  const w = S.wind || {}, sp = last(w.speed), kp = last((S.kp || []).filter((k) => k.kind === 'obs'));
+  const newest = sp ? sp[0] : kp ? kp.t : null;
+  const all = Object.keys(S.from).length, parts = [];
+  if (saved.length) parts.push(`Saved copy from ${S.savedAt ? utc(Date.parse(S.savedAt)) : 'earlier'}${saved.length < all ? ' for ' + list(saved) : ''}`);
+  if (none.length) parts.push(none.length < all ? `no reading of ${list(none)}` : 'NASA could not be reached');
+  const msg = parts.join('; ');
+  $('#checked').textContent = parts.length ? msg[0].toUpperCase() + msg.slice(1) + ' · tried every 5 minutes'
+    : newest ? `Readings to ${utc(newest)} · checked every 5 minutes` : 'The live readings could not be loaded.';
 }
-document.addEventListener('click', async (e) => {
-  if (!e.target.closest('[data-retry]')) return;
-  e.target.disabled = true; await refresh(); updatedNotice(); });
 // "Updated 13:20" after each refresh while the page is open; a failure says so instead
 // `auto`: from the page's own timer; then only when the page head (whose Reload button shows the time) is off screen
 function updatedNotice(auto = false) {
@@ -100,8 +103,6 @@ function renderNow() {
   $('#hNow').textContent = !sp && !kp && !xrMax ? 'The live readings could not be loaded'
     : headline({ speed: sp ? sp[1] : 0, bz: bz ? bz[1] : null }, kp ? kp.kp : null, xrMax);
   $('#nowStats').removeAttribute('aria-busy');
-  const newest = sp ? sp[0] : kp ? kp.t : null;
-  $('#checked').textContent = newest ? `Readings to ${utc(newest)} · checked again every 5 minutes while the page is open` : 'The live readings could not be loaded.';
 }
 
 // ---------------------------------------------------------------- 2. pictures of the Sun and the aurora map

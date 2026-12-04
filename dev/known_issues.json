@@ -1,12 +1,4 @@
 {
   "_about": "Findings of dev/check_pages.py that are known, handed to the chat that owns the page, and listed in docs/ROADMAP.md. The page check still prints them (marked 'known') but does not fail on them. Each entry: page (as the page check names it), the check, the owning chat, the date and why it waits. Remove an entry in the same change that fixes it; an entry older than 14 days is reported as overdue.",
-  "issues": [
-    {
-      "page": "space-weather/",
-      "check": "layout-shift",
-      "owner": "Space Weather",
-      "since": "2026-12-02",
-      "why": "Found by the full page check of Dec 2, 2026 at 1024 px only, and present on main before that day's changes: with NASA out of reach, the notice above \"Right now\" (84 px) and the figures' notes (three lines at 1024 px) arrive after the first frame (CLS 0.14 to 0.16). Room for the notice and the notes is to be kept from the first frame (docs/ROADMAP.md, section 0)."
-    }
-  ]
+  "issues": []
 }

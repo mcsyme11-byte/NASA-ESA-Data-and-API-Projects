@@ -2,6 +2,16 @@
 
 # Change log
 
+## December 4, 2026 — Space Weather: the page no longer moves when NASA is out of reach
+
+- The notice above "Right now", which appeared only once a NASA request had failed and pushed the page down (layout
+  shift 0.14 to 0.16 at 1024 px), is replaced by the status line under the page title, there from the first frame:
+  it gives the time of the readings, or the saved copy shown and the parts NASA did not give; the Reload button
+  beside it tries again. Its wording is kept to one line on a computer.
+- The Kp and flare tiles keep two lines for their notes from the first frame. Layout shift with NASA slow to fail,
+  measured at 375, 1024 and 1280 px: 0.009 at most. The entry in `dev/known_issues.json` and the roadmap item are
+  removed.
+
 ## December 4, 2026 — Space Weather: the solar wind charts start at their window
 
 - The solar wind speed and Bz charts draw only the readings inside their 24-hour window, so the line starts at the
