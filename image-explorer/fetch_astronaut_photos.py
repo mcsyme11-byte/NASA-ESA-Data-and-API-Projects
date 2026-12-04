@@ -148,11 +148,13 @@ def main():
         photos = latest_set()
     else:
         catalogue_counts(key, today)
+        recent = 0
         for days in (90, 365, CATALOGED_DAYS):
             photos = group(query(key, (today - timedelta(days=days)).strftime('%Y%m%d')))
             print(f'Cataloged photos of the last {days} days: {len(photos)}.')
+            if days == 90: recent = len(photos)
             if len(photos) >= 60: break
-        if len(photos) < 60:                              # too few cataloged: add the newest photos, placed below the Station
+        if recent < 60:                                   # few recent cataloged photos: add the newest, placed below the Station
             print('Adding the public Latest ISS Imagery set.')
             try: latest = latest_set()
             except Exception as e: print(f'Latest ISS Imagery not read: {e}'); latest = []
