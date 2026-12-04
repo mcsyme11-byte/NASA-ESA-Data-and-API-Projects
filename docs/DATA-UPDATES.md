@@ -132,6 +132,18 @@ counts as a request, and a failed download leaves the previous copy in place.
 - **Stopping it:** switch the timers off at cron-job.org, or delete the token on GitHub; the jobs then run on
   GitHub's own schedule only.
 
+## Alerts by email
+
+Decided Dec 4, 2026. The daily health check reports a source only after its grace period (24 to 48 hours), so the last
+step of every data job (`dev/datajob.py`) also counts each source's failed runs in a row (`fails` in the status
+file, kept up to 2). When a source fails a second run in a row it is marked `alerted`, and a comment naming the job,
+the source, the notes in the log and the run is added to the one issue labelled `data-alert` ("Data alerts", #6); a
+second comment follows when the source is ok again. The issue is reopened while any source of any job is alerted
+and closed when none is. One failed run (a short outage that the next run clears) sends nothing. GitHub emails every
+comment to the repository's watchers, so the developer receives it as long as he watches the repository and has email
+notifications on (GitHub › Settings › Notifications). The data workflows carry `issues: write` for this; when GitHub
+cannot be reached the alert is left out of the log and the run goes on.
+
 ## The daily health check
 
 `dev/data_health.py`, run by `data-health.yml` at 22:07 UTC, reports:

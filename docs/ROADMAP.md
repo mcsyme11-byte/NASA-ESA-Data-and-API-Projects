@@ -128,6 +128,9 @@ one GitHub issue labelled `data-health`.
   one-download-per-update rule, counted per address; GitHub's machines share addresses), and NASA's astronaut
   photo site could not be reached at 19:13 UTC; the run by hand at 02:18 UTC read the photos, the catalogue, the
   debris and the close passes, and the previous active list stayed on the site.
+- [ ] Confirm the first alert by email (added Dec 4, 2026, "Alerts by email" in DATA-UPDATES.md): when a source
+  fails two runs in a row, a comment from github-actions appears in the "Data alerts" issue (#6) and GitHub's email
+  reaches the developer; a second comment and email follow when it is ok again.
 - [ ] Confirm the first scheduled run of "Place and map lists" on January 2, 2027.
 - [ ] "Within reach" (monthly, since Nov 17, 2026): confirm its first scheduled run, due about December 15, 2026 (28
   days after the files were built by hand): the Asteroid data run's job "reach" ran, saved `reach.json` and

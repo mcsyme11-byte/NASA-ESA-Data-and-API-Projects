@@ -4,6 +4,9 @@
 
 ## December 4, 2026 — Data updates: a failed source is retried by the late run
 
+- **Alerts by email:** a source that fails two runs in a row is reported in the "Data alerts" issue (#6, label
+  `data-alert`), which GitHub emails to the repository's watchers, and reported again when it is ok; the status files
+  gain `fails` and `alerted`, and the data workflows `issues: write` (`dev/datajob.py`, `docs/DATA-UPDATES.md`).
 - **The gate** (`dev/datajob.py --gate`): a late scheduled start, which was skipped whenever its slot had already run
   successfully, now goes ahead as the retry when the job's status file on main records a source as failed
   (`failed_sources`, read through GitHub's API). CelesTrak's two-hour guard still applies. Occasion: CelesTrak's

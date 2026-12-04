@@ -10,6 +10,8 @@
 #      the time of the last data change, and notes picked out of the run's log (for example a craft not found);
 #   4. commits the data and the status file in one commit with the job's standard message, and pushes it, taking in
 #      other work pushed meanwhile (never a force push: main is protected).
+# Since Dec 4, 2026 a source that fails two runs in a row is reported once in the issue labelled data-alert (GitHub
+# emails the comment), and once more when it is ok again (docs/DATA-UPDATES.md, "Alerts by email").
 # The status file changes only when a source changes state, the notes change or data is saved, so a run that finds
 # nothing new commits nothing. dev/data_health.py reads these files every day.
 #
@@ -38,6 +40,8 @@ STATUS_DIR = 'shared/data/status'
 MIN_SHRINK_BYTES = 2048
 SHRINK_FLOOR = 0.2
 MAX_NOTES = 30
+ALERT_AFTER = 2                           # failed runs in a row before a source is reported in the Data alerts issue
+ALERT_LABEL = 'data-alert'
 
 
 def git(*args, check=True, capture=True):
@@ -275,6 +279,94 @@ def celestrak(folder):
             f.write('ask=%s\n' % ('true' if ask else 'false'))
 
 
+def count_failures(entry, was, name, alerts):
+    """Count a source's failed runs in a row (up to ALERT_AFTER) and note when it is to be reported: once, when the
+    count reaches ALERT_AFTER, and once more when an alerted source is ok again (decided Dec 4, 2026)."""
+    if entry['state'] == 'failed':
+        fails = min(ALERT_AFTER, (was.get('fails', 0) if was.get('state') == 'failed' else 0) + 1)
+        entry['fails'] = fails
+        if was.get('alerted'):
+            entry['alerted'] = True
+        elif fails >= ALERT_AFTER:
+            entry['alerted'] = True
+            alerts.append((name, 'failed'))
+    elif was.get('alerted'):
+        alerts.append((name, 'recovered'))
+    return entry
+
+
+def github(method, path, body=None):
+    """A call to GitHub's REST API with the run's GITHUB_TOKEN; None when it fails."""
+    req = urllib.request.Request('https://api.github.com/repos/%s%s' % (os.environ.get('GITHUB_REPOSITORY', ''), path),
+                                 method=method, data=json.dumps(body).encode() if body is not None else None,
+                                 headers={'Accept': 'application/vnd.github+json',
+                                          'Authorization': 'Bearer ' + os.environ.get('GITHUB_TOKEN', ''),
+                                          'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except Exception as e:
+        print('GitHub %s %s did not succeed: %s' % (method, path, str(e)[:120]))
+        return None
+
+
+def send_alerts(job, alerts, status, run):
+    """Report sources that failed ALERT_AFTER runs in a row, or recovered, as a comment in the one issue labelled
+    data-alert (opened or reopened as needed, closed once no source of any job is still alerted); GitHub emails the
+    repository's watchers for every comment."""
+    if not os.environ.get('GITHUB_TOKEN') or not os.environ.get('GITHUB_REPOSITORY'):
+        print('Alerts not sent (no GitHub token): ' + ', '.join('%s %s' % x for x in alerts))
+        return
+    try:
+        cfg = job_config(job)
+    except Exception:
+        cfg = {}
+    title = cfg.get('name') or job
+    lines = []
+    for name, what in alerts:
+        src = status['sources'].get(name, {})
+        if what == 'failed':
+            lines.append('- **%s** failed %d runs in a row (since %s UTC); the previous data stays on the site.'
+                         % (name, ALERT_AFTER, src.get('since', '?').replace('T', ' ')[:16]))
+        else:
+            lines.append('- **%s** is ok again.' % name)
+    failed = any(w == 'failed' for _, w in alerts)
+    body = '**%s** (`%s`): %s\n\n%s\n' % (title, job, 'a source is failing' if failed else 'recovered', '\n'.join(lines))
+    if failed and status.get('notes'):
+        body += '\nNotes in the log:\n' + '\n'.join('- `%s`' % n[:300] for n in status['notes'][:6]) + '\n'
+    if run:
+        body += '\nRun: %s\n' % run
+    body += 'Status file: `shared/data/status/%s.json` · control room: ' \
+            'https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/control-room/\n' % job
+    github('POST', '/labels', {'name': ALERT_LABEL, 'color': 'b60205',
+                               'description': 'A data source failed two runs in a row (dev/datajob.py)'})
+    found = github('GET', '/issues?labels=%s&state=all&per_page=5&sort=created&direction=asc' % ALERT_LABEL) or []
+    found = [i for i in found if 'pull_request' not in i]
+    if found:
+        num = found[0]['number']
+    else:
+        made = github('POST', '/issues', {'title': 'Data alerts', 'labels': [ALERT_LABEL], 'body':
+                      'A comment is added here when a data source fails %d runs in a row, and again when it is ok. '
+                      'The issue is open while any source is failing and closed when all are ok again. Rules: '
+                      'docs/DATA-UPDATES.md, "Alerts by email".' % ALERT_AFTER})
+        if not made:
+            return
+        num = made['number']
+    still = any(isinstance(v, dict) and v.get('alerted')
+                for f in os.listdir(os.path.join(ROOT, STATUS_DIR)) if f.endswith('.json')
+                for v in _sources_of(os.path.join(ROOT, STATUS_DIR, f)).values())
+    github('PATCH', '/issues/%d' % num, {'state': 'open' if still else 'closed'})
+    if github('POST', '/issues/%d/comments' % num, {'body': body}):
+        print('Alert sent to issue #%d: %s' % (num, ', '.join('%s %s' % x for x in alerts)))
+
+
+def _sources_of(path):
+    try:
+        return json.load(open(path, encoding='utf-8')).get('sources', {})
+    except (OSError, ValueError):
+        return {}
+
+
 def main():
     # "--due JOB SOURCE [SOURCE…]": print true when any of the sources is due, else false (and set the step output
     # "due"); used before a periodic step
@@ -326,6 +418,7 @@ def main():
     if paths:                             # the guard ran: record its result
         outcomes['checks'] = 'failure' if refused else 'success'
     periodic = periodic_sources(a.job)
+    alerts = []                           # (source, 'failed' or 'recovered') to report in the Data alerts issue
     for name, outcome in outcomes.items():
         if outcome not in ('success', 'failure', 'cancelled'):
             continue                      # skipped: the state stays as it was
@@ -344,14 +437,16 @@ def main():
                 entry['last_ok'] = stamp
             elif run:
                 entry['run'] = run
-            sources[name] = entry
+            sources[name] = count_failures(entry, was, name, alerts)
             continue
-        if was.get('state') == state and was.get('note', '') == note:
+        if was.get('state') == state and was.get('note', '') == note and (state == 'ok' or was.get('fails', 0) >= ALERT_AFTER):
             continue
-        sources[name] = {'state': state, 'since': stamp if was.get('state') != state else was.get('since', stamp),
-                         'note': note}
-        if state == 'failed' and run:
-            sources[name]['run'] = run
+        entry = {'state': state, 'since': stamp if was.get('state') != state else was.get('since', stamp), 'note': note}
+        if state == 'failed':
+            entry['run'] = run or was.get('run', '')
+            if not entry['run']:
+                del entry['run']
+        sources[name] = count_failures(entry, was, name, alerts)
     status = {
         'job': a.job,
         'workflow': '.github/workflows/%s.yml' % a.job,
@@ -368,6 +463,10 @@ def main():
     print('Status: ' + ', '.join('%s %s' % (k, v['state']) for k, v in status['sources'].items()))
     for n in status['notes']:
         print('Note: ' + n)
+    if alerts and a.no_push:
+        print('Test run: alerts not sent: ' + ', '.join('%s %s' % x for x in alerts))
+    elif alerts:
+        send_alerts(a.job, alerts, status, run)
 
     if not git('diff', '--cached', '--name-only'):
         print('No change in the data or the status.')
