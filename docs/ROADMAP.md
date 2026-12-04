@@ -32,10 +32,6 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   shortcut (a long press on the installed icon), and the night's additions: the timeline's player and animation; Compare
   worlds' new sections (with the NASA photographs, which only a visitor's browser loads); "Add to calendar" opened in
   the phone's calendar; the installed app's bar on an iPhone; tapping a text field no longer zooming the page.
-- [ ] Data updates (for its chat; handoff of Dec 4, 2026): `dev/data_jobs.json` still links the "Spacecraft data" job
-  to `spacecraft/`, which now forwards to `map/` (link it to `map/`, named "The solar system map"); and no page reads
-  `asteroid-tracker/data/spacecraft.json` any more (the solar system map uses `spacecraft/data/positions.json`), so
-  `fetch_map_data.py` may stop writing it.
 - [ ] Developer testing of the menu sheet and motion of Dec 3, 2026: point at each menu word on a project page and
   slide along the bar; tap a word on a tablet; the Menu button on a phone; scroll a project overview and the home
   page (cards, charts and photos rise once); with "Reduce motion" set on the device, nothing moves.

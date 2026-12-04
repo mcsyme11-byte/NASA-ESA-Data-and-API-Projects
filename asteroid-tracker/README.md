@@ -56,7 +56,7 @@ Every near-Earth object passing Earth, sorted by size and distance, with graphs 
 | NASA/JPL Close-Approach Data (`ssd-api.jpl.nasa.gov/cad.api`) | By year | none | Daily files, `data/YYYY.json` and `data/years.json` (the API blocks calls from web pages) |
 | JPL approximate planetary elements | The orbit diagram's and the map's planets | none | Copied into `orbit.js` (valid 1800–2050) |
 | NASA/JPL Small-Body Database Query API | Map and search | none | Daily file `data/neos.json` (and `data/preview.json`) |
-| NASA/JPL Horizons | The map's spacecraft and famous close passes | none | Daily file `data/spacecraft.json`; monthly `data/famous.json` |
+| NASA/JPL Horizons | The map's famous close passes | none | Monthly `data/famous.json` |
 | NASA/JPL NHATS (`ssd-api.jpl.nasa.gov/nhats.api`) and SBDB physical data | Within reach | none | Monthly files `data/reach.json` and `data/phys.json` |
 | NASA/JPL Sentry (`ssd-api.jpl.nasa.gov/sentry.api`) | Impact risk (NASA's list) | none | Daily file `data/risk.json` |
 | ESA NEO Coordination Centre (`neo.ssa.esa.int`) | Impact risk (ESA's list), ESA's close-approach distances | none | Daily files `data/risk.json` and `data/esa_close.json` (ESA's server blocks calls from web pages) |
@@ -80,7 +80,7 @@ asteroid-tracker/
 ├── orbitworker.js               the background thread (Web Worker) that solves the orbits while the map plays
 ├── back.js                      the "‹ Back" buttons and keeping a page's place when returning to it
 ├── preview.js                   the home page's live preview of the map
-├── mapdata.js                   loads the map's and search's data files
+├── mapdata.js                   loads the search's data file (data/neos.json)
 ├── search.js                    search over every name, ids, name decoding, result cards
 ├── searchview.js                the Search tab
 ├── charts.js                    the tracker's SVG charts and the shared tooltips
@@ -97,7 +97,7 @@ asteroid-tracker/
 ├── visible.js                   the "Visible from here" tab: place, passes, night chart, the rules
 ├── share.js                     "Share this view" and "Share this week": the view as a link, opened by the share sheet or copied
 ├── fetch_close_approaches.py    writes data/YYYY.json and data/years.json (daily, GitHub Actions)
-├── fetch_map_data.py            writes data/neos.json, data/preview.json, data/spacecraft.json, data/soon.json (daily), data/famous.json (monthly)
+├── fetch_map_data.py            writes data/neos.json, data/preview.json, data/soon.json (daily), data/famous.json (monthly)
 ├── fetch_neows.py               writes data/neows/: NeoWs weeks around today and their asteroids' pages (secret NASA_API_KEY)
 ├── fetch_sky.py                 writes data/sky.json: positions seen from Earth around the coming passes (daily)
 ├── fetch_reach.py               writes data/reach.json (NASA/JPL NHATS) and data/phys.json (SBDB physical data) (monthly)

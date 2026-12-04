@@ -54,6 +54,11 @@ Decided by the developer the same day, built without a mock-up at his request.
 
 ## December 4, 2026 — Data updates: a failed source is retried by the late run
 
+- **The solar system map in the data jobs:** the "Spacecraft data" job is listed under the solar system map (`map/`)
+  in `dev/data_jobs.json`, in place of the spacecraft map, whose address now forwards there. `fetch_map_data.py` no
+  longer writes `asteroid-tracker/data/spacecraft.json`, which no page read since the map draws the spacecraft from
+  `spacecraft/data/positions.json`; the file, its list of craft and the unused reader in `mapdata.js` were removed,
+  and the Asteroid data source is now labelled "Orbits and famous passes".
 - **Alerts by email:** a source that fails two runs in a row is reported in the "Data alerts" issue (#6, label
   `data-alert`), which GitHub emails to the repository's watchers, and reported again when it is ok; the status files
   gain `fails` and `alerted`, and the data workflows `issues: write` (`dev/datajob.py`, `docs/DATA-UPDATES.md`).

@@ -3,7 +3,7 @@
 # Once a day, refreshes the Asteroid Tracker's data files and commits them when they have changed; GitHub Pages then
 # republishes the site:
 #   fetch_close_approaches.py  close approaches (NASA/JPL CAD API): this year, next year, any missing year since 2000
-#   fetch_map_data.py          every near-Earth asteroid's orbit (NASA/JPL SBDB) and spacecraft positions (Horizons)
+#   fetch_map_data.py          every near-Earth asteroid's orbit (NASA/JPL SBDB) and the famous passes (Horizons)
 #   fetch_risk.py              impact-risk lists (ESA NEOCC and NASA/JPL Sentry) and ESA's close approaches
 #   fetch_neows.py             a copy of NASA's NeoWs weeks and asteroid pages, so visitors need no key; it uses the
 #                              developer's key from the repository secret NASA_API_KEY (never in a file)
@@ -85,7 +85,7 @@ jobs:
       - name: Fetch close approaches
         id: cad
         run: python3 asteroid-tracker/fetch_close_approaches.py ${{ inputs.all && '--all' || '' }}
-      - name: Fetch asteroid orbits and spacecraft positions
+      - name: Fetch asteroid orbits and famous passes
         id: map
         run: python3 asteroid-tracker/fetch_map_data.py
       # ESA NEOCC and NASA/JPL Sentry. If one of them cannot be read, the run is marked with a warning but the other

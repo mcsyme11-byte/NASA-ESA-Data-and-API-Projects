@@ -8,7 +8,7 @@
    "about": "Close approaches, the orbit of every near-Earth asteroid, impact-risk lists, this week's asteroids and their positions in the sky.",
    "sources": {
     "close-approaches": {"label": "Close approaches", "agency": "NASA/JPL"},
-    "orbits-and-spacecraft": {"label": "Orbits and spacecraft", "agency": "NASA/JPL"},
+    "orbits-and-spacecraft": {"label": "Orbits and famous passes", "agency": "NASA/JPL"},
     "risk-lists": {"label": "Impact-risk lists", "agency": "NASA/JPL and ESA"},
     "neows-copy": {"label": "This week's asteroids", "agency": "NASA"},
     "sky-positions": {"label": "Sky positions", "agency": "NASA/JPL"},
@@ -17,7 +17,7 @@
    }
   },
   "spacecraft-data": {
-   "name": "Spacecraft data", "project": "Spacecraft map", "href": "spacecraft/", "runs": "twice a day",
+   "name": "Spacecraft data", "project": "The solar system map", "href": "map/", "runs": "twice a day",
    "cron": ["23 5 * * *", "53 17 * * *"], "max_age_hours": 30, "grace_hours": 24,
    "data": ["spacecraft/data/"], "scripts": ["spacecraft/fetch_spacecraft.py"],
    "about": "Where every active spacecraft in the catalogue is, from low Earth orbit to the Voyagers, and a check of every mission link.",
