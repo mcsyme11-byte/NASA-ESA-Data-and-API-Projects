@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 4, 2026 — Image Explorer: cataloged astronaut photos of the last three years
+
+- The astronaut photo job looks back three years for NASA's cataloged photos (none cataloged since Nov 19, 2025) and
+  keeps cataloged photos for three years, uncataloged ones for one; the globe shows them at their true centre points,
+  with the date each was taken on its card.
+
 ## December 4, 2026 — Image Explorer: astronaut-photo catalogue counts
 
 - The astronaut photo job logs NASA's counts on each run: cataloged photos (`frames`) of the last 90 days, year and

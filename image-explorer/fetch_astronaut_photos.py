@@ -17,7 +17,9 @@
 # (.github/workflows/astronaut-photos.yml) and commits image-explorer/data/astronaut.json when it has changed.
 #
 # Keeps cataloged photos (those with a photo centre point and a place name, from the "frames" table) taken in the last
-# 90 days, or the last year if fewer than 60, with half the sky or less in cloud: the newest 400.
+# 90 days, or the last year, or (since Dec 4, 2026) the last three years if fewer than 60, with half the sky or less in
+# cloud: the newest 400. Cataloged photos are kept for three years, the others for one: NASA catalogs few photos (none
+# taken between Nov 19, 2025 and Dec 4, 2026), and the globe's card shows the date each was taken.
 # Since Nov 14, 2026 each run adds its photos to those already saved, so the pins build up over time: a photo seen again
 # takes its newest details (a photo first placed below the Station moves to its centre point once cataloged), one photo
 # is kept a day for each 1° square, and photos older than a year or beyond the newest 2,000 are dropped. A run that
@@ -34,6 +36,7 @@ FIELDS = ['frames|mission', 'frames|roll', 'frames|frame', 'frames|pdate', 'fram
           'frames|geon', 'frames|feat', 'frames|cldp', 'frames|tilt', 'images|directory', 'images|filename', 'images|width']
 KEEP, MAX_CLOUD = 400, 50
 HOLD_DAYS, HOLD_MAX = 365, 2000                    # how long and how many saved photos are kept
+CATALOGED_DAYS = 1095                              # cataloged photos (true centre points): three years (since Dec 4, 2026)
 
 def query(key, since, ret=None, table='frames'):
     params = {'query': f'{table}|pdate|ge|{since}', 'return': ret or '|'.join(FIELDS), 'key': key}
@@ -145,7 +148,7 @@ def main():
         photos = latest_set()
     else:
         catalogue_counts(key, today)
-        for days in (90, 365):
+        for days in (90, 365, CATALOGED_DAYS):
             photos = group(query(key, (today - timedelta(days=days)).strftime('%Y%m%d')))
             print(f'Cataloged photos of the last {days} days: {len(photos)}.')
             if len(photos) >= 60: break
@@ -160,7 +163,7 @@ def main():
     photos = json.loads(json.dumps(photos[:KEEP]))
     try: old = json.loads(OUT.read_text(encoding='utf-8')).get('photos') or []
     except (OSError, ValueError): old = []
-    merged = merge(old, photos, (today - timedelta(days=HOLD_DAYS)).isoformat())
+    merged = merge(old, photos, (today - timedelta(days=HOLD_DAYS)).isoformat(), (today - timedelta(days=CATALOGED_DAYS)).isoformat())
     if merged == old:                                     # nothing new: leave the file (and the repository) alone
         print('No change in the photos.'); return
     data = {'updated': today.isoformat(),
@@ -171,14 +174,16 @@ def main():
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'{len(merged)} photos written ({len(photos)} read this run, {len(old)} saved before).')
 
-def merge(old, new, since):
+def merge(old, new, since, since_cataloged=None):
     """Saved and new photos together, newest first: the new copy of a photo wins, one a day for each 1° square,
-    nothing taken before `since`, at most HOLD_MAX."""
+    nothing taken before `since` (before `since_cataloged` for cataloged photos, placed at their centre point), at most
+    HOLD_MAX."""
+    since_cataloged = since_cataloged or since
     by_id = {p[0]: p for p in old}
     by_id.update({p[0]: p for p in new})
     out, seen = [], set()
     for p in sorted(by_id.values(), key=lambda p: (p[1], p[2], p[0]), reverse=True):
-        if p[1] < since: continue
+        if p[1] < (since_cataloged if (p[10] if len(p) > 10 else 'centre') == 'centre' else since): continue
         key = (p[1], round(p[3]), round(p[4]))
         if key in seen: continue
         seen.add(key); out.append(p)
