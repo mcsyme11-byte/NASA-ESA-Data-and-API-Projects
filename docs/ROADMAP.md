@@ -103,17 +103,6 @@ Plan confirmed Nov 11, 2026 (see PROJECT-NOTES.md): three missions, updated auto
 The standard and the jobs are in [DATA-UPDATES.md](DATA-UPDATES.md); the daily Data health check reports problems in
 one GitHub issue labelled `data-health`.
 
-- [ ] `actions/cache/restore@v4` and `save@v4` run on Node.js 20, which GitHub runs on Node.js 24 with a warning; move
-  `orbit-data.yml` and `spacecraft-data.yml` to the version that targets Node.js 24 when it is confirmed.
-- [ ] Confirm the first scheduled runs of **Orbit data** (`orbit-data.yml`, 11:13 and 23:13 UTC) and **Exoplanets
-  data** (`exoplanets-data.yml`, 11:43 UTC Tuesdays and Wednesdays), both added Nov 18, 2026. First runs by hand on
-  Nov 18, 2026: Orbit data read every source (16,917 active satellites and 2,682 debris objects with elements, 71,365
-  objects in the catalogue at `https://celestrak.org/pub/satcat.csv`, address confirmed; 15 close passes kept);
-  Exoplanets data read 6,470 confirmed planets (files unchanged since the build of Nov 17).
-- [ ] Confirm the first scheduled runs of **Rover routes** (`rover-routes.yml`, 08:29 and 20:59 UTC, added Nov 17,
-  2026). First runs by hand on Nov 17, 2026: both rovers read (Curiosity sol 5073, Perseverance sol 2022,
-  `routes.json` 123 KB), and the Moon and Mars place names built (1,783 Mars and 7,982 Moon names).
-
 - [ ] Confirm the monthly refresh of `asteroid-tracker/data/famous.json` around December 9, 2026: the script asks
   Horizons again 30 days after the file's `updated` date (Nov 9, 2026), not on the first of the month, so nothing ran
   on Dec 1 (checked Dec 2, 2026). The log then shows "famous.json written" or "famous.json: no change". Note for the

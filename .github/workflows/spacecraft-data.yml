@@ -88,7 +88,7 @@ jobs:
       # (asked_at); CelesTrak's lists are asked for only when that is two hours or more ago (decided Nov 20, 2026),
       # otherwise the kept active.csv is read
       - name: The kept CelesTrak copy
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: ${{ runner.temp }}/celestrak
           key: celestrak-${{ github.run_id }}
@@ -111,7 +111,7 @@ jobs:
         run: python3 -u spacecraft/fetch_spacecraft.py --from "$RUNNER_TEMP/celestrak" | tee "$RUNNER_TEMP/spacecraft.log"
       - name: Keep the CelesTrak copy for the next run
         if: always() && steps.wait.outputs.ask == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: ${{ runner.temp }}/celestrak
           key: celestrak-${{ github.run_id }}-${{ github.run_attempt }}

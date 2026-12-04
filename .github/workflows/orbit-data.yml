@@ -71,7 +71,7 @@ jobs:
       # the copy of CelesTrak's lists kept between runs of this job and Spacecraft data, with the time of the last
       # request (asked_at); CelesTrak is asked only when that is two hours or more ago (decided Nov 20, 2026)
       - name: The kept CelesTrak copy
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: ${{ runner.temp }}/celestrak
           key: celestrak-${{ github.run_id }}
@@ -89,7 +89,7 @@ jobs:
           python3 -u orbit-watch/fetch_orbits.py --keep "$RUNNER_TEMP/celestrak" | tee "$RUNNER_TEMP/orbits.log"
       - name: Keep the CelesTrak copy for the next run
         if: always() && steps.wait.outputs.ask == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: ${{ runner.temp }}/celestrak
           key: celestrak-${{ github.run_id }}-${{ github.run_attempt }}

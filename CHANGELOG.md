@@ -85,6 +85,9 @@ Decided by the developer the same day, built without a mock-up at his request.
 
 ## December 4, 2026 — Data updates: a failed source is retried by the late run
 
+- **Confirmed and closed:** the scheduled runs of Orbit data (30 of 30 recent runs successful), Exoplanets data (9 of
+  9) and Rover routes (30 of 30). The cache steps of `orbit-data.yml` and `spacecraft-data.yml` moved from
+  `actions/cache` v4 to v5, which runs on Node.js 24 (GitHub's machines meet its minimum runner version, 2.327.1).
 - **The solar system map in the data jobs:** the "Spacecraft data" job is listed under the solar system map (`map/`)
   in `dev/data_jobs.json`, in place of the spacecraft map, whose address now forwards there. `fetch_map_data.py` no
   longer writes `asteroid-tracker/data/spacecraft.json`, which no page read since the map draws the spacecraft from
