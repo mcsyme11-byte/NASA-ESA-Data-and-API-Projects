@@ -2,6 +2,13 @@
 
 # Change log
 
+## December 4, 2026 — Image Explorer: astronaut-photo catalogue counts
+
+- The astronaut photo job logs NASA's counts on each run: cataloged photos (`frames`) of the last 90 days, year and
+  three years with the newest date, and uncataloged photos (`nadir`) of the last week. The first run showed no
+  cataloged photo since Nov 19, 2025 (49 in three years), so the zero found since Nov 18, 2026 comes from NASA's
+  cataloging, not from the job's filters; nothing else changed.
+
 ## December 4, 2026 — Asteroid Tracker and Sky Finder: add to calendar, tap targets, tidy-up
 
 - **Add to calendar** (`shared/ics.js`; the file is made in the browser and nothing is sent anywhere):

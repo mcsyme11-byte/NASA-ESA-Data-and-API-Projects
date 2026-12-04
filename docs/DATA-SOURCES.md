@@ -601,6 +601,12 @@ Checked Nov 9, 2026 (live requests from the published site):
   when nothing matches: on Nov 18, 2026 no photo of the last 90 days was cataloged yet (cataloging lags behind). The
   job then tries the last 365 days, and if fewer than 60 cataloged photos are found it adds the Latest ISS Imagery set
   below (a photo read both ways keeps its cataloged centre point).
+- Checked Dec 4, 2026 (counts the job now logs on each run): NASA's `frames` table (cataloged photos) holds no photo of
+  the last 365 days and 49 of the last three years, the newest taken Nov 19, 2025; the 3 photos found on Nov 18, 2026
+  were from that month and have since passed the one-year window. The script's filters (cloud, image file) are not the
+  cause: the API documentation says most photos are never cataloged (uncataloged photos stay in the `nadir` table, with
+  the point below the Station only). The globe's photos therefore come from the Latest ISS Imagery set, as before the
+  key; cataloged ones are used whenever NASA adds them.
 - Used since Nov 11, 2026 by `fetch_astronaut_photos.py` when the repository has no `EOL_API_KEY`, and since Nov 18,
   2026 alongside the keyed API when it finds fewer than 60 cataloged photos. Photos without a
   centre point are placed below the Station and say so on the globe.
