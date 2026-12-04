@@ -1,7 +1,7 @@
 {
  "job": "orbit-data",
  "workflow": ".github/workflows/orbit-data.yml",
- "last_data_change": "2026-12-04T02:18:35Z",
+ "last_data_change": "2026-12-04T11:13:47Z",
  "sources": {
   "catalogue": {
    "state": "ok",
@@ -19,13 +19,10 @@
    "note": ""
   },
   "elements": {
-   "state": "failed",
-   "since": "2026-12-03T23:27:09Z",
-   "note": "",
-   "run": "https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects/actions/runs/47225254821"
+   "state": "ok",
+   "since": "2026-12-04T11:13:47Z",
+   "note": ""
   }
  },
- "notes": [
-  "not found: elements for active (https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=csv: HTTP 403)"
- ]
+ "notes": []
 }
