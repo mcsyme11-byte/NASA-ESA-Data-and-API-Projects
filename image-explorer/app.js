@@ -209,7 +209,7 @@ const fillFrame = () => FlatMap.fillFrame(map, view !== 'world');   /* no empty 
 map.once('change:size', fillFrame); if (map.getSize()) fillFrame();
 /* the map's controls (shared/mapframe.js, the same on every map of the site, Nov 20, 2026): + − back to the whole
    world, full screen and the arrow pad, which moves the map a quarter of its width */
-import('../shared/mapframe.js?v=2026120304').then(m => m.mapFrame($('eFrame'), {
+import('../shared/mapframe.js?v=2026120401').then(m => m.mapFrame($('eFrame'), {
   zoomIn: () => map.getView().animate({ zoom: map.getView().getZoom() + 1, duration: 250 }),
   zoomOut: () => map.getView().animate({ zoom: map.getView().getZoom() - 1, duration: 250 }),
   reset: () => fillFrame(),
@@ -388,7 +388,7 @@ async function reloadAll() {
   showNewest();
   return ok;
 }
-import('../shared/reload.js?v=2026120304').then(m => m.reloadPage($('reloadAll'), reloadAll));
+import('../shared/reload.js?v=2026120401').then(m => m.reloadPage($('reloadAll'), reloadAll));
 
 /* play: one step per tick; waits for the map to finish drawing before the next day */
 let timer = null;
@@ -585,6 +585,87 @@ map.on('singleclick', e => {
 });
 map.on('pointermove', e => { if (e.dragging) return; const [lon, lat] = toLL(e.coordinate); $('cursor').hidden = false; $('cursor').textContent = fmtLL(lat, lon); });
 map.getViewport().addEventListener('mouseleave', () => { $('cursor').hidden = true; });
+
+/* ---------- go to coordinates, and the space station photos nearest to a spot (Dec 4, 2026; mock-up approved
+   Dec 3, 2026). The box beside the map takes coordinates (decimal, or degrees with N S E W), marks the spot, says what is
+   there (the same as tapping the map: the country, a natural feature or the nearest town, from Natural Earth and
+   GeoNames) and lists the astronaut photos (data/astronaut.json) taken nearest to it. explore.html?at=<lat>,<lon>
+   [&photo=<id>]#earth opens the map on a spot: every photo's "Show where this was taken" (the home page, the globe)
+   leads here, with the coordinates already copied, and the map shows the satellite picture of the photo's day. */
+let PHOTOS = null, photosLoading = null;
+const EOL_DB = 'https://eol.jsc.nasa.gov/DatabaseImages/';
+const loadPhotos = () => photosLoading ??= fetch('data/astronaut.json').then(r => r.json()).then(d => {
+  PHOTOS = (d.photos || []).map(([id, date, time, lat, lon, place, feat, cloud, small, large, pos = 'centre']) => ({ id, date, time, lat, lon, place, small, large, pos }));
+}).catch(() => { PHOTOS = []; });
+const spotEl = document.createElement('div'); spotEl.className = 'spotmark'; spotEl.setAttribute('aria-hidden', 'true');
+const spot = new ol.Overlay({ element: spotEl, positioning: 'center-center', stopEvent: false });
+map.addOverlay(spot);
+const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const describe = (lat, lon) => Promise.all([loadPlaces().then(loadMore), loadCountries()]).then(() => nearest(lat, lon), () => ({ title: 'This spot', sub: '', term: '' }));
+function pointTo(lat, lon, photo) {
+  viewFor(lat);
+  const at = fromLL([lon, lat]);
+  $('coord').value = `${lat.toFixed(2)}, ${lon.toFixed(2)}`;
+  $('coordHint').classList.remove('bad');
+  $('coordHint').innerHTML = 'Latitude, then longitude: <i>-34.4, -72.5</i> or <i>34.4 S, 72.5 W</i>.';
+  spot.setPosition(at);
+  const moved = new Promise(done => map.getView().animate({ center: at, zoom: Math.max(map.getView().getZoom() || 0, view === 'world' ? 6 : 4), duration: quick ? 0 : 700 }, done));
+  $('here').hidden = false;
+  $('hereKind').textContent = photo ? (photo.pos === 'below' ? 'Where the station was' : 'Where this photo was taken') : 'This spot';
+  $('hereArea').textContent = 'Finding the place…'; $('hereSub').textContent = '';
+  $('hereCoord').textContent = fmtLL(lat, lon) + (photo ? ` · photo ${photo.id}, ${nice(photo.date)}${photo.time ? ', ' + photo.time + ' UTC' : ''}` : '');
+  $('hereMsg').textContent = '';
+  Promise.all([describe(lat, lon), moved]).then(([info]) => {
+    if ($('coord').value !== `${lat.toFixed(2)}, ${lon.toFixed(2)}`) return;   // another spot was asked for meanwhile
+    $('hereArea').textContent = info.title; $('hereSub').textContent = info.sub || '';
+    showPop(at, info);                              // once the map has moved, so the label is placed where it shows
+  });
+  nearPhotos(lat, lon, photo);
+}
+function nearPhotos(lat, lon, photo) {
+  loadPhotos().then(() => {
+    if (!PHOTOS.length) { $('nearCtl').hidden = true; return; }
+    const list = PHOTOS.map(p => ({ p, km: kmTo(lat, lon, p.lat, p.lon) })).sort((a, b) => a.km - b.km).slice(0, 4);
+    $('nearCtl').hidden = false;
+    $('near').innerHTML = list.map(({ p, km }) => `<li><button type="button" data-id="${esc(p.id)}" aria-pressed="${!!photo && photo.id === p.id}">`
+      + `<span class="th">${p.small ? `<img src="${EOL_DB}${esc(p.small)}" alt="" loading="lazy" width="96" height="72">` : ''}</span>`
+      + `<span class="tx"><strong>${esc(fmtLL(p.lat, p.lon))}</strong><span>${esc(nice(p.date))} · ${km < 1 ? 'right here' : Math.round(km).toLocaleString('en-GB') + ' km away'}</span></span></button></li>`).join('');
+    for (const im of $('near').querySelectorAll('img')) im.addEventListener('error', () => { im.hidden = true; }, { once: true });
+    describe(lat, lon).then(() => {                 // each photo named by its place, once the place lists are in
+      [...$('near').querySelectorAll('button')].forEach((b, j) => { const n = nearest(list[j].p.lat, list[j].p.lon); b.querySelector('strong').textContent = n.title === 'Open ocean' && n.sub ? 'Off the coast, ' + n.sub : n.title; });
+    });
+  });
+}
+$('near').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]'); if (!b || !PHOTOS) return;
+  const p = PHOTOS.find(x => x.id === b.dataset.id); if (!p) return;
+  if (p.date >= '2000-02-24' && p.date <= LATEST) setDate(p.date);
+  pointTo(p.lat, p.lon, p);
+});
+$('coordForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const ll = parseLL($('coord').value);
+  if (!ll) { $('coordHint').classList.add('bad'); $('coordHint').textContent = 'Those coordinates could not be read. Try 34.4 S, 72.5 W or -34.4, -72.5.'; return; }
+  pointTo(ll[0], ll[1], null);
+});
+$('hereCopy').addEventListener('click', () => {
+  const ll = parseLL($('coord').value); if (!ll) return;
+  const t = fmtLL(ll[0], ll[1]);
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $('hereMsg').textContent = 'Copied'; }, () => { $('hereMsg').textContent = t; });
+});
+$('hereClear').addEventListener('click', () => {
+  $('here').hidden = true; $('nearCtl').hidden = true; $('coord').value = ''; spot.setPosition(undefined); popup.setPosition(undefined);
+});
+window.addEventListener('DOMContentLoaded', () => {
+  const ask = new URLSearchParams(location.search), at = ask.get('at') && parseLL(ask.get('at').replace(',', ', '));
+  if (!at) return;
+  show('earth');
+  loadPhotos().then(() => {
+    const p = PHOTOS.find(x => x.id === ask.get('photo')) || null;
+    if (p && p.date >= '2000-02-24' && p.date <= LATEST) setDate(p.date);
+    pointTo(at[0], at[1], p);
+  });
+});
 
 /* ---------- tabs ---------- */
 function show(v) {

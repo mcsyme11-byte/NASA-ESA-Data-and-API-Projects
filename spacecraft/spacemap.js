@@ -1,4 +1,4 @@
-// NASA and ESA Data Projects · the spacecraft map · © 2026 Malcolm Syme · mcsyme11@gmail.com
+// NASA and ESA Data Projects · the spacecraft on the solar system map · © 2026 Malcolm Syme · mcsyme11@gmail.com
 //
 // The asteroid map's solar-system view (asteroid-tracker/skymap.js: the same projection, turning, tilting, zooming and
 // panning) with the active spacecraft on it, from deep space down to low Earth orbit. Each craft's position is its
@@ -129,6 +129,20 @@ export class SpaceMap extends SolarMap {
     this.minR = 0.000012;             // zoom limit: about 3,600 km across, for the Moon's orbiters
     this.far = new Set(['voyager1', 'voyager2', 'newhorizons']);
     this.replay = null;               // the key of the past craft being replayed, or null
+    // (Dec 4, 2026, for the solar system map, map/): small diamonds in each craft's colour (colourOf(c)) instead of
+    // the drawings, except close to Earth, the Moon and Mars, where there are few; all craft switched off; names off
+    this.markStyle = 'icon'; this.colourOf = null; this.craftOn = true; this.names = true;
+  }
+  // one craft's mark: its drawing, or a diamond (the solar system map, away from the planets)
+  _mark(ctx, c, q, s, col, isSel) {
+    if (this.markStyle === 'dot' && this.viewR > 0.003) {
+      const d = (isSel ? 4.6 : 3.4) * this.dpr, fill = isSel ? '#E2C88E' : c.past ? PAST : (this.colourOf && this.colourOf(c)) || col;
+      ctx.fillStyle = fill; ctx.strokeStyle = 'rgba(5,8,13,.95)'; ctx.lineWidth = this.dpr;
+      ctx.beginPath(); ctx.moveTo(q[0], q[1] - d); ctx.lineTo(q[0] + d, q[1]); ctx.lineTo(q[0], q[1] + d); ctx.lineTo(q[0] - d, q[1]); ctx.closePath(); ctx.fill(); ctx.stroke();
+      return d * 1.9;
+    }
+    craftIcon(ctx, c.info.kind, q[0], q[1], isSel ? s * 1.25 : s, col, (c.info.tags || []).includes('military'));
+    return s * 1.9;
   }
   setView(v) {
     super.setView(v);
@@ -186,7 +200,8 @@ export class SpaceMap extends SolarMap {
     const clusters = {}, s = 5.2 * dpr;
     this.craftScreen = [];
     for (const c of this.craft) {
-      if (this.replay ? c.key !== this.replay : this.shown && !this.shown.has(c.key) && c.key !== this.sel) continue;
+      if (this.replay ? c.key !== this.replay : (this.shown && !this.shown.has(c.key) || !this.craftOn) && c.key !== this.sel) continue;
+      c._q = null;
       const p = this.pos(c); if (!p) continue;
       const q = proj(p[0], p[1], p[2]);
       c._q = q;
@@ -201,18 +216,19 @@ export class SpaceMap extends SolarMap {
       }
       if (!on(q)) continue;
       const isSel = c.key === this.sel;
-      if (isSel) { ctx.strokeStyle = '#E2C88E'; ctx.lineWidth = 1.2 * dpr; ctx.setLineDash([3 * dpr, 3 * dpr]); ctx.beginPath(); ctx.arc(q[0], q[1], s * 2.6, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+      const dots = this.markStyle === 'dot' && this.viewR > 0.003;
+      if (isSel) { ctx.strokeStyle = '#E2C88E'; ctx.lineWidth = 1.2 * dpr; ctx.setLineDash([3 * dpr, 3 * dpr]); ctx.beginPath(); ctx.arc(q[0], q[1], dots ? 10 * dpr : s * 2.6, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
       const col = isSel ? '#E2C88E' : c.past ? PAST : '#EDE6D3';
-      craftIcon(ctx, c.info.kind, q[0], q[1], isSel ? s * 1.25 : s, col, (c.info.tags || []).includes('military'));
-      this.bodies.push({ kind: 'craft', key: c.key, name: c.info.name, x: q[0], y: q[1], r: s * 1.9, col: isSel ? '#E2C88E' : c.past ? '#A39C8C' : '#EDE6D3' });
+      const r = this._mark(ctx, c, q, s, col, isSel);
+      this.bodies.push({ kind: 'craft', key: c.key, name: c.info.name, x: q[0], y: q[1], r: isSel && dots ? 11 * dpr : r, col: isSel ? '#E2C88E' : c.past ? '#A39C8C' : '#EDE6D3' });
       this.craftScreen.push(c.key);
     }
     // a "group" of one is just drawn as itself
     for (const [g, cl] of Object.entries(clusters)) {
       if (cl.n > 1) continue;
       const [c, q] = cl.list[0];
-      craftIcon(ctx, c.info.kind, q[0], q[1], s, c.past ? PAST : '#EDE6D3', (c.info.tags || []).includes('military'));
-      this.bodies.push({ kind: 'craft', key: c.key, name: c.info.name, x: q[0], y: q[1], r: s * 1.9, col: c.past ? '#A39C8C' : '#EDE6D3' });
+      const r = this._mark(ctx, c, q, s, c.past ? PAST : '#EDE6D3', false);
+      this.bodies.push({ kind: 'craft', key: c.key, name: c.info.name, x: q[0], y: q[1], r, col: c.past ? '#A39C8C' : '#EDE6D3' });
       delete clusters[g];
     }
     // groups of craft too close together to draw apart: a ring with the count
@@ -228,7 +244,7 @@ export class SpaceMap extends SolarMap {
     // far craft off the map: an arrow at the edge
     this.edges = [];
     for (const c of this.craft) {
-      if (this.replay ? c.key !== this.replay : !((this.far.has(c.key) && this.viewR > 1) || c.key === this.sel) || (this.shown && !this.shown.has(c.key) && c.key !== this.sel)) continue;
+      if (this.replay ? c.key !== this.replay : !((this.far.has(c.key) && this.viewR > 1) || c.key === this.sel) || ((this.shown && !this.shown.has(c.key) || !this.craftOn) && c.key !== this.sel)) continue;
       const q = c._q; if (!q || on(q, 0)) continue;
       const cx = W / 2, cy = H / 2, ang = Math.atan2(q[1] - cy, q[0] - cx), m = 26 * dpr;
       const t = Math.min((W / 2 - m) / Math.abs(Math.cos(ang) || 1e-6), (H / 2 - m) / Math.abs(Math.sin(ang) || 1e-6));
@@ -237,16 +253,17 @@ export class SpaceMap extends SolarMap {
       ctx.fillStyle = c.key === this.sel ? '#E2C88E' : '#B4AFA2'; ctx.strokeStyle = 'rgba(8,11,17,.9)'; ctx.lineWidth = 2 * dpr;
       ctx.beginPath(); ctx.moveTo(9 * dpr, 0); ctx.lineTo(-5 * dpr, -6 * dpr); ctx.lineTo(-2 * dpr, 0); ctx.lineTo(-5 * dpr, 6 * dpr); ctx.closePath(); ctx.stroke(); ctx.fill();
       ctx.restore();
-      const p = this.pos(c), d = Math.hypot(...p);
+      const p = this.pos(c); if (!p) continue;
+      const d = Math.hypot(...p);
       this.bodies.push({ kind: 'craft', key: c.key, name: `${c.info.name}, ${d >= 10 ? Math.round(d) : d.toFixed(1)} au`, x: ax, y: ay, r: 9 * dpr, col: c.key === this.sel ? '#E2C88E' : '#B4AFA2', edge: true });
     }
     // labels: the base map's collision-avoiding labels, craft after planets
     ctx.font = `${12 * dpr}px Georgia, "Palatino Linotype", serif`; ctx.textBaseline = 'alphabetic';
     this.boxes = [];
     for (const b of this.bodies) this.boxes.push([b.x - b.r, b.y - b.r, b.x + b.r, b.y + b.r]);
-    const rank = (b) => (b.key === this.sel ? 0 : b.kind === 'planet' ? 1 : b.kind === 'moon' ? 2 : b.edge ? 3 : 4);
-    for (const b of this.bodies.slice().sort((p, q) => rank(p) - rank(q))) if (!b.quiet) this._label(ctx, b, W, H, dpr);
-    for (const [g, cl] of Object.entries(clusters)) {
+    const rank = (b) => (b.key === this.sel || b.k === this.selected ? 0 : b.kind === 'planet' ? 1 : b.kind === 'moon' ? 2 : b.edge ? 3 : 4);
+    for (const b of this.bodies.slice().sort((p, q) => rank(p) - rank(q))) if (!b.quiet && (this.names || rank(b) === 0)) this._label(ctx, b, W, H, dpr);
+    for (const [g, cl] of this.names ? Object.entries(clusters) : []) {
       const r = 11 * dpr;
       this._label(ctx, { name: `${g} · ${cl.n} craft`, x: cl.q[0] + r * 1.4, y: cl.q[1] - r * 1.4, r, col: '#C0A062' }, W, H, dpr);
     }

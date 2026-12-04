@@ -2,7 +2,7 @@
 //
 // Positions of satellites in Earth orbit from CelesTrak's published orbital elements (OMM fields, or two-line sets),
 // copied daily into spacecraft/data/tle.json by the spacecraft data job. The SGP4 model is satellite.js (MIT,
-// shared/vendor/). Used by Sky Finder (the space stations' passes over the visitor) and the Spacecraft map.
+// shared/vendor/). Used by Sky Finder (the space stations' passes over the visitor) and the solar system map (map/).
 //
 // Rules used for a pass that can be seen with the eye:
 //   up       the satellite at least 10° above the horizon

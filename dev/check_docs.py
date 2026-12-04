@@ -58,7 +58,7 @@ def live():
         if name == 'Space Watch':
             out += [(l, u.split('/')[0], 'Orbit & Space Watch') for l, u in items if l != 'Overview']
         elif name == 'More':
-            out += [(l, u.split('/')[0], 'Utility') for l, u in items if u in ('sky-finder/', 'spacecraft/')]
+            out += [(l, u.split('/')[0], 'Utility') for l, u in items if u in ('sky-finder/', 'map/')]
         elif items:
             out.append((name, items[0][1].split('/')[0], 'Project'))
     return out

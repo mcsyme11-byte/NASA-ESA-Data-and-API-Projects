@@ -221,3 +221,34 @@ dialog.viewer::backdrop { background: rgba(8, 11, 17, .82); }
 /* phones: the find box takes the top of the map, so the tag sits under it at the map's full width (Nov 20, 2026; it was
    squeezed to 22 px; kept last, after the globe's own rule) */
 @media (max-width: 760px) { .maptag, .globeframe .maptag { max-width: calc(100% - 20px); left: 10px; } .mapframe:has(.ovl-find) .maptag { top: 60px; } }
+
+/* ---------- go to coordinates (Dec 4, 2026; mock-up approved Dec 3, 2026): the box beside the Earth map, what is at the
+   spot, the photos from the space station taken nearest to it, and the mark on the map */
+.coordform { display: flex; gap: var(--sp2); }
+.coordform input { flex: 1; min-width: 0; min-height: 40px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.coordform .btn { flex: none; min-height: 40px; }
+#coordHint { margin: var(--sp2) 0 0; }
+#coordHint.bad { color: var(--red); font-style: normal; }
+.herebox { display: flex; flex-direction: column; gap: 3px; margin-top: var(--sp3); padding: var(--sp3) var(--sp4); border: 1px solid var(--brass-dim);
+  border-radius: var(--r); background: rgba(192, 160, 98, .06); }
+.herebox[hidden] { display: none; }
+.herebox .eyebrow { font-size: 10.5px; letter-spacing: .2em; }
+.herebox strong { font-weight: 400; font-size: 18px; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+.herebox .hsub { font-size: 13.5px; line-height: 1.4; color: var(--ink2); }
+.herebox .hsub:empty { display: none; }
+.herebox .hll { font: 13px var(--mono); color: var(--muted); }
+.herebox .hact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--sp4); margin-top: 4px; }
+.herebox .hact .linkbtn { min-height: 32px; padding: 0; }
+@media (max-width: 760px) { .herebox .hact .linkbtn { min-height: 40px; } }
+.herebox .hmsg { font-size: 13px; font-style: italic; color: var(--muted); }
+.nearlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.nearlist button { display: flex; align-items: center; gap: var(--sp3); width: 100%; padding: 6px; border: 0; border-radius: var(--r); background: none;
+  color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.nearlist button:hover, .nearlist button:focus-visible, .nearlist button[aria-pressed="true"] { background: rgba(192, 160, 98, .1); }
+.nearlist .th { flex: none; width: 72px; height: 54px; border-radius: var(--r-sm); overflow: hidden; background: var(--deep); }
+.nearlist .th img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nearlist .tx { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.nearlist .tx strong { font-weight: 400; font-size: 15px; color: var(--ink); overflow-wrap: anywhere; }
+.nearlist .tx span { font-size: 12.5px; color: var(--muted); }
+.spotmark { position: relative; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #E2C88E; box-shadow: 0 0 0 2px rgba(8, 11, 17, .7), inset 0 0 0 2px rgba(8, 11, 17, .5); pointer-events: none; }
+.spotmark::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #E2C88E; }

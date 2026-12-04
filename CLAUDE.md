@@ -13,7 +13,7 @@ and `dev/check_docs.py` refuses any that is missing):
 
 | Section | Project or tool | Folder | What it is | Live since |
 |---|---|---|---|---|
-| Project 1 | **Asteroid Tracker** | `asteroid-tracker/` | Near-Earth objects by size and distance: this week, by year, impact risk, visible from here, a search, the solar system map and the **Within reach** mining view (`mining.html`) (NASA/JPL and ESA NEOCC) | Nov 8, 2026 |
+| Project 1 | **Asteroid Tracker** | `asteroid-tracker/` | Near-Earth objects by size and distance: this week, by year, impact risk, visible from here, a search and the **Within reach** mining view (`mining.html`); its map is the solar system map (`map/`) (NASA/JPL and ESA NEOCC) | Nov 8, 2026 |
 | Project 2 | **Image Explorer** | `image-explorer/` | Imagery by date, place and mission: the daily Earth map, the globe and the picture library (NASA GIBS, EONET, Image Library, astronaut photos; ESA/Webb, ESA/Hubble) | Nov 9, 2026 |
 | Project 3 | **Mars Data** | `mars-data/` | Weather measured on Mars by Curiosity and Perseverance, cleaned, organised, analysed and charted (NASA PDS) | Nov 12, 2026 |
 | Orbit & Space Watch (`space-watch/`) | **Orbit Watch** | `orbit-watch/` | Satellites and space junk on a live globe, close passes and a collision calculator, and how orbit could be cleaned up (CelesTrak; NASA ODPO; ESA Space Debris Office) | Nov 17, 2026 |
@@ -22,7 +22,7 @@ and `dev/check_docs.py` refuses any that is missing):
 | Orbit & Space Watch | **Planetary Maps** | `planet-maps/` | Zoomable maps of the Moon and Mars with landing sites, rover routes and place names (NASA Solar System Treks) | Nov 17, 2026 |
 | Learn | **Learn** | `learn/` | Five lessons with real data and a quiz each, a glossary, Compare worlds and a timeline of missions (the data files of the projects; NASA NSSDCA fact sheets) | Dec 2, 2026 |
 | Utility | **Sky Finder** | `sky-finder/` | An installable phone web app that points to tonight's passing asteroid | Nov 12, 2026 |
-| Utility | **Spacecraft map** | `spacecraft/` | The active spacecraft of NASA, ESA and others, previewed on the home page (data job `spacecraft-data.yml`; facts in `spacecraft/catalogue.json`, checked by hand) | Nov 12, 2026 |
+| Utility | **The solar system map** | `map/` | The planets, every near-Earth asteroid and comet, and the active spacecraft of NASA, ESA and others on one map, with filters for everything on it; it took the place of the Asteroid Tracker's map and the spacecraft map (`spacecraft/` keeps the spacecraft's facts in `catalogue.json`, checked by hand, their data job `spacecraft-data.yml` and the home page's preview) | Dec 4, 2026 |
 
 Orbit & Space Watch was planned and published on Nov 17, 2026, one chat and folder per tool; the plan, the approved
 sources and what each reuses are in `docs/PROJECT-NOTES.md` and `docs/ROADMAP.md` (section 5). Site pages that are not
@@ -128,7 +128,7 @@ inside its own folder.
   first.
 - **Version tags on style files (since Nov 9, 2026; project style sheets since Nov 12):** pages link
   `shared/theme.css`, `shared/footer.js` and every project style sheet (`asteroid-tracker/tracker.css`,
-  `image-explorer/explorer.css`, `mars-data/mars.css`, `spacecraft/spacecraft.css`, `sky-finder/sky-finder.css`,
+  `image-explorer/explorer.css`, `mars-data/mars.css`, `map/map.css`, `sky-finder/sky-finder.css`,
   `planet-maps/maps.css`, `space-weather/spaceweather.css`, `orbit-watch/orbit.css`, `exoplanets/exoplanets.css`, `learn/learn.css`)
   with one version tag (`?v=YYYYMMDDNN`), and scripts import `shared/datastatus.js` and `shared/reload.js` with the
   same tag. After changing any of them, raise the tag everywhere in one search-and-replace over `.html` and `.js`

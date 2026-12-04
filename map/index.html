@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<!-- NASA and ESA Data Projects · The solar system map · © 2026 Malcolm Syme · mcsyme11@gmail.com -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The solar system map · NASA and ESA Data Projects</title>
+  <meta name="description" content="The planets, every known near-Earth asteroid and the spacecraft exploring them, on one map, on any date, with filters for everything on it.">
+  <!-- preview card for shared links (dev/build_social.py) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NASA and ESA Data Projects">
+  <meta property="og:title" content="The solar system map">
+  <meta property="og:description" content="The planets, every known near-Earth asteroid and the spacecraft exploring them, on one map, on any date, with filters for everything on it.">
+  <meta property="og:url" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/map/">
+  <meta property="og:image" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/shared/og/map.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The solar system map: The planets, every near-Earth asteroid and the spacecraft, on one map">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /preview card -->
+  <meta name="theme-color" content="#141B26">
+  <script>try{var t=localStorage.getItem("nedap-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
+  <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="NEDAP">
+  <meta name="application-name" content="NEDAP">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120401">
+  <script type="module" src="../shared/footer.js?v=2026120401"></script>
+  <link rel="stylesheet" href="map.css?v=2026120401">
+  <script type="module" src="app.js?v=2026120401"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="NASA and ESA Data Projects, home">
+        <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../shared/emblem.svg#e"/></svg><span class="bname">NASA and ESA Data Projects</span></a>
+      <nav class="nav" aria-label="Projects">
+        <a href="../asteroid-tracker/">Asteroids</a>
+        <a href="../mars-data/">Mars</a>
+        <a href="../image-explorer/">Images</a>
+        <a href="../space-watch/">Space Watch</a>
+        <a href="../learn/">Learn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a class="backlink" id="back" href="../">Home</a>
+    <header class="pagehead compact">
+      <h1>The solar system map</h1>
+      <p class="lede">The planets, every known near-Earth asteroid and the spacecraft exploring them, on one map, on any date. Show only what you want with the filters.</p>
+      <p class="meta"><span class="small" id="updated">Asteroid orbits from NASA/JPL, copied once a day; spacecraft positions twice a day</span>
+        <button class="reload" type="button" id="reloadAll">Reload the spacecraft, the passes and the risk list</button></p>
+    </header>
+
+    <section class="panel mapcard" aria-label="The solar system map">
+      <div class="maplayout">
+        <div class="mapmain">
+          <div class="mapframe space" id="frame">
+            <canvas id="map" tabindex="0" aria-label="Map of the solar system. Drag to turn, right-drag or Shift-drag to move, scroll or pinch to zoom. Tap an asteroid, a planet or a spacecraft for its details."></canvas>
+            <div class="ovl ovl-title" aria-live="polite"><strong id="mDate">December 4, 2026</strong><p class="note" id="mCount">Loading the asteroids and spacecraft…</p></div>
+            <div class="ovl ovl-find">
+              <label class="sr" for="find">Find an asteroid, a planet or a spacecraft</label>
+              <input type="search" id="find" role="combobox" aria-expanded="false" placeholder="Find an asteroid or spacecraft" autocomplete="off" spellcheck="false" aria-controls="findList" aria-autocomplete="list">
+              <ul class="findlist" id="findList" role="listbox" aria-label="Matches" hidden></ul>
+            </div>
+            <div class="ovl ovl-scale"><span id="scaleLbl"></span><i id="scaleBar"></i></div>
+            <div class="tourbanner" id="tourBanner" hidden></div>
+            <div class="sm-state" id="state" hidden></div>
+            <button class="fp-open" type="button" id="openSheet" aria-controls="fpanel" aria-expanded="false">Filters <b id="nActive">0</b></button>
+            <button type="button" id="recentre" hidden title="Put the centre object back in the middle">Re-centre</button>
+            <button type="button" id="panBtn" aria-pressed="false" aria-label="Drag moves the map instead of turning it" title="Drag moves the map (also: the right or middle button, or Shift)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 2v16M2 10h16M10 2 7.5 4.5M10 2l2.5 2.5M10 18l-2.5-2.5M10 18l2.5-2.5M2 10l2.5-2.5M2 10l2.5 2.5M18 10l-2.5-2.5M18 10l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="loading" id="loading"><span>Loading 43,468 asteroids and the spacecraft…</span></div>
+          </div>
+
+          <div class="fp-chips" id="chips" aria-live="polite"><span>No filters: everything is shown.</span></div>
+          <div class="mapkey" id="key"><span><i class="k t-risk" aria-hidden="true"></i>On a risk list</span><span><i class="k t-haz" aria-hidden="true"></i>Potentially hazardous</span><span><i class="k t-base" aria-hidden="true"></i>Other asteroids and comets</span><span><i class="k ring" aria-hidden="true"></i>Passing within 10 Moon distances in 30 days</span><span><i class="k dia ag-nasa" aria-hidden="true"></i>NASA</span><span><i class="k dia ag-esa" aria-hidden="true"></i>ESA</span><span><i class="k dia ag-jaxa" aria-hidden="true"></i>JAXA</span><span><i class="k dia ag-isro" aria-hidden="true"></i>ISRO</span><span><i class="k dia ag-cnsa" aria-hidden="true"></i>CNSA</span><span><i class="k dia ag-other" aria-hidden="true"></i>Other agencies</span></div>
+
+          <div class="timebar" role="group" aria-label="Time">
+            <button class="tbtn" type="button" id="back30" aria-label="Back 30 days" title="Back 30 days"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="tbtn" type="button" id="play" aria-label="Play time forward" aria-pressed="false"><svg viewBox="0 0 16 16" id="playIcon" aria-hidden="true"><path d="M5 3v10l8-5z" fill="currentColor"/></svg></button>
+            <button class="tbtn" type="button" id="fwd30" aria-label="Forward 30 days" title="Forward 30 days"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="when" id="when" aria-live="polite">December 4, 2026<small>Today</small></div>
+            <div class="fp-range" id="dateRng"><span class="track"></span><span class="fill" id="dateFill"></span><input type="range" id="date" min="-730" max="730" value="0" step="1" aria-label="Date: days from today"></div>
+            <button class="btn small outline" type="button" id="today">Today</button>
+          </div>
+          <div class="mapbar">
+            <label class="tfield">Speed <select id="speed"><option value="0.0416667">1 hour a second</option><option value="1">1 day a second</option><option value="10" selected>10 days a second</option><option value="30.44">1 month a second</option><option value="365.25">1 year a second</option></select></label>
+            <label class="tfield">Date <input type="date" id="dateIn" min="1900-01-01" max="2050-12-31"></label>
+            <div class="seg sharebox">
+              <button class="chip" type="button" id="shareBtn" title="A link that opens the map exactly as it is now">Share this view</button>
+              <span class="sharemsg" id="shareMsg" role="status" aria-live="polite" hidden></span>
+            </div>
+          </div>
+          <div class="mapbar">
+            <div class="seg" role="group" aria-label="Go to" data-hscroll>
+              <span class="barlbl">Go to</span>
+              <button class="chip" type="button" data-go="inner" aria-pressed="true">Inner planets</button>
+              <button class="chip" type="button" data-go="belt">Asteroid belt</button>
+              <button class="chip" type="button" data-go="jupiter">Jupiter</button>
+              <button class="chip" type="button" data-go="neptune">Neptune</button>
+              <button class="chip" type="button" data-go="voyagers">The Voyagers</button>
+              <button class="chip" type="button" data-go="near">Near Earth</button>
+              <button class="chip" type="button" data-go="orbit">Earth orbit</button>
+              <button class="chip" type="button" data-go="moon">The Moon</button>
+              <button class="chip" type="button" data-go="mars">Mars</button>
+            </div>
+            <div class="seg" role="group" aria-label="Seen from">
+              <span class="barlbl">Seen from</span>
+              <button class="chip" type="button" data-a="top" aria-pressed="true">Above</button>
+              <button class="chip" type="button" data-a="tilt">An angle</button>
+              <button class="chip" type="button" data-a="side">The side</button>
+            </div>
+          </div>
+          <div class="mapbar famous">
+            <span class="barlbl">Famous close passes</span>
+            <div class="seg" role="group" aria-label="Famous close passes" id="famousBtns" data-hscroll>
+              <button class="chip" type="button" data-pass="toutatis-2004">Toutatis · 2004</button>
+              <button class="chip" type="button" data-pass="duende-2013">Duende · 2013</button>
+              <button class="chip" type="button" data-pass="2012tc4-2017">2012 TC4 · 2017</button>
+              <button class="chip" type="button" data-pass="2019ok-2019">2019 OK · 2019</button>
+              <button class="chip" type="button" data-pass="2020qg-2020">2020 QG · 2020</button>
+              <button class="chip" type="button" data-pass="2023bu-2023">2023 BU · 2023</button>
+              <button class="chip" type="button" data-pass="apophis-2029">Apophis · 2029</button>
+              <button class="chip" type="button" data-pass="2024yr4-2032">2024 YR4 · 2032</button>
+            </div>
+          </div>
+          <div class="sc-play" id="rpBar" role="group" hidden aria-label="Route replay">
+            <button class="sc-pp" type="button" id="rpPlay" aria-label="Pause">❚❚</button>
+            <div class="sc-pwhat" id="rpWhat" aria-live="polite"></div>
+            <button class="btn quiet small sc-px" type="button" id="rpClose">Close replay</button>
+            <input type="range" id="rpRange" min="0" max="1000" value="0" aria-label="Date in the route">
+            <div class="sc-pmarks" id="rpMarks"></div>
+            <div class="seg" role="group" aria-label="Replay speed" data-hscroll id="rpSpeed">
+              <button type="button" data-rp="1">1 day/s</button>
+              <button type="button" data-rp="7">1 week/s</button>
+              <button type="button" data-rp="30.44">1 month/s</button>
+              <button type="button" data-rp="365.25">1 year/s</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="mapside" aria-label="Details and filters">
+          <section class="ctl sm-card" id="card" hidden aria-live="polite"></section>
+          <div class="fp-wrap" id="sheet">
+            <div class="fp-bg" id="sheetBg"></div>
+            <div class="panel fpanel" id="fpanel" role="region" aria-label="Filters">
+              <div class="fp-head"><h2>Filters</h2><button class="fp-link" type="button" id="reset" disabled>Reset all</button><button class="fp-x" type="button" id="closeSheet" aria-label="Close the filters">×</button></div>
+
+              <div class="fp-block">
+                <p class="fp-sub">Views</p>
+                <div class="fp-views" id="views">
+                  <button class="fp-vchip" type="button" data-view="all" aria-pressed="true">Everything</button>
+                  <button class="fp-vchip" type="button" data-view="haz" aria-pressed="false">Hazardous asteroids</button>
+                  <button class="fp-vchip" type="button" data-view="soon" aria-pressed="false">Passing soon</button>
+                  <button class="fp-vchip" type="button" data-view="missions" aria-pressed="false">Active missions</button>
+                  <button class="fp-vchip" type="button" data-view="big" aria-pressed="false">The biggest</button>
+                </div>
+              </div>
+
+              <div class="fp-grp" id="gA">
+                <div class="fp-top">
+                  <span class="fp-dot ast" aria-hidden="true"></span>
+                  <div class="fp-name"><strong>Asteroids and comets</strong><span id="cA">Loading…</span></div>
+                  <button class="fp-more" type="button" aria-expanded="true" aria-controls="bA" aria-label="Asteroid filters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+                  <label class="fp-sw"><input type="checkbox" id="onA" checked aria-label="Show the asteroids and comets"><i></i></label>
+                </div>
+                <div class="fp-body" id="bA">
+                  <div>
+                    <div class="fp-label"><span>Size</span><output id="oSize" for="sizeMin sizeMax">Any size</output></div>
+                    <div class="fp-range"><span class="track"></span><span class="fill" id="sizeFill"></span>
+                      <input type="range" id="sizeMin" min="0" max="10" value="0" aria-label="Smallest size"><input type="range" id="sizeMax" min="0" max="10" value="10" aria-label="Largest size"></div>
+                    <div class="fp-ticks" id="sizeTicks" aria-hidden="true"></div>
+                  </div>
+                  <div>
+                    <div class="fp-label"><span>Closest to Earth's orbit</span><output id="oPass" for="pass">Any distance</output></div>
+                    <div class="fp-range"><span class="track"></span><span class="fill" id="passFill"></span><input type="range" id="pass" min="0" max="10" value="10" aria-label="How close its orbit comes to Earth's, in Moon distances"></div>
+                    <div class="fp-ticks" id="passTicks" aria-hidden="true"></div>
+                  </div>
+                  <div class="fp-checks">
+                    <label class="fp-chk"><input type="checkbox" id="fHaz">Potentially hazardous only<small id="nHaz"></small></label>
+                    <label class="fp-chk"><input type="checkbox" id="fRisk">On a risk list (NASA or ESA)<small id="nRisk"></small></label>
+                    <label class="fp-chk"><input type="checkbox" id="fSoon">Passing Earth in the next 30 days<small id="nSoon"></small></label>
+                  </div>
+                  <div>
+                    <p class="fp-sub">Orbit</p>
+                    <div class="fp-opts" id="orbits">
+                      <button class="fp-opt" type="button" data-o="IEO" aria-pressed="true" title="Always inside Earth's orbit">Atira</button>
+                      <button class="fp-opt" type="button" data-o="ATE" aria-pressed="true" title="Crossing Earth's orbit, mostly inside it">Aten</button>
+                      <button class="fp-opt" type="button" data-o="APO" aria-pressed="true" title="Crossing Earth's orbit, mostly outside it">Apollo</button>
+                      <button class="fp-opt" type="button" data-o="AMO" aria-pressed="true" title="Outside Earth's orbit, coming close to it">Amor</button>
+                      <button class="fp-opt" type="button" data-o="COM" aria-pressed="true" title="Comets that come near Earth">Comets</button>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="fp-sub">Colour by</p>
+                    <div class="seg" role="group" aria-label="Colour the asteroids by" id="colourBy"><button type="button" aria-pressed="true" data-c="risk">Risk</button><button type="button" aria-pressed="false" data-c="size">Size</button><button type="button" aria-pressed="false" data-c="class">Orbit</button></div>
+                  </div>
+                  <div>
+                    <div class="fp-label"><label for="foundBy">Found by the end of</label><output id="foundYear" for="foundBy">2026</output></div>
+                    <input class="fp-slider" type="range" id="foundBy" min="1960" max="2026" step="1" value="2026" aria-describedby="foundNote">
+                    <p class="fp-note" id="foundNote">Every known asteroid (comets are always shown). Move the slider back in time, or press Watch.</p>
+                    <button class="fp-opt" type="button" id="watch" aria-pressed="false">▶ Watch the discoveries</button>
+                  </div>
+                  <div>
+                    <label class="fp-label" for="closeIn"><span>Passed near Earth in</span></label>
+                    <select id="closeIn" aria-describedby="closeNote"><option value="">Any year</option></select>
+                    <p class="fp-note" id="closeNote">Pick a year to see only the asteroids that passed within 10 Moon distances of Earth that year.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fp-grp" id="gS">
+                <div class="fp-top">
+                  <span class="fp-dot craft" aria-hidden="true"></span>
+                  <div class="fp-name"><strong>Spacecraft</strong><span id="cS">Loading…</span></div>
+                  <button class="fp-more" type="button" aria-expanded="false" aria-controls="bS" aria-label="Spacecraft filters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+                  <label class="fp-sw"><input type="checkbox" id="onS" checked aria-label="Show the spacecraft"><i></i></label>
+                </div>
+                <div class="fp-body" id="bS" hidden>
+                  <div><p class="fp-sub">Agency</p><div class="fp-opts" id="agencies"></div></div>
+                  <div><p class="fp-sub">Kind</p><div class="fp-opts" id="kinds"></div></div>
+                  <div class="fp-checks">
+                    <label class="fp-chk"><input type="checkbox" id="fCrewed">Crewed only<small id="nCrewed"></small></label>
+                    <label class="fp-chk"><input type="checkbox" id="fPast">Past missions too<small id="nPast"></small></label>
+                    <label class="fp-chk"><input type="checkbox" id="fFleet">The Earth-orbit fleet too<small id="nFleet"></small></label>
+                  </div>
+                  <div>
+                    <div class="fp-label"><span>The spacecraft shown</span><small id="listN"></small></div>
+                    <div class="scrollbox sm-list" id="craftList" role="group" aria-label="The spacecraft shown, nearest to Earth first" tabindex="0"><p class="fp-note">Loading…</p></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fp-grp" id="gP">
+                <div class="fp-top">
+                  <span class="fp-dot planet" aria-hidden="true"></span>
+                  <div class="fp-name"><strong>Planets and the Sun</strong><span>Mercury to Neptune</span></div>
+                  <button class="fp-more" type="button" aria-expanded="false" aria-controls="bP" aria-label="Planet settings"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+                  <label class="fp-sw"><input type="checkbox" id="onP" checked aria-label="Show the planets"><i></i></label>
+                </div>
+                <div class="fp-body" id="bP" hidden>
+                  <div class="fp-checks">
+                    <label class="fp-chk"><input type="checkbox" id="pOrbits" checked>The planets' orbits</label>
+                    <label class="fp-chk"><input type="checkbox" id="pNames" checked>Names on the map</label>
+                    <label class="fp-chk"><input type="checkbox" id="pLine">A line from Earth to what you pick</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fp-foot"><span>Showing <strong id="fShown">–</strong> of <strong id="fAll">–</strong></span><button class="fp-link" type="button" id="copyView">Copy a link to this view</button><span class="sharemsg" id="copyMsg" role="status" aria-live="polite" hidden></span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <details class="howto"><summary>How to read this</summary>
+        <p>The <b>Sun</b> is in the middle; the rings are the planets' orbits and the blue ring is <b>Earth's</b>. Each small dot is one <b>near-Earth asteroid or comet</b>, where it is on the date shown; each small diamond is a <b>spacecraft</b>, in its agency's colour (grey for past missions). Everything is to scale: 1 au is Earth's distance from the Sun, 150 million km.</p>
+        <p><b>Drag</b> to turn the map, <b>scroll or pinch</b> to zoom towards the pointer, and drag with the right button, with Shift held, or after pressing <b>✥</b> to move it sideways. <b>Tap</b> any dot, planet or diamond for its details. Close to Earth, the Moon and Mars the spacecraft are drawn as small pictures of what they look like; a ringed number is a group too close together to draw apart: tap it to zoom in. Satellites in Earth orbit are shown only within 30 days of today: their orbital elements describe the orbit for a few weeks. Spacecraft further out are shown on the dates their position data covers.</p>
+        <p><b>Colour by risk</b> (the default): rose dots are on ESA's or NASA's <b>impact-risk list</b>, amber dots are <b>potentially hazardous</b> (at least about 140 m across, with an orbit passing within 0.05 au of Earth's), and the rest are cream. <b>By size</b>: gold over 140 m, bright over 1 km. <b>By orbit</b>: the four kinds of near-Earth orbit and the comets. Rings mark the asteroids passing within 10 Moon distances of Earth in the next 30 days.</p>
+        <p><b>Closest to Earth's orbit</b> is how near each asteroid's path comes to Earth's path (its MOID), worked out in your browser from its orbit: about, since NASA/JPL's own figures, worked out with Earth's exact orbit, can differ by up to a tenth. It is not a prediction that the two will ever be there at the same time. <b>Sizes</b> come from measurements where there are some, and otherwise are estimated from brightness, assuming a typical surface.</p>
+        <p><b>Famous close passes</b> fly the map to Earth for a pass that made the news and play it slowly; Earth, the Moon and the asteroid are then placed from NASA/JPL's most precise calculations, which include Earth's own pull. <b>Found by the end of</b> shows only the asteroids known by then (the ones found that year shine white); <b>Passed near Earth in</b> picks out one year's close passes. A <b>past mission</b>'s card can replay its whole route.</p>
+      </details>
+    </section>
+
+    <p class="srcline">Data courtesy of NASA: asteroid and comet orbits from the NASA/JPL Small-Body Database, close passes from NASA/JPL's close-approach data, spacecraft positions from NASA/JPL Horizons, planets from JPL's approximate planetary elements. Impact-risk lists: ESA (©ESA, NEO Coordination Centre) and NASA/JPL (Sentry). Satellites in Earth orbit from CelesTrak's orbital elements, worked out in your browser (SGP4). Mission facts from NASA, ESA, JAXA, ISRO, CNSA and the other agencies, linked from each spacecraft.</p>
+    <footer class="footer">
+      <div class="ftop"><p class="copy">© 2026 <strong>Malcolm Syme</strong> · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></p></div>
+      <p class="fnote">Data courtesy of NASA and ESA. An independent project, not endorsed by NASA or ESA.</p>
+    </footer>
+  </main>
+  <div class="tip" id="tip" hidden></div>
+</body>
+</html>

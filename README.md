@@ -44,7 +44,7 @@ Alongside them (since November 12, 2026):
 | Utility | What it is | Data |
 |---|---|---|
 | [**Sky Finder**](sky-finder/) | An installable phone web app: hold the phone up to the sky to find tonight's passing asteroid, with the Moon, planets, bright stars and the space stations to guide you | NASA/JPL close approaches and Horizons; CelesTrak; d3-celestial; GeoNames |
-| [**Spacecraft map**](spacecraft/) | The active spacecraft of NASA, ESA and others, from low Earth orbit to the Voyagers, with what each does and links to its mission pages; previewed on the home page | NASA/JPL Horizons; CelesTrak |
+| [**The solar system map**](map/) | The planets, every known near-Earth asteroid and comet, and the active spacecraft of NASA, ESA and others, from low Earth orbit to the Voyagers, on one map with filters for everything on it (since December 4, 2026; it took the place of the Asteroid Tracker's map and the spacecraft map of November 12, 2026) | NASA/JPL Small-Body Database, close-approach data and Horizons; ESA NEOCC; CelesTrak |
 
 Order of work: Asteroid Tracker, then Image Explorer, then Mars Data, then the Orbit & Space Watch tools; each built
 skills the next one used.
@@ -66,7 +66,8 @@ NASA-ESA-Data-and-API-Projects/
 ├── space-watch/        the Orbit & Space Watch section page
 ├── orbit-watch/ space-weather/ exoplanets/ planet-maps/   the four Orbit & Space Watch tools
 ├── sky-finder/         Sky Finder, the phone web app
-├── spacecraft/         the spacecraft map and its data job
+├── map/                the solar system map
+├── spacecraft/         the spacecraft's facts, their data job and the map's renderer
 ├── docs/               design guide, data sources, notes, roadmap, history, and the Project Record (record/ builds it)
 └── .github/workflows/  checks after every push, the daily data updates, and the Project Record rebuild
 ```

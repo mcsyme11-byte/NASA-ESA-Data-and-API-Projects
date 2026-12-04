@@ -1,6 +1,6 @@
-// NASA and ESA Data Projects · the home page's preview of the spacecraft map · © 2026 Malcolm Syme · mcsyme11@gmail.com
+// NASA and ESA Data Projects · the home page's preview of the spacecraft · © 2026 Malcolm Syme · mcsyme11@gmail.com
 //
-// The spacecraft map's solar-system view, at today's date, turning slowly. Not interactive: a click opens the full
+// The solar system map's view of the spacecraft, at today's date, turning slowly. Not interactive: a click opens the full
 // map. Pauses when off screen or in a background tab, and stays still for people who prefer reduced motion.
 
 import { SpaceMap } from './spacemap.js';

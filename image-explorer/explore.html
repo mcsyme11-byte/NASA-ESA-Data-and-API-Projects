@@ -27,9 +27,9 @@
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
   <link rel="stylesheet" href="../shared/vendor/ol-10.11.0/ol.css">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120304">
-  <script type="module" src="../shared/footer.js?v=2026120304"></script>
-  <link rel="stylesheet" href="explorer.css?v=2026120304">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120401">
+  <script type="module" src="../shared/footer.js?v=2026120401"></script>
+  <link rel="stylesheet" href="explorer.css?v=2026120401">
 </head>
 <body>
   <header class="topbar">
@@ -112,6 +112,27 @@
             <p class="caption" id="mapSrc"></p>
           </div>
           <aside class="mapside" aria-label="Map settings">
+            <div class="ctl" id="coordCtl">
+              <h2>Go to coordinates</h2>
+              <form class="coordform" id="coordForm" novalidate>
+                <label class="sr" for="coord">Latitude, then longitude</label>
+                <input type="text" id="coord" placeholder="34.4 S, 72.5 W" autocomplete="off" spellcheck="false" aria-describedby="coordHint">
+                <button class="btn small" type="submit">Show</button>
+              </form>
+              <p class="caption" id="coordHint">Latitude, then longitude: <i>-34.4, -72.5</i> or <i>34.4 S, 72.5 W</i>.</p>
+              <div class="herebox" id="here" hidden aria-live="polite">
+                <span class="eyebrow" id="hereKind">This spot</span>
+                <strong id="hereArea"></strong>
+                <span class="hsub" id="hereSub"></span>
+                <span class="hll" id="hereCoord"></span>
+                <span class="hact"><button class="linkbtn" type="button" id="hereCopy">Copy coordinates</button><button class="linkbtn" type="button" id="hereClear">Clear</button><span class="hmsg" id="hereMsg" role="status"></span></span>
+              </div>
+            </div>
+            <div class="ctl" id="nearCtl" hidden>
+              <h2 id="nearHead">Space station photos nearest to here</h2>
+              <ul class="nearlist" id="near"></ul>
+              <p class="caption" id="nearNote">Photos of the Earth taken from the International Space Station in the last weeks, nearest first.</p>
+            </div>
             <div class="ctl">
               <h2>Picture</h2>
               <div class="lyr" id="baseList" role="radiogroup" aria-label="Picture"></div>

@@ -34,8 +34,8 @@
     toTracker();
     addEventListener('hashchange', toTracker);
   </script>
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120304">
-  <script type="module" src="../shared/footer.js?v=2026120304"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120401">
+  <script type="module" src="../shared/footer.js?v=2026120401"></script>
 </head>
 <body>
   <header class="topbar">
@@ -61,7 +61,7 @@
       <a href="tracker.html#risk">Impact risk</a>
       <a href="tracker.html#visible">Visible from here</a>
       <a href="mining.html">Within reach</a>
-      <a href="map.html">Map</a>
+      <a href="../map/">Map</a>
       <a href="tracker.html#search">Search</a>
     </nav>
     <header class="pagehead compact">
@@ -104,9 +104,9 @@
           <p>Which passes of the next 30 days rise in the dark over your town, how bright they get, and what you need to see them.</p>
           <div class="foot"><span class="badge nasa">NASA/JPL</span><span class="go">Open</span></div>
         </a>
-        <a class="card" href="map.html">
-          <div class="kicker">Map</div><h3>The solar system</h3>
-          <p>Every known near-Earth object with the planets and spacecraft, on any date, from any angle; turn, zoom and play time forward.</p>
+        <a class="card" href="../map/">
+          <div class="kicker">Map</div><h3>The solar system map</h3>
+          <p>Every known near-Earth object with the planets and spacecraft, on any date, from any angle; filter by size, risk and orbit.</p>
           <div class="foot"><span class="badge nasa">NASA/JPL</span><span class="go">Open</span></div>
         </a>
         <a class="card" href="tracker.html#search">
@@ -126,10 +126,10 @@
           <p>Hold your phone up to the sky and it marks where tonight's asteroid is, with its path and the Moon and planets to guide you.</p>
           <div class="foot"><span class="badge">Phone</span><span class="go">Open</span></div>
         </a>
-        <a class="card" href="../spacecraft/">
-          <div class="kicker">Related · map</div><h3>Spacecraft map</h3>
-          <p>Where NASA's, ESA's and other agencies' spacecraft are right now, among them the missions on their way to asteroids.</p>
-          <div class="foot"><span class="badge">Map</span><span class="go">Open</span></div>
+        <a class="card" href="../learn/sizes.html">
+          <div class="kicker">Related · lesson</div><h3>How big is an asteroid?</h3>
+          <p>Working out an asteroid's size from its brightness, with the rule for which formula to use when, real asteroids and a quiz.</p>
+          <div class="foot"><span class="badge">Learn</span><span class="go">Open</span></div>
         </a>
       </div>
     </section>
@@ -184,7 +184,7 @@
 
   <script type="module">
     // NASA and ESA Data Projects · the headline numbers, from the tracker's own data files · © 2026 Malcolm Syme · mcsyme11@gmail.com
-    import { reloadPage } from '../shared/reload.js?v=2026120304';
+    import { reloadPage } from '../shared/reload.js?v=2026120401';
     const $ = (id) => document.getElementById(id);
     const fmt = (v, d = 0) => v.toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d });
     const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));

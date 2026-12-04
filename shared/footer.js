@@ -36,7 +36,7 @@ const SECTIONS = [
     ['Impact risk', 'asteroid-tracker/tracker.html#risk', { d: 'NASA\'s and ESA\'s risk lists, side by side' }],
     ['Visible from here', 'asteroid-tracker/tracker.html#visible', { d: 'Passes you could see from your own sky' }],
     ['Within reach', 'asteroid-tracker/mining.html', { added: '2026-11-17', d: 'What a spacecraft could reach, and what it is made of' }],
-    ['Solar system map', 'asteroid-tracker/map.html', { d: 'Every known near-Earth object among the planets' }]]],
+    ['Solar system map', 'map/', { d: 'Every known near-Earth object among the planets' }]]],
   ['Image Explorer', [['Overview', 'image-explorer/', { d: 'The project at a glance, and every part of it' }],
     ['Earth map', 'image-explorer/explore.html#earth', { d: 'Any day\'s satellite picture of the whole Earth' }],
     ['Globe', 'image-explorer/explore.html#globe', { d: 'The Earth turning, with storms, fires and volcanoes' }],
@@ -55,7 +55,7 @@ const SECTIONS = [
     ['Compare worlds', 'learn/compare.html', { added: '2026-12-02', d: 'Two planets, moons or asteroids side by side' }],
     ['Timeline', 'learn/timeline.html', { added: '2026-12-02', d: 'Missions and discoveries, from 1958 to today' }]]],
   ['More', [['Sky Finder', 'sky-finder/', { d: 'Point your phone at tonight\'s passing asteroid' }],
-    ['Spacecraft map', 'spacecraft/', { d: 'Where the active spacecraft are right now' }],
+    ['The solar system map', 'map/', { added: '2026-12-04', d: 'The planets, the asteroids and the spacecraft, on one map' }],
     ['What’s new', 'whats-new/', { added: '2026-12-02', d: 'Every addition to the site, newest first' }],
     ['How the data is collected', 'data-collection/', { d: 'The automatic jobs that keep the data fresh' }],
     ['About', 'about/', { d: 'What this project is and who made it' }], ['Contact', 'contact/', { d: 'Questions, ideas and corrections' }]]]
@@ -134,7 +134,7 @@ function buildFooter() {
   // what the site holds, counted from SECTIONS and PAGES (the data jobs from the live status, once it has loaded)
   const sec = (n) => (SECTIONS.find(([t]) => t === n) || [, []])[1];
   const toolCount = 3 + sec('Space Watch').filter(([l]) => l !== 'Overview').length + 1
-    + sec('More').filter(([l]) => /Sky Finder|Spacecraft map/.test(l)).length;
+    + sec('More').filter(([l]) => /Sky Finder|The solar system map/.test(l)).length;
   const pageCount = Object.keys(PAGES).filter((k) => k !== '404.html').length;
   const lessons = Object.values(PAGES).filter((v) => v[2] === 'lesson').length;
   const facts = document.createElement('ul');
@@ -201,7 +201,7 @@ function buildFooter() {
 const PAGES = {
   '': ['Home'],
   'asteroid-tracker/': ['Asteroid Tracker', ''], 'asteroid-tracker/tracker.html': ['The tracker', 'asteroid-tracker/'],
-  'asteroid-tracker/mining.html': ['Within reach', 'asteroid-tracker/'], 'asteroid-tracker/map.html': ['Solar system map', 'asteroid-tracker/'],
+  'asteroid-tracker/mining.html': ['Within reach', 'asteroid-tracker/'],
   'asteroid-tracker/object.html': ['Asteroid', 'asteroid-tracker/'],
   'image-explorer/': ['Image Explorer', ''], 'image-explorer/explore.html': ['The explorer', 'image-explorer/'],
   'mars-data/': ['Mars Data', ''], 'mars-data/charts/': ['Charts', 'mars-data/'], 'mars-data/method/': ['How the data is made', 'mars-data/'],
@@ -218,7 +218,7 @@ const PAGES = {
   'learn/glossary.html': ['Glossary', 'learn/'], 'learn/compare.html': ['Compare worlds', 'learn/'], 'learn/timeline.html': ['Timeline', 'learn/'],
   'whats-new/': ['What’s new', ''],
   'sky-finder/': ['Sky Finder', ''], 'sky-finder/how-to.html': ['How to use Sky Finder', 'sky-finder/'],
-  'spacecraft/': ['Spacecraft map', ''],
+  'map/': ['The solar system map', ''],
   'data-collection/': ['How the data is collected', ''], 'control-room/': ['Control room', 'data-collection/'],
   'about/': ['About', ''], 'contact/': ['Contact', ''], 'legal/': ['Legal', ''], 'privacy/': ['Privacy', 'legal/'],
   'terms/': ['Terms of use', 'legal/'], 'credits/': ['Credits', 'legal/'], 'design/': ['Components', ''],

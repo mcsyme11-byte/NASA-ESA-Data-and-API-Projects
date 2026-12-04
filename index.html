@@ -26,8 +26,8 @@
   <link rel="manifest" href="site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="shared/theme.css?v=2026120304">
-  <script type="module" src="shared/footer.js?v=2026120304"></script>
+  <link rel="stylesheet" href="shared/theme.css?v=2026120401">
+  <script type="module" src="shared/footer.js?v=2026120401"></script>
 </head>
 <body>
   <svg class="starfield" aria-hidden="true" id="stars"></svg>
@@ -136,7 +136,7 @@
       </div>
       <div class="ways">
         <div class="way"><h3>See what is happening now</h3><p>Live data, updated through the day: the Sun, the sky and what is in orbit.</p>
-          <ul><li><a href="space-weather/">The Sun right now</a></li><li><a href="asteroid-tracker/tracker.html">Asteroids this week</a></li><li><a href="orbit-watch/tracker.html">What is in orbit</a></li><li><a href="spacecraft/">Where the spacecraft are</a></li></ul></div>
+          <ul><li><a href="space-weather/">The Sun right now</a></li><li><a href="asteroid-tracker/tracker.html">Asteroids this week</a></li><li><a href="orbit-watch/tracker.html">What is in orbit</a></li><li><a href="map/?view=1&amp;hide=a">Where the spacecraft are</a></li></ul></div>
         <div class="way"><h3>Dig into the data</h3><p>The projects and tools, each built on NASA’s and ESA’s open data.</p>
           <ul><li><a href="asteroid-tracker/">Asteroid Tracker</a></li><li><a href="image-explorer/">Image Explorer</a></li><li><a href="mars-data/">Mars Data</a></li><li><a href="space-watch/">Orbit &amp; Space Watch</a></li></ul></div>
         <div class="way"><h3>Learn as you go</h3><p>Short lessons with real data and a quiz, and every word explained.</p>
@@ -248,7 +248,7 @@
         <a class="card" href="learn/timeline.html">
           <div class="kicker">In time</div>
           <h3>Timeline</h3>
-          <p>Every mission on the spacecraft map and the first planet found by each method, from 1962 to today.</p>
+          <p>Every mission on the solar system map and the first planet found by each method, from 1962 to today.</p>
           <div class="foot"><span class="badges"><span class="badge nasa">NASA</span><span class="badge esa">ESA</span></span><span class="go">Open</span></div>
         </a>
         <a class="card" href="learn/glossary.html">
@@ -267,10 +267,10 @@
       </div>
       <div class="panel">
         <div class="ph"><h3 id="liveCount">Active spacecraft and stations</h3><span class="aside" id="liveNote">from NASA, ESA, JAXA, ISRO, CNSA and others, from the space station to the Voyagers</span></div>
-        <div class="pb"><a class="stage" id="liveFrame" href="spacecraft/" aria-label="Open the spacecraft map"><canvas id="preview" aria-hidden="true"></canvas></a></div>
+        <div class="pb"><a class="stage" id="liveFrame" href="map/?view=1&amp;hide=a" aria-label="Open the solar system map with the spacecraft"><canvas id="preview" aria-hidden="true"></canvas></a></div>
         <div class="pf callout">
           <div class="t" id="soon" hidden></div>
-          <a class="btn outline" id="liveBtn" href="spacecraft/">Explore the spacecraft</a>
+          <a class="btn outline" id="liveBtn" href="map/?view=1&amp;hide=a">Explore the spacecraft</a>
         </div>
       </div>
     </section>
@@ -284,10 +284,10 @@
           <p>Point your phone at the sky to find the asteroid passing tonight, with the Moon, planets and space stations to guide you. Pin it to your home screen.</p>
           <div class="foot"><span class="badge">Phone</span><span class="go">Open</span></div>
         </a>
-        <a class="card" href="asteroid-tracker/map.html">
+        <a class="card" href="map/">
           <div class="kicker">Map</div>
           <h3>The solar system map</h3>
-          <p>All 43,000 known near-Earth asteroids with the planets and spacecraft, on any date and from any angle.</p>
+          <p>All 43,000 known near-Earth asteroids with the planets and spacecraft, on any date, with filters for everything on it.</p>
           <div class="foot"><span class="badge nasa">NASA/JPL</span><span class="go">Open</span></div>
         </a>
       </div>
@@ -301,7 +301,7 @@
   </main>
 
   <script type="module">
-    // the live preview of the spacecraft map (spacecraft/preview.js); if its data cannot be loaded, the asteroid map's
+    // the live preview of the spacecraft (spacecraft/preview.js); if its data cannot be loaded, the asteroids'
     // preview (asteroid-tracker/preview.js) takes its place; the page works without either
     import { mountCraftPreview } from './spacecraft/preview.js';
     const $ = (id) => document.getElementById(id);
@@ -309,7 +309,7 @@
       onCount: (n) => { $('liveCount').textContent = n + ' spacecraft and stations'; },
     }).catch(async () => {
       const { mountPreview } = await import('./asteroid-tracker/preview.js');
-      $('liveFrame').href = 'asteroid-tracker/map.html'; $('liveFrame').setAttribute('aria-label', 'Open the solar system map');
+      $('liveFrame').href = 'map/'; $('liveFrame').setAttribute('aria-label', 'Open the solar system map');
       $('liveTitle').textContent = 'The solar system, right now';
       $('liveNote').textContent = 'and the inner planets, moving round the Sun';
       $('liveBtn').textContent = 'Explore the solar system';
@@ -324,7 +324,7 @@
     mountSoon(document.getElementById('soon'), 'asteroid-tracker/data/soon.json', 'asteroid-tracker/').catch(() => {});
   </script>
   <script type="module" src="shared/today.js"></script>
-  <script type="module" src="shared/home.js?v=2026120304"></script>
+  <script type="module" src="shared/home.js?v=2026120401"></script>
   <script type="module" src="shared/starfield.js"></script>
 </body>
 </html>

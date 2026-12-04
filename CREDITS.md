@@ -14,7 +14,7 @@ there in the same change.
 |---|---|---|
 | NASA NeoWs (api.nasa.gov) | Asteroid Tracker: close approaches, sizes, the hazard flag | NASA data; generally not under copyright in the United States |
 | NASA/JPL Solar System Dynamics: Close-Approach Data, Small-Body Database (orbits, spectral types, spin, albedo), Horizons, approximate planetary elements, Sentry, NHATS (round trips) | Asteroid Tracker: approaches, orbits, spacecraft and planet positions, NASA's impact-risk list, the positions behind "Visible from here", the round trips and spectral types on "Within reach"; spacecraft map: deep-space, Lagrange-point, Moon and Mars positions; Sky Finder: asteroid positions | NASA/JPL data |
-| CelesTrak (celestrak.org): general perturbations orbital elements, the satellite catalogue (SATCAT), SOCRATES Plus close approaches | Spacecraft map: satellites in Earth orbit; Sky Finder: the space stations' passes; Orbit Watch: the objects on the globe, the heights of every catalogued object, the closest predicted passes | Published orbital data; credit "CelesTrak" |
+| CelesTrak (celestrak.org): general perturbations orbital elements, the satellite catalogue (SATCAT), SOCRATES Plus close approaches | The solar system map: satellites in Earth orbit; Sky Finder: the space stations' passes; Orbit Watch: the objects on the globe, the heights of every catalogued object, the closest predicted passes | Published orbital data; credit "CelesTrak" |
 | NASA Orbital Debris Program Office (orbitaldebris.jsc.nasa.gov): Orbital Debris Quarterly News, the NASA standard breakup model | Orbit Watch: the Satellite Box Score, past breakups, how long debris stays in orbit, the collision calculator | NASA material; credit "NASA Orbital Debris Program Office" |
 | NASA Solar System Treks (trek.nasa.gov, JPL for NASA's Solar System Exploration Research Virtual Institute): Moon Trek and Mars Trek map tiles | Planetary Maps: the Moon (LRO photo, LOLA height, Apollo-site close-ups) and Mars (Viking photo, MOLA height, HiRISE and CTX close-ups of Jezero and Gale) | NASA mission data; credits "NASA/GSFC/Arizona State University" (LRO), "NASA/GSFC" (LOLA), "NASA/JPL/USGS" (Viking), "NASA/JPL/GSFC" (MOLA), "NASA/JPL-Caltech/University of Arizona" (HiRISE), "NASA/JPL-Caltech/MSSS" (CTX), with the Jezero mosaics made by the USGS |
 | NASA/JPL "Where is the rover?" maps (mars.nasa.gov/mmgis-maps) | Planetary Maps: Curiosity's and Perseverance's routes and positions, copied daily | NASA material; credit "NASA/JPL-Caltech" |
@@ -25,7 +25,7 @@ there in the same change.
 | Gateway to Astronaut Photography of Earth, Earth Science and Remote Sensing Unit, NASA Johnson Space Center | Image Explorer: astronaut photos on the globe | NASA material; credit the unit |
 | d3-celestial, © 2015 Olaf Frohn | Image Explorer: stars, galaxies, nebulae, clusters and constellations; Sky Finder: bright stars and their names (Hipparcos catalogue), `sky-finder/data/stars.json`; Exoplanets: the star map on a planet's page | BSD 3-Clause, kept as `image-explorer/data/LICENSE-d3-celestial.txt` |
 | GeoNames (geonames.org), through the `all-the-cities` package (MIT) and GeoNames' own downloads | Image Explorer, the Asteroid Tracker's "Visible from here" and Sky Finder: place search (towns, cities, capitals; smaller natural features with an English Wikipedia article; the globe's volcanoes and natural wonders) | GeoNames: Creative Commons Attribution 4.0 |
-| Natural Earth (naturalearthdata.com) | Image Explorer: mountains, lakes and rivers in place search; the Earth map's coastlines, borders, rivers and names; the country of a tapped spot | Public domain |
+| Natural Earth (naturalearthdata.com) | Image Explorer: mountains, lakes and rivers in place search; the Earth map's coastlines, borders, rivers and names; the country of a tapped spot or typed coordinates; the general area of each photo from the space station (also on the home page) | Public domain |
 | US Geological Survey earthquake feed (earthquake.usgs.gov) | Image Explorer: the globe's earthquakes of the past week | Public domain (US Government) |
 | NASA Planetary Data System, Atmospheres Node: Perseverance's Mars Environmental Dynamics Analyzer (MEDA), Mars 2020 MEDA derived data (DOI 10.17189/1522849) | Mars Data: pressure, humidity and the rover's height at Jezero Crater (the two-craters comparison) | NASA data; credit "NASA/JPL-Caltech and the MEDA team (Centro de Astrobiología), NASA Planetary Data System" |
 | NASA Planetary Data System, Atmospheres Node: Curiosity's Rover Environmental Monitoring Station (REMS), data sets MSL-M-REMS-5-MODRDR-V1.0, MSL-M-REMS-6-ADR-V1.0 and MSL-M-REMS-5-UVRDR-V1.0 | Mars Data: pressure, air and ground temperature, humidity, ultraviolet and the rover's height, sol by sol | NASA data; credit "NASA/JPL-Caltech and the REMS team (Centro de Astrobiología), NASA Planetary Data System"; citations in `docs/DATA-SOURCES.md` |
@@ -76,7 +76,7 @@ with ESA's credit (ESA's terms and conditions, esa.int). ESA's logo is not used:
 | OpenLayers (`ol`) | 10.11.0 | Flat maps (`shared/flatmap.js`): the Image Explorer's Earth map, the Planetary Maps of the Moon and Mars | BSD 2-Clause |
 | proj4js (`proj4`) | 2.22.0 | Image Explorer: the polar map projections, the Planetary Maps' north and south poles | MIT |
 | three.js (`three`) | 0.187.0 | Globes (`shared/globe.js`): the Image Explorer's globe, the Planetary Maps' Moon and Mars; Orbit Watch's globe | MIT |
-| satellite.js, © 2013 Shashwat Kandadai | 7.2.0 | Spacecraft map, Sky Finder and Orbit Watch: satellite positions from orbital elements (SGP4); bundled as an ES module, `shared/vendor/satellite.min.js`, licence `shared/vendor/LICENSE-satellite.js.md` | MIT |
+| satellite.js, © 2013 Shashwat Kandadai | 7.2.0 | The solar system map, Sky Finder and Orbit Watch: satellite positions from orbital elements (SGP4); bundled as an ES module, `shared/vendor/satellite.min.js`, licence `shared/vendor/LICENSE-satellite.js.md` | MIT |
 
 Analysis tools (run on GitHub's servers to prepare data; not sent to visitors): pandas (BSD 3-Clause), for the Mars
 Data cleaning and statistics in `mars-data/analysis/`; NumPy (BSD 3-Clause), Astropy (BSD 3-Clause) and astroquery (BSD 3-Clause), for the Exoplanets light curves in
@@ -85,7 +85,7 @@ Data cleaning and statistics in `mars-data/analysis/`; NumPy (BSD 3-Clause), Ast
 ## NASA and ESA
 
 Data courtesy of NASA and ESA. This is an independent project and is not endorsed by NASA or ESA. ESA's logo is not
-used. The spacecraft map names missions of other agencies (JAXA, ISRO, CNSA, CMSA, CSA, KASA, the UAE Space Agency and
+used. The solar system map names missions of other agencies (JAXA, ISRO, CNSA, CMSA, CSA, KASA, the UAE Space Agency and
 others) and links to their pages; no agency's logo is used and none endorses the project. NASA's insignia ("meatball"),
 logotype ("worm") and seal are not used.
 

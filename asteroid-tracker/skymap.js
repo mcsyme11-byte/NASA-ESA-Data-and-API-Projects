@@ -190,7 +190,11 @@ export class SolarMap {
     this.riskFlag = null;                              // Uint8Array, 1 for each row on a risk list (built from riskSet)
     this.foundMax = 9999;                              // show only objects found by the end of this year
     this.only = null;                                  // a Set of indices: show only these (close passes in a year)
-    this.colorBy = 'class';                            // 'class' | 'plain'
+    this.colorBy = 'class';                            // 'class' | 'plain' | 'tone' (the solar system map's own colours)
+    // (Dec 4, 2026, for the solar system map, map/): any set of filters as one list, 1 for each asteroid shown
+    // (Uint8Array, or null for all); the asteroids switched off altogether; with colorBy 'tone', each asteroid's colour
+    // is tonePal[tone[k]] = [r, g, b, brightness, 2 for a 2 × 2 dot]; the planets' orbits switched off
+    this.mask = null; this.astOn = true; this.tone = null; this.tonePal = null; this.orbitsOn = true;
     this.highlight = new Set();                        // asteroid indices drawn larger (this week's visitors)
     this.selected = -1;
     this.selectedCraft = -1;                          // the selected spacecraft's index: its whole path is drawn
@@ -272,8 +276,9 @@ export class SolarMap {
     // 1. background and asteroids, straight into the pixel buffer
     const buf = this.buf, px = this.px;
     buf.fill(0xff19110c);                                    // #0C1119, written as ABGR
-    if (this.ast) {
-      const A = this.ast, X = A.x, Y = A.y, Z = A.z, cls = A.cls, haz = A.haz, Hm = A.H;
+    if (this.ast && this.astOn) {
+      const A = this.ast, X = A.x, Y = A.y, Z = A.z, cls = A.cls, haz = A.haz, Hm = A.H, mask = this.mask;
+      const tone = this.colorBy === 'tone' && this.tone && this.tonePal ? this.tone : null, pal = this.tonePal;
       const f = this.filter, hmax = f === 'big' ? 22 : f === 'km' ? 17.75 : 99;
       const plain = this.colorBy === 'plain';
       const cols = Object.values(CLASSES).map((k) => k.rgb);
@@ -286,6 +291,7 @@ export class SolarMap {
       const skip = this.tour && this.tourAst(this.jd) ? this.tour.k : -1;
       const fresh = fmax < 9999 ? fmax : -1;             // found in the year shown: drawn brighter
       for (let k = 0; k < A.n; k++) {
+        if (mask && !mask[k]) continue;
         if (f === 'haz' && !haz[k]) continue;
         if (f === 'risk' && !(rs && rs.has(k))) continue;
         if (Hm[k] > hmax) continue;
@@ -296,6 +302,15 @@ export class SolarMap {
         const x1 = x * cf - y * sf, y1 = x * sf + y * cf;
         const sx = (cx + x1 * s) | 0, sy = (cy - (y1 * ct + z * st) * s) | 0;
         if (sx < 0 || sy < 0 || sx >= W - 1 || sy >= H - 1) continue;
+        if (tone) {                                         // the solar system map's colours: by risk or by size
+          const t = pal[tone[k]], a3 = fnd[k] === fresh ? 1 : t[3], c3 = fnd[k] === fresh ? FRESH_RGB : t;
+          let o = sy * W4 + sx * 4;
+          px[o] += c3[0] * a3; px[o + 1] += c3[1] * a3; px[o + 2] += c3[2] * a3;
+          if (t[4] === 2 || big === 2 || fnd[k] === fresh) { o += 4; px[o] += c3[0] * a3; px[o + 1] += c3[1] * a3; px[o + 2] += c3[2] * a3;
+            o += W4 - 4; px[o] += c3[0] * a3; px[o + 1] += c3[1] * a3; px[o + 2] += c3[2] * a3;
+            o += 4; px[o] += c3[0] * a3; px[o + 1] += c3[1] * a3; px[o + 2] += c3[2] * a3; }
+          continue;
+        }
         const risky = rf && rf[k] && fnd[k] !== fresh;      // on a risk list: rose, always 2 × 2 pixels and a little brighter
         const rgb = fnd[k] === fresh ? FRESH_RGB : risky ? RISK_RGB : haz[k] && f !== 'all' ? HAZ_RGB : plain ? cols[0] : cols[cls[k]];
         const a2 = risky ? 1 : amt;
@@ -353,7 +368,7 @@ export class SolarMap {
     };
     const paths = this._planetOrbits();
     const visible = (r) => r * s > 6 * dpr;                   // skip orbits too small to see
-    for (const n of this.planets) {
+    for (const n of this.orbitsOn ? this.planets : []) {
       if (!visible(PLANETS[n].el[0])) continue;      // too small to see; off-screen parts are skipped by line()
       line(paths[n], n === 'Earth' ? 'rgba(138,169,201,.85)' : 'rgba(94,103,117,.75)', n === 'Earth' ? 1.4 : 1);
     }
@@ -428,9 +443,10 @@ export class SolarMap {
     }
     // highlighted asteroids (this week's visitors) and the selected one
     if (this.ast) {
-      const A = this.ast;
+      const A = this.ast, mask = this.astOn ? this.mask : new Uint8Array(0);
       ctx.lineWidth = 1.2 * dpr;
       for (const k of this.highlight) {
+        if (mask && !mask[k]) continue;
         const q = proj(A.x[k], A.y[k], A.z[k]);
         ctx.strokeStyle = A.haz[k] ? '#C9675A' : '#E2C88E';
         ctx.beginPath(); ctx.arc(q[0], q[1], 3.5 * dpr, 0, 7); ctx.stroke();
@@ -441,7 +457,7 @@ export class SolarMap {
         const f = this.filter, hmax = f === 'big' ? 22 : f === 'km' ? 17.75 : 99, d = 4 * dpr;
         ctx.strokeStyle = 'rgba(236,122,166,.9)'; ctx.lineWidth = 1.2 * dpr; ctx.beginPath();
         for (const k of this.riskSet) {
-          if ((f === 'haz' && !A.haz[k]) || A.H[k] > hmax || A.found[k] > this.foundMax || (this.only && !this.only.has(k))) continue;
+          if ((mask && !mask[k]) || (f === 'haz' && !A.haz[k]) || A.H[k] > hmax || A.found[k] > this.foundMax || (this.only && !this.only.has(k))) continue;
           const q = proj(A.x[k], A.y[k], A.z[k]);
           if (q[0] < -d || q[1] < -d || q[0] > W + d || q[1] > H + d) continue;
           ctx.moveTo(q[0], q[1] - d); ctx.lineTo(q[0] + d, q[1]); ctx.lineTo(q[0], q[1] + d); ctx.lineTo(q[0] - d, q[1]); ctx.closePath();
@@ -504,11 +520,11 @@ export class SolarMap {
     let best = null, bd = lim;
     for (const b of this.bodies || []) { const d = (b.x - X) ** 2 + (b.y - Y) ** 2; if (d < bd) { bd = d; best = b; } }
     if (best) return best;
-    if (!this.ast || !this._p) return null;
-    const { cf, sf, ct, st, cx, cy, s, c } = this._p, A = this.ast, f = this.filter, hmax = f === 'big' ? 22 : f === 'km' ? 17.75 : 99;
+    if (!this.ast || !this._p || !this.astOn) return null;
+    const { cf, sf, ct, st, cx, cy, s, c } = this._p, A = this.ast, f = this.filter, hmax = f === 'big' ? 22 : f === 'km' ? 17.75 : 99, mask = this.mask;
     let bk = -1;
     for (let k = 0; k < A.n; k++) {
-      if ((f === 'haz' && !A.haz[k]) || (f === 'risk' && !(this.riskSet && this.riskSet.has(k))) || A.H[k] > hmax || A.found[k] > this.foundMax || (this.only && !this.only.has(k))) continue;
+      if ((mask && !mask[k]) || (f === 'haz' && !A.haz[k]) || (f === 'risk' && !(this.riskSet && this.riskSet.has(k))) || A.H[k] > hmax || A.found[k] > this.foundMax || (this.only && !this.only.has(k))) continue;
       const x = A.x[k] - c[0], y = A.y[k] - c[1], z = A.z[k] - c[2];
       const x1 = x * cf - y * sf, y1 = x * sf + y * cf;
       const d = (cx + x1 * s - X) ** 2 + (cy - (y1 * ct + z * st) * s - Y) ** 2;

@@ -35,7 +35,7 @@ CARDS = {
     'exoplanets': ('Orbit & Space Watch', 'Exoplanets', 'How planets around other stars are found, and every confirmed one'),
     'planet-maps': ('Orbit & Space Watch', 'Planetary Maps', 'Zoomable maps of the Moon and Mars, with landing sites and rover routes'),
     'sky-finder': ('Phone app', 'Sky Finder', 'Hold your phone up to the sky to find tonight’s passing asteroid'),
-    'spacecraft': ('Map', 'Spacecraft, right now', 'Where the active spacecraft of NASA, ESA and others are'),
+    'map': ('Map', 'The solar system map', 'The planets, every near-Earth asteroid and the spacecraft, on one map'),
     'learn': ('Learn', 'Learn with real data', 'Lessons and quizzes, a glossary, worlds compared and a timeline of missions'),
 }
 SKIP = ('404.html',)

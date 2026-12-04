@@ -169,6 +169,14 @@ How NASA and ESA Data Projects is built, the decisions made so far, and how to r
   a replay of its route from Horizons. A switch adds the Earth-orbit fleet (relay and weather satellites). Mission
   chips: big (flagship-class and crewed stations), small (under about 500 kg at launch), satellites, crewed. Built
   from the approved mock-up of Nov 14, 2026.
+- **Decided Dec 3–4, 2026 (the solar system map):** the Asteroid Tracker's map and the spacecraft map become one page,
+  `map/` ("The solar system map", a utility), on the spacecraft map's renderer with the asteroids, and a column of
+  filters for everything on it (approved mock-up of Dec 3, 2026, `map/README.md`). The old addresses forward to it
+  from `404.html`. Asteroids are fine dots (1 to 2 pixels), spacecraft small diamonds in an agency's colour; how close
+  each orbit comes to Earth's is worked out in the browser (`map/moid.js`). The mission-size chips (big, small) were
+  not carried over; agency, kind, crewed, past missions and the fleet were. Satellites in Earth orbit are shown only
+  within 30 days of today. The Earth map stays separate: it gains a box for coordinates, and every photo with
+  coordinates links to the spot where it was taken, with its general area from Natural Earth data already on the site.
 - **Decided Nov 12, 2026 ("Visible from here"):** a pass counts as visible when the asteroid is at least 10° up while
   the Sun is at least 12° below the horizon; what is needed follows magnitude (naked eye ≤ 6, binoculars 6–9, small
   telescope 9–12, large telescope 12–15, too faint above 15). The place is kept in the browser and shared with Sky

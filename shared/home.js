@@ -10,6 +10,7 @@
 
 const VER = new URL(import.meta.url).search;
 const root = new URL('../', import.meta.url.split('?')[0]);
+import { areaOf, fmtLL, earthMapLink, copyThenGo } from './area.js?v=2026120401';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -68,15 +69,28 @@ const placeOf = (p, i) => p[i.place] || `${Math.abs(p[i.lat]).toFixed(1)}° ${p[
 const pageOf = (id) => { const [m, r, f] = id.split('-'); return `https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=${m}&roll=${r}&frame=${f}`; };
 
 function viewer(p, i) {
-  const d = document.createElement('dialog');
+  const d = document.createElement('dialog'), lat = p[i.lat], lon = p[i.lon], ll = fmtLL(lat, lon), below = p[i.pos] === 'below';
   d.className = 'dlg photo-dlg';
   d.setAttribute('aria-label', 'A photo from the space station');
+  // the facts beside "Show where this was taken" (Dec 4, 2026; mock-up approved Dec 3, 2026): the link copies the
+  // coordinates and opens the Earth map at the spot, on the photo's day
   d.innerHTML = `<div class="shead2"><h2>${esc(placeOf(p, i))}</h2><button class="close" type="button" aria-label="Close">×</button></div>`
     + `<div class="pbody"><img alt="Photo of the Earth taken from the International Space Station over ${esc(placeOf(p, i))}" src="${esc(EOL + (p[i.large] || p[i.small]))}"></div>`
-    + `<div class="pfoot"><span>${esc(day(p[i.date]))}${p[i.time] ? ', ' + esc(p[i.time]) + ' UTC' : ''} · ${esc(p[i.id])} · Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center</span>`
-    + `<a href="${esc(pageOf(p[i.id]))}" target="_blank" rel="noopener">The photo at NASA ↗</a></div>`;
+    + `<div class="pfoot"><dl class="pfacts"><dt>Taken</dt><dd>${esc(day(p[i.date]))}${p[i.time] ? ', ' + esc(p[i.time]) + ' UTC' : ''}</dd>`
+    + `<dt>${below ? 'The station was over' : 'Shows'}</dt><dd class="parea">${esc(p[i.place] || '…')}</dd>`
+    + `<dt>Coordinates</dt><dd>${esc(ll)}<button class="pcopy" type="button">Copy</button><span class="pmsg" role="status"></span></dd>`
+    + `<dt>Photo</dt><dd>${esc(p[i.id])}</dd></dl>`
+    + `<div class="pact"><a class="btn small" href="${esc(earthMapLink(lat, lon, p[i.id]))}">Show where this was taken</a>`
+    + `<a class="btn small outline" href="${esc(pageOf(p[i.id]))}" target="_blank" rel="noopener">The photo at NASA ↗</a></div>`
+    + `<p class="pcredit">${below ? 'The photo is placed where the station was when it was taken; it may show a place some way off. ' : ''}Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center.</p></div>`;
   const img = d.querySelector('img');
   img.addEventListener('error', () => { if (p[i.large] && !img.dataset.small) { img.dataset.small = '1'; img.src = EOL + p[i.small]; } }, { once: false });
+  copyThenGo(d.querySelector('.pact a.btn'), ll);
+  d.querySelector('.pcopy').addEventListener('click', () => {
+    const say = (t) => { d.querySelector('.pmsg').textContent = t; };
+    (navigator.clipboard ? navigator.clipboard.writeText(ll) : Promise.reject()).then(() => say('Copied'), () => say('Select and copy the coordinates'));
+  });
+  if (!p[i.place]) areaOf(lat, lon).then((a) => { d.querySelector('.parea').textContent = a; d.querySelector('.shead2 h2').textContent = 'Over ' + a; }, () => { d.querySelector('.parea').textContent = ll; });
   d.querySelector('.close').addEventListener('click', () => d.close());
   d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
   d.addEventListener('close', () => d.remove());

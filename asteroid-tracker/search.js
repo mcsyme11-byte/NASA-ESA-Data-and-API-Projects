@@ -136,6 +136,6 @@ export function resultCard(r) {
           <div><dt>Nearest the Sun</dt><dd>${fmt(q, 2)} au</dd></div></dl>
       </div>
     </a>
-    <a class="rmap" href="map.html?focus=${encodeURIComponent(r[COL.pdes])}">Show on the map ›</a>
+    <a class="rmap" href="../map/?focus=${encodeURIComponent(r[COL.pdes])}">Show on the map ›</a>
   </article>`;
 }

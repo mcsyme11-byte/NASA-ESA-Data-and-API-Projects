@@ -3,7 +3,7 @@
 #
 # Writes shared/search.json for the site search (shared/search.js, Nov 19, 2026): every page of the site with its
 # heading, description and section headings (h2 with an id), the views listed in the footer (SECTIONS in
-# shared/footer.js), the spacecraft of the spacecraft map (spacecraft/catalogue.json) and, since Dec 3, 2026, the words
+# shared/footer.js), the spacecraft (spacecraft/catalogue.json, opened on the solar system map) and, since Dec 3, 2026, the words
 # of the glossary (learn/glossary.html: each word, its short form and the first sentence of its explanation).
 # GitHub runs it after every push to main, in the Project Record workflow, and commits the list with the record, so
 # pages never need to add themselves. Run it by hand to try the search locally:  python3 dev/build_search.py
@@ -20,10 +20,10 @@ OUT = os.path.join(ROOT, 'shared', 'search.json')
 GROUPS = {'asteroid-tracker': 'Asteroid Tracker', 'image-explorer': 'Image Explorer', 'mars-data': 'Mars Data',
           'space-watch': 'Space Watch', 'orbit-watch': 'Orbit Watch', 'space-weather': 'Space Weather',
           'exoplanets': 'Exoplanets', 'planet-maps': 'Planetary Maps', 'sky-finder': 'Sky Finder',
-          'spacecraft': 'Spacecraft map', 'learn': 'Learn', 'whats-new': 'NEDAP'}
+          'map': 'The solar system map', 'learn': 'Learn', 'whats-new': 'NEDAP'}
 # the starting list (nothing typed yet), in this order
 TOP = ['', 'asteroid-tracker/', 'image-explorer/', 'mars-data/', 'space-watch/', 'orbit-watch/', 'space-weather/',
-       'exoplanets/', 'planet-maps/', 'learn/', 'sky-finder/', 'spacecraft/']
+       'exoplanets/', 'planet-maps/', 'learn/', 'sky-finder/', 'map/']
 SKIP = ('404.html', 'design/', 'control-room/', 'asteroid-tracker/object.html')
 # pages whose address (#…) chooses a view: their section headings are not listed (a link to one would open another view)
 VIEWS = ('asteroid-tracker/tracker.html', 'image-explorer/explore.html', 'planet-maps/')
@@ -79,7 +79,7 @@ def main():
         for c in cat.get('craft', []):
             about = re.split(r'(?<=\.)\s', c.get('about', ''), maxsplit=1)[0]
             name = c.get('full') or c.get('name')
-            item = {'t': name, 'u': 'spacecraft/', 'd': about}
+            item = {'t': name, 'u': 'map/?view=1&sel=s:' + c['key'], 'd': about}
             if c.get('name') and c.get('name') != name:
                 item['a'] = c['name']
             craft.append(item)

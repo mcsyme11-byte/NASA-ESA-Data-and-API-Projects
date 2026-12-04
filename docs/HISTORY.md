@@ -232,3 +232,15 @@ comparison with the live site, and a fresh reviewer for wide changes.
 - Decided (evening): the top menu is one opaque sheet under the bar on every page, in the manner of Apple's own top
   menu, approved from a mock-up; motion while scrolling moves only boxes, charts and photos, once, never text, and
   never with "Reduce motion"; "NEDAP" stands on its own line under the footer's title.
+
+## December 4, 2026 — One map of the solar system
+
+The Asteroid Tracker's map and the spacecraft map became one page, the solar system map (`map/`), approved from a
+mock-up on Dec 3, 2026: the planets, every near-Earth asteroid and comet and the spacecraft, with a column of filters
+for everything on it. The Earth map gained a box for coordinates, and every photo from the space station a link to
+the spot where it was taken.
+
+- Decided: one map for the solar system, with advanced filters, that the site can always point to; the Earth map
+  stays separate, since it shows the Earth itself.
+- Decided: every photo with coordinates links to the Earth map at that spot ("Show where this was taken"), copying the
+  coordinates, and names its general area (the country, or the ocean) from Natural Earth data the site already keeps.

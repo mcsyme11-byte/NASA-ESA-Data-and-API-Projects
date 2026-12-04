@@ -2,6 +2,45 @@
 
 # Change log
 
+## December 4, 2026 — The solar system map, the Earth map's coordinates and the photo link
+
+Approved by the developer from a mock-up on Dec 3, 2026 (`docs/documents/source/2026-12-03 - Solar system map
+mock-up.html`).
+
+- **The solar system map** (`map/`, a utility): one map of the planets, the 43,468 near-Earth asteroids and comets
+  and the spacecraft (96 active, with the 35 past missions and the 10 craft of the Earth-orbit fleet on request), on
+  the spacecraft map's renderer (`spacecraft/spacemap.js`, itself the asteroid map's `skymap.js` with the spacecraft
+  added). A filter column with ready-made views (Everything, Hazardous asteroids, Passing soon, Active missions, The
+  biggest) and a group for each kind of object, each with a switch: asteroids by size (10 m to over 10 km), how close
+  the orbit comes to Earth's (0.1 to 100 Moon distances), hazard, the risk lists, a pass within 10 Moon distances in
+  the next 30 days and orbit type, coloured by risk, size or orbit; spacecraft by agency, kind, crewed, past missions
+  and the fleet, with their list; the planets' orbits, names and a line from Earth to what is picked. Every filter on
+  shows as a chip under the map; a key names the colours; on phones the filters open as a sheet from the bottom.
+  Everything the two maps did is kept: angles, "Go to" places from the inner planets to the Voyagers and down to Earth
+  orbit, the Moon and Mars, the date and play speeds, Find, the cards of asteroids, planets and spacecraft, the famous
+  passes, the discoveries by year, the passes of one year, a past mission's route replay, share links and the reload
+  button. Asteroid dots are 1 to 2 pixels, spacecraft small diamonds in their agency's colour (drawings close to Earth,
+  the Moon and Mars). Satellites in Earth orbit are shown only within 30 days of today.
+- **How close each orbit comes to Earth's** (MOID): worked out in a background thread (`map/moid.js`) from each orbit's
+  elements; within about a tenth of NASA/JPL's published values (Bennu 0.0029 au here, 0.0032 au there), so given as
+  "about".
+- **Renderer options** (defaults unchanged for the Asteroid Tracker's other pages and the home page's previews):
+  `skymap.js` gains a filter mask, colours by a tone per asteroid, and a switch for the planets' orbits;
+  `spacemap.js` gains small diamonds in a colour per craft, a switch for all craft and one for the names.
+- **Moved:** `asteroid-tracker/map.html` and `spacecraft/` (the page, `app.js`, `spacecraft.css`) were removed; the
+  site's "page not found" page forwards both old addresses to `map/` with what they asked for (`?focus=`, a shared
+  view, `?craft=`). Every menu, tab bar, footer list, trail, search entry (each spacecraft now opens picked on the
+  map), preview card, card on the home, Asteroid Tracker, Space Watch and Orbit Watch pages, the glossary and the
+  documents moved with it.
+- **Earth map:** a "Go to coordinates" box (decimal, or degrees with N S E W) that marks the spot, names it as tapping
+  the map does (Natural Earth and GeoNames, already on the site), with "Copy coordinates" and "Clear", and lists the
+  four space station photos taken nearest to it. `explore.html?at=<lat>,<lon>&photo=<id>#earth` opens it on a spot,
+  on the photo's day.
+- **Photos from the space station:** the home page's photo panel shows the photo's facts (taken, the general area,
+  the coordinates with "Copy", the photo's number) and "Show where this was taken", which copies the coordinates and
+  opens the Earth map at the spot; the globe's photo card has the same link. The general area comes from Natural
+  Earth's country outlines the Image Explorer keeps, or else the ocean (`shared/area.js`).
+
 ## December 3, 2026 (evening) — The menu sheet, motion while scrolling, and the footer's NEDAP line
 
 Approved by the developer from a mock-up the same day (`docs/documents/source/2026-12-03 - Menus, motion and footer

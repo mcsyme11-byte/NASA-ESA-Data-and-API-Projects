@@ -1483,6 +1483,20 @@ dialog.dlg.photo-dlg { width: min(1100px, calc(100vw - 24px)); max-height: calc(
 .photo-dlg .pfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp2) var(--sp4); padding: var(--sp3) var(--sp4);
   border-top: 1px solid var(--line); font: 400 13.5px/1.5 var(--ui); color: var(--muted); }
 .photo-dlg .pfoot a { color: var(--brass-bright); }
+/* (Dec 4, 2026) the photo's facts, the link to the Earth map and the credit, in the panel's foot */
+.photo-dlg .pfoot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--sp3) var(--sp5); }
+.photo-dlg .pfacts { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 4px var(--sp4); margin: 0; }
+.photo-dlg .pfacts dt { color: var(--muted); }
+.photo-dlg .pfacts dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.photo-dlg .pcopy { margin-left: 10px; padding: 0; border: 0; background: none; color: var(--brass-bright); font: 500 13px/1.35 var(--ui); cursor: pointer; }
+.photo-dlg .pcopy:hover, .photo-dlg .pcopy:focus-visible { color: var(--ink); text-decoration: underline; }
+.photo-dlg .pmsg { margin-left: 8px; font-style: italic; color: var(--muted); }
+.photo-dlg .pact { display: flex; flex-direction: column; gap: var(--sp2); }
+.photo-dlg .pfoot .pact .btn { color: var(--on-brass); }
+.photo-dlg .pfoot .pact .btn.outline { color: var(--brass); }
+.photo-dlg .pcredit { grid-column: 1 / -1; margin: 0; font-size: 12.5px; }
+@media (max-width: 600px) { .photo-dlg .pfoot { grid-template-columns: minmax(0, 1fr); } .photo-dlg .pact { flex-direction: row; flex-wrap: wrap; }
+  .photo-dlg .pcopy { min-height: 40px; padding: 0 4px; } }
 
 /* Ways in (home page): four short columns of where to go, in plain words */
 .ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp6) var(--sp5); }

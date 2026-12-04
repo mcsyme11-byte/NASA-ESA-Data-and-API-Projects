@@ -3,10 +3,10 @@
  * The Earth (NASA Blue Marble from GIBS), turned to the current sidereal time, inside the real sky: 5,044 stars to
  * magnitude 6, the 88 constellations' lines and about 3,250 galaxies, nebulae and star clusters (data/, built by
  * tools/build_sky.py from d3-celestial). Pins on the Earth are the natural events NASA EONET reported in the last
- * 30 days, and astronaut photos of Earth (data/astronaut.json, refreshed daily by fetch_astronaut_photos.py). Uses app.js's show(), nice(), esc(), search(), openViewer(), libSearch(), focusEarth() and A.
+ * 30 days, and astronaut photos of Earth (data/astronaut.json, refreshed daily by fetch_astronaut_photos.py). Uses app.js's show(), nice(), esc(), search(), openViewer(), libSearch(), focusEarth(), pointTo(), setDate(), LATEST and A.
  */
 import { THREE, D2R, vec, gmst, createGlobe, bodyTexture, closeUp, GIBS_BLUE_MARBLE } from '../shared/globe.js';
-import { mapFrame } from '../shared/mapframe.js?v=2026120304';
+import { mapFrame } from '../shared/mapframe.js?v=2026120401';
 
 /* The scene, the camera and its moves, the Earth's picture and the sharper close up are in shared/globe.js (since
    Nov 17, 2026, for Planetary Maps and Orbit Watch too); the sky, the pins and everything drawn on them are here. */
@@ -412,9 +412,17 @@ function select(it) {
       <dt>Photo</dt><dd class="mono">${esc(it.id)}</dd>
       <dt>${it.pos === 'centre' ? 'Centre' : 'Station above'}</dt><dd class="mono">${Math.abs(it.lat).toFixed(1)}° ${it.lat >= 0 ? 'N' : 'S'}, ${Math.abs(it.lon).toFixed(1)}° ${it.lon >= 0 ? 'E' : 'W'}</dd></dl>
       <a class="btn ghost" href="${EOL}SearchPhotos/photo.pl?mission=${encodeURIComponent(mission)}&roll=${encodeURIComponent(roll)}&frame=${encodeURIComponent(frame)}" target="_blank" rel="noopener">The photo on NASA's site</a>
-      <button class="btn ghost" id="gEarth">See it on the Earth map</button>
+      <button class="btn ghost" id="gEarth">Show where this was taken</button>
       <p class="caption after">${/^ISS/.test(it.id) ? 'Taken from the International Space Station. ' : ''}${it.pos === 'below' ? 'Not yet cataloged: the pin marks where the Station was, and the photo may show a place some way off. ' : ''}Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center.</p>`;
-    $('gEarth').addEventListener('click', () => focusEarth(it.lat, it.lon, it.date, null));
+    // (Dec 4, 2026) the coordinates are copied, and the Earth map opens at the spot, on the photo's day, with the place
+    // named and the photos taken nearest to it (app.js, pointTo)
+    $('gEarth').addEventListener('click', () => {
+      const ll = `${Math.abs(it.lat).toFixed(2)}° ${it.lat >= 0 ? 'N' : 'S'}, ${Math.abs(it.lon).toFixed(2)}° ${it.lon >= 0 ? 'E' : 'W'}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(ll).catch(() => {});
+      show('earth');
+      if (it.date >= '2000-02-24' && it.date <= LATEST) setDate(it.date);
+      pointTo(it.lat, it.lon, it);
+    });
   } else if (it.kind === 'spot') {
     const pos = `${Math.abs(it.lat).toFixed(2)}° ${it.lat >= 0 ? 'N' : 'S'}, ${Math.abs(it.lon).toFixed(2)}° ${it.lon >= 0 ? 'E' : 'W'}`;
     const facts = it.sub === 'quake'

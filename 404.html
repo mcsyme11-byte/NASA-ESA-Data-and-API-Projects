@@ -6,6 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- this page is shown at any address, so every link starts from the site's top folder (the repository's name on
        GitHub Pages, the server's top folder elsewhere) -->
+  <!-- (Dec 4, 2026) addresses that moved: the Asteroid Tracker's solar system map and the spacecraft map became the
+       solar system map (map/); their links, with what they asked for (?focus=, ?view=1&…), open it -->
+  <script>(function () { var p = location.pathname, m = p.match(/^(.*\/)(asteroid-tracker\/map\.html|spacecraft(\/(index\.html)?)?)$/);
+    if (m) location.replace(m[1] + 'map/' + location.search + location.hash); })();</script>
   <script>(function () { var p = location.pathname, n = '/NASA-ESA-Data-and-API-Projects/', i = p.indexOf(n);
     document.write('<base href="' + (i >= 0 ? p.slice(0, i) + n : '/') + '">'); })();</script>
   <title>Lost in space · NASA and ESA Data Projects</title>
@@ -19,8 +23,8 @@
   <link rel="manifest" href="site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="shared/theme.css?v=2026120304">
-  <script type="module" src="shared/footer.js?v=2026120304"></script>
+  <link rel="stylesheet" href="shared/theme.css?v=2026120401">
+  <script type="module" src="shared/footer.js?v=2026120401"></script>
 </head>
 <body>
   <svg class="starfield" id="stars" aria-hidden="true"></svg>
@@ -73,10 +77,10 @@
           <p>Satellites and space junk, the Sun, planets around other stars, and maps of the Moon and Mars.</p>
           <div class="foot"><span class="badges"><span class="badge nasa">NASA</span><span class="badge esa">ESA</span></span><span class="go">Open</span></div>
         </a>
-        <a class="card" href="spacecraft/">
+        <a class="card" href="map/">
           <div class="kicker">Map</div>
-          <h3>The spacecraft map</h3>
-          <p>Where the active spacecraft of NASA, ESA and others are right now.</p>
+          <h3>The solar system map</h3>
+          <p>The planets, the near-Earth asteroids and the spacecraft of NASA, ESA and others, on one map.</p>
           <div class="foot"><span class="badge nasa">NASA/JPL</span><span class="go">Open</span></div>
         </a>
         <a class="card" href="sky-finder/">
@@ -97,7 +101,7 @@
   <script type="module">
     // "Search the site" opens the site search (shared/search.js, through shared/footer.js), with the words of the
     // missing address already typed in
-    import { openSearch } from './shared/footer.js?v=2026120304';
+    import { openSearch } from './shared/footer.js?v=2026120401';
     const words = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || '').replace(/\.html?$/, '').replace(/[-_]+/g, ' ');
     document.getElementById('find').addEventListener('click', () => openSearch(/NASA ESA Data and API Projects/i.test(words) ? '' : words));
   </script>

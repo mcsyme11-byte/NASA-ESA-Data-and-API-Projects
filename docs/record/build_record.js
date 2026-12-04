@@ -50,7 +50,7 @@ const PARTS = [
   { title: 'Exoplanets', intro: 'Orbit & Space Watch: how planets around other stars are found, with real measurements, and every confirmed planet, from NASA\'s Exoplanet Archive and MAST.', docs: [['exoplanets/README.md', {}]] },
   { title: 'Learn', intro: 'Lessons with real data and quizzes, a glossary, Compare worlds and a timeline of missions, built on the projects\' own data files.', docs: [['learn/README.md', {}]] },
   { title: 'Planetary Maps', intro: 'Orbit & Space Watch: maps of the Moon and Mars from NASA\'s orbiters, with every landing site and the rovers\' routes.', docs: [['planet-maps/README.md', {}]] },
-  { title: 'Spacecraft map', intro: 'A utility: the active spacecraft of NASA, ESA and others, from low Earth orbit to the Voyagers.', docs: [['spacecraft/README.md', {}]] },
+  { title: 'The solar system map', intro: 'A utility: the planets, every near-Earth asteroid and the spacecraft of NASA, ESA and others, on one map with filters for everything on it.', docs: [['map/README.md', {}], ['spacecraft/README.md', { title: 'Spacecraft' }]] },
   { title: 'Data Sources', intro: 'Every NASA and ESA source the projects use: addresses, keys, limits, terms and credit lines.', docs: [['docs/DATA-SOURCES.md', { title: 'Data sources' }]] },
   { title: 'Data Updates', intro: 'How the data is kept up to date automatically: the data jobs, their standard, the status files and the daily health check.', docs: [['docs/DATA-UPDATES.md', { title: 'Data updates' }]] },
   { title: 'Design Language', intro: 'The navy, brass and cream look every page follows.', docs: [['docs/DESIGN.md', {}], ['brand/patch/README.md', { title: 'The NEDAP mission patch' }]] },

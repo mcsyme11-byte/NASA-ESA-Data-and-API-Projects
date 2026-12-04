@@ -19,9 +19,11 @@ Every near-Earth object passing Earth, sorted by size and distance, with graphs 
 - **Each asteroid's page:** its size and orbit, every close approach to Earth from 1900 to 2200, and the **orbit
   diagram**: the Sun, the planets and the asteroid to scale at any date from 1900 to 2050, turnable, with Play,
   a slider and a "Near Earth" view.
-- **Solar System Map** (`map.html`): all 43,186 near-Earth objects, the planets and eleven spacecraft, turnable and
-  zoomable at 60 frames a second, with a discovery timeline ("Found by the end of"), "Close to Earth in", Find and
-  filters. A live preview runs on the home page.
+- **The solar system map** (since Dec 4, 2026 its own page, `map/`, which also took the place of the spacecraft map;
+  `map.html` was moved there and its old address forwards): all 43,468 near-Earth objects, the planets and the
+  spacecraft, with filters for size, how close each orbit comes to Earth's, hazard, risk lists, passes soon and orbit,
+  the discovery timeline, "Passed near Earth in", Find and the famous passes. Its renderer is this folder's
+  `skymap.js`. A live preview runs on the home page.
 - **Within reach** (`mining.html`, and a section on every asteroid page): the asteroids NASA/JPL's NHATS study
   finds reachable for a round trip from Earth orbit, what each is likely made of (spectral type), and a verdict on
   mining them by four written rules.
@@ -69,13 +71,11 @@ asteroid-tracker/
 ├── index.html                   the project's home page: mission, parts, data and agencies, how to use it, headline numbers
 ├── tracker.html                 the tracker: This week, By year, Impact risk, Visible from here and Search tabs
 ├── object.html                  one asteroid: facts, the orbit diagram, every close approach
-├── map.html                     the solar system map
 ├── mining.html                  Within reach: the asteroids easiest to reach, what they are made of, the verdict
-├── tracker.css                  styles for all three pages (on top of shared/theme.css)
+├── tracker.css                  styles for the project's pages (on top of shared/theme.css)
 ├── app.js                       the tracker's data, filters, sorting, tables and tabs
 ├── object.js                    the asteroid page: loading, the diagram's controls, the approaches chart and list
-├── map.js                       the map page: controls, selection, Find, year filters, full screen
-├── skymap.js                    the map's renderer: 43,000 orbits in typed arrays, drawn into a pixel buffer
+├── skymap.js                    the solar system map's renderer (used by map/): 43,000 orbits in typed arrays, drawn into a pixel buffer
 ├── kepler.js                    the map's orbit solving, shared by the page and the background thread
 ├── orbitworker.js               the background thread (Web Worker) that solves the orbits while the map plays
 ├── back.js                      the "‹ Back" buttons and keeping a page's place when returning to it

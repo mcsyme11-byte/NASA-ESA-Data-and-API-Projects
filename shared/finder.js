@@ -6,7 +6,7 @@
 //   Words        the glossary                                                 shared/search.json (from learn/glossary.html)
 //   Asteroids    well-known near-Earth asteroids, each opening its own page   the list below
 //   Planets      every confirmed planet around another star                  exoplanets/data/planets.json (once 2 letters are typed)
-//   Spacecraft   the spacecraft of the spacecraft map                         shared/search.json
+//   Spacecraft   the spacecraft of the solar system map                     shared/search.json
 //   Pictures     NASA's Image and Video Library, as thumbnails               images-api.nasa.gov (once 3 letters are typed)
 // The first five are searched in the browser. For the pictures, the words typed are sent to NASA's library, the same
 // service the Image Explorer's picture library uses (the Privacy page says so); nothing else leaves the browser.

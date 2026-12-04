@@ -1,0 +1,45 @@
+<p align="center"><img src="../../brand/patch/nedap-patch.svg" width="72" alt="The NEDAP mission patch"><br><sub>NASA and ESA Data Projects · © 2026 Malcolm Syme · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></sub></p>
+
+# Handoff: the solar system map replaced the Asteroid Tracker's map and the spacecraft map
+
+From the General/Files/Repo chat to the Data updates chat and the Asteroid Tracker chat, Dec 4, 2026.
+
+## Confirmed
+
+- The solar system map (`map/`) went live on Dec 4, 2026 (mock-up approved by the developer on Dec 3, 2026). It took
+  the place of `asteroid-tracker/map.html` (with `map.js`) and of the spacecraft map's page (`spacecraft/index.html`,
+  `app.js`, `spacecraft.css`), which were removed. `404.html` forwards both old addresses to `map/`, with their
+  parameters (`?focus=`, shared views, `?craft=`).
+- No data job, schedule, data file, data format or data path changed. Nothing in `.github/workflows/`,
+  `dev/datajob.py`, `dev/data_health.py`, `dev/data_jobs.json` or `shared/data/status/` was touched.
+- The renderers stay where they were and gained options whose defaults leave every other page as it was:
+  `asteroid-tracker/skymap.js` (`mask`, `astOn`, `colorBy: 'tone'` with `tone` and `tonePal`, `orbitsOn`) and
+  `spacecraft/spacemap.js` (`markStyle: 'dot'`, `colourOf`, `craftOn`, `names`).
+- The map reads these files; a change to their format or place is made in `map/app.js` too:
+
+| File | Fields used |
+|---|---|
+| `asteroid-tracker/data/neos.json` | every column of `rows` (orbit, H, diameter, pha, class, years) |
+| `asteroid-tracker/data/risk.json` | the designations (through `esa.js`) |
+| `asteroid-tracker/data/YYYY.json`, `years.json` | `rows`: time, distance in LD, designation; `years`: year, `counts['10']` |
+| `asteroid-tracker/data/famous.json` | `passes` (unchanged from the old map) |
+| `spacecraft/catalogue.json`, `past.json` | every field (unchanged from the spacecraft map) |
+| `spacecraft/data/positions.json`, `tle.json`, `routes.json`, `links.json` | unchanged from the spacecraft map |
+
+## For the Data updates chat
+
+- `dev/data_jobs.json` links the "Spacecraft data" job to the page `spacecraft/` ("Spacecraft map"); that address now
+  forwards to `map/`. Linking it to `map/`, named "The solar system map", is left to this chat (its file).
+- No page reads `asteroid-tracker/data/spacecraft.json` any more (the solar system map draws the spacecraft from
+  `spacecraft/data/positions.json`). `fetch_map_data.py` may stop writing it; `asteroid-tracker/mapdata.js` still has
+  a reader for it, unused by any page.
+
+Both items are in `docs/ROADMAP.md`, section 0.
+
+## For the Asteroid Tracker chat
+
+- The tab bar's "Map" on every page of the project links to `../map/`; "Show on the map" (search results) and "Show on
+  the solar system map" (an asteroid's page) link to `../map/?focus=<designation>`.
+- The map's rules on the "Map" styles in `tracker.css` (`#map`, `.tourbanner`, `.mapbar.years`, `.classlist`,
+  `.craftlist`, `.tourcard`) no longer have a page that uses them; they may be removed with care, as some classes
+  (`.tags`, `dl.mini`, `.sharemsg`) are used by the other pages.

@@ -9,8 +9,8 @@
 import { backLink } from './back.js';
 import { nasaGet } from '../shared/nasa.js';
 import { neoCopy, forgetCopy } from './neows.js';
-import { reloadPage } from '../shared/reload.js?v=2026120304';
-import { mapFrame } from '../shared/mapframe.js?v=2026120304';
+import { reloadPage } from '../shared/reload.js?v=2026120401';
+import { mapFrame } from '../shared/mapframe.js?v=2026120401';
 import { fmt, sizeText, dateText, sizePicture, LD_KM } from './format.js';
 import { hoverTip, tipApi, hideTip } from './charts.js';
 import { asteroidElements, asteroidPosition, planetPosition, jdFromMs, msFromJd, dist, LD_AU, AU_KM, wrap180 } from './orbit.js';
@@ -98,7 +98,7 @@ function render() {
   $('#pills').innerHTML =
     (n.is_potentially_hazardous_asteroid ? '<span class="tag haz">Potentially hazardous</span>' : '<span class="tag">Not flagged hazardous</span>') +
     (n.is_sentry_object ? ' <span class="tag warn">On NASA\'s Sentry watch list</span>' : '') +
-    ` <a class="tag link" href="map.html?focus=${encodeURIComponent(n.designation || '')}">Show on the solar system map ›</a>` +
+    ` <a class="tag link" href="../map/?focus=${encodeURIComponent(n.designation || '')}">Show on the solar system map ›</a>` +
     ` <a class="tag link" href="${esc(n.nasa_jpl_url)}" target="_blank" rel="noopener">JPL's page ›</a>`;
   const dec = decodeName(n.name);
   $('#decode').hidden = !dec;

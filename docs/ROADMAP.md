@@ -20,17 +20,17 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   project page, Compare worlds (an asteroid and a planet around another star), the timeline's filters, a chart and a
   table downloaded (opened in a spreadsheet), "Today in space" on the home page, and installing the site (iPhone: Share,
   Add to Home Screen; Android or computer: "Install the app") then opening a page once without a connection.
-- [ ] The solar system map, the Earth map's coordinates and the photo link (decided Dec 3, 2026; mock-up
-  `docs/documents/source/2026-12-03 - Solar system map mock-up.html` awaiting the developer's approval): one page
-  `map/`, "The solar system map", taking the place of the Asteroid Tracker's map and the spacecraft map, with filters
-  (asteroids by size, closest pass, hazard, risk list, passing soon and orbit; spacecraft by agency, status and
-  destination; planets), ready-made views, a date slider, a link to any view, and a filter sheet on phones; the old
-  addresses forward to it, and every menu, tab bar, footer list, trail, search entry, preview card, the home page's
-  preview and the documents move in the same change, with a check that every link inside the site leads to a page
-  that exists. The Earth map gains a coordinate box (decimal or degrees with N S E W) and the space station photos
-  nearest to the point; every photo with coordinates gains "Where this was taken". The general area of a photo comes
-  from NASA's record; for photos without one, Natural Earth's country borders kept on the site (a new source, awaiting
-  the developer's decision).
+- [ ] Developer testing of the solar system map, the Earth map's coordinates and the photo link of Dec 4, 2026, on a
+  phone and a computer: each ready-made view; the size and orbit-distance sliders; a check, an orbit type and an agency
+  switched off and back with the chips' ×; the colours by size and by orbit; finding Bennu, the ISS and Mars; a famous
+  pass; a past mission's route replay; "Copy a link to this view" opened in a new tab; the filter sheet on a phone; an
+  old address (`asteroid-tracker/map.html?focus=99942`, `spacecraft/`) opening the new map; coordinates typed on the
+  Earth map, a nearby photo opened from its list; "Show where this was taken" on a photo of the home page and of the
+  globe (the coordinates on the clipboard, the Earth map at the spot on the photo's day).
+- [ ] Data updates (for its chat; handoff of Dec 4, 2026): `dev/data_jobs.json` still links the "Spacecraft data" job
+  to `spacecraft/`, which now forwards to `map/` (link it to `map/`, named "The solar system map"); and no page reads
+  `asteroid-tracker/data/spacecraft.json` any more (the solar system map uses `spacecraft/data/positions.json`), so
+  `fetch_map_data.py` may stop writing it.
 - [ ] Developer testing of the menu sheet and motion of Dec 3, 2026: point at each menu word on a project page and
   slide along the bar; tap a word on a tablet; the Menu button on a phone; scroll a project overview and the home
   page (cards, charts and photos rise once); with "Reduce motion" set on the device, nothing moves.
@@ -48,13 +48,13 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
 - [ ] Asteroid Tracker (for its chat): on GitHub's first page check of Dec 2, 2026, `tracker.html#risk` at 1280 px
   showed a layout shift of 0.19 (the week's view drawn first, then hidden for the risk view); the re-run passed and
   local runs pass. Choosing the view before the first frame (from the address, in `<head>`) would remove the race.
-- [ ] Learn: the claude.ai project's description and instructions to be pasted again from
-  `docs/CLAUDE-PROJECT-SETUP.md` (they now name Learn).
+- [ ] Learn and the solar system map: the claude.ai project's description and instructions to be pasted again from
+  `docs/CLAUDE-PROJECT-SETUP.md` (they now name Learn and `map/`).
 - [ ] Polish left from the independent review of Dec 1, 2026 (drawings inside the projects' maps and charts, for their
   chats): place names cut at the edge of Planetary Maps' map; names piling up at the solar system map's starting view
   (Mars and Psyche; Earth, Webb and OSIRIS-APEX); the "0 °C, water freezes" label over the data on Mars Data's daily
-  highs and lows; Space Weather's flare and storm keys sharing one brass dot; on the spacecraft map at 375 px, "Voyager 2"
-  touching the full-screen button; Space Weather's Kp axis dates touching at 375 px. Site-wide, from the second review:
+  highs and lows; Space Weather's flare and storm keys sharing one brass dot; on the solar system map at 375 px, the Voyagers'
+  edge labels close to the "Filters" button; Space Weather's Kp axis dates touching at 375 px. Site-wide, from the second review:
   the trail naming the page ("The tracker") while the tab bar marks a view ("Search"); the Mars Data overview's and
   charts' badges naming the instruments differently; the control room's "could not be read" table message off-centre;
   the divider under Exoplanets' "Like the Sun / Red dwarf" choice touching it.
