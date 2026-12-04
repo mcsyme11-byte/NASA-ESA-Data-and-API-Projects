@@ -35,8 +35,8 @@ FIELDS = ['frames|mission', 'frames|roll', 'frames|frame', 'frames|pdate', 'fram
 KEEP, MAX_CLOUD = 400, 50
 HOLD_DAYS, HOLD_MAX = 365, 2000                    # how long and how many saved photos are kept
 
-def query(key, since):
-    params = {'query': f'frames|pdate|ge|{since}', 'return': '|'.join(FIELDS), 'key': key}
+def query(key, since, ret=None, table='frames'):
+    params = {'query': f'{table}|pdate|ge|{since}', 'return': ret or '|'.join(FIELDS), 'key': key}
     url = API + '?' + urllib.parse.urlencode(params, safe='|')
     req = urllib.request.Request(url, headers={'User-Agent': 'NASA-Data-Projects/1.0 (github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects)'})
     with urllib.request.urlopen(req, timeout=120) as r:
@@ -122,6 +122,20 @@ def latest_set():
         for ph in out: ph[8] = ph[9] = ''
     return out
 
+def catalogue_counts(key, today):
+    """Logged on each run (added Dec 4, 2026): how many photos NASA has cataloged (the frames table alone, without the
+    image-file join) and uncataloged (nadir, the last week) in recent windows, and the newest cataloged photo's date, so a run that
+    finds no cataloged photos shows whether the cataloging or this script's filters are the cause."""
+    for table, windows in (('frames', (90, 365, 1095)), ('nadir', (7,))):
+        for days in windows:
+            since = (today - timedelta(days=days)).strftime('%Y%m%d')
+            try:
+                rows = query(key, since, f'{table}|pdate', table)
+                dates = sorted(str(r.get(f'{table}.pdate') or '') for r in rows)
+                print(f'NASA {table} records of the last {days} days: {len(rows)}' + (f' (newest {dates[-1]})' if dates else ''))
+            except Exception as e:
+                print(f'NASA {table} records of the last {days} days: not read ({str(e)[:120]})')
+
 def main():
     key = os.environ.get('EOL_API_KEY', '').strip()
     today = datetime.now(timezone.utc).date()
@@ -130,6 +144,7 @@ def main():
         print('No EOL_API_KEY: reading the public Latest ISS Imagery set.')
         photos = latest_set()
     else:
+        catalogue_counts(key, today)
         for days in (90, 365):
             photos = group(query(key, (today - timedelta(days=days)).strftime('%Y%m%d')))
             print(f'Cataloged photos of the last {days} days: {len(photos)}.')
