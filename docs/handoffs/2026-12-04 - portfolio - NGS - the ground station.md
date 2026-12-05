@@ -14,7 +14,9 @@ place an order or enter payment details.
   SSTV) are approved. Facts about them (frequencies, status, terms) are taken from the operators and other credible,
   widely used references (for example WMO OSCAR, the SatNOGS database, the manufacturers' datasheets), each recorded
   with its date.
-- **Budget:** a ceiling of CA$900 for the whole first order, adjusted as the prices are confirmed.
+- **Budget:** a ceiling of CA$900 at first; raised the same evening: the total may go higher. With the Raspberry Pi 5
+  8 GB kit, the first order is expected at about CA$1,100–1,200 (confirmed parts plus estimates), to be confirmed as
+  each part is priced.
 - **Radios:** three SDRs, one per job (GOES full time; Meteor and the ISS; SatNOGS).
 - **Layout:** the antennas on the roof; the coax runs from the roof into the house to the station computer indoors, where
   it is connected to the network. The cable types and lengths follow the measured route.
