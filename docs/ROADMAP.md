@@ -107,9 +107,9 @@ Plan confirmed Nov 11, 2026 (see PROJECT-NOTES.md): three missions, updated auto
 The standard and the jobs are in [DATA-UPDATES.md](DATA-UPDATES.md); the daily Data health check reports problems in
 one GitHub issue labelled `data-health`.
 
-- [ ] Solar system map accuracy: after the first run of the spacecraft job with the changes of Dec 5, 2026 (Juno around
-  Jupiter, TESS from Horizons, the planets, the check points), its log read and `node dev/check_accuracy.mjs` passing
-  on the new data, with the check points' allowances set from what the first run shows (General).
+- [ ] The solar system map page's empty space: the developer's decision on the mock-up of Dec 5, 2026
+  (`docs/documents/source/2026-12-05 - Map page layout mock-up.html`: "Right now" figures in the page head, a taller
+  map, three panels under the map), then built (General).
 - [ ] Roman's first images (released Dec 7, 2026, 3:30 p.m. Eastern): checked on Dec 8, 2026 in NASA's Image and Video
   Library under "Nancy Grace Roman Space Telescope", the keyword of the picture library's Spacecraft filter.
 

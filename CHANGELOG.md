@@ -20,6 +20,10 @@
 - A mock-up for the map page's empty space, for the developer's approval:
   `docs/documents/source/2026-12-05 - Map page layout mock-up.html`.
 - Version tag 2026120502.
+- The spacecraft job's first run with these changes (Dec 5, 2026, 07:2x UTC) wrote the planets, Juno around Jupiter,
+  TESS and a check position for all 41 Horizons craft; the accuracy check passed on it (the largest gap between the
+  map and a check position: 472 km, Parker Solar Probe near the Sun; Moon and Mars orbiters within 1.2 km; the
+  planets within 1 km of Horizons).
 
 ## December 5, 2026 (later) — The accuracy check, and rows that wrap on a computer
 
