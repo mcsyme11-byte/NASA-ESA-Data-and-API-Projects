@@ -125,7 +125,7 @@ Buying notes:
 | Image Explorer | A "From the NEDAP Ground Station" layer or strip next to NASA GIBS | Image Explorer (handoff from NGS) |
 | Orbit Watch | "Last heard by NGS" on GOES-19, Meteor and the ISS | Orbit Watch (handoff from NGS) |
 | Control Room and Data collection | The NGS job and its health | Data Updates (handoff from NGS) |
-| Learn | A lesson: how a satellite picture gets from space to this site | General/Files/Repo (handoff from NGS) |
+| Learn | A lesson: how a satellite picture gets from space to this site | General (handoff from NGS) |
 | Site-wide | `SECTIONS`, `PAGES`, What's new, the Credits page and `CREDITS.md` (Roshydromet/Roscosmos for Meteor, NOAA for GOES, SatNOGS under CC BY-SA, ARISS), the Privacy page (the station's location is never published), README, Project Record | Ground Station (NGS), following `docs/CHECKS.md` for a new page |
 
 Pass predictions are not shown for the exact station: pass times give away a location. Show "last received" times,

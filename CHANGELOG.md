@@ -20,7 +20,7 @@ Decided by the developer the same day.
   is in `docs/handoffs/2026-12-04 - portfolio - NGS - the ground station.md`; its to-dos are section 7 of
   `docs/ROADMAP.md`. Nothing is built before an approved mock-up.
 - The Ground Station (NGS) chat is requested in the chat lists of `CLAUDE.md` and `docs/CLAUDE-PROJECT-SETUP.md`
-  (handoff to Repo/Files Maintenance of the same day).
+  (done the same day by the General chat, which owns the list of chats).
 
 ## December 5, 2026 — The footer's tools beside the name again
 
