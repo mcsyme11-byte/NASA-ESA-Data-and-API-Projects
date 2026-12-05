@@ -10,6 +10,8 @@
   path through `NEDAP-NGS-Data`, privacy and the law, safety, the sky check, the page, the patch and every decision.
 - `ground-station/BUDGET.md`: every part with retailer, part number, price, currency and date; about CA$2,610–2,690.
 - The Project Record has a Part of its own for NGS (`PARTS` in `docs/record/build_record.js`).
+- The NGS page mock-up for the developer's review (`docs/documents/source/2026-12-04 - NGS page mock-up.html`), with
+  example data.
 
 ## December 4, 2026 (night) — The NEDAP Ground Station in the README and the Project Record
 

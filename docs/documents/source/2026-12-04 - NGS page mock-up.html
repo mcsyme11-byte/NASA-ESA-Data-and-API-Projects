@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<!-- NASA and ESA Data Projects · docs/documents/source/2026-12-04 - NGS page mock-up.html · © 2026 Malcolm Syme · mcsyme11@gmail.com -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEDAP Ground Station (NGS) · page mock-up</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<style>
+/* VOICE: the site itself (NEDAP's navy, brass and cream); a station log, calm and exact.
+   IDEA: the page shows what the station heard, newest first, and how it hears it; nothing about where it is.
+   LAYOUT: a mock-up strip; the page head with the NGS patch (the one logo exception); status tiles; Earth now
+   (GOES); overhead (Meteor); the ISS; SatNOGS; how the station works; the station's four antennas; privacy; sources. */
+
+/* the mock-up's own strip (not part of the design) */
+.mk-strip { position: sticky; top: 0; z-index: 80; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding: 10px max(4vw, 16px); background: var(--brass); color: #141b26; font: 500 14px/1.4 var(--ui); }
+.mk-strip b { font-weight: 650; }
+.mk-strip .sp { flex: 1; }
+.mk-strip button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(20, 27, 38, .45);
+  background: transparent; color: inherit; font: 500 13.5px/1 var(--ui); cursor: pointer; }
+.mk-note { font: 400 12.5px/1.45 var(--ui); color: var(--muted); }
+.mk-new { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; border: 1px dashed var(--brass);
+  color: var(--brass-bright); font: 500 11.5px/1.6 var(--ui); vertical-align: middle; }
+
+/* proposed: the NGS patch beside the page title (the logo exception, Dec 4, 2026) */
+.ngs-head { display: grid; grid-template-columns: 96px 1fr; gap: 22px; align-items: start; }
+.ngs-head .patch { width: 96px; height: 96px; }
+@media (max-width: 640px) { .ngs-head { grid-template-columns: 1fr; } .ngs-head .patch { width: 72px; height: 72px; } }
+
+/* example pictures, drawn (the real page shows the station's own pictures) */
+.ex-pic { position: relative; display: block; width: 100%; border-radius: 10px; overflow: hidden; background: #05080D; }
+.ex-pic svg { display: block; width: 100%; height: auto; }
+.ex-tag { position: absolute; left: 10px; top: 10px; padding: 2px 9px; border-radius: 999px; background: rgba(5, 8, 13, .72);
+  color: #E9E2D2; font: 500 11.5px/1.7 var(--ui); }
+.strip24 { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 12px; }
+.strip24 button { padding: 0; border: 1px solid var(--line); border-radius: 8px; background: #05080D; cursor: pointer; }
+.strip24 button[aria-current="true"] { border-color: var(--brass); }
+.strip24 svg { display: block; width: 100%; height: auto; }
+.strip24 span { display: block; padding: 4px 0 6px; color: #C9C2B2; font: 500 11px/1 var(--ui); text-align: center; }
+.sstv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 760px) { .strip24 { grid-template-columns: repeat(4, 1fr); } .sstv { grid-template-columns: 1fr 1fr; } }
+.bars rect.b { fill: var(--brass); }
+.bars text { fill: var(--muted); font: 500 11px var(--ui); }
+.ngs-steps td:first-child { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="mk-strip" role="note">
+  <b>Mock-up</b><span>NEDAP Ground Station (NGS) page · <b>example data</b>, drawn pictures · not on the site</span>
+  <span class="sp"></span>
+  <button type="button" id="mkTheme">Light / dark</button>
+</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="NASA and ESA Data Projects, home">
+      <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="bname">NEDAP</span></a>
+    <nav class="nav" aria-label="Projects">
+      <a href="#">Asteroids</a><a href="#">Mars</a><a href="#">Images</a><a href="#">Space Watch</a><a href="#">Learn</a><a href="#">Map</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <a class="backlink" id="back" href="#">Home</a>
+  <header class="pagehead compact ngs-head">
+    <img class="patch" src="https://raw.githubusercontent.com/mcsyme11-byte/NEDAP-NGS-Data/main/brand/ngs-patch.svg" alt="The NEDAP Ground Station (NGS) patch" width="96" height="96">
+    <div>
+      <h1>NEDAP Ground Station (NGS)</h1>
+      <p class="lede">The project's own receiving station. Four antennas pick up signals sent down for anyone to receive: live pictures of the whole Earth from a GOES weather satellite, Meteor weather pictures as they pass overhead, pictures from the International Space Station during ARISS events, and small satellites for the SatNOGS network. Everything here was received first-hand, not downloaded.</p>
+      <p class="meta badges"><span class="badge">NOAA GOES-18</span><span class="badge">Meteor-M</span><span class="badge">ISS · ARISS</span><span class="badge">SatNOGS</span>
+        <span class="small">Last picture received 17:30 UTC · example</span>
+        <button class="reload" type="button">Reload the station's data</button></p>
+    </div>
+  </header>
+  <p class="mk-note">Proposed: the NGS patch beside the title <span class="mk-new">new layout, after approval</span>. The top bar and the footer keep the NEDAP marks.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="label">Station</div><div class="value">Online</div><div class="note">last upload 14 minutes ago</div></div>
+    <div class="stat"><div class="label">Earth pictures today</div><div class="value">68</div><div class="note">from GOES-18, kept for 24 hours</div></div>
+    <div class="stat"><div class="label">Meteor passes this week</div><div class="value">19</div><div class="note">with pictures; 2 too low to decode</div></div>
+    <div class="stat"><div class="label">ISS packets this week</div><div class="value">37</div><div class="note">counted only, never published</div></div>
+  </div>
+
+  <section class="section" id="earth" aria-labelledby="hEarth">
+    <div class="section-head">
+      <div><div class="kicker">Received from 35,786 km up</div><h2 id="hEarth">The Earth right now</h2></div>
+      <p class="aside">GOES-18 stays above one point on the equator, so the dish never moves. It sends pictures of the whole planet through the day and night, and the station keeps the last day of them.</p>
+    </div>
+    <div class="panels">
+      <figure class="panel wide">
+        <div class="ph"><h3>Full-Earth view, 17:30 UTC</h3><span class="aside">false colour · example</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button">Image</button></span></div>
+        <div class="pb">
+          <div class="ex-pic"><span class="ex-tag">Example picture</span>
+            <svg viewBox="0 0 800 460" role="img" aria-label="A drawn stand-in for the GOES full-Earth picture">
+              <rect width="800" height="460" fill="#05080D"/>
+              <circle cx="400" cy="230" r="200" fill="#16324A"/>
+              <path d="M300 120c40-20 90-10 110 20s-10 60 20 90-30 70-70 60-60-40-80-70 0-80 20-100z" fill="#3A5A3A"/>
+              <path d="M460 260c30-10 70 0 80 30s-20 60-50 60-50-20-50-50 0-30 20-40z" fill="#3A5A3A"/>
+              <path d="M250 200c60 20 120 10 180-10s120-10 160 20" stroke="#E9E2D2" stroke-opacity=".55" stroke-width="10" fill="none" stroke-linecap="round"/>
+              <path d="M240 300c80 10 140 30 220 10" stroke="#E9E2D2" stroke-opacity=".4" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <circle cx="400" cy="230" r="200" fill="none" stroke="#2C4A66" stroke-width="2"/>
+            </svg></div>
+          <div class="strip24" role="group" aria-label="The last day, one picture every three hours">
+            <button type="button"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="#0F2233"/></svg><span>20:30</span></button>
+            <button type="button"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="#0F2233"/></svg><span>23:30</span></button>
+            <button type="button"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="#10263A"/></svg><span>02:30</span></button>
+            <button type="button"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="#122A40"/></svg><span>05:30</span></button>
+            <button type="button"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="#142E44"/></svg><span>08:30</span></button>
+            <button type="button"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="#16324A"/></svg><span>11:30</span></button>
+            <button type="button"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="#16324A"/></svg><span>14:30</span></button>
+            <button type="button" aria-current="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="#16324A"/></svg><span>17:30</span></button>
+          </div>
+        </div>
+        <figcaption class="pf caption">Received by the NEDAP Ground Station from NOAA's GOES-18 HRIT broadcast (1694.1 MHz). Times in UTC. Choose a time to see the Earth turn from night into day.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="overhead" aria-labelledby="hOver">
+    <div class="section-head">
+      <div><div class="kicker">Passing overhead</div><h2 id="hOver">Meteor weather pictures</h2></div>
+      <p class="aside">Russia's Meteor-M satellites circle the Earth from pole to pole about 820 km up and send a strip of pictures as they cross the sky. A pass lasts up to about fifteen minutes.</p>
+    </div>
+    <div class="panels">
+      <figure class="panel">
+        <div class="ph"><h3>Latest pass</h3><span class="aside">Dec 20, 2026 · 16 h UTC · example</span></div>
+        <div class="pb"><div class="ex-pic"><span class="ex-tag">Example picture</span>
+          <svg viewBox="0 0 400 520" role="img" aria-label="A drawn stand-in for a Meteor pass picture">
+            <rect width="400" height="520" fill="#1C2A22"/>
+            <path d="M0 80c80 30 160-20 240 10s120 40 160 20v80c-60 30-140-10-220 20S40 240 0 220z" fill="#D8D2C2" fill-opacity=".75"/>
+            <path d="M0 330c90-20 150 30 240 10s120-40 160-20v70c-70 20-130-20-200 10S60 440 0 430z" fill="#D8D2C2" fill-opacity=".55"/>
+            <path d="M120 0l40 520" stroke="#3A4A3A" stroke-width="2"/>
+          </svg></div></div>
+        <figcaption class="pf caption">The whole strip as received, never cropped. Only the date and hour of each pass are shown.</figcaption>
+      </figure>
+      <div class="panel">
+        <div class="ph"><h3>This week's passes</h3><span class="aside">newest first</span></div>
+        <div class="pb flush">
+          <table class="table stack">
+            <thead><tr><th>Day</th><th>Hour (UTC)</th><th>Satellite</th><th class="r">Pictures</th></tr></thead>
+            <tbody>
+              <tr><td data-l="Day">Dec 20</td><td data-l="Hour (UTC)">16 h</td><td data-l="Satellite">Meteor-M N2-4</td><td data-l="Pictures" class="r">3</td></tr>
+              <tr><td data-l="Day">Dec 20</td><td data-l="Hour (UTC)">04 h</td><td data-l="Satellite">Meteor-M N2-3</td><td data-l="Pictures" class="r">2</td></tr>
+              <tr><td data-l="Day">Dec 19</td><td data-l="Hour (UTC)">17 h</td><td data-l="Satellite">Meteor-M N2-4</td><td data-l="Pictures" class="r">3</td></tr>
+              <tr><td data-l="Day">Dec 19</td><td data-l="Hour (UTC)">15 h</td><td data-l="Satellite">Meteor-M N2-3</td><td data-l="Pictures" class="r">0, too low</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pf caption">Meteor-M N2-3's antenna did not fully unfold after launch, so its pictures are often fainter.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="iss" aria-labelledby="hIss">
+    <div class="section-head">
+      <div><div class="kicker">The International Space Station</div><h2 id="hIss">Pictures from the ISS</h2></div>
+      <p class="aside">During ARISS events, astronauts' radio sends pictures down as sound (SSTV) on 145.800 MHz for anyone to receive. Between events, the station only counts the ISS's packet radio, which carries other people's messages.</p>
+    </div>
+    <div class="panels">
+      <figure class="panel wide">
+        <div class="ph"><h3>Last ARISS event</h3><span class="aside">Dec 18, 2026 · example</span></div>
+        <div class="pb"><div class="sstv">
+          <div class="ex-pic"><span class="ex-tag">Example</span><svg viewBox="0 0 320 256"><rect width="320" height="256" fill="#24324A"/><rect x="20" y="20" width="280" height="40" fill="#C9A45C" fill-opacity=".8"/><circle cx="160" cy="160" r="60" fill="#3B5878"/></svg></div>
+          <div class="ex-pic"><span class="ex-tag">Example</span><svg viewBox="0 0 320 256"><rect width="320" height="256" fill="#2A2A3E"/><rect x="20" y="196" width="280" height="40" fill="#C9A45C" fill-opacity=".8"/><path d="M40 160l80-80 60 60 40-40 60 60v60H40z" fill="#4B6A58"/></svg></div>
+          <div class="ex-pic"><span class="ex-tag">Example</span><svg viewBox="0 0 320 256"><rect width="320" height="256" fill="#1E2B3B"/><circle cx="110" cy="128" r="70" fill="#6B5A3E"/><rect x="200" y="40" width="90" height="176" fill="#3E5470"/></svg></div>
+        </div></div>
+        <figcaption class="pf caption">Received by the NEDAP Ground Station from the ISS's SSTV broadcast during an announced ARISS event, credited to ARISS (credit line to be confirmed).</figcaption>
+      </figure>
+      <figure class="panel">
+        <div class="ph"><h3>ISS packets heard each week</h3><span class="aside">counts only</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button">Table</button></span></div>
+        <div class="pb">
+          <svg class="bars" viewBox="0 0 400 180" role="img" aria-label="Example bar chart of packets heard each week">
+            <rect class="b" x="20" y="96" width="34" height="60"/><rect class="b" x="66" y="72" width="34" height="84"/><rect class="b" x="112" y="110" width="34" height="46"/><rect class="b" x="158" y="60" width="34" height="96"/>
+            <rect class="b" x="204" y="88" width="34" height="68"/><rect class="b" x="250" y="40" width="34" height="116"/><rect class="b" x="296" y="78" width="34" height="78"/><rect class="b" x="342" y="70" width="34" height="86"/>
+            <text x="20" y="172">Oct 26</text><text x="342" y="172">Dec 14</text>
+          </svg>
+        </div>
+        <figcaption class="pf caption">Packets heard from the ISS's APRS digipeater (145.825 MHz) each week, example figures. The messages themselves are never published.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="satnogs" aria-labelledby="hSat">
+    <div class="section-head">
+      <div><div class="kicker">A worldwide network</div><h2 id="hSat">Small satellites for SatNOGS</h2></div>
+      <p class="aside">SatNOGS links hundreds of amateur stations around the world, so students and satellite teams can hear their CubeSats from many places. NGS listens when the network asks it to.</p>
+    </div>
+    <div class="cards three">
+      <div class="card"><div class="kicker">This week</div><h3>42 observations</h3><p>Scheduled by the SatNOGS network and shared with it under CC BY-SA 4.0.</p></div>
+      <div class="card"><div class="kicker">Most heard</div><h3>A CubeSat's telemetry</h3><p>The satellite with the most successful observations this week, with its frequency.</p></div>
+      <div class="card"><div class="kicker">Open question</div><h3>Linking the station</h3><p>Whether this page links to the station's SatNOGS page is the developer's decision: SatNOGS shows each station's rounded position.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="hHow">
+    <div class="section-head">
+      <div><div class="kicker">How it works</div><h2 id="hHow">From space to this page</h2></div>
+      <p class="aside">Seven steps, from the satellite's radio to the picture above.</p>
+    </div>
+    <div class="panels"><div class="panel wide"><div class="pb flush">
+      <table class="table stack ngs-steps">
+        <thead><tr><th>Step</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Step">1 · Antenna</td><td data-l="What happens">Collects the satellite's signal: a dish aimed once at GOES, and three antennas that hear the whole sky for the satellites that move.</td></tr>
+          <tr><td data-l="Step">2 · Amplifier</td><td data-l="What happens">Boosts the weak signal right at the antenna, before the long cable can weaken it, and filters out FM radio.</td></tr>
+          <tr><td data-l="Step">3 · Cable</td><td data-l="What happens">About 42 m of coax brings the signal down, and carries power up to the amplifier on the same wire.</td></tr>
+          <tr><td data-l="Step">4 · Radio</td><td data-l="What happens">A software-defined radio turns the signal into numbers; one radio for each antenna.</td></tr>
+          <tr><td data-l="Step">5 · Computer</td><td data-l="What happens">A Raspberry Pi decodes the numbers into pictures and checks every file.</td></tr>
+          <tr><td data-l="Step">6 · Upload</td><td data-l="What happens">The newest pictures go to the station's public data repository, NEDAP-NGS-Data.</td></tr>
+          <tr><td data-l="Step">7 · This page</td><td data-l="What happens">Reads the station's list and shows the newest results.</td></tr>
+        </tbody>
+      </table>
+    </div><p class="pf caption">The full description of the station, its parts and its rules is in the project's repository.</p></div></div>
+  </section>
+
+  <section class="section" id="station" aria-labelledby="hSt">
+    <div class="section-head">
+      <div><div class="kicker">The station</div><h2 id="hSt">Four antennas, four radios</h2></div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="kicker">1694.1 MHz</div><h3>The dish</h3><p>A 3-petal aluminium dish with an amplified feed, aimed at GOES.</p></div>
+      <div class="card"><div class="kicker">137 MHz</div><h3>The QFH</h3><p>A spiral antenna that hears the whole sky, for Meteor.</p></div>
+      <div class="card"><div class="kicker">145.8 MHz</div><h3>The 2 m eggbeater</h3><p>Two loops fed a quarter-turn apart, for the ISS.</p></div>
+      <div class="card"><div class="kicker">436.5 MHz</div><h3>The 70 cm eggbeater</h3><p>The same design, smaller, for SatNOGS.</p></div>
+    </div>
+  </section>
+
+  <div class="notice"><div><b>Where is the station?</b> Not shown, on purpose. Pictures carry no location, Meteor and ISS passes are given to the hour only, and the station's photos show the hardware alone. Only signals broadcast for anyone to receive are published.</div></div>
+
+  <section class="section" id="sources" aria-labelledby="hSrc">
+    <div class="section-head"><div><div class="kicker">Where the data comes from</div><h2 id="hSrc">Sources</h2></div></div>
+    <div class="sources">
+      <div class="s"><div class="n">GOES full-Earth pictures <span class="badge">NOAA</span></div><p class="d">Received from GOES-18's HRIT broadcast by the NEDAP Ground Station.</p><p class="u">github.com/mcsyme11-byte/NEDAP-NGS-Data</p></div>
+      <div class="s"><div class="n">Meteor pictures <span class="badge">Roshydromet</span></div><p class="d">Received from Meteor-M N2-3 and N2-4's LRPT broadcast.</p><p class="u">github.com/mcsyme11-byte/NEDAP-NGS-Data</p></div>
+      <div class="s"><div class="n">ISS pictures and counts <span class="badge">ARISS</span></div><p class="d">SSTV pictures during announced events; packet counts only.</p><p class="u">github.com/mcsyme11-byte/NEDAP-NGS-Data</p></div>
+      <div class="s"><div class="n">SatNOGS observations <span class="badge">CC BY-SA 4.0</span></div><p class="d">Observations made for the SatNOGS network and shared with it.</p><p class="u">network.satnogs.org</p></div>
+    </div>
+  </section>
+
+  <p class="srcline">Received by the NEDAP Ground Station (NGS): NOAA GOES-18 HRIT; Roshydromet/Roscosmos Meteor-M LRPT; ISS SSTV during ARISS events (ARISS); SatNOGS observations, SatNOGS / Libre Space Foundation, CC BY-SA 4.0. Credit lines to be confirmed with each operator before the page goes live.</p>
+  <footer class="footer">
+    <div class="ftop"><p class="copy">© 2026 <strong>Malcolm Syme</strong> · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></p></div>
+    <p class="fnote">An independent project, not endorsed by NASA, ESA, NOAA, Roshydromet, Roscosmos, ARISS or the Libre Space Foundation.</p>
+  </footer>
+</main>
+<script>
+document.getElementById('mkTheme').addEventListener('click', function () {
+  var r = document.documentElement; if (r.dataset.theme === 'light') delete r.dataset.theme; else r.dataset.theme = 'light';
+});
+document.querySelectorAll('.strip24 button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.strip24 button').forEach(function (x) { x.removeAttribute('aria-current'); });
+    b.setAttribute('aria-current', 'true');
+  });
+});
+</script>
+</body>
+</html>

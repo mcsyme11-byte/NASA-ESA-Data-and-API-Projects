@@ -230,7 +230,9 @@ places and pays for every order.
   marked "to confirm" in `NEDAP-NGS-Data/docs/SOURCES.md`.
 - [ ] NGS: where the NGS logo sits on the NGS pages, recorded in `docs/DESIGN.md` ("Logo and icons") once the NGS page
   mock-up is approved (General; the exception itself was recorded on Dec 4, 2026).
-- [ ] NGS: the page mock-up (`ground-station/`); then the Image Explorer, Orbit Watch and Learn handoffs.
+- [ ] NGS: the developer's review of the page mock-up of Dec 4, 2026 (`docs/documents/source/2026-12-04 - NGS page
+  mock-up.html`), including where the page sits in the menu; then the page, and the Image Explorer, Orbit Watch and
+  Learn handoffs.
 - [ ] NGS: the 2 m and UHF LNAs chosen and EggNOGS's price and shipping to Canada confirmed (four antennas decided
   Dec 4, 2026: the dish, a Diamond DP-KE137 QFH, EggNOGS 145.9 MHz and EggNOGS 436.5 MHz), then the MS3D handoff for the few printed parts specific to NGS (mounting plates in the
   station box and the LNA boxes, adapters); everything else is bought (decided Dec 4, 2026).
