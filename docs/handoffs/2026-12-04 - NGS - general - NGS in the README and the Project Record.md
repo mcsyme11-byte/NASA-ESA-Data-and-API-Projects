@@ -26,5 +26,8 @@ The developer asked for NGS to appear in the README like the other parts of the 
 2. `README.md`, "How it fits together": `ground-station/` (planned) and the companion repository `NEDAP-NGS-Data`.
 3. `docs/record/front.md`: NGS in "Where things stand" and among the plans.
 
+The NGS patch (adopted Dec 4, 2026; master copy in `NEDAP-NGS-Data/brand/`) stays out of the README and the Project
+Record: the logo exception covers the NGS pages and `NEDAP-NGS-Data` only. The README keeps the NEDAP patch.
+
 When the NGS page is published, the NGS chat changes the status to **Live** and adds NGS to every full list
 (`CLAUDE.md`'s table, `SECTIONS`, the About page and the rest), following `docs/CHECKS.md` for a new page.

@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 4, 2026 — The NGS patch adopted
+
+- Decided Dec 4, 2026: the NEDAP Ground Station (NGS) has its own patch, made by the portfolio chat and adopted
+  unchanged in `NEDAP-NGS-Data` (`brand/`, its master copy), where it heads every document. On this site it appears
+  only on the NGS pages, as recorded in `CLAUDE.md` and `docs/DESIGN.md`.
+
 ## December 4, 2026 (night) — The NGS logo's one exception
 
 - Decided Dec 4, 2026: the NEDAP Ground Station (NGS) logo appears on the NGS pages (`ground-station/`) and in
