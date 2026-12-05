@@ -171,8 +171,8 @@ level app:
 
 ## The page on the site
 
-`ground-station/` will hold the NGS page, built from the shared components only, starting as a mock-up the developer
-approves: the latest GOES picture, the latest Meteor pass, the ISS (SSTV pictures during events, packet counts), the
+`ground-station/` will hold the NGS page, built from the shared components only, from the mock-up the developer
+approved on Dec 4, 2026, with its own top-menu item, Station: the latest GOES picture, the latest Meteor pass, the ISS (SSTV pictures during events, packet counts), the
 station's status, how the station works, and the credits. Other parts of the site link to it once it is live: the
 Image Explorer ("From the NEDAP Ground Station"), Orbit Watch ("Last heard by NGS" on GOES, Meteor and the ISS) and a
 Learn lesson on how a satellite picture reaches the site. On this site the NGS patch appears only on the NGS pages; the
@@ -202,6 +202,9 @@ copy and rules are in `NEDAP-NGS-Data/brand/` (adopted Dec 4, 2026).
 - **Dec 4, 2026:** the cable route is estimated at 40 m; RG6 with a solid copper conductor; external bias tees on a
   5 V supply power the LNAs.
 - **Dec 4, 2026:** the NGS patch is the station's logo, used on the NGS pages and in `NEDAP-NGS-Data` only.
+- **Dec 4, 2026:** the page mock-up approved, with the NGS patch beside the page title; the page gets its own item in
+  the top menu, **Station**, after Map, added when the page goes live ("Ground Station" was tested and makes the page
+  scroll sideways between 901 and 928 px wide; "Station" fits at every width).
 
 ## Still to do
 

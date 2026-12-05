@@ -2,6 +2,13 @@
 
 # Change log
 
+## December 4, 2026 — The NGS page mock-up approved
+
+- The developer approved the NGS page mock-up, with the NGS patch beside the page title. The page gets its own item
+  in the top menu, **Station**, after Map, added when the page goes live; a seventh item was measured at 14 widths
+  from 901 to 1920 px ("Station" fits at every width; "Ground Station" makes the page scroll sideways between 901 and
+  928 px). Handoff to General of the same day.
+
 ## December 4, 2026 — The NEDAP Ground Station (NGS) described and priced
 
 - `ground-station/README.md`: the whole station: what it receives, how a picture reaches the site, the layout on the
