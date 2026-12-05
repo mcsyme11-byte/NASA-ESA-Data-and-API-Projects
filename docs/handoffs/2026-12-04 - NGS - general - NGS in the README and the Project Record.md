@@ -2,6 +2,9 @@
 
 # Handoff, Dec 4, 2026: Ground Station (NGS) to General — NGS in the README and the Project Record
 
+**Done Dec 4, 2026:** items 1 to 3 (`README.md`, "The projects" and "How it fits together"; `docs/record/front.md`,
+"Where things stand" and "Next").
+
 ## Confirmed answers (Dec 4, 2026)
 
 - The NEDAP Ground Station (NGS) is a planned part of NEDAP (decided Dec 4, 2026): a receiving station built by the

@@ -46,6 +46,12 @@ Alongside them (since November 12, 2026):
 | [**Sky Finder**](sky-finder/) | An installable phone web app: hold the phone up to the sky to find tonight's passing asteroid, with the Moon, planets, bright stars and the space stations to guide you | NASA/JPL close approaches and Horizons; CelesTrak; d3-celestial; GeoNames |
 | [**The solar system map**](map/) | The planets, every known near-Earth asteroid and comet, and the active spacecraft of NASA, ESA and others, from low Earth orbit to the Voyagers, on one map with filters for everything on it (since December 4, 2026; it took the place of the Asteroid Tracker's map and the spacecraft map of November 12, 2026) | NASA/JPL Small-Body Database, close-approach data and Horizons; ESA NEOCC; CelesTrak |
 
+Planned (decided December 4, 2026):
+
+| Part | What it is | Data | Status |
+|---|---|---|---|
+| [**NEDAP Ground Station (NGS)**](https://github.com/mcsyme11-byte/NEDAP-NGS-Data) | A receiving station built for the project: live full-Earth pictures from a GOES weather satellite, Meteor weather pictures, ISS events and SatNOGS observations, received first-hand and shown beside the agencies' data | Received by the station: NOAA GOES; Roshydromet/Roscosmos Meteor; ARISS; SatNOGS (CC BY-SA 4.0) | **Planned** |
+
 Order of work: Asteroid Tracker, then Image Explorer, then Mars Data, then the Orbit & Space Watch tools; each built
 skills the next one used.
 
@@ -68,10 +74,14 @@ NASA-ESA-Data-and-API-Projects/
 ├── sky-finder/         Sky Finder, the phone web app
 ├── map/                the solar system map
 ├── spacecraft/         the spacecraft's facts, their data job and the map's renderer
+├── ground-station/     the NEDAP Ground Station's page (planned; not built yet)
 ├── docs/               design guide, data sources, notes, roadmap, history, and the Project Record (record/ builds it)
 └── .github/workflows/  checks after every push, the daily data updates, and the Project Record rebuild
 ```
 
+- **The NEDAP Ground Station (NGS)** keeps what it receives in a companion repository,
+  [NEDAP-NGS-Data](https://github.com/mcsyme11-byte/NEDAP-NGS-Data) (set up December 4, 2026); its page will read it
+  from there. The station's location is never published.
 - **Pages run in the browser,** with no build step: plain HTML, CSS and JavaScript, hosted free on GitHub Pages.
 - **One look everywhere:** the Flight Deck Suite's "old money" style (navy, brass and cream, serif type) with a
   night-sky touch, built from one set of shared components (`shared/theme.css`, shown at `design/`). See

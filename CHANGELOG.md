@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 4, 2026 (night) — The NEDAP Ground Station in the README and the Project Record
+
+- The README lists the NEDAP Ground Station (NGS) as planned, linked to its data repository `NEDAP-NGS-Data`, and
+  names `ground-station/` and the companion repository in "How it fits together"; the Project Record's front page
+  names it in "Where things stand" and "Next". The NEDAP patch stays the README's logo.
+
 ## December 4, 2026 — The NGS patch adopted
 
 - Decided Dec 4, 2026: the NEDAP Ground Station (NGS) has its own patch, made by the portfolio chat and adopted
