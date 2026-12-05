@@ -217,11 +217,11 @@ to the agencies' data; it adds to the current sources and replaces none. Owned b
 and only signals broadcast for the public are published. Nothing is built before an approved mock-up; the developer
 places and pays for every order.
 
-- [ ] NGS: the sky check for GOES-18 or GOES-19 (the one open question; answers to the others are in the handoff of
-  Dec 4, 2026, "Answers of Dec 4, 2026 (evening)": a Raspberry Pi 5, preferably 8 GB; `NEDAP-NGS-Data`; SatNOGS
-  with the coarsest working position).
-- [ ] NGS: confirm the sky view to GOES (south, low; a phone compass and inclinometer app), price the remaining parts
-  and the Pi 5 8 GB, update the budget (`ground-station/BUDGET.md`), and order once the L-band feed is back in stock
+- [ ] NGS: the sky check for GOES-18 or GOES-19, the measured cable route from the roof to the station computer, and
+  the choice between the Pi 5 8 GB and 4 GB within the CA$900 ceiling (the answers so far are in the handoff of Dec 4,
+  2026).
+- [ ] NGS: confirm the sky view to GOES (south, low; a phone compass and inclinometer app), price the remaining parts,
+  update the budget (`ground-station/BUDGET.md`), and order once the L-band feed is back in stock
   (expected Dec 11, 2026; the developer orders and pays).
 - [ ] NGS: the `NEDAP-NGS-Data` repository, the station's upload and pruning (no position in file metadata or EXIF),
   and the Data Updates handoff for an "NGS" entry in `dev/data_jobs.json`.

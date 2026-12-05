@@ -8,6 +8,20 @@ Save as `docs/handoffs/2026-12-04 - portfolio - NGS - the ground station.md`, th
 Nothing is built until the developer approves a mock-up (standing rule). The developer pays for every part; never
 place an order or enter payment details.
 
+### Answers of Dec 4, 2026 (late evening; these override the sections below where they differ)
+
+- **Sources:** NOAA (GOES HRIT and EMWIN), Roshydromet/Roscosmos (Meteor LRPT), SatNOGS (CC BY-SA) and ARISS (ISS
+  SSTV) are approved. Facts about them (frequencies, status, terms) are taken from the operators and other credible,
+  widely used references (for example WMO OSCAR, the SatNOGS database, the manufacturers' datasheets), each recorded
+  with its date.
+- **Budget:** a ceiling of CA$900 for the whole first order, adjusted as the prices are confirmed.
+- **Radios:** three SDRs, one per job (GOES full time; Meteor and the ISS; SatNOGS).
+- **Layout:** the antennas on the roof; the coax runs from the roof into the house to the station computer indoors, where
+  it is connected to the network. The cable types and lengths follow the measured route.
+- **Printed parts:** 3D-printed in PETG wherever a printed part does the job; bought parts where it does not.
+- **Scope:** a full project, built, tested and troubleshot over time, not a minimal receiver.
+- **Page mock-up:** after the parts, numbers and answers are settled.
+
 ### Answers of Dec 4, 2026 (evening; these override the sections below)
 
 - **Station computer:** a Raspberry Pi 5, the best-suited model rather than the cheapest. The 8 GB model is preferred,
