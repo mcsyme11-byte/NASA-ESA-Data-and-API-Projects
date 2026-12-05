@@ -742,6 +742,14 @@ details.howto.sourcefold > .sources .s { padding-left: var(--sp5); padding-right
 .ffacts strong { font-weight: 600; color: var(--ink2); font-variant-numeric: tabular-nums; }
 .ftools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--sp2) var(--sp3); max-width: 100%; }
 .ftools .livestatus { flex-basis: 100%; justify-content: flex-end; margin: 0; }
+/* a wide footer keeps the tools beside the name, with a long status line wrapping beside its dot instead of pushing
+   the tools onto a line of their own; the short second part ("latest data shown") is never cut (Dec 4, 2026) */
+@container footer (min-width: 1000px) {
+  .fband { flex-wrap: nowrap; }
+  .ftools { flex: 0 1 440px; min-width: 0; }
+  .ftools .livestatus .ls-t { white-space: normal; flex-shrink: 1; }
+  .ftools .livestatus .ls-s { flex-shrink: 0; }
+}
 .fcols { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp5) var(--sp4); padding-bottom: var(--sp6);
   border-bottom: 1px solid var(--line); }
 .fhead { display: block; margin: 0 0 var(--sp2); font: 600 12.5px/1.4 var(--ui); letter-spacing: .01em; text-transform: none; color: var(--ink);

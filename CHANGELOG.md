@@ -2,6 +2,14 @@
 
 # Change log
 
+## December 5, 2026 — The footer's tools beside the name again
+
+- A long data-status line in the footer ("Updating asteroid data, spacecraft data and astronaut photos now") pushed
+  the search and install buttons onto a line of their own, half-way across the page. On a wide footer the tools now
+  stay beside the site's name, at most 440 px wide, with a long status line wrapping beside its dot and
+  its short second part kept whole (`shared/theme.css`);
+  version tag 2026120406.
+
 ## December 5, 2026 — Data updates: every data job starts from the newest main
 
 - **The stale-status fix:** the job that fetches in each of the nine data workflows checks out `ref: main` instead of
