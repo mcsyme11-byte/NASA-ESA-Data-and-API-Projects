@@ -42,8 +42,7 @@
    "since": "2026-12-05T00:24:34Z",
    "note": "",
    "run": "https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects/actions/runs/47457276127",
-   "fails": 2,
-   "alerted": true
+   "fails": 1
   },
   "sky-positions": {
    "state": "ok",

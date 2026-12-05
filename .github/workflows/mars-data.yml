@@ -82,6 +82,8 @@ jobs:
         run: python3 mars-data/analysis/make_page_data.py
       # The data is saved only when all three steps succeeded; the status is recorded in every case.
       - name: Check, record and commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # posts to the Data alerts issue (dev/datajob.py)
         if: always()
         run: >-
           python3 dev/datajob.py --job mars-data

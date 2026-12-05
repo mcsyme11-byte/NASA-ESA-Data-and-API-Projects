@@ -81,6 +81,8 @@ jobs:
             echo "$k=$s" >> "$GITHUB_OUTPUT"; echo "$r: $s"
           done
       - name: Check, record and commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # posts to the Data alerts issue (dev/datajob.py)
         if: always()
         run: >-
           python3 dev/datajob.py --job rover-routes

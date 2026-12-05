@@ -69,6 +69,8 @@ jobs:
           EOL_API_KEY: ${{ secrets.EOL_API_KEY }}
         run: python3 image-explorer/fetch_astronaut_photos.py
       - name: Check, record and commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # posts to the Data alerts issue (dev/datajob.py)
         if: always()
         run: >-
           python3 dev/datajob.py --job astronaut-photos

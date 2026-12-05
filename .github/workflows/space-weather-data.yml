@@ -92,6 +92,8 @@ jobs:
           set -o pipefail
           python3 -u space-weather/fetch_space_weather.py archive | tee -a "$RUNNER_TEMP/sw.log"
       - name: Check, record and commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # posts to the Data alerts issue (dev/datajob.py)
         if: always()
         run: >-
           python3 dev/datajob.py --job space-weather-data

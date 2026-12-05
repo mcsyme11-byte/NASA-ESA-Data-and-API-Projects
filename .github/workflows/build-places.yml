@@ -129,6 +129,8 @@ jobs:
               image-explorer/data/countries.json image-explorer/data/labels.json
           fi
       - name: Check, record and commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # posts to the Data alerts issue (dev/datajob.py)
         if: always()
         run: >-
           python3 dev/datajob.py --job build-places

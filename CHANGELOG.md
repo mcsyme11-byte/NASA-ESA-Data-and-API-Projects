@@ -12,6 +12,10 @@
 
 ## December 5, 2026 — Data updates: every data job starts from the newest main
 
+- **Alerts reach GitHub:** the final step of every data job ("Check, record and commit") now receives
+  `GITHUB_TOKEN`; without it the first alert (ESA NEOCC's risk lists, 00:24 and 00:51 UTC on Dec 5, 2026: a timeout,
+  then HTTP 404 from ESA's documented download address) was recorded in the status file but not posted. The
+  source's count was set back to one failed run so that the next failure posts the alert.
 - **The stale-status fix:** the job that fetches in each of the nine data workflows checks out `ref: main` instead of
   the commit the run was started from. On Dec 4, 2026 a queued Astronaut photos run read the photos after the run
   before it had recorded a failure (NASA's photo site out of reach for one run at 19:07 UTC), compared its result

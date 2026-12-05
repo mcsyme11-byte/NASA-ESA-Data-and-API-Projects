@@ -114,6 +114,8 @@ jobs:
         run: python3 asteroid-tracker/fetch_sky.py
       # The data is saved only when the two required steps succeeded; the status is recorded in every case.
       - name: Check, record and commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # posts to the Data alerts issue (dev/datajob.py)
         if: always()
         run: >-
           python3 dev/datajob.py --job asteroid-data
@@ -162,6 +164,8 @@ jobs:
             echo "$part=$r" >> "$GITHUB_OUTPUT"; echo "$part: $r"
           done
       - name: Check, record and commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # posts to the Data alerts issue (dev/datajob.py)
         if: always() && steps.due.outputs.due == 'true'
         run: >-
           python3 dev/datajob.py --job asteroid-data

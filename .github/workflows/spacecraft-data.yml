@@ -120,6 +120,8 @@ jobs:
           path: ${{ runner.temp }}/celestrak
           key: celestrak-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Check, record and commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # posts to the Data alerts issue (dev/datajob.py)
         if: always()
         run: >-
           python3 dev/datajob.py --job spacecraft-data
