@@ -2,6 +2,15 @@
 
 # Change log
 
+## December 4, 2026 — The NEDAP Ground Station (NGS) planned
+
+- Decided Dec 4, 2026: the NEDAP Ground Station (NGS), a receiver built by the developer for weather-satellite
+  pictures (GOES HRIT, Meteor LRPT), SatNOGS observations and ISS events, shown next to the agencies' data. The plan
+  is in `docs/handoffs/2026-12-04 - portfolio - NGS - the ground station.md`; its to-dos are section 7 of
+  `docs/ROADMAP.md`. Nothing is built before an approved mock-up.
+- The Ground Station (NGS) chat is requested in the chat lists of `CLAUDE.md` and `docs/CLAUDE-PROJECT-SETUP.md`
+  (handoff to Repo/Files Maintenance of the same day).
+
 ## December 5, 2026 — The footer's tools beside the name again
 
 - A long data-status line in the footer ("Updating asteroid data, spacecraft data and astronaut photos now") pushed

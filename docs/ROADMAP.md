@@ -207,3 +207,26 @@ item. The Mars Express archive and Gaia are checked first, as the soonest likely
 - [ ] **Exoplanets:** ESA PLATO (launch planned January 2027): its card's note to be updated once it flies.
 - [ ] **Planetary Maps:** Artemis landing regions on the South view, once NASA publishes a current list (DATA-SOURCES.md, Planetary Maps).
   A scheduled task checks NASA's position on the 1st of each month (from Dec 1, 2026) and reports; it changes nothing.
+
+## 7. NEDAP Ground Station (NGS) (decided Dec 4, 2026)
+
+The NEDAP Ground Station (NGS) is a receiver built by the developer, so the site can show data received first-hand next
+to the agencies' data; it adds to the current sources and replaces none. Owned by the Ground Station (NGS) chat
+(`ground-station/`, the data repository `NEDAP-NGS-Data`); the plan is in the handoff of Dec 4, 2026
+(`docs/handoffs/2026-12-04 - portfolio - NGS - the ground station.md`). The station's location is never published,
+and only signals broadcast for the public are published. Nothing is built before an approved mock-up; the developer
+places and pays for every order.
+
+- [ ] NGS: the developer's answers to the open questions of the handoff (Pi 5 or an old laptop to start; the separate
+  `NEDAP-NGS-Data` repository; GOES-19 or GOES-18; SatNOGS if it needs a position more precise than one decimal).
+- [ ] NGS: confirm the sky view to GOES (south, low; a phone compass and inclinometer app), price the remaining parts,
+  bring the budget within about CA$500 (`ground-station/BUDGET.md`), and order once the L-band feed is back in stock
+  (expected Dec 11, 2026; the developer orders and pays).
+- [ ] NGS: the `NEDAP-NGS-Data` repository, the station's upload and pruning (no position in file metadata or EXIF),
+  and the Data Updates handoff for an "NGS" entry in `dev/data_jobs.json`.
+- [ ] NGS: the page mock-up (`ground-station/`); then the Image Explorer, Orbit Watch and Learn handoffs.
+- [ ] NGS: the MS3D handoff for the printed parts (antenna frames, weatherproof case, mast clamps), once the bought
+  parts are settled.
+- [ ] NGS: the Ground Station (NGS) chat added to the chat lists in `CLAUDE.md` and `docs/CLAUDE-PROJECT-SETUP.md`
+  (Repo/Files Maintenance; handoff of Dec 4, 2026), then the claude.ai project's instructions pasted again.
+- [ ] NGS later: the hydrogen-line feed (radio astronomy, 1420 MHz; not in the first budget).
