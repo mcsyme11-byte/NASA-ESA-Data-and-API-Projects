@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 4, 2026 (late) — Where the NGS logo sits
+
+- `docs/DESIGN.md` ("Logo and icons") records the NGS logo's place from the approved NGS page mock-up: beside the page
+  title, 96 px, above it at 72 px on phones. The top-menu item "Station" is listed in the roadmap for when the NGS page
+  is published.
+
 ## December 4, 2026 — The NGS page mock-up approved
 
 - The developer approved the NGS page mock-up, with the NGS patch beside the page title. The page gets its own item

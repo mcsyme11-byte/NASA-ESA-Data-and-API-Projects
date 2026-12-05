@@ -228,11 +228,13 @@ places and pays for every order.
 - [ ] NGS: the developer's decision on whether the site names or links the station's SatNOGS page (SatNOGS shows each
   station's rounded position publicly); the credit terms of NOAA, Roshydromet/Roscosmos and ARISS, and the frequencies
   marked "to confirm" in `NEDAP-NGS-Data/docs/SOURCES.md`.
-- [ ] NGS: where the NGS logo sits on the NGS pages, recorded in `docs/DESIGN.md` ("Logo and icons") once the NGS page
-  mock-up is approved (General; the exception itself was recorded on Dec 4, 2026).
 - [ ] NGS: the page `ground-station/`, from the mock-up approved Dec 4, 2026 (`docs/documents/source/2026-12-04 - NGS
   page mock-up.html`), with the NGS patch beside the title; when it goes live, the note to General for the top-menu
   item "Station" (handoff of Dec 4, 2026), then the Image Explorer, Orbit Watch and Learn handoffs.
+- [ ] NGS, General: when the NGS chat's note says the page is live, "Station" after Map in the top menu of every page,
+  the NEDAP Ground Station in `SECTIONS` and `PAGES`, the menu in `CLAUDE.md` and `docs/DESIGN.md`, then the page check
+  at every width (the top bar looked at by eye from 901 to 1040 px) and `dev/compare_pages.py --all` (handoff of
+  Dec 4, 2026, "Station in the top menu").
 - [ ] NGS: the MS3D handoff for the few printed parts specific to NGS (mounting plates in the station box and the LNA
   boxes, adapters), once the bought parts are in hand; everything else is bought (decided Dec 4, 2026).
 - [ ] NGS later: the hydrogen-line feed (radio astronomy, 1420 MHz; not in the first budget).

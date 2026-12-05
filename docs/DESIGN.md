@@ -52,9 +52,9 @@ emblem (Nov 8 to Nov 17, 2026). The files, the drawing script and the rules are 
 - **The one exception, the NGS logo (decided Dec 4, 2026):** the NEDAP Ground Station (NGS) has its own logo, made by
   the portfolio chat. It appears only on the NGS page or pages (`ground-station/`, not built yet) and in the data
   repository `NEDAP-NGS-Data`. Everywhere else the NEDAP patch stays the site's logo, including the top bar and the
-  footer of the NGS pages. Like the patch, it never contains "NASA" or "ESA". Where it sits on the NGS pages is
-  recorded here once the NGS page mock-up is approved (the Ground Station (NGS) chat sends that detail with the
-  mock-up).
+  footer of the NGS pages. Like the patch, it never contains "NASA" or "ESA". Placement (the NGS page mock-up,
+  approved Dec 4, 2026, `docs/documents/source/2026-12-04 - NGS page mock-up.html`): the NGS patch to the left of the
+  page title, 96 px, and 72 px above the title on phones (up to 640 px); its master copy is in `NEDAP-NGS-Data/brand/`.
 - The credit stays "© 2026 Malcolm Syme · mcsyme11@gmail.com" everywhere. The NEDAP name and patch are the developer's
   marks and are not covered by the MIT License (`LICENSE.md`); no ™ or ® sign until a trademark search and legal
   advice (`brand/patch/README.md`).
