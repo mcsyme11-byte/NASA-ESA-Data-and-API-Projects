@@ -8,6 +8,22 @@ Save as `docs/handoffs/2026-12-04 - portfolio - NGS - the ground station.md`, th
 Nothing is built until the developer approves a mock-up (standing rule). The developer pays for every part; never
 place an order or enter payment details.
 
+### Answers of Dec 4, 2026 (night; these override the sections below where they differ)
+
+- **Buy first:** bought parts wherever one exists; 3D printing only for what no bought part does, or what is specific
+  to NGS. This replaces "printed antennas" and the printed weatherproof case.
+- **Station computer in the furnace room:** the coax enters through the existing cable hole into the furnace room,
+  where the station box (Raspberry Pi 5, the radios and a powered USB hub) sits, with a wall outlet for power and one
+  Ethernet cable to the home network. No cable runs to the developer's own computer; the station is checked over the
+  home network. The hole carries cables only (never a furnace air intake, vent or gas line opening) and is sealed;
+  the box stays off the floor and clear of the furnace and its flue.
+- **Antennas, proposed (awaiting the developer's choice, Dec 4, 2026):** 137 MHz: Diamond DP-KE137 QFH (bought);
+  UHF (SatNOGS): EggNOGS kit, 436.5 MHz phasing board, Type-F connector (bought kit, assembled). The Diamond QFH is
+  built for 127–139 MHz, so the ISS (145.800 and 145.825 MHz) needs its own antenna or a broadband 137 MHz antenna;
+  see the decision recorded below when made.
+- **Still printed (specific to NGS):** mounting plates inside the station box and inside the bought weatherproof boxes
+  of the LNAs, and any adapter no bought part provides. The MS3D handoff lists these once the bought parts are chosen.
+
 ### Answers of Dec 4, 2026 (late evening; these override the sections below where they differ)
 
 - **Sources:** NOAA (GOES HRIT and EMWIN), Roshydromet/Roscosmos (Meteor LRPT), SatNOGS (CC BY-SA) and ARISS (ISS
