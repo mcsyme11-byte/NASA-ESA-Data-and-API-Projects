@@ -356,6 +356,20 @@ The same API as above (`https://ssd-api.jpl.nasa.gov/sbdb_query.api`, version 1.
   km a day while passing about 7 million km from it (about 600 KB in all).
 - The International Space Station and Hubble are not on the map: 400–540 km above Earth, they sit inside Earth's dot
   at any scale it shows.
+- **Checked Dec 5, 2026 (the solar system map's accuracy audit):**
+  - Times: the first column is the Julian date in TDB (Barycentric Dynamical Time), 69.184 s ahead of UTC since 2017.
+    The map moves every sample to UTC when it reads it (`buildCraft` in `spacecraft/spacemap.js`).
+  - Juno (−61) is asked for relative to Jupiter (`CENTER='500@599'`) every 30 minutes, 10 days back and 50 ahead: its
+    passes of Jupiter last hours, which samples every 4 days around the Sun could not follow.
+  - TESS (−95, `horizons_lookup.api?sstr=TESS`) is asked for relative to the Earth every hour, 15 days back and 30
+    ahead; CelesTrak's elements for its 13.7-day orbit reaching the Moon's distance were not found by the job.
+  - The planets (199 to 899) and the Earth's centre (399) around the Sun, daily, 60 days back and a year ahead
+    (`positions.json` "planets"), in place of JPL's approximate elements near today: JPL's elements were 479,000 km
+    off for Jupiter and 1.8 million km for Saturn on Dec 5, 2026.
+  - Tianwen-1, Tianwen-2 and Chang'e-7 are not in Horizons (`horizons_lookup.api?sstr=Tianwen` and `sstr=Chang`, group
+    `sct`: no match), so they are not on the map.
+  - A "check" position per craft, half-way between two samples near today (`START_TIME='JD …'`, `STEP_SIZE='1'`),
+    compared with the map's interpolation by `dev/check_accuracy.mjs`.
 
 ### Horizons API (famous close passes), checked Nov 9, 2026
 

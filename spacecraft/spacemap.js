@@ -16,7 +16,7 @@
 // All positions: ecliptic J2000, astronomical units (au), the Sun at the centre, as on the asteroid map.
 
 import { SolarMap, spacecraftAt, craftTrack } from '../asteroid-tracker/skymap.js';
-import { planetPosition, jdFromMs, msFromJd, AU_KM } from '../asteroid-tracker/orbit.js';
+import { planetPosition, usePlanetSamples, jdFromMs, msFromJd, AU_KM } from '../asteroid-tracker/orbit.js';
 import { moonEcliptic } from '../shared/sky.js';
 import * as sat from '../shared/vendor/satellite.min.js';
 
@@ -62,6 +62,7 @@ export function relAt(c, jd) {
     const { x, y, z } = pv.position;
     return [x / AU_KM, (y * CE + z * SE) / AU_KM, (-y * SE + z * CE) / AU_KM];
   }
+  if (c.near) { const r = spacecraftAt(c.near, jd); if (r) return r; }   // the fine samples around today (Dec 5, 2026)
   return c.samples ? spacecraftAt(c, jd) : null;
 }
 export function craftPos(c, jd, earth) {
@@ -78,6 +79,12 @@ export function craftPos(c, jd, earth) {
 // is UTC, so the samples are moved to UTC here (Dec 5, 2026: read as UTC they put a lunar orbiter 115 km and Parker
 // Solar Probe up to 13,000 km from where Horizons has them at that moment).
 export const TDB_UTC = 69.184 / 86400;            // days
+// The planets from Horizons (positions.json "planets", since Dec 5, 2026), for every planetPosition() of the page.
+export function usePlanetData(P) {
+  for (const [name, s] of Object.entries((P && P.planets) || {})) {
+    if (s && s.xyz && s.xyz.length >= 12) usePlanetSamples(name, { jd0: s.jd0 - TDB_UTC, step: s.step, xyz: s.xyz.map((v) => v / AU_KM) });
+  }
+}
 export function buildCraft(cat, P, T, past, R, satrecOf) {
   const tleBy = Object.fromEntries((T.sats || []).map((s) => [s.key, s]));
   const all = [];
@@ -92,7 +99,8 @@ export function buildCraft(cat, P, T, past, R, satrecOf) {
       if (s && s.xyz && s.xyz.length >= 6) {
         const samples = [s.jd0 - TDB_UTC, s.step];
         for (const v of s.xyz) samples.push(v / AU_KM);
-        all.push({ key: info.key, id: info.key, info, parent: s.parent, samples, local: !!info.src.local, horizons: s.horizons });
+        const near = s.near && s.near.xyz && s.near.xyz.length >= 12 ? { samples: [s.near.jd0 - TDB_UTC, s.near.step, ...s.near.xyz.map((v) => v / AU_KM)] } : null;
+        all.push({ key: info.key, id: info.key, info, parent: s.parent, samples, near, local: !!info.src.local, horizons: s.horizons });
       }
     }
   }
@@ -217,7 +225,7 @@ export class SpaceMap extends SolarMap {
     ctx.save();
     const earth = (j) => this.earthAt(j), on = (q, m = 30) => q[0] > -m && q[1] > -m && q[0] < W + m && q[1] < H + m;
     const parentQ = {};
-    for (const p of ['Earth', 'Moon', 'Mars']) { const pp = parentAt(p, this.jd, earth); parentQ[p] = proj(pp[0], pp[1], pp[2]); }
+    for (const p of ['Earth', 'Moon', 'Mars', 'Jupiter']) { const pp = parentAt(p, this.jd, earth); parentQ[p] = proj(pp[0], pp[1], pp[2]); }
     // Earth's shadow side and GEO ring when close to Earth
     if (this.viewR < 0.002) {
       const e = parentAt('Earth', this.jd, earth), r = 42164 / AU_KM, ring = [];
@@ -318,6 +326,9 @@ export class SpaceMap extends SolarMap {
   // pathPoints: the points of the line, [up to the date shown, ahead], in au (also read by dev/check_accuracy.mjs).
   pathPoints(c) {
     const lagrange = !c.past && c.parent === 'Earth' && /^L[12]$/.test((c.info && c.info.where) || '');
+    // an Earth-centred working craft that is not at L1 or L2 (TESS, every 13.7 days round the Earth): a week either
+    // side of the date shown; a past mission keeps its whole route
+    const span = !c.past && c.parent === 'Earth' && !lagrange ? 7 : Infinity;
     if (c.past) { if (!c.route) return [[], []]; c = c.route; }   // a past mission: its whole route, bright up to the date shown
     const earth = (j) => this.earthAt(j);
     const P = parentAt(c.parent, this.jd, earth), pts = [], ahead = [];
@@ -342,7 +353,10 @@ export class SpaceMap extends SolarMap {
         const a = lonNow - lon(t[3]), ca = Math.cos(a), sa = Math.sin(a);
         return [t[0] * ca - t[1] * sa, t[0] * sa + t[1] * ca, t[2], t[3]];
       };
-      for (const t0 of tr) { const t = turned(t0); (t[3] <= this.jd ? pts : ahead).push(c.parent === 'Sun' ? t : [P[0] + t[0], P[1] + t[1], P[2] + t[2]]); }
+      for (const t0 of tr) {
+        if (Math.abs(t0[3] - this.jd) > span) continue;
+        const t = turned(t0); (t[3] <= this.jd ? pts : ahead).push(c.parent === 'Sun' ? t : [P[0] + t[0], P[1] + t[1], P[2] + t[2]]);
+      }
       const now = relAt(c, this.jd);
       if (now) { const q = c.parent === 'Sun' ? now : [P[0] + now[0], P[1] + now[1], P[2] + now[2]]; pts.push(q); ahead.unshift(q); }
     }

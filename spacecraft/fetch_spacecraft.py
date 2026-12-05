@@ -7,6 +7,13 @@
 #                            few years, and a year ahead
 #                     Earth  craft near the Lagrange points L1 and L2: every 6 hours, 60 days back and 120 ahead
 #                     Moon, Mars  orbiters and rovers: every 5 minutes (rovers 30), half a day back and 1.5 days ahead
+#                     Jupiter  Juno (since Dec 5, 2026): every 30 minutes, 10 days back and 50 ahead, so its passes of
+#                            Jupiter, which last hours, are followed (every 4 days around the Sun could not)
+#                   "near" (since Dec 5, 2026): craft around the Sun every 2 hours, 10 days either side of today;
+#                   "check" (since Dec 5, 2026): one more position from Horizons half-way between two samples near
+#                   today, [JD (TDB), x, y, z], which dev/check_accuracy.mjs compares with the map's interpolation;
+#                   "planets" (since Dec 5, 2026): the eight planets and the Earth's centre around the Sun from Horizons,
+#                   daily, 60 days back and a year ahead, which the map uses instead of JPL's approximate elements;
 #                   ecliptic J2000 frame (Horizons REF_PLANE=ECLIPTIC, ICRF), whole kilometres.
 #   tle.json        the latest orbital elements of the craft in Earth orbit, from CelesTrak (celestrak.org), as OMM
 #                   fields ("omm"; two-line sets too for five-digit catalogue numbers), for the SGP4 model run in
@@ -39,7 +46,9 @@ DATA = os.path.join(HERE, 'data')
 HORIZONS = 'https://ssd.jpl.nasa.gov/api/horizons.api'
 CELESTRAK = 'https://celestrak.org/NORAD/elements/gp.php'
 UA = {'User-Agent': 'NASA-and-ESA-Data-Projects/1.0 (spacecraft map; github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects)'}
-CENTER = {'Sun': '500@10', 'Earth': '500@399', 'Moon': '500@301', 'Mars': '500@499'}
+CENTER = {'Sun': '500@10', 'Earth': '500@399', 'Moon': '500@301', 'Mars': '500@499', 'Jupiter': '500@599'}
+PLANETS = [('Mercury', '199'), ('Venus', '299'), ('Earth', '399'), ('Mars', '499'), ('Jupiter', '599'), ('Saturn', '699'),
+           ('Uranus', '799'), ('Neptune', '899')]
 GROUPS = ['stations', 'science', 'weather', 'resource', 'noaa', 'goes', 'military', 'geodetic', 'active']
 
 
@@ -177,8 +186,13 @@ def samples_for(c, now):
         step = '%d h' % round(step_d * 24) if step_d < 1 else '%d d' % step_d
         step_days = step_d
     elif center == 'Earth':
-        start, stop, step, step_days = now - dt.timedelta(days=60), now + dt.timedelta(days=120), '6 h', 0.25
+        hours = src.get('step_h', 6)                      # TESS: every hour, along its eccentric 13.7-day orbit
+        back, ahead = src.get('days', [60, 120])
+        start, stop, step, step_days = now - dt.timedelta(days=back), now + dt.timedelta(days=ahead), '%d h' % hours, hours / 24
         start = max(start, dt.datetime.fromisoformat(c['launch']) + dt.timedelta(days=1))
+    elif center == 'Jupiter':
+        mins = src.get('step_min', 30)
+        start, stop, step, step_days = now - dt.timedelta(days=10), now + dt.timedelta(days=50), '%d m' % mins, mins / 1440
     else:
         mins = src.get('step_min', 5)
         start, stop, step, step_days = now - dt.timedelta(hours=12), now + dt.timedelta(hours=36), '%d m' % mins, mins / 1440
@@ -210,7 +224,56 @@ def samples_for(c, now):
         jd0 = float(p[0]) if jd0 is None else jd0
         xyz += [round(float(p[2])), round(float(p[3])), round(float(p[4]))]
     print('  %-28s %s: %d positions around %s, from %s' % (c['name'], hid, len(xyz) // 3, center, rng[0]))
-    return {'horizons': hid, 'parent': center, 'jd0': jd0, 'step': step_days, 'xyz': xyz}
+    out = {'horizons': hid, 'parent': center, 'jd0': jd0, 'step': step_days, 'xyz': xyz}
+    if center == 'Sun' and step_days > 0.1:
+        # every 2 hours for 10 days either side of today (Dec 5, 2026): samples days apart cut the corners of a flyby
+        # by up to 100,000 km (Europa Clipper passing Earth); the map reads these first around today
+        try:
+            rows, _ = table(hid, 'Sun', [(now - dt.timedelta(days=10)).strftime('%Y-%m-%d %H:%M'), (now + dt.timedelta(days=10)).strftime('%Y-%m-%d %H:%M')], '2 h')
+            if rows and len(rows) > 10:
+                out['near'] = {'jd0': rows[0][0], 'step': (rows[-1][0] - rows[0][0]) / (len(rows) - 1), 'xyz': [v for row in rows for v in row[1:]]}
+        except Exception as e:                         # never stops the run
+            print('    %s: the samples around today were not found: %s' % (c['name'], str(e)[:80]))
+    chk = check_point(hid, center, jd0, step_days, len(xyz) // 3, now, c['name'])
+    if chk:
+        out['check'] = chk
+    return out
+
+
+def check_point(hid, center, jd0, step, n, now, name=''):
+    """Horizons' position half-way between the two samples around now (TDB), for the map's accuracy check; None if not
+    found (the check then has nothing to compare, and nothing else changes)."""
+    try:
+        jd_now = 2440587.5 + (now - dt.datetime(1970, 1, 1)).total_seconds() / 86400
+        k = min(max(int((jd_now - jd0) / step), 0), n - 2)
+        mid = jd0 + (k + 0.5) * step
+        text = vectors(hid, center, 'JD %.6f' % mid, 'JD %.6f' % (mid + step), '1')
+        line = text.split('$$SOE', 1)[1].split('$$EOE', 1)[0].strip().splitlines()[0]
+        p = [v.strip() for v in line.split(',')]
+        if abs(float(p[0]) - mid) > 1e-5:
+            return None
+        return [float(p[0]), round(float(p[2])), round(float(p[3])), round(float(p[4]))]
+    except Exception as e:                                 # never stops the run
+        print('    %s: no check point this run (%s)' % (name, str(e)[:80]))
+        return None
+
+
+def planets_for(now):
+    """The planets and the Earth's centre around the Sun, daily, 60 days back and a year ahead: {name: samples}."""
+    out = {}
+    for name, hid in PLANETS:
+        try:
+            rng = [(now - dt.timedelta(days=60)).strftime('%Y-%m-%d'), (now + dt.timedelta(days=365)).strftime('%Y-%m-%d')]
+            rows, text = table(hid, 'Sun', rng, '1 d')
+            if rows and len(rows) > 100:
+                out[name] = {'horizons': hid, 'jd0': rows[0][0], 'step': 1, 'xyz': [v for row in rows for v in row[1:]]}
+                print('  %-28s %s: %d daily positions' % (name, hid, len(rows)))
+            else:
+                print('  %-28s %s: no positions (%s)' % (name, hid, text.strip()[:120].replace('\n', ' ')))
+        except Exception as e:
+            print('  %-28s failed: %s' % (name, e))
+        time.sleep(1)
+    return out
 
 
 # ---------------------------------------------------------------- CelesTrak
@@ -465,9 +528,14 @@ def main():
             if s:
                 pos[c['key']] = s
             time.sleep(1)
+    print('Planets:')
+    planets = planets_for(now) if pos else {}
     if pos:
-        write('positions.json', {'source': 'NASA/JPL Horizons (ssd.jpl.nasa.gov/api/horizons.api)', 'frame': 'ecliptic J2000 (ICRF), km, relative to "parent"',
-                                 'updated': stamp, 'craft': pos})
+        doc = {'source': 'NASA/JPL Horizons (ssd.jpl.nasa.gov/api/horizons.api)', 'frame': 'ecliptic J2000 (ICRF), km, relative to "parent"; times JD (TDB)',
+               'updated': stamp, 'craft': pos}
+        if len(planets) == len(PLANETS):              # all eight, or none: the map then uses JPL's approximate elements
+            doc['planets'] = planets
+        write('positions.json', doc)
 
     print('CelesTrak:')
     wanted = {c['key']: c['src']['tle'] for c in cat if 'tle' in c['src']}

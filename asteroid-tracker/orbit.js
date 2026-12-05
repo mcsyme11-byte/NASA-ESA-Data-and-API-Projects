@@ -78,9 +78,28 @@ export function planetElements(name, jd) {
   const [a, e, I, L, wbar, O] = p.el.map((v, k) => v + p.rate[k] * T);
   return { a, e, i: I * RAD, O: O * RAD, w: (wbar - O) * RAD, M: (L - wbar) * RAD };
 }
-export function planetPosition(name, jd) {
+export function keplerPosition(name, jd) {          // JPL Table 1 (Keplerian elements): Jupiter within about 400", Saturn 600"
   const k = planetElements(name, jd);
   return positionFromElements(k.a, k.e, k.i, k.O, k.w, k.M);
+}
+// Positions from NASA/JPL Horizons, when a page has them (Dec 5, 2026: the solar system map, from the spacecraft data
+// job's "planets"): { name: { jd0 (UTC), step (days), xyz: [au, ...] } }, read with a four-point cubic between the
+// daily samples; outside them, and on every page that registers none, JPL's elements as before. "Earth" there is the
+// Earth's centre, not the Earth–Moon barycentre of Table 1.
+const SAMPLES = {};
+export function usePlanetSamples(name, s) { SAMPLES[name] = s; }
+function sampled(s, jd) {
+  const n = s.xyz.length / 3, t = (jd - s.jd0) / s.step, i = Math.floor(t);
+  if (i < 1 || i > n - 3) return null;
+  const f = t - i, P = (k) => [s.xyz[3 * k], s.xyz[3 * k + 1], s.xyz[3 * k + 2]];
+  const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
+  // Lagrange weights for the points at -1, 0, 1, 2
+  const w0 = -f * (f - 1) * (f - 2) / 6, w1 = (f + 1) * (f - 1) * (f - 2) / 2, w2 = -(f + 1) * f * (f - 2) / 2, w3 = (f + 1) * f * (f - 1) / 6;
+  return [0, 1, 2].map((d) => w0 * p0[d] + w1 * p1[d] + w2 * p2[d] + w3 * p3[d]);
+}
+export function planetPosition(name, jd) {
+  const s = SAMPLES[name], p = s && sampled(s, jd);
+  return p || keplerPosition(name, jd);
 }
 
 // An asteroid's elements from NASA NeoWs orbital_data (all strings in the API)

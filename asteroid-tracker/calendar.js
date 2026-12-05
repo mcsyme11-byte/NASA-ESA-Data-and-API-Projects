@@ -4,7 +4,7 @@
 // a half-hour event, with the distance and a link to the solar system map. The file is made in the browser
 // (shared/ics.js) and downloaded; nothing is sent anywhere. The solar system map does the same (map/app.js).
 
-import { downloadIcs } from '../shared/ics.js?v=2026120501';
+import { downloadIcs } from '../shared/ics.js?v=2026120502';
 import { fmt, LD_KM, plainName } from './format.js';
 // the designation the map finds an asteroid by: its number if it has one, else its provisional designation
 export function desOf(n) {

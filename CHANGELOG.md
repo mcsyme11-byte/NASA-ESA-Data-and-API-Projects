@@ -2,6 +2,25 @@
 
 # Change log
 
+## December 5, 2026 (night) — The map's open accuracy items, and the card over the map
+
+- **The planets and the Earth from NASA/JPL Horizons** around today (daily, 60 days back and a year ahead,
+  `positions.json` "planets"; `usePlanetSamples` in `asteroid-tracker/orbit.js`), in place of JPL's approximate
+  elements, which were 479,000 km off for Jupiter and 1.8 million km for Saturn. The map's Earth is the Earth's centre.
+- **Juno** from Horizons relative to Jupiter every 30 minutes, drawn around Jupiter with its height above the cloud
+  tops; it stays among the working spacecraft (NASA lists it as active, in its second extended mission).
+- **TESS** from Horizons (−95) every hour; **Tianwen-1, Tianwen-2 and Chang'e-7** are not in Horizons, which the map's
+  "How to read this" now says, with how accurate each kind of position is.
+- **A check position for every craft** from Horizons, half-way between two samples, compared with the map by
+  `dev/check_accuracy.mjs`; the check also compares the planets from Horizons.
+- **Lunar and Mars orbiters on other dates:** their card says their position is known only around today.
+- **The card over the map:** in full screen, and up to 1100 px where the side column drops below the map, the card of
+  what was picked opens over the map, and the hover preview shows in full screen too (both were outside the full
+  screen view before).
+- A mock-up for the map page's empty space, for the developer's approval:
+  `docs/documents/source/2026-12-05 - Map page layout mock-up.html`.
+- Version tag 2026120502.
+
 ## December 5, 2026 (later) — The accuracy check, and rows that wrap on a computer
 
 - **The accuracy check** (`dev/check_accuracy.mjs`, before every push and on GitHub; `docs/CHECKS.md`, "The accuracy

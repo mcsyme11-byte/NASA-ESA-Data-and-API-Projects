@@ -251,9 +251,13 @@
     }
    ],
    "src": {
-    "tle": [
-     "TESS",
-     "#43435"
+    "horizons": "-95",
+    "center": "Earth",
+    "local": true,
+    "step_h": 1,
+    "days": [
+     15,
+     30
     ]
    },
    "size": "small"
@@ -1228,9 +1232,9 @@
    ],
    "src": {
     "horizons": "-61",
-    "center": "Sun",
-    "step": 4,
-    "years_back": 1
+    "center": "Jupiter",
+    "step_min": 30,
+    "local": true
    }
   },
   {

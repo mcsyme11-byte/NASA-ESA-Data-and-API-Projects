@@ -2,6 +2,11 @@
 
 # Handoff, Dec 5, 2026: General to Data updates — check points for the solar system map's accuracy check
 
+**Done Dec 5, 2026 by the General chat** in `spacecraft/fetch_spacecraft.py` (the map's own fetch script): each
+craft's `check` position, with Juno around Jupiter, TESS from Horizons and the planets from Horizons in the same change.
+Nothing is left for Data updates beyond watching the first run's log (the job starts by itself after a change to its
+script) and the daily Data health check.
+
 ## Confirmed answers (Dec 5, 2026)
 
 - Decided Dec 5, 2026: the solar system map is checked for accuracy before every push and on GitHub

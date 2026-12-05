@@ -151,6 +151,16 @@
 /* ---------------------------------------------------------------- the card of what is picked */
 .mapside > .sm-card { padding: var(--sp4) var(--sp4) var(--sp4) var(--sp5); }
 .sm-card[hidden] { display: none; }
+/* Dec 5, 2026: when the side column is not beside the map (full screen, and up to 1100 px, where it drops below the
+   map), the card of what was picked floats over the map, as the old asteroid map's card sat beside it; map/app.js
+   (placeCard) moves it into the frame. Left side, below the date, clear of the controls on the right, and under the
+   map's own overlays (the search results stay on top). Phones keep it below the map, except in full screen. */
+.mapframe > .sm-card.cc-over { position: absolute; left: 12px; top: 92px; z-index: 1; width: min(360px, calc(100% - 24px));
+  max-height: calc(100% - 150px); overflow: auto; margin: 0; padding: var(--sp4); background: rgba(15, 21, 32, .97);
+  border: 1px solid var(--line2); border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+@media (max-width: 760px) {                         /* only in full screen on a phone: below the date and the search */
+  .mapframe > .sm-card.cc-over { left: 8px; right: 8px; top: 112px; width: auto; max-height: 45%; }
+}
 .cc-top { display: flex; justify-content: space-between; gap: 10px; padding: 0 0 10px; border-bottom: 1px solid var(--line); }
 .cc-top h2 { font-size: 22px; line-height: 1.25; font-weight: 400; margin: 4px 0 0; overflow-wrap: anywhere; }
 .cc-kind { font: 600 11.5px/1.3 var(--ui); letter-spacing: .06em; color: var(--muted); }

@@ -18,7 +18,7 @@
 //   ../spacecraft/data/positions.json, routes.json   NASA/JPL Horizons; data/tle.json CelesTrak; data/links.json
 // How close each asteroid's orbit comes to Earth's is worked out here, in a background thread (moid.js).
 
-import { SpaceMap, buildCraft, relAt, R_EARTH, R_MOON, R_MARS, AU_KM, jdFromMs, msFromJd, moonGeo } from '../spacecraft/spacemap.js';
+import { SpaceMap, buildCraft, usePlanetData, relAt, R_EARTH, R_MOON, R_MARS, AU_KM, jdFromMs, msFromJd, moonGeo } from '../spacecraft/spacemap.js';
 import { Asteroids, CLASSES, COL, classOf, COMET_CODES, hermiteAt, hermiteVel, wrap180 } from '../asteroid-tracker/skymap.js';
 import { planetPosition, dist, LD_AU } from '../asteroid-tracker/orbit.js';
 import { fmt, sizeText, sizePicture, diameterM, LD_KM } from '../asteroid-tracker/format.js';
@@ -27,10 +27,10 @@ import { riskDesignations, forgetLists } from '../asteroid-tracker/esa.js';
 import { takeShared, linkWith, shareButton } from '../asteroid-tracker/share.js';
 import { placeKeeper, scrollBack } from '../asteroid-tracker/back.js';
 import { satrecOf } from '../shared/sats.js';
-import { reloadPage } from '../shared/reload.js?v=2026120501';
-import { mapFrame } from '../shared/mapframe.js?v=2026120501';
-import { pageName } from '../shared/footer.js?v=2026120501';
-import { downloadIcs } from '../shared/ics.js?v=2026120501';
+import { reloadPage } from '../shared/reload.js?v=2026120502';
+import { mapFrame } from '../shared/mapframe.js?v=2026120502';
+import { pageName } from '../shared/footer.js?v=2026120502';
+import { downloadIcs } from '../shared/ics.js?v=2026120502';
 
 const $ = (id) => document.getElementById(id);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -162,6 +162,7 @@ async function loadCraft(again) {
   const P = pos.status === 'fulfilled' ? pos.value : { craft: {} }, T = tle.status === 'fulfilled' ? tle.value : { sats: [] };
   if (links.status === 'fulfilled') broken = new Set(links.value.broken || []);
   const R = routes.status === 'fulfilled' ? routes.value : { craft: {}, now: {} };
+  usePlanetData(P);                                 // the planets from Horizons (Dec 5, 2026)
   const all = buildCraft(cat.value, P, T, past.status === 'fulfilled' ? past.value : { craft: [] }, R, satrecOf);
   for (const c of all) c.ag = c.info.agencies.find((a) => MAIN_AGENCY.has(a)) || 'Other';
   craft = all;
@@ -382,6 +383,7 @@ function distWord(c, dAu) {
   if (c.parent === 'Earth' && c.rec) { const r = relAt(c, map.jd); return r ? `${fmt(Math.hypot(...r) * AU_KM - R_EARTH)} km up` : ''; }
   if (c.parent === 'Mars') return c.info.kind === 'surface' ? 'on Mars' : 'at Mars';
   if (c.parent === 'Moon') return 'at the Moon';
+  if (c.parent === 'Jupiter') return 'at Jupiter';
   const km = dAu * AU_KM;
   return km < 1e7 ? `${fmt(km / 1e6, 1)} million km` : `${dAu >= 10 ? fmt(dAu) : fmt(dAu, dAu < 1 ? 2 : 1)} au`;
 }
@@ -737,7 +739,26 @@ const cardTop = (kind, name, full) => `<div class="cc-top"><div><div class="cc-k
   <button class="cc-x" type="button" id="ccX" aria-label="Close">×</button></div>`;
 const figHtml = (list, cls = '') => `<dl class="cc-fig${cls}" id="ccFig">${list.map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd>${v}${s ? `<span>${esc(s)}</span>` : ''}</dd></div>`).join('')}</dl>`;
 function distText(dAu) { return dAu < 0.26 ? `${fmt(dAu / LD_AU, 1)} Moon distances` : `${fmt(dAu, dAu < 10 ? 2 : 1)} au`; }
+// Where the card of what was picked sits (Dec 5, 2026): beside the map in the side column; over the map in full screen,
+// and up to 1100 px, where the side column drops below the map and the card would be out of sight. The hover tip goes
+// into the frame in full screen too, as only the frame is shown then.
+function placeCard() {
+  const card = $('card'), frame = $('frame');
+  const over = mapUi.isFull() || matchMedia('(min-width: 761px) and (max-width: 1100px)').matches;   // phones: below the map, as before
+  const move = (fn) => { const f = card.contains(document.activeElement) ? document.activeElement : null; fn(); if (f) f.focus({ preventScroll: true }); };
+  if (over && card.parentNode !== frame) move(() => { frame.appendChild(card); card.classList.add('cc-over'); });
+  else if (!over && card.parentNode === frame) move(() => { card.classList.remove('cc-over'); document.querySelector('.mapside').prepend(card); });
+  const tip = $('tip'), tipHome = mapUi.isFull() ? frame : document.body;
+  if (tip.parentNode !== tipHome) tipHome.appendChild(tip);
+}
+addEventListener('resize', placeCard, { passive: true });
+// every card (a pick, a tour, This week) is placed when it opens; over the map, its own keys, wheel and touches stay
+// with the card instead of turning or zooming the map
+new MutationObserver(() => { if (!$('card').hidden) placeCard(); }).observe($('card'), { attributes: true, attributeFilter: ['hidden'] });
+for (const ev of ['pointerdown', 'touchstart', 'wheel']) $('card').addEventListener(ev, (e) => { if ($('card').classList.contains('cc-over')) e.stopPropagation(); }, { passive: true });
+$('card').addEventListener('keydown', (e) => { if ($('card').classList.contains('cc-over') && e.key !== 'Escape') e.stopPropagation(); });
 function showCard(full) {
+  placeCard();
   if (guide) { if (full) guideCard(); return; }
   $('card').classList.remove('cc-week');
   const s = selected, el = $('card'); if (!s) return;
@@ -787,6 +808,8 @@ function figures(c) {
       ['From the Sun now', `${fmt(Math.hypot(...p), 2)} au`, c.rest.body ? `at ${c.rest.body}` : 'drifting']];
   }
   if (!p) return [['Position', 'outside the data for this date']];
+  // a Moon or Mars orbiter away from its two days of samples is held at its planet's centre (Dec 5, 2026)
+  if (c.local && !c.site && !relAt(c, jd)) return [['Position', `known only around today`, `shown at the centre of ${({ Moon: 'the Moon', Earth: 'the Earth' })[c.parent] || c.parent}; choose today for where it is`]];
   const dE = Math.hypot(p[0] - E[0], p[1] - E[1], p[2] - E[2]) * AU_KM, dS = Math.hypot(...p), out = [];
   const step = c.rec || c.local ? 1 / 1440 : 0.05, p1 = map.pos(c, jd - step), p2 = map.pos(c, jd + step);
   const vSun = p1 && p2 ? Math.hypot(p2[0] - p1[0], p2[1] - p1[1], p2[2] - p1[2]) * AU_KM / (2 * step * 86400) : null;
@@ -796,12 +819,15 @@ function figures(c) {
     out.push(['Height', `${fmt(h)} km`, 'above the surface'], ['Speed', `${fmt(v, 2)} km/s`, `${fmt(v * 3600)} km/h`],
       ['Once round', period < 180 ? `${fmt(period)} min` : period < 2880 ? `${fmt(period / 60, 1)} hours` : `${fmt(period / 1440, 1)} days`, 'one orbit']);
   } else if (c.local) {
-    const r = relAt(c, jd), R = c.parent === 'Mars' ? R_MARS : R_MOON;
+    // Moon and Mars orbiters, and since Dec 5, 2026 Juno (around Jupiter) and TESS (around the Earth)
+    const r = relAt(c, jd), world = { Mars: 'Mars', Moon: 'the Moon', Jupiter: 'Jupiter', Earth: 'the Earth' }[c.parent] || c.parent;
     if (c.info.kind === 'surface') out.push(['Where', esc(c.info.where), 'on the surface']);
     else if (r) {
-      const r1 = relAt(c, jd - 1 / 1440), r2 = relAt(c, jd + 1 / 1440);
-      out.push(['Height', `${fmt(Math.hypot(...r) * AU_KM - R)} km`, `above ${c.parent === 'Mars' ? 'Mars' : 'the Moon'}`]);
-      if (r1 && r2) out.push(['Speed', `${fmt(Math.hypot(r2[0] - r1[0], r2[1] - r1[1], r2[2] - r1[2]) * AU_KM / 120, 2)} km/s`, `around ${c.parent === 'Mars' ? 'Mars' : 'the Moon'}`]);
+      const r1 = relAt(c, jd - 1 / 1440), r2 = relAt(c, jd + 1 / 1440), d = Math.hypot(...r) * AU_KM;
+      // Jupiter's cloud tops are 4,600 km lower at the poles than at the equator: its distance from the centre instead
+      if (c.parent === 'Jupiter') out.push(['From Jupiter', `${fmt(d)} km`, 'from its centre (the cloud tops: 66,900 to 71,500 km)']);
+      else out.push(['Height', `${fmt(d - ({ Mars: R_MARS, Moon: R_MOON, Earth: R_EARTH }[c.parent] || 0))} km`, `above ${world}`]);
+      if (r1 && r2) out.push(['Speed', `${fmt(Math.hypot(r2[0] - r1[0], r2[1] - r1[1], r2[2] - r1[2]) * AU_KM / 120, 2)} km/s`, `around ${world}`]);
     }
     out.push(['From Earth', dE > 1e7 ? `${fmt(dE / AU_KM, 2)} au` : `${fmt(dE)} km`, `light takes ${lightText(dE)}`]);
   } else {

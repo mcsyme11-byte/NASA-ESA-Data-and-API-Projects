@@ -53,28 +53,26 @@ every path line passes through its craft and stays in its region.
 3. **Lunar and Mars orbiters on other dates:** their samples cover two days around today; on a date outside them the
    map keeps the craft at its planet and no longer draws a path line from another day's samples.
 
-## Open items
+## Open items, and what was done with them (later on Dec 5, 2026)
 
-1. **Juno.** Its samples are every 4 days relative to the Sun, too far apart for an orbit that passes Jupiter in hours:
-   between samples the map can be thousands of kilometres off, and much more near Jupiter. Jupiter's own place on the
-   map (JPL Table 1) is 479,000 km from Horizons' today, so at Jupiter's scale Juno's place relative to Jupiter is
-   approximate. Proposed: Juno from Horizons relative to Jupiter, every hour, in `spacecraft/fetch_spacecraft.py`,
-   tried in a run of the data job before it replaces the current data. The developer's decision is also needed on
-   Juno's status: NASA's extended mission ended on Sep 30, 2025, and whether it still operates has not been confirmed;
-   the map lists it as working.
-2. **Jupiter and Saturn** are placed by JPL's approximate elements (up to 1.8 million km off for Saturn today). No
-   craft orbits Saturn and the error does not show at the scale of the solar system; it shows only when the map is
-   zoomed to one of them. Proposed: the planets from Horizons in the spacecraft data job.
-3. **Four craft in the catalogue are not on the map**, because the data files do not have them: TESS (CelesTrak),
-   Tianwen-1, Tianwen-2 and Chang'e-7 (Horizons). The fetch log of the spacecraft job says why for each.
-4. **Lunar and Mars orbiters away from today** are shown at their planet's centre; their cards could say that their
-   position is known only around today.
-5. **Satellites far from today** are worked out from today's orbital elements; the error grows by kilometres a day,
-   which does not show at the map's scales near today but does months away.
-6. **A lasting comparison with Horizons:** the reference values for the planets and the Moon stay valid; those for the
-   spacecraft stop being compared once Dec 5, 2026 leaves each craft's samples. Handed to the Data updates chat: the
-   spacecraft job also saves Horizons' position for each craft at a moment between two samples, so the check compares
-   the map's interpolation with Horizons on every run.
+1. **Juno:** asked for relative to Jupiter every 30 minutes (`spacecraft/fetch_spacecraft.py`), and drawn around the
+   map's Jupiter, which now comes from Horizons too. Juno is still working: NASA lists it as an active mission, and
+   reports from 2026 describe its second extended mission, begun in October 2025, and a pass of the moon Thebe on
+   May 1, 2026; the map keeps it among the working spacecraft.
+2. **The planets** and the Earth's centre come from Horizons, daily, 60 days back and a year ahead (`positions.json`
+   "planets", read through `planetPosition` in `asteroid-tracker/orbit.js`); JPL's approximate elements are used only
+   outside those days. The map's Earth is now the Earth's centre, not the Earth–Moon barycentre.
+3. **The four craft missing:** TESS now comes from Horizons (−95), every hour. Tianwen-1, Tianwen-2 and Chang'e-7 are
+   not in Horizons and China's space agency publishes no trajectory; the map's "How to read this" says so.
+4. **Lunar and Mars orbiters away from today:** their card says that their position is known only around today and
+   that they are shown at their world's centre.
+5. **Satellites far from today:** unchanged; "How to read this" explains how far from today each kind of position
+   holds.
+6. **A lasting comparison with Horizons:** done in the spacecraft job itself: each craft's `check` position, half-way
+   between two samples, compared by `dev/check_accuracy.mjs` on every run.
+
+These take effect with the first run of the spacecraft job after the change (it runs after every change to its script
+or the catalogue), which is checked by the accuracy check before anything else is built on it.
 
 ## Where Roman's first images will appear
 

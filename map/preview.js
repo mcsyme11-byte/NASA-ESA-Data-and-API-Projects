@@ -4,7 +4,7 @@
 // (asteroid-tracker/data/preview.json, about 2,500) as fine dots and the spacecraft as small diamonds in their agency's
 // colour, with the planets. Not interactive: a click opens the full map. Pauses when off screen or in a background
 // tab, and stays still for people who prefer reduced motion. Either half works without the other.
-import { SpaceMap, TDB_UTC } from '../spacecraft/spacemap.js';  // Horizons' TDB sample times to UTC (Dec 5, 2026)
+import { SpaceMap, TDB_UTC, usePlanetData } from '../spacecraft/spacemap.js';  // Horizons' TDB sample times to UTC (Dec 5, 2026)
 import { Asteroids } from '../asteroid-tracker/skymap.js';
 import { satrecOf } from '../shared/sats.js';
 import { AU_KM, jdFromMs } from '../asteroid-tracker/orbit.js';
@@ -19,6 +19,7 @@ export async function mountMapPreview(canvas, root, { onCount } = {}) {
   const craft = [];
   if (cat.status === 'fulfilled') {
     const P = pos.status === 'fulfilled' ? pos.value.craft || {} : {}, T = tle.status === 'fulfilled' ? tle.value.sats || [] : [];
+    if (pos.status === 'fulfilled') usePlanetData(pos.value);
     const tleBy = Object.fromEntries(T.map((s) => [s.key, s]));
     for (const info of cat.value.craft) {
       if (info.fleet) continue;
