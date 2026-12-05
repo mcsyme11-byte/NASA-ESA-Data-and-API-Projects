@@ -8,6 +8,26 @@ Save as `docs/handoffs/2026-12-04 - portfolio - NGS - the ground station.md`, th
 Nothing is built until the developer approves a mock-up (standing rule). The developer pays for every part; never
 place an order or enter payment details.
 
+### Answers of Dec 4, 2026 (evening; these override the sections below)
+
+- **Station computer:** a Raspberry Pi 5, the best-suited model rather than the cheapest. The 8 GB model is preferred,
+  for headroom running SatDump (GOES and Meteor) and the SatNOGS client on one computer; the developer accepts going
+  over the CA$500 budget for it. The 8 GB price and stock are checked at ordering (Pi prices rose in 2026; CanaKit's
+  8 GB starter kit was CA$312.41 at RobotShop Canada on Dec 4, 2026, made to order).
+- **Data to the site:** the separate public repository `NEDAP-NGS-Data`, provided the transfer is handled well:
+  - the station uploads only new or changed files, after each pass, in one commit, never once per file;
+  - pictures are compressed for the web before upload (full-size originals stay on the station);
+  - the repository keeps a fixed window (for example the last 7 days of pictures) and prunes older ones on a
+    schedule, with the history kept shallow so it does not grow;
+  - when the internet is down, uploads wait in a queue on the station and are retried, never lost or duplicated;
+  - every file is checked for position data (SatDump product metadata, EXIF) before upload;
+  - the station's key can write only to `NEDAP-NGS-Data` and is kept only on the station.
+- **GOES satellite:** not decided. The sky check decides: GOES-18 (West) sits higher above the horizon from the
+  station's area than GOES-19 (East), so it is the likely choice where mountains or trees limit the low sky; the
+  developer checks both directions before the dish is ordered.
+- **SatNOGS:** joined with the coarsest position that still gives working observations: one decimal (about 11 km)
+  tried first, coarser if it works; more precise only if SatNOGS refuses it, and never more than needed.
+
 ### Confirmed answers (Dec 4, 2026; these override older notes)
 
 - Decided Dec 4, 2026: NEDAP gets its own ground station, a receiver the developer builds, so the site can show data
