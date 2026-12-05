@@ -3,7 +3,7 @@
 # Learn
 
 Short lessons that use the site's real data, a glossary, a tool to compare worlds and a timeline of missions. Live
-since Dec 2, 2026. Looked after by the General/Files/Repo chat. Learn reads the data files the projects' jobs already
+since Dec 2, 2026. Looked after by the General chat. Learn reads the data files the projects' jobs already
 keep and never changes them; it adds no data job.
 
 ## Pages

@@ -8,15 +8,15 @@ this note, the developer's instructions apply.
 
 ## Confirmed answers
 
-- Decided Dec 4, 2026: the General/Files/Repo chat is split. The maintenance of the GitHub repository and the
-  project-wide files moves to a new chat, **Repo/Files Maintenance**; the old chat continues as **General**.
-- The developer provides the Repo/Files Maintenance chat with specific instructions for repository checks.
-
-## Open question for the developer
-
-- Which chat now looks after the parts of the site the General/Files/Repo chat used to own besides the files: the home
-  page, the top menu, the footer and the shared look (`shared/`), the Learn section (`learn/`) and the solar system map
-  (`map/`). Until this is answered, nothing in those folders is moved between chats.
+- Decided Dec 4, 2026: the General/Files/Repo chat is split. A new chat, **Repo/Files Maintenance**, has **one job
+  only: the checks and upkeep of the repository and its files**, on the developer's instructions (which override this
+  note). It takes no handoffs from other chats, builds no pages or features and does not change the site's content.
+- Everything else the General/Files/Repo chat did stays with the **General** chat: general questions, the home page,
+  the top menu, the footer, the shared look (`shared/`), Learn (`learn/`), the solar system map (`map/`), the content
+  of the project-wide documents (`CLAUDE.md`, the README, the list of chats) and every handoff that belongs to no
+  other chat. Where handoffs go is set out in `docs/handoffs/README.md`.
+- A handoff sent to Repo/Files Maintenance by mistake is passed to the chat that owns the work. The NGS chat's request
+  of Dec 4, 2026 (the chat lists) was done by the General chat the same day.
 
 ## State of the repository at the handover
 
@@ -34,17 +34,16 @@ this note, the developer's instructions apply.
   the old lower-case address. GitHub forwards it; `git remote set-url origin
   https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects.git` removes the notice.
 
-## What the work involves (as done until Dec 4, 2026)
+## What the upkeep involves
 
-- The project-wide files: `CLAUDE.md`, `README.md`, `CHANGELOG.md`, `docs/` (PROJECT-NOTES, ROADMAP, HISTORY,
-  CHECKS, DESIGN, DATA-SOURCES, CLAUDE-PROJECT-SETUP, documents, handoffs), `CREDITS.md` and the information pages.
 - Repo-wide and site-wide checks, step by step as set out in `docs/CHECKS.md` (steps 1 to 6 and the rules learned
   from each review). When a step finds something a check let through, the check is extended in the same change.
 - The checking scripts in `dev/` (`check_*.py`, `compare_pages.py`, `brand_files.py`, `build_search.py`,
   `build_social.py`) and the hook `.githooks/pre-push`. The data scripts (`dev/datajob.py`, `dev/data_health.py`,
   `dev/data_jobs.json`), the data workflows and `shared/data/status/` belong to the Data Updates chat.
-- `docs/ROADMAP.md`: finished items removed with their indented lines, never a section heading; findings for another
-  chat go to it as a handoff, into `dev/known_issues.json` and into the roadmap.
+- Keeping the files consistent: stale lines, broken links, the roadmap's shape (finished items removed with their
+  indented lines, never a section heading). A finding that needs a change to a page or feature goes to the chat that
+  owns it as a handoff, into `dev/known_issues.json` and into the roadmap; it is not fixed by this chat.
 
 ## Working notes learned in practice
 
@@ -64,10 +63,3 @@ this note, the developer's instructions apply.
   origin/main` show "Project Record rebuilt (automatic)".
 - The workspace cannot reach NASA's or ESA's servers; pages that load their data are tested with stand-in answers
   (Playwright `page.route`), and the real data is checked on the live site.
-
-## Places that still name the General/Files/Repo chat
-
-Updated once the open question above is answered: `CLAUDE.md` (the Learn section line), `docs/CLAUDE-PROJECT-SETUP.md`
-(the list of chats and the project instructions in it, which are also pasted into the Claude project's settings),
-`learn/README.md`, and the first testing item of `docs/ROADMAP.md`. Entries in `CHANGELOG.md`, `docs/HISTORY.md`,
-`docs/documents/` and older handoffs are records and keep the name they had.

@@ -10,7 +10,7 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
 - [ ] Developer testing of the site tools of Nov 19, 2026: the computer cases (D1 to D10) passed on Nov 20, 2026;
   the phone cases (M1 to M3) and the outdoor case (F1) of the site tools test plan remain
   (`docs/documents/2026-11-20 - Site tools test plan.pdf`; the live doc is linked in `docs/documents/README.md`), with
-  results recorded in the doc and any failed case sent to the General/Files/Repo chat.
+  results recorded in the doc and any failed case sent to the General chat.
 - [ ] Developer testing of the maps, credits and lists of Nov 20, 2026 and the navigation of Dec 1, 2026, on a phone
   and a computer: each of the eight maps (size, + − ⟲, full screen and back, the arrows, Ctrl + wheel and two-finger
   zoom, one-finger page scrolling), the menu panels and the phone Menu, the page trail, the light/dark switch on a few
@@ -50,8 +50,8 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
 - [ ] Asteroid Tracker (for its chat): on GitHub's first page check of Dec 2, 2026, `tracker.html#risk` at 1280 px
   showed a layout shift of 0.19 (the week's view drawn first, then hidden for the risk view); the re-run passed and
   local runs pass. Choosing the view before the first frame (from the address, in `<head>`) would remove the race.
-- [ ] Learn and the solar system map: the claude.ai project's description and instructions to be pasted again from
-  `docs/CLAUDE-PROJECT-SETUP.md` (they now name Learn and `map/`).
+- [ ] The claude.ai project's description and instructions to be pasted again from `docs/CLAUDE-PROJECT-SETUP.md`
+  (they now name Learn, `map/` and the chats of Dec 4, 2026: General, Repo/Files Maintenance and Ground Station (NGS)).
 - [ ] Polish left from the independent review of Dec 1, 2026 (drawings inside the projects' maps and charts, for their
   chats): place names cut at the edge of Planetary Maps' map; names piling up at the solar system map's starting view
   (Mars and Psyche; Earth, Webb and OSIRIS-APEX); the "0 °C, water freezes" label over the data on Mars Data's daily
@@ -228,6 +228,4 @@ places and pays for every order.
 - [ ] NGS: the page mock-up (`ground-station/`); then the Image Explorer, Orbit Watch and Learn handoffs.
 - [ ] NGS: the MS3D handoff for the printed parts (antenna frames, weatherproof case, mast clamps), once the bought
   parts are settled.
-- [ ] NGS: the Ground Station (NGS) chat added to the chat lists in `CLAUDE.md` and `docs/CLAUDE-PROJECT-SETUP.md`
-  (Repo/Files Maintenance; handoff of Dec 4, 2026), then the claude.ai project's instructions pasted again.
 - [ ] NGS later: the hydrogen-line feed (radio astronomy, 1420 MHz; not in the first budget).

@@ -2,6 +2,17 @@
 
 # Change log
 
+## December 4, 2026 (night) — Which chat does what
+
+Decided by the developer the same day.
+
+- **Repo/Files Maintenance has one job:** the checks and upkeep of the repository and its files, on the developer's
+  instructions; it takes no handoffs and builds nothing. Everything else of the former General/Files/Repo chat stays
+  with the **General** chat, which receives every handoff that belongs to no other chat.
+- `docs/handoffs/README.md` says where each kind of handoff goes, and a chat now reads the latest handoff addressed to
+  it (`CLAUDE.md`, `docs/CLAUDE-PROJECT-SETUP.md`). The chat lists name General, Repo/Files Maintenance and Ground
+  Station (NGS); the NGS chat's request of Dec 4, 2026 was done by the General chat.
+
 ## December 4, 2026 — The NEDAP Ground Station (NGS) planned
 
 - Decided Dec 4, 2026: the NEDAP Ground Station (NGS), a receiver built by the developer for weather-satellite

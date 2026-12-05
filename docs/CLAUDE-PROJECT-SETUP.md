@@ -11,8 +11,13 @@ instructions below name every live project and tool.
 1. In Claude, the project is named **NASA/ESA Data and API Projects (NEDAP)**.
 2. Paste the description and the instructions below into the project's settings.
 3. One chat per area, each with this GitHub repository attached:
-   - **General/Files/Repo:** general questions, the project-wide files, the repository, the home page, navigation,
-     the footer, the shared look (`shared/`) and the Learn section (`learn/`);
+   - **General:** general questions, the home page, navigation, the footer, the shared look (`shared/`), the Learn
+     section (`learn/`), the solar system map (`map/`) and the content of the project-wide documents (`CLAUDE.md`,
+     the README, the list of chats); handoffs that belong to no other chat go here;
+   - **Repo/Files Maintenance** (since Dec 4, 2026): only the checks and upkeep of the repository and its files, on
+     the developer's instructions; it takes no handoffs from other chats and builds nothing;
+   - **Ground Station (NGS)** (since Dec 4, 2026): the NEDAP Ground Station, its page (`ground-station/`) and the
+     data repository `NEDAP-NGS-Data`;
    - **Data Updates:** every scheduled data job (`docs/DATA-UPDATES.md`); other chats send it hand-offs;
    - one chat per project or tool: **Asteroid Tracker** (with Sky Finder and the asteroid mining view), **Mars Data**,
      **Image Explorer**, **Orbit Watch**, **Space Weather**, **Exoplanets**, **Planetary Maps**.
@@ -51,19 +56,23 @@ Agency), in one public GitHub repository (mcsyme11-byte/NASA-ESA-Data-and-API-Pr
   other stars are found) and planet-maps/ Planetary Maps (Moon and Mars map
   viewers)
 - learn/  Learn (live since Dec 2, 2026: lessons with real data and quizzes,
-  a glossary, Compare worlds and a timeline; looked after by General/Files/Repo)
+  a glossary, Compare worlds and a timeline; looked after by General)
 NASA is the main source; ESA data is added alongside it where it helps. Any
 other source (for example CelesTrak, NOAA or USGS) needs Malcolm's decision first.
 
-Chats: General/Files/Repo (general questions, the project-wide files, the repo,
-the home page, navigation and Learn); Data Updates (owns every scheduled data job;
-other chats send it hand-offs); and one chat per project: Asteroid Tracker,
-Mars Data, Image Explorer, Orbit Watch, Space Weather, Exoplanets, Planetary Maps.
-Each chat works only on its own project, inside its own folder.
+Chats: General (general questions, the home page, navigation, the footer, the
+shared look, Learn, the solar system map and the project-wide documents;
+hand-offs that belong to no other chat go here); Repo/Files Maintenance (only
+the checks and upkeep of the repo and its files, on Malcolm's instructions; it
+takes no hand-offs); Data Updates (owns every scheduled data job; other chats
+send it hand-offs); Ground Station (NGS) (the NEDAP Ground Station); and one
+chat per project: Asteroid Tracker, Mars Data, Image Explorer, Orbit Watch,
+Space Weather, Exoplanets, Planetary Maps. Each chat works only on its own
+project, inside its own folder.
 
 Start every chat by reading the repo: CLAUDE.md, docs/PROJECT-NOTES.md,
 docs/ROADMAP.md, docs/DATA-SOURCES.md, docs/DESIGN.md, docs/DATA-UPDATES.md
-and the latest file in docs/handoffs/. The repo is the source of truth for
+and the latest file in docs/handoffs/ addressed to that chat. The repo is the source of truth for
 code, decisions and the to-do list. A repo-wide or site-wide check follows
 docs/CHECKS.md step by step.
 

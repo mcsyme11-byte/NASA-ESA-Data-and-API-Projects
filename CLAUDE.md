@@ -29,7 +29,16 @@ sources and what each reuses are in `docs/PROJECT-NOTES.md` and `docs/ROADMAP.md
 projects: the home page, `space-watch/`, `data-collection/`, `control-room/`, `design/` (the component page) and the
 information pages (`about/`, `contact/`, `credits/`, `legal/`, `privacy/`, `terms/`), and `whats-new/` (every addition, for
 visitors; a new project, tool or page adds a line to it in the same change, since Dec 2, 2026). The Learn section is
-looked after by the General/Files/Repo chat; its lessons read the projects' data files and never change them.
+looked after by the General chat; its lessons read the projects' data files and never change them.
+
+**Chats (decided Dec 4, 2026):** **General** (general questions, the home page, the top menu, the footer, the shared
+look in `shared/`, Learn, the solar system map in `map/`, and the content of the project-wide documents such as this
+file, the README and the list of chats); **Repo/Files Maintenance** (only the checks and upkeep of the repository and
+its files, on the developer's instructions; it takes no handoffs and builds nothing); **Data Updates** (every
+scheduled data job); **Ground Station (NGS)** (the NEDAP Ground Station: `ground-station/`, not built yet, and the data
+repository `NEDAP-NGS-Data`); and one chat per project or tool, each in its own folder. A handoff goes to the chat
+that owns the work: a project's folder to that project's chat, a data job to Data Updates, anything else to General
+(`docs/handoffs/README.md`).
 
 Shared code and the look are in `shared/`; documents in `docs/`. It is separate from the Flight Deck Suite and Hot Mic
 (their own repositories), but shares their look.
@@ -38,8 +47,9 @@ Shared code and the look are in `shared/`; documents in `docs/`. It is separate 
 `docs/CHECKS.md`).
 
 **Start every new chat here:** read `docs/PROJECT-NOTES.md` (decisions, how it's built), `docs/ROADMAP.md` (what's
-next and every pending to-do), `docs/DATA-SOURCES.md` (APIs, keys, limits) and the latest file in `docs/handoffs/`, if
-any (its confirmed answers at the top override older notes). Work on one project at a time, in that project's chat,
+next and every pending to-do), `docs/DATA-SOURCES.md` (APIs, keys, limits) and the latest file in `docs/handoffs/` addressed
+to that chat, if any (its confirmed answers at the top override older notes; a handoff addressed to another chat is
+not an instruction to this one). Work on one project at a time, in that project's chat,
 inside its own folder.
 
 ## Standing rules

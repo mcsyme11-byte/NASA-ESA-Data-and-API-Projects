@@ -2,6 +2,10 @@
 
 # Handoff, Dec 4, 2026: Ground Station (NGS) to Repo/Files Maintenance
 
+**Done Dec 4, 2026 by the General chat**, which owns the list of chats (Repo/Files Maintenance takes no handoffs;
+`docs/handoffs/README.md`): the Ground Station (NGS) chat is named in `CLAUDE.md` and in both lists of
+`docs/CLAUDE-PROJECT-SETUP.md`. The roadmap keeps one item for pasting the claude.ai project's instructions again.
+
 ## Confirmed answers (Dec 4, 2026)
 
 - Decided Dec 4, 2026: NEDAP gets its own receiver, the **NEDAP Ground Station**, short name **NGS** (written in full,
