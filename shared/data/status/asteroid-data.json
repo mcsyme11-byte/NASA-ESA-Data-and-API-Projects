@@ -1,7 +1,7 @@
 {
  "job": "asteroid-data",
  "workflow": ".github/workflows/asteroid-data.yml",
- "last_data_change": "2026-12-05T01:34:45Z",
+ "last_data_change": "2026-12-05T06:27:11Z",
  "sources": {
   "checks": {
    "state": "ok",
