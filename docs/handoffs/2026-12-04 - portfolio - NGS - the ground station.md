@@ -14,9 +14,16 @@ place an order or enter payment details.
   SSTV) are approved. Facts about them (frequencies, status, terms) are taken from the operators and other credible,
   widely used references (for example WMO OSCAR, the SatNOGS database, the manufacturers' datasheets), each recorded
   with its date.
-- **Budget:** a ceiling of CA$900 at first; raised the same evening: the total may go higher. With the Raspberry Pi 5
-  8 GB kit, the first order is expected at about CA$1,100–1,200 (confirmed parts plus estimates), to be confirmed as
-  each part is priced.
+- **Budget:** the developer expects about CA$1,300 for the whole first order. The figure is flexible and does not
+  decide choices: quality comes first, and each part is chosen on merit (Raspberry Pi 5 8 GB kit). The confirmed
+  parts and estimates came to about CA$1,100–1,200 on Dec 4, 2026.
+- **Cable route:** not measured yet; estimated at 20–30 m, possibly 40 m, from the roof to the station computer. RG6
+  coax with a solid copper conductor, one run per antenna, with a ground block at the entry; the bias-tee voltage at
+  the far end is checked once the length is known.
+- **NGS logo:** made by the portfolio chat; shown only on the NGS pages of the site and in `NEDAP-NGS-Data`
+  (handoffs to the portfolio chat and to General of Dec 4, 2026).
+- **`NEDAP-NGS-Data`:** created by the developer on Dec 4, 2026 and set up the same day (rules, format, privacy and
+  retention, sources, the data check, and an empty `data` branch).
 - **Radios:** three SDRs, one per job (GOES full time; Meteor and the ISS; SatNOGS).
 - **Layout:** the antennas on the roof; the coax runs from the roof into the house to the station computer indoors, where
   it is connected to the network. The cable types and lengths follow the measured route.

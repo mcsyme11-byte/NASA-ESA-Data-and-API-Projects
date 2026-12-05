@@ -224,8 +224,12 @@ places and pays for every order.
 - [ ] NGS: confirm the sky view to GOES (south, low; a phone compass and inclinometer app), price the remaining parts,
   update the budget (`ground-station/BUDGET.md`), and order once the L-band feed is back in stock
   (expected Dec 11, 2026; the developer orders and pays).
-- [ ] NGS: the `NEDAP-NGS-Data` repository, the station's upload and pruning (no position in file metadata or EXIF),
-  and the Data Updates handoff for an "NGS" entry in `dev/data_jobs.json`.
+- [ ] NGS: the station's upload software in `NEDAP-NGS-Data/station/` (the repository, its rules and its data check were
+  set up on Dec 4, 2026), and the Data Updates handoff for an "NGS" entry in `dev/data_jobs.json`.
+- [ ] NGS: the developer's decision on whether the site names or links the station's SatNOGS page (SatNOGS shows each
+  station's rounded position publicly); the credit terms of NOAA, Roshydromet/Roscosmos and ARISS, and the frequencies
+  marked "to confirm" in `NEDAP-NGS-Data/docs/SOURCES.md`.
+- [ ] NGS: the logo exception for the NGS pages in `CLAUDE.md` and `docs/DESIGN.md` (General; handoff of Dec 4, 2026).
 - [ ] NGS: the page mock-up (`ground-station/`); then the Image Explorer, Orbit Watch and Learn handoffs.
 - [ ] NGS: the MS3D handoff for the printed parts (antenna frames, weatherproof case, mast clamps), once the bought
   parts are settled.
