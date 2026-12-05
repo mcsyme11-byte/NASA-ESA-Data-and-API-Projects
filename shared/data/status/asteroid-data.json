@@ -1,7 +1,7 @@
 {
  "job": "asteroid-data",
  "workflow": ".github/workflows/asteroid-data.yml",
- "last_data_change": "2026-12-05T15:42:58Z",
+ "last_data_change": "2026-12-05T22:02:34Z",
  "sources": {
   "checks": {
    "state": "ok",
@@ -38,12 +38,9 @@
    "last_ok": "2026-11-18T01:46:00Z"
   },
   "risk-lists": {
-   "state": "failed",
-   "since": "2026-12-05T00:24:34Z",
-   "note": "",
-   "run": "https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects/actions/runs/47462107921",
-   "fails": 2,
-   "alerted": true
+   "state": "ok",
+   "since": "2026-12-05T22:02:34Z",
+   "note": ""
   },
   "sky-positions": {
    "state": "ok",
