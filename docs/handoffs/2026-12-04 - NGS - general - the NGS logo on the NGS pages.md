@@ -2,6 +2,9 @@
 
 # Handoff, Dec 4, 2026: Ground Station (NGS) to General — the NGS logo on the NGS pages
 
+**Item 1 and the exception in item 2 done Dec 4, 2026** (`CLAUDE.md`, the "Logo" rule; `docs/DESIGN.md`, "Logo and
+icons"). The placement on the NGS pages waits for the approved mock-up (roadmap, section 7).
+
 ## Confirmed answers (Dec 4, 2026)
 
 - Decided Dec 4, 2026: the NEDAP Ground Station (NGS) gets its own logo, made by the portfolio chat (handoff of the

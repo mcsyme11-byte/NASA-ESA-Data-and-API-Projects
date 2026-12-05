@@ -49,6 +49,12 @@ emblem (Nov 8 to Nov 17, 2026). The files, the drawing script and the rules are 
 - The lettering is outlines, never live text. Below 64 px the ring lettering can't be read, so only the marks are used.
 - No page adds a logo of its own; the patch and the marks are used unchanged (no recolouring, stretching, cropping
   or effects), with clear space of at least a tenth of their width.
+- **The one exception, the NGS logo (decided Dec 4, 2026):** the NEDAP Ground Station (NGS) has its own logo, made by
+  the portfolio chat. It appears only on the NGS page or pages (`ground-station/`, not built yet) and in the data
+  repository `NEDAP-NGS-Data`. Everywhere else the NEDAP patch stays the site's logo, including the top bar and the
+  footer of the NGS pages. Like the patch, it never contains "NASA" or "ESA". Where it sits on the NGS pages is
+  recorded here once the NGS page mock-up is approved (the Ground Station (NGS) chat sends that detail with the
+  mock-up).
 - The credit stays "© 2026 Malcolm Syme · mcsyme11@gmail.com" everywhere. The NEDAP name and patch are the developer's
   marks and are not covered by the MIT License (`LICENSE.md`); no ™ or ® sign until a trademark search and legal
   advice (`brand/patch/README.md`).

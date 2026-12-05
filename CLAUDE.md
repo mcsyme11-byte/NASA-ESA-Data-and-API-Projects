@@ -105,7 +105,9 @@ inside its own folder.
   patch at 64 px and larger, the mark (no lettering) at about 32 to 64 px, the small mark at 16 to 24 px, as set out
   in `brand/patch/README.md` and `docs/DESIGN.md` ("Logo and icons"). Pages reuse the shared copies
   (`shared/emblem.svg` in the top bar, `shared/icons/` for icons; the footer mark is added by `shared/footer.js`) and
-  never add a logo of their own; the files are changed only by `brand/patch/build_patch.py`. The credit stays
+  never add a logo of their own, with one exception (decided Dec 4, 2026): the NEDAP Ground Station (NGS) logo appears
+  on the NGS pages (`ground-station/`) and in the data repository `NEDAP-NGS-Data`, while the top bar and the footer
+  of those pages keep the NEDAP marks (`docs/DESIGN.md`, "Logo and icons"); the files are changed only by `brand/patch/build_patch.py`. The credit stays
   "© 2026 Malcolm Syme · mcsyme11@gmail.com"; the NEDAP name and patch are the developer's marks, not covered by the
   MIT License. Never put "NASA" or "ESA" into the logo.
 - **Shared components (version 2 of the look, decided Nov 13, 2026):** pages are built only from the components in

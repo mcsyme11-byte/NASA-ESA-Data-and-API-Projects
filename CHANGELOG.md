@@ -2,6 +2,13 @@
 
 # Change log
 
+## December 4, 2026 (night) — The NGS logo's one exception
+
+- Decided Dec 4, 2026: the NEDAP Ground Station (NGS) logo appears on the NGS pages (`ground-station/`) and in
+  `NEDAP-NGS-Data`; the top bar and footer of those pages, and every other page, keep the NEDAP patch. Recorded in
+  the "Logo" rule of `CLAUDE.md` and in `docs/DESIGN.md` ("Logo and icons"); its placement follows the approved NGS
+  page mock-up.
+
 ## December 4, 2026 (night) — Which chat does what
 
 Decided by the developer the same day.

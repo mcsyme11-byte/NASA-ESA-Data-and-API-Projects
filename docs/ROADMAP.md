@@ -229,7 +229,8 @@ places and pays for every order.
 - [ ] NGS: the developer's decision on whether the site names or links the station's SatNOGS page (SatNOGS shows each
   station's rounded position publicly); the credit terms of NOAA, Roshydromet/Roscosmos and ARISS, and the frequencies
   marked "to confirm" in `NEDAP-NGS-Data/docs/SOURCES.md`.
-- [ ] NGS: the logo exception for the NGS pages in `CLAUDE.md` and `docs/DESIGN.md` (General; handoff of Dec 4, 2026).
+- [ ] NGS: where the NGS logo sits on the NGS pages, recorded in `docs/DESIGN.md` ("Logo and icons") once the NGS page
+  mock-up is approved (General; the exception itself was recorded on Dec 4, 2026).
 - [ ] NGS: the page mock-up (`ground-station/`); then the Image Explorer, Orbit Watch and Learn handoffs.
 - [ ] NGS: the MS3D handoff for the printed parts (antenna frames, weatherproof case, mast clamps), once the bought
   parts are settled.
