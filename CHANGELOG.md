@@ -2,6 +2,17 @@
 
 # Change log
 
+## December 5, 2026 — Paths near L1 and L2, and photos from every spacecraft's card
+
+- **The path of a craft near L1 or L2** (Roman, James Webb, Euclid, Aditya-L1, Carruthers and the others) is drawn
+  turning with the Earth–Sun line (`spacecraft/spacemap.js`). Drawn in a fixed frame, its six months of samples swept
+  half-way round the Earth with the Sun's direction, a huge arc that was not its path; now the path is its loop around
+  the point L1 or L2.
+- **"See <name>'s photos"** on every spacecraft's and rover's card on the solar system map, working and past (it
+  replaces "See all its pictures"): the spacecraft in `image-explorer/craft-pictures.json` open the picture library
+  with the Spacecraft filter set; the rest open a search of the library for the craft's full name (or its acronym,
+  such as THEMIS).
+
 ## December 4, 2026 — NGS: winter protection and savings
 
 - `ground-station/README.md`, "Winter and weather": how each outdoor part is protected against water, freezing, wind,

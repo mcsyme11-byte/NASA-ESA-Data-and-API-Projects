@@ -845,15 +845,23 @@ function linksOf(c) {
   links.push(c.past || !c.rec ? { label: 'NASA/JPL Horizons: its ' + (c.past ? 'route' : 'position') + ' data', url: 'https://ssd.jpl.nasa.gov/horizons/' } : { label: 'CelesTrak: its orbital elements', url: 'https://celestrak.org/' });
   return `<p class="lbl">Read more</p><ul class="cc-links">${links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <span class="ext">↗</span></a></li>`).join('')}</ul>`;
 }
-// "See all its pictures" (Dec 4, 2026): the spacecraft whose pictures NASA's library (and ESA's for Webb and Hubble)
-// files by name open the Image Explorer's picture library with the Spacecraft filter set (image-explorer/craft-pictures.json).
+// The spacecraft whose pictures NASA's library (and ESA's for Webb and Hubble) files by name
+// (image-explorer/craft-pictures.json, Dec 4, 2026).
 let picCraft = null;
 fetch('../image-explorer/craft-pictures.json').then(r => (r.ok ? r.json() : null)).then(j => {
   if (!j) return;
   picCraft = new Set(Object.entries(j.craft).flatMap(([k, v]) => [k, ...(v.also || [])]));
   if (selected && selected.kind === 'craft' && picCraft.has(selected.key)) showCard(true);
 }).catch(() => {});
-const picsLink = (c) => (picCraft && picCraft.has(c.key) ? `<a class="btn ghost" href="../image-explorer/explore.html?craft=${encodeURIComponent(c.key)}#library">See all its pictures</a>` : '');
+// Every spacecraft's and rover's card (Dec 5, 2026): "See <name>'s photos". The spacecraft in craft-pictures.json open the
+// library with the Spacecraft filter set; the rest open a search of the library for the craft's full name.
+const picsLink = (c) => {
+  const i = c.info || {}, name = i.name || c.key;
+  if (i.fleet) return '';
+  const words = /^[A-Z0-9-]+$/.test(name) || !i.full ? name : i.full.replace(/\s*\(.*?\)/g, '');   // an acronym (THEMIS) is searched as it is
+  const ask = picCraft && picCraft.has(c.key) ? `craft=${encodeURIComponent(c.key)}` : `q=${encodeURIComponent(words)}`;
+  return `<a class="btn ghost" href="../image-explorer/explore.html?${ask}#library">See ${esc(/s$/i.test(name) ? `${name}’` : `${name}’s`)} photos</a>`;
+};
 function craftCard(c) {
   const i = c.info, el = $('card'), today = new Date(msFromJd(map.jd)).toISOString().slice(0, 7);
   el.innerHTML = cardTop(`${i.agencies.join(' · ')} · ${kindWord(i)}${(i.tags || []).includes('military') ? ' · military' : ''}`, i.name, i.full) +

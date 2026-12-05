@@ -275,7 +275,9 @@ export class SpaceMap extends SolarMap {
 
   // The selected craft's path: for Earth satellites one orbit around this moment, for the rest the stretch of their
   // samples (deep-space craft: up to the date shown, and ahead faintly), drawn relative to the parent's current place.
+  // Craft near L1 and L2 are turned with the Earth–Sun line, so the path shows their loop around the point.
   _path(c) {
+    const lagrange = !c.past && c.parent === 'Earth' && /^L[12]$/.test((c.info && c.info.where) || '');
     if (c.past) { if (!c.route) return; c = c.route; }   // a past mission: its whole route, bright up to the date shown
     const ctx = this.ctx, dpr = this.dpr, proj = this.proj, earth = (j) => this.earthAt(j);
     const P = parentAt(c.parent, this.jd, earth), pts = [], ahead = [];
@@ -288,7 +290,16 @@ export class SpaceMap extends SolarMap {
       if (pts.length && ahead.length) ahead.unshift(pts[pts.length - 1]);
     } else if (c.samples) {
       const tr = craftTrack(c);
-      for (const t of tr) (t[3] <= this.jd ? pts : ahead).push(c.parent === 'Sun' ? t : [P[0] + t[0], P[1] + t[1], P[2] + t[2]]);
+      // Craft near L1 and L2 (Horizons samples relative to Earth) are drawn turning with the Earth–Sun line (Dec 5, 2026):
+      // in a fixed frame their months of samples sweep round the Earth with the Sun's direction, a huge arc that is not
+      // their path; turned with the Earth–Sun line, the path is their loop around the point L1 or L2 itself.
+      const lon = (j) => { const e = this.earthAt(j); return Math.atan2(e[1], e[0]); }, lonNow = lon(this.jd);
+      const turned = (t) => {
+        if (!lagrange) return t;
+        const a = lonNow - lon(t[3]), ca = Math.cos(a), sa = Math.sin(a);
+        return [t[0] * ca - t[1] * sa, t[0] * sa + t[1] * ca, t[2], t[3]];
+      };
+      for (const t0 of tr) { const t = turned(t0); (t[3] <= this.jd ? pts : ahead).push(c.parent === 'Sun' ? t : [P[0] + t[0], P[1] + t[1], P[2] + t[2]]); }
       const now = relAt(c, this.jd);
       if (now) { const q = c.parent === 'Sun' ? now : [P[0] + now[0], P[1] + now[1], P[2] + now[2]]; pts.push(q); ahead.unshift(q); }
     }
