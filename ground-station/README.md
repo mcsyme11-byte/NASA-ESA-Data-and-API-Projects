@@ -23,7 +23,7 @@ National Geodetic Survey.
 | Signal | Satellite | Frequency | Antenna | Amplifier at the antenna | Published on the site |
 |---|---|---|---|---|---|
 | HRIT full-Earth pictures and EMWIN bulletins | GOES-18 (West, 137.0° W) or GOES-19 (East, 75.2° W), chosen by the sky check | 1694.1 MHz (L-band) | Discovery Dish with its L-band feed | Built into the feed (two LNAs and filters, about 38 dB) | The latest full-Earth pictures, all day and night |
-| LRPT weather pictures | Meteor-M N2-3 and N2-4 | About 137.1 and 137.9 MHz (they change; checked before use) | Diamond DP-KE137 QFH (127–139 MHz) | Nooelec SAWbird NOAA (20 dB, 30 mA) | The pictures of each pass, a few a day |
+| LRPT weather pictures | Meteor-M N2-3 and N2-4 | About 137.1 and 137.9 MHz (they change; checked before use) | Diamond DP-KE137 QFH (127–139 MHz) | Nooelec SAWbird NOAA (20 dB, about 80 mA) | The pictures of each pass, a few a day |
 | ISS SSTV pictures | The International Space Station, during announced ARISS events | 145.800 MHz | EggNOGS, 145.9 MHz board | Nooelec SAWbird+ 2m (40 dB, about 200 mA) | The pictures received during each event |
 | ISS packet radio (APRS) | The International Space Station | 145.825 MHz | Same as SSTV | Same | **Counts only** ("packets heard this week"), never the messages |
 | Amateur and CubeSat telemetry | Many, scheduled by the SatNOGS network | About 435–438 MHz | EggNOGS, 436.5 MHz board | Uputronics 435 MHz filtered preamp | The station's observations, shared with SatNOGS under CC BY-SA 4.0 |
@@ -99,7 +99,7 @@ copper and an estimated shield resistance):
 
 | Amplifier | Current | Voltage lost in 42 m | Powered by |
 |---|---|---|---|
-| SAWbird NOAA (Meteor) | 30 mA | 0.05 V | Its radio's own bias tee (4.45 V at the amplifier) |
+| SAWbird NOAA (Meteor) | About 80 mA (Nooelec's product page) | 0.14 V | Its radio's own bias tee (about 4.35 V at the amplifier) |
 | Uputronics 435 MHz preamp (SatNOGS) | About 50 mA (to confirm on delivery) | 0.09 V | Its radio's own bias tee (4.4 V at the amplifier) |
 | SAWbird+ 2m (ISS) | About 200 mA | 0.36 V | An external bias tee on a regulated 5 V supply (about 4.6 V at the amplifier) |
 | Dish feed (GOES) | About 200–240 mA | Up to 0.43 V | An external bias tee on the same 5 V supply (about 4.6 V at the feed) |
@@ -114,7 +114,7 @@ series' range), so all four get enough. The voltage at each antenna end is measu
   chosen for headroom: SatDump decoding GOES all day, Meteor and the ISS during passes, and the SatNOGS client, on one
   computer.
 - **Four RTL-SDR Blog V4L radios**, one per antenna. The Pi 5 gives at most 1.6 A to all of its USB ports together;
-  four radios draw about 1.1 A (250–270 mA each) and the two small amplifiers they power about 80 mA more, about
+  four radios draw about 1.1 A (250–270 mA each) and the two small amplifiers they power about 130 mA more, about
   1.2 A in all. A powered USB hub is added only if the first tests show the Pi short of power.
 - **Software:** SatDump (GOES HRIT, Meteor LRPT, SSTV), the SatNOGS client (scheduled observations), and the NGS upload
   in `NEDAP-NGS-Data/station/` (collect, prepare, prune, check, push, queue when offline), with a status page on the home

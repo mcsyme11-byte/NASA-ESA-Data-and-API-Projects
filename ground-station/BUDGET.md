@@ -18,7 +18,7 @@ not decide choices.
 | EggNOGS kit, 145.9 MHz phasing board, Type-F connector (ISS) | Halibut Electronics | EggNOGS | $79.00 + $10.00 | 126.74 | Currency (taken as USD) and shipping to Canada to be confirmed with the seller |
 | EggNOGS kit, 436.5 MHz phasing board, Type-F connector (SatNOGS) | Halibut Electronics | EggNOGS | $79.00 + $10.00 | 126.74 | As above |
 | RTL-SDR Blog V4L, dongle only, ×4 | rtl-sdr.com | V4L | 4 × US$37.95 | 216.16 | Ships from China; 2–4 weeks or more; the buyer pays any duties |
-| Nooelec SAWbird NOAA (137 MHz LNA, 20 dB, 30 mA) | Nooelec | 100852 | US$39.95 | 56.89 | Ships to Canada |
+| Nooelec SAWbird NOAA (137 MHz LNA, 20 dB, about 80 mA) | Nooelec | 100852 | US$39.95 | 56.89 | Ships to Canada |
 | Nooelec SAWbird+ 2m (145 MHz LNA, 40 dB, about 200 mA) | Nooelec | 100836 | US$59.95 | 85.37 | Barebones (no case; it goes in an IP65 box) |
 | Raspberry Pi 5 8 GB starter kit (CanaKit, aluminium case, 128 GB microSD, power supply) | RobotShop Canada | RB-Can-51 | CA$312.41 | 312.41 | Made to order |
 | RG6 quad-shield coax, 1,000 ft, 18 AWG solid bare copper, outdoor, PE jacket, black | trueCABLE | 6QSCMXBCBLK_1Krl | US$228.99 | 326.08 | Four runs of about 42 m (168 m). Chosen over TygerWire (CA$149.99, Staples.ca), whose listing does not state a PE jacket, which winter needs; shipping to Canada (or Newegg.ca) to confirm |
@@ -53,7 +53,7 @@ Applied, with no loss of quality:
 
 | Change | Saving (CAD) | Why it costs nothing |
 |---|---|---|
-| Two external bias tees, not four | About 40 | The SAWbird NOAA (30 mA) and the Uputronics preamp (about 50 mA) are well within the radio's own 180 mA bias tee, losing under 0.1 V in 42 m |
+| Two external bias tees, not four | About 40 | The SAWbird NOAA (about 80 mA) and the Uputronics preamp (about 50 mA) are within the radio's own 180 mA bias tee, losing under 0.15 V in 42 m |
 | No powered USB hub at first | About 40 | Four radios and the two small amplifiers draw about 1.2 A of the Pi 5's 1.6 A; the hub is bought only if the first tests show the Pi short of power |
 | Winter protection added | −50 | Not a saving: the parts in "Winter and weather" |
 
@@ -65,14 +65,16 @@ For the developer's choice (each trades something):
 | B. Raspberry Pi 5 4 GB (board CA$110.29, made to order, with a power supply, case and microSD bought separately) in place of the 8 GB kit | About 155 | The same processor; less memory headroom for running all four receivers at once |
 | A and B together | About 440, plus shipping | Total about CA$2,315–2,395 |
 
-## Checked on Dec 4, 2026 (evening)
+## Checked on Dec 4, 2026 (evening), with a fallback for each
 
-| Question | Answer |
-|---|---|
-| A Canadian seller of the Diamond DP-KE137 | None found (Ham Radio Outlet in the US, WiMo in Germany, UK dealers); another reason for option A |
-| EggNOGS: currency and shipping to Canada | Halibut Electronics is a US maker; its site states neither, so the developer asks the seller before ordering |
-| SAWbird operating temperature | Not published by Nooelec; asked of the seller before ordering |
-| RG6 with a PE jacket | trueCABLE RG6 quad-shield outdoor (PE jacket, solid copper), above |
+| Question | Finding | Plan, then fallback |
+|---|---|---|
+| Uputronics 435 MHz preamp (SatNOGS) | The US distributor (Wegmatt) shows the 434 MHz "HABAmp/CubeSAT" and 440 MHz "CubeSAT" variants sold out; Uputronics (UK) sells them directly; the passband of each variant is in Uputronics' datasheet, which could not be read online | 1. Ask Uputronics which variant covers 435–438 MHz, its stock, shipping to Canada and its temperature range, and buy direct. 2. Fallback: GPIO Labs' 433 MHz filtered LNA, 20 dB (made in Toronto, ships from Canada), which covers 430–436 MHz, so most but not all of the SatNOGS band. 3. Second fallback: a wideband LNA followed by a 70 cm bandpass filter (for example Nooelec's LaNA and Ham Filter Bank), to be checked before choosing |
+| EggNOGS: currency and shipping to Canada | Halibut Electronics is a US maker; neither its shop page nor its FAQ states the currency or the countries it ships to | 1. Ask through its contact page. 2. Fallback: a US parcel-forwarding address. 3. Second fallback: the same eggbeater design from the SatNOGS wiki, built from copper with a printed PETG hub (the one place printing would return) |
+| A Canadian seller of the Diamond DP-KE137 | None found (Ham Radio Outlet in the US, WiMo in Germany, UK dealers) | Option A (EggNOGS 137.5 MHz) removes the need; otherwise Ham Radio Outlet, with duty and shipping |
+| SAWbird operating temperature | Not published by Nooelec | 1. Ask Nooelec. 2. Each amplifier sits in a sealed IP65 box where its own heat (under 1 W) keeps it a little above the outside air, and the first winter is watched through the station's status (a failing amplifier shows as missing passes) |
+| SAWbird NOAA current | Nooelec's product page gives about 80 mA (its support table says 30 mA) | Still within the radio's 180 mA bias tee; about 0.14 V lost in 42 m |
+| RG6 with a PE jacket | trueCABLE RG6 quad-shield outdoor (PE jacket, solid copper), above | Shipping to Canada, or the same cable through Newegg.ca, to confirm |
 
 ## Later, not in the first order
 
