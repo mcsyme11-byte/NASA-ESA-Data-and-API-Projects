@@ -21,8 +21,8 @@ not decide choices.
 | Nooelec SAWbird NOAA (137 MHz LNA, 20 dB, 30 mA) | Nooelec | 100852 | US$39.95 | 56.89 | Ships to Canada |
 | Nooelec SAWbird+ 2m (145 MHz LNA, 40 dB, about 200 mA) | Nooelec | 100836 | US$59.95 | 85.37 | Barebones (no case; it goes in an IP65 box) |
 | Raspberry Pi 5 8 GB starter kit (CanaKit, aluminium case, 128 GB microSD, power supply) | RobotShop Canada | RB-Can-51 | CA$312.41 | 312.41 | Made to order |
-| RG6 coax, 1,000 ft, solid bare copper conductor, outdoor, black | Staples.ca | TygerWire RG6521000BO | CA$149.99 | 149.99 | Four runs of about 42 m (168 m); a PE jacket is required for winter: to confirm, or another solid-copper RG6 that lists one |
-| **Confirmed subtotal** | | | | **1,869.17** | |
+| RG6 quad-shield coax, 1,000 ft, 18 AWG solid bare copper, outdoor, PE jacket, black | trueCABLE | 6QSCMXBCBLK_1Krl | US$228.99 | 326.08 | Four runs of about 42 m (168 m). Chosen over TygerWire (CA$149.99, Staples.ca), whose listing does not state a PE jacket, which winter needs; shipping to Canada (or Newegg.ca) to confirm |
+| **Confirmed subtotal** | | | | **2,045.26** | |
 
 ## Estimates (to be priced before ordering)
 
@@ -44,7 +44,7 @@ not decide choices.
 
 ## Total
 
-**About CA$2,580–2,660** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
+**About CA$2,755–2,835** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
 price, with its date, before the order is placed.
 
 ## Savings (reviewed Dec 4, 2026)
@@ -63,7 +63,16 @@ For the developer's choice (each trades something):
 |---|---|---|
 | A. An EggNOGS kit with the 137.5 MHz board (Type-F) for Meteor, in place of the Diamond DP-KE137 | About 286, plus the shipping and duty of a separate US order | The same design as the other two antennas, also circularly polarized and omnidirectional, made for weather satellites; assembled by the developer and sealed for winter, where the Diamond comes finished and weather-rated |
 | B. Raspberry Pi 5 4 GB (board CA$110.29, made to order, with a power supply, case and microSD bought separately) in place of the 8 GB kit | About 155 | The same processor; less memory headroom for running all four receivers at once |
-| A and B together | About 440, plus shipping | Total about CA$2,140–2,220 |
+| A and B together | About 440, plus shipping | Total about CA$2,315–2,395 |
+
+## Checked on Dec 4, 2026 (evening)
+
+| Question | Answer |
+|---|---|
+| A Canadian seller of the Diamond DP-KE137 | None found (Ham Radio Outlet in the US, WiMo in Germany, UK dealers); another reason for option A |
+| EggNOGS: currency and shipping to Canada | Halibut Electronics is a US maker; its site states neither, so the developer asks the seller before ordering |
+| SAWbird operating temperature | Not published by Nooelec; asked of the seller before ordering |
+| RG6 with a PE jacket | trueCABLE RG6 quad-shield outdoor (PE jacket, solid copper), above |
 
 ## Later, not in the first order
 

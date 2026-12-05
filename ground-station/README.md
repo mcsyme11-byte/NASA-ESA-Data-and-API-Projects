@@ -234,7 +234,7 @@ copy and rules are in `NEDAP-NGS-Data/brand/` (adopted Dec 4, 2026).
 - **Dec 4, 2026:** NOAA (GOES), Roshydromet/Roscosmos (Meteor), SatNOGS and ARISS approved as sources. Facts about
   them come from the operators and credible references, each recorded with its date.
 - **Dec 4, 2026:** quality first; the budget is flexible and does not decide choices (about CA$1,300 expected at first;
-  the priced plan comes to about CA$2,580–2,660, `ground-station/BUDGET.md`, with two savings options for the
+  the priced plan comes to about CA$2,755–2,835, `ground-station/BUDGET.md`, with two savings options for the
   developer).
 - **Dec 4, 2026:** Raspberry Pi 5, 8 GB; the separate data repository `NEDAP-NGS-Data`, with the transfer handled as
   above; SatNOGS joined with the coarsest position that works.
