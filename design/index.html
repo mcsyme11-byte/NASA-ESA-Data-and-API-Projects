@@ -27,8 +27,8 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120502">
-  <script type="module" src="../shared/footer.js?v=2026120502"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120503">
+  <script type="module" src="../shared/footer.js?v=2026120503"></script>
 </head>
 <body>
   <header class="topbar">
@@ -101,6 +101,20 @@
           <div class="pb">
             <header class="pagehead compact">
               <p class="lede">Tool pages use the compact head so the tool starts high on the screen.</p>
+            </header>
+          </div>
+        </div>
+        <div class="panel wide">
+          <div class="ph"><h3>Page head with figures</h3><span class="aside">.pagehead.compact.withstats</span></div>
+          <div class="pb">
+            <header class="pagehead compact withstats">
+              <p class="lede">Up to four figures in a box beside the head, each a link to that view (the solar system map, Dec 5, 2026); up to 1000 px they follow the head.</p>
+              <div class="stats">
+                <a class="stat" href="#h-head"><div class="label">Asteroids and comets</div><div class="value">43,485</div><p class="note">every known one near the Earth</p></a>
+                <a class="stat" href="#h-head"><div class="label">Spacecraft</div><div class="value">97</div><p class="note">67 near the Earth</p></a>
+                <a class="stat" href="#h-head"><div class="label">Passing soon</div><div class="value">13</div><p class="note">within 10 Moon distances</p></a>
+                <a class="stat" href="#h-head"><div class="label">Closest pass</div><div class="value">0.51 <small>LD</small></div><p class="note">2026 XF1 · Dec 7</p></a>
+              </div>
             </header>
           </div>
         </div>
@@ -376,7 +390,7 @@
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Updated" data-demo-icon></button><span class="rnote ok">Updated 13:05</span></span> ·
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Failed" data-demo-icon></button><span class="rnote fail">Couldn’t reload, try again</span></span></p>
       <script type="module">
-        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026120502';
+        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026120503';
         const demo = () => new Promise((ok) => setTimeout(() => ok(true), 1000));
         for (const b of document.querySelectorAll('[data-demo-part]')) reloadPart(b, demo);
         reloadPage(document.getElementById('demoReloadAll'), demo);
@@ -482,8 +496,8 @@
   </main>
   <script type="module">
     // the example button opens the real site search
-    import { openSearch } from '../shared/footer.js?v=2026120502';
-    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026120502';
+    import { openSearch } from '../shared/footer.js?v=2026120503';
+    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026120503';
     document.getElementById('demoSearch').addEventListener('click', () => openSearch());
     // the example map gets the same controls as every map of the site
     const demo = document.getElementById('demoMap');

@@ -2,6 +2,22 @@
 
 # Change log
 
+## December 5, 2026 (morning) — The map page filled in
+
+Decided by the developer the same day (the mock-up `docs/documents/source/2026-12-05 - Map page layout mock-up.html`,
+approved).
+
+- **Right now** in the solar system map's page head: the asteroids and comets, the spacecraft and where they are, the
+  asteroids passing within 10 Moon distances in 30 days and the closest of those passes, each a link to that view of
+  the map (`.pagehead.withstats`, a new form of the shared page head; below the head up to 1000 px).
+- **A taller map, level with the side column** (`.mapcard.tall`, `.maplayout.level`): the side column ends with the
+  map's column and scrolls inside when a picked card makes it longer, so no empty space opens under either.
+- **Three panels under the map** (`.panels.three`): the next close passes, the spacecraft's news from last month to
+  next (their timelines in `spacecraft/catalogue.json`) and how many spacecraft are where; every name and place opens
+  it on the map.
+- The component page shows the page head with figures; `docs/DESIGN.md` lists the three new forms. Version tag
+  2026120503.
+
 ## December 5, 2026 (night) — The map's open accuracy items, and the card over the map
 
 - **The planets and the Earth from NASA/JPL Horizons** around today (daily, 60 days back and a year ahead,

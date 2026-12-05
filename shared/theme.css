@@ -145,6 +145,32 @@ h4 { font-size: 17px; line-height: 1.35; }
 .pagehead .medal { display: block; width: 150px; height: 150px; margin: 0 auto var(--sp4); }
 @media (max-width: 760px) { .pagehead .medal { width: 120px; height: 120px; } }
 .pagehead.compact { padding-bottom: var(--sp5); }
+/* Page head with figures beside it (Dec 5, 2026, the solar system map; mock-up approved the same day): the title, lede
+   and meta keep their frame on the left; up to four .stat figures sit in a box on the right, two by two, each one a
+   link to that view. Up to 1000 px the box follows the head as a strip. */
+.pagehead.withstats { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: var(--sp6); align-items: end; }
+.pagehead.withstats > :not(.stats) { grid-column: 1; }
+header.pagehead.withstats > .stats { grid-column: 2; grid-row: 1 / span 4; align-self: end; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line); border-radius: var(--r); background: var(--deep); }
+.pagehead.withstats > .stats > .stat { padding: var(--sp3) var(--sp4); border-left: 0; color: inherit; text-decoration: none; }
+.pagehead.withstats > .stats > .stat:nth-child(2n) { border-left: 1px solid var(--line); }
+.pagehead.withstats > .stats > .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+.pagehead.withstats > .stats > a.stat:hover { background: rgba(201, 168, 106, .06); }
+.pagehead.withstats > .stats > a.stat:focus-visible { outline: 2px solid var(--brass-bright); outline-offset: -2px; }
+.pagehead.withstats > .stats .value { font-size: clamp(18px, 10cqi, 26px); margin: var(--sp1) 0 2px; }
+.pagehead.withstats > .stats .note { font-size: 13px; line-height: 1.35; }
+/* the labels keep room for two lines and sit at the bottom of it, so the figures of a row share one baseline */
+.pagehead.withstats > .stats .label { display: flex; align-items: flex-end; min-height: 2.8em; }
+@media (max-width: 1000px) {
+  .pagehead.withstats { grid-template-columns: minmax(0, 1fr); }
+  header.pagehead.withstats > .stats { grid-column: 1; grid-row: auto; margin-top: var(--sp5); }
+}
+@media (max-width: 340px) {   /* the smallest phones: one figure to a row, as every strip of figures */
+  header.pagehead.withstats > .stats { grid-template-columns: minmax(0, 1fr); }
+  .pagehead.withstats > .stats > .stat:nth-child(2n) { border-left: 0; }
+  .pagehead.withstats > .stats > .stat + .stat { border-top: 1px solid var(--line); }
+}
+
 .pagehead.compact h1 { font-size: 40px; }
 .pagehead.compact .lede { font-size: 18px; }
 @media (max-width: 760px) { .pagehead.compact h1 { font-size: 30px; } .pagehead, .phead { padding: var(--sp5) 0; } }
@@ -267,6 +293,9 @@ figure.panel { margin: 0; }
 .panel > .pf { padding: 0 var(--sp5) var(--sp4); }
 .panels { display: grid; gap: var(--sp4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
 .panels > .wide { grid-column: 1 / -1; }
+.panels.three { grid-template-columns: minmax(0, 1fr); }   /* three across over 1100 px, two and one wide under it (Dec 5, 2026) */
+@media (min-width: 761px) { .panels.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .panels.three > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 1101px) { .panels.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .panels.three > :last-child:nth-child(odd) { grid-column: auto; } }
 @media (max-width: 760px) {
   .panel > .ph, .panel > .pb, .panel > .pf { padding-left: var(--sp4); padding-right: var(--sp4); }
   .panels { grid-template-columns: minmax(0, 1fr); }
@@ -1002,6 +1031,14 @@ body.noscroll { overflow: hidden; }
 .mapmain > .periodbar { margin: var(--sp3) 0 0; }
 /* the column beside the map: as tall as the map, scrolling inside when it holds more */
 .mapside { display: flex; flex-direction: column; gap: var(--sp3); }
+/* .mapcard.tall and .maplayout.level (Dec 5, 2026, the solar system map; mock-up approved the same day): a taller map,
+   and a side column that ends level with the map's column and scrolls inside when it holds more (a picked card), so
+   no empty space opens under either. Beside the map only (over 1100 px). */
+@media (min-width: 1101px) {
+  .mapcard.tall { --maph: clamp(560px, calc(100vh - 150px), 1080px); --maph: clamp(560px, calc(100svh - 150px), 1080px); }
+  .maplayout.level { align-items: stretch; }
+  .maplayout.level > .mapside { height: 0; min-height: 100%; overflow-y: auto; scrollbar-width: thin; }
+}
 .mapside > .ctl, .selcard, .legendbox { padding: var(--sp4); }
 .selcard h3 { font-size: 19px; margin: 6px 0 4px; overflow-wrap: anywhere; }
 .mapside .label { font-size: 11px; text-transform: uppercase; letter-spacing: .22em; color: var(--brass); }

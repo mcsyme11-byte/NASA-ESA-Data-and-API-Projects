@@ -158,6 +158,8 @@
 .mapframe > .sm-card.cc-over { position: absolute; left: 12px; top: 92px; z-index: 1; width: min(360px, calc(100% - 24px));
   max-height: calc(100% - 150px); overflow: auto; margin: 0; padding: var(--sp4); background: rgba(15, 21, 32, .97);
   border: 1px solid var(--line2); border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+/* the hint at the bottom left gives way to a card over the map (it would run under a long one, such as This week) */
+.mapframe:has(> .sm-card.cc-over:not([hidden])) > .ovl-hint { visibility: hidden; }
 @media (max-width: 760px) {                         /* only in full screen on a phone: below the date and the search */
   .mapframe > .sm-card.cc-over { left: 8px; right: 8px; top: 112px; width: auto; max-height: 45%; }
 }

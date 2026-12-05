@@ -26,10 +26,10 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026120502">
-  <script type="module" src="../shared/footer.js?v=2026120502"></script>
-  <link rel="stylesheet" href="map.css?v=2026120502">
-  <script type="module" src="app.js?v=2026120502"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026120503">
+  <script type="module" src="../shared/footer.js?v=2026120503"></script>
+  <link rel="stylesheet" href="map.css?v=2026120503">
+  <script type="module" src="app.js?v=2026120503"></script>
 </head>
 <body>
   <header class="topbar">
@@ -49,15 +49,21 @@
 
   <main class="wrap">
     <a class="backlink" id="back" href="../">Home</a>
-    <header class="pagehead compact">
+    <header class="pagehead compact withstats">
       <h1>The solar system map</h1>
-      <p class="lede">The planets, every known near-Earth asteroid and the spacecraft exploring them, on one map, on any date. Show only what you want with the filters.</p>
-      <p class="meta"><span class="small" id="updated">Asteroid orbits from NASA/JPL, copied once a day; spacecraft positions twice a day</span>
+      <p class="lede">The planets, every known near-Earth asteroid and the spacecraft exploring them, on one map, on any date, with filters.</p>
+      <p class="meta"><span class="small" id="updated">Orbits from NASA/JPL, copied daily; spacecraft twice a day</span>
         <button class="reload" type="button" id="reloadAll">Reload the spacecraft, the passes and the risk list</button></p>
+      <div class="stats" aria-label="Right now">
+        <a class="stat" href="#everything"><div class="label">Asteroids and comets</div><div class="value" id="nsAst">      </div><p class="note">every known one near the Earth</p></a>
+        <a class="stat" href="#spacecraft"><div class="label">Spacecraft</div><div class="value" id="nsCraft">  </div><p class="note" id="nsCraftNote">   near the Earth ·   at Mars ·   at the Moon</p></a>
+        <a class="stat" href="#soon"><div class="label">Passing soon</div><div class="value" id="nsSoon">  </div><p class="note">within 10 Moon distances in 30 days</p></a>
+        <a class="stat" href="#week" id="nsNextLink"><div class="label">Closest pass</div><div class="value" id="nsNext">     <small>LD</small></div><p class="note" id="nsNextNote">         ·       </p></a>
+      </div>
     </header>
 
-    <section class="panel mapcard" aria-label="The solar system map">
-      <div class="maplayout">
+    <section class="panel mapcard tall" aria-label="The solar system map">
+      <div class="maplayout level">
         <div class="mapmain">
           <div class="mapframe space" id="frame">
             <canvas id="map" tabindex="0" aria-label="Map of the solar system. Drag to turn, right-drag or Shift-drag to move, scroll or pinch to zoom. Tap an asteroid, a planet or a spacecraft for its details."></canvas>
@@ -278,6 +284,21 @@
         <p><b>How accurate it is:</b> the planets and the Earth come from NASA/JPL Horizons around today (within kilometres), and from JPL's approximate elements on dates far from today (Jupiter within about 500,000 km, Saturn about 2 million). Spacecraft come from Horizons, moved to the map's clock (Horizons counts in Barycentric Dynamical Time, 69 seconds ahead of UTC), or from CelesTrak's orbital elements for satellites in Earth orbit; lunar and Mars orbiters are followed for two days around today, and elsewhere held at their world's centre. The map is checked against Horizons before every change is published. <b>Not on the map:</b> Tianwen-1, Tianwen-2 and Chang'e-7, whose positions China's space agency does not publish and NASA/JPL Horizons does not hold.</p>
       </details>
     </section>
+
+    <div class="panels three" id="below">
+      <section class="panel" aria-labelledby="hPass">
+        <div class="ph"><h2 id="hPass">Passing Earth soon</h2><a class="aside" href="#soon">Show them on the map</a></div>
+        <div class="pb flush"><table class="table"><tbody id="bPass"><tr><td>Loading…</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr></tbody></table></div>
+      </section>
+      <section class="panel" aria-labelledby="hNews">
+        <div class="ph"><h2 id="hNews">Spacecraft news</h2><span class="aside">last month to next</span></div>
+        <div class="pb flush"><table class="table"><tbody id="bNews"><tr><td>Loading…</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr></tbody></table></div>
+      </section>
+      <section class="panel" aria-labelledby="hWhere">
+        <div class="ph"><h2 id="hWhere">Where the spacecraft are</h2><a class="aside" href="#spacecraft">Show them all</a></div>
+        <div class="pb flush"><table class="table"><tbody id="bWhere"><tr><td>Loading…</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr><tr><td>&nbsp;</td><td class="r"></td></tr></tbody></table></div>
+      </section>
+    </div>
 
     <p class="srcline">Data courtesy of NASA: asteroid and comet orbits from the NASA/JPL Small-Body Database, close passes from NASA/JPL's close-approach data, spacecraft and planet positions from NASA/JPL Horizons, and planets far from today from JPL's approximate planetary elements. Impact-risk lists: ESA (©ESA, NEO Coordination Centre) and NASA/JPL (Sentry). Satellites in Earth orbit from CelesTrak's orbital elements, worked out in your browser (SGP4). Mission facts from NASA, ESA, JAXA, ISRO, CNSA and the other agencies, linked from each spacecraft.</p>
     <footer class="footer">
