@@ -17,10 +17,14 @@ place an order or enter payment details.
   Ethernet cable to the home network. No cable runs to the developer's own computer; the station is checked over the
   home network. The hole carries cables only (never a furnace air intake, vent or gas line opening) and is sealed;
   the box stays off the floor and clear of the furnace and its flue.
-- **Antennas, proposed (awaiting the developer's choice, Dec 4, 2026):** 137 MHz: Diamond DP-KE137 QFH (bought);
-  UHF (SatNOGS): EggNOGS kit, 436.5 MHz phasing board, Type-F connector (bought kit, assembled). The Diamond QFH is
-  built for 127–139 MHz, so the ISS (145.800 and 145.825 MHz) needs its own antenna or a broadband 137 MHz antenna;
-  see the decision recorded below when made.
+- **Four antennas, four radios, four coax runs (decided Dec 4, 2026):**
+  1. GOES: the Discovery Dish with its L-band feed (LNA in the feed).
+  2. Meteor: Diamond DP-KE137 QFH (bought; built for 127–139 MHz) with the SAWbird NOAA LNA.
+  3. ISS (SSTV 145.800 MHz, packet 145.825 MHz): EggNOGS kit, 145.9 MHz phasing board, Type-F connector, with a
+     2 m LNA (to choose).
+  4. SatNOGS (UHF): EggNOGS kit, 436.5 MHz phasing board, Type-F connector, with a UHF LNA (to choose).
+  One SDR per antenna (four RTL-SDR Blog V4L), so no radio is shared. EggNOGS price, currency and shipping to Canada
+  are confirmed before ordering.
 - **Still printed (specific to NGS):** mounting plates inside the station box and inside the bought weatherproof boxes
   of the LNAs, and any adapter no bought part provides. The MS3D handoff lists these once the bought parts are chosen.
 
