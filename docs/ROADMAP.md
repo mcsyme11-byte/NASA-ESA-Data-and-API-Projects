@@ -219,9 +219,10 @@ places and pays for every order.
 
 - [ ] NGS: the sky check for GOES-18 or GOES-19 and the measured cable route from the roof to the station computer
   (the answers so far are in the handoff of Dec 4, 2026).
-- [ ] NGS: confirm the sky view to GOES (south, low; a phone compass and inclinometer app), price the remaining parts,
-  update the budget (`ground-station/BUDGET.md`), and order once the L-band feed is back in stock
-  (expected Dec 11, 2026; the developer orders and pays).
+- [ ] NGS: the order (the developer orders and pays), from `ground-station/BUDGET.md` (priced Dec 4, 2026; about
+  CA$2,610–2,690): replace each estimate with a confirmed price; confirm EggNOGS's currency and shipping to Canada, a
+  Canadian seller of the Diamond DP-KE137, and the Uputronics 435 MHz preamp's stock and bias-tee voltage; order the
+  dish once the L-band feed is back in stock (expected Dec 11, 2026).
 - [ ] NGS: the station's upload software in `NEDAP-NGS-Data/station/` (the repository, its rules and its data check were
   set up on Dec 4, 2026), and the Data Updates handoff for an "NGS" entry in `dev/data_jobs.json`.
 - [ ] NGS: the developer's decision on whether the site names or links the station's SatNOGS page (SatNOGS shows each

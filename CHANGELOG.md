@@ -2,6 +2,15 @@
 
 # Change log
 
+## December 4, 2026 — The NEDAP Ground Station (NGS) described and priced
+
+- `ground-station/README.md`: the whole station: what it receives, how a picture reaches the site, the layout on the
+  roof and indoors, the four antennas, the cables (four 42 m runs of solid-copper RG6, with their losses) and power
+  (external bias tees on a 5 V supply, since the radios' own give at most 180 mA), the computer and software, the data
+  path through `NEDAP-NGS-Data`, privacy and the law, safety, the sky check, the page, the patch and every decision.
+- `ground-station/BUDGET.md`: every part with retailer, part number, price, currency and date; about CA$2,610–2,690.
+- The Project Record has a Part of its own for NGS (`PARTS` in `docs/record/build_record.js`).
+
 ## December 4, 2026 (night) — The NEDAP Ground Station in the README and the Project Record
 
 - The README lists the NEDAP Ground Station (NGS) as planned, linked to its data repository `NEDAP-NGS-Data`, and

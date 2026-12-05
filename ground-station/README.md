@@ -1,0 +1,211 @@
+<p align="center"><img src="../brand/patch/nedap-patch.svg" width="72" alt="The NEDAP mission patch"><br><sub>NASA and ESA Data Projects · © 2026 Malcolm Syme · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></sub></p>
+
+# NEDAP Ground Station (NGS)
+
+The **NEDAP Ground Station (NGS)** is the project's own receiving station: four antennas on a roof, a Raspberry Pi
+and four software-defined radios indoors, and a data repository that carries what the station receives to the NEDAP
+site. Where every other part of the site shows data published by NASA, ESA and others, NGS shows data received
+first-hand: full-Earth pictures straight from a GOES weather satellite, Meteor weather pictures of passes overhead,
+pictures sent down from the International Space Station during ARISS events, and observations of small satellites
+for the SatNOGS network. It adds to the site's sources and replaces none of them: the agencies' data covers the whole
+planet, while the station sees only its own sky.
+
+**Status: planned** (decided Dec 4, 2026). The parts are chosen and priced (`ground-station/BUDGET.md`); nothing is
+ordered yet. The station's page on the site (`ground-station/`) starts as a mock-up the developer approves. Its data
+repository, [`NEDAP-NGS-Data`](https://github.com/mcsyme11-byte/NEDAP-NGS-Data), was set up on Dec 4, 2026. The
+work is looked after by the Ground Station (NGS) chat; its to-dos are section 7 of `docs/ROADMAP.md`.
+
+The name is written in full, "NEDAP Ground Station (NGS)", the first time on each page: NGS also stands for NOAA's
+National Geodetic Survey.
+
+## What the station receives
+
+| Signal | Satellite | Frequency | Antenna | Amplifier at the antenna | Published on the site |
+|---|---|---|---|---|---|
+| HRIT full-Earth pictures and EMWIN bulletins | GOES-18 (West, 137.0° W) or GOES-19 (East, 75.2° W), chosen by the sky check | 1694.1 MHz (L-band) | Discovery Dish with its L-band feed | Built into the feed (two LNAs and filters, about 38 dB) | The latest full-Earth pictures, all day and night |
+| LRPT weather pictures | Meteor-M N2-3 and N2-4 | About 137.1 and 137.9 MHz (they change; checked before use) | Diamond DP-KE137 QFH (127–139 MHz) | Nooelec SAWbird NOAA (20 dB, 30 mA) | The pictures of each pass, a few a day |
+| ISS SSTV pictures | The International Space Station, during announced ARISS events | 145.800 MHz | EggNOGS, 145.9 MHz board | Nooelec SAWbird+ 2m (40 dB, about 200 mA) | The pictures received during each event |
+| ISS packet radio (APRS) | The International Space Station | 145.825 MHz | Same as SSTV | Same | **Counts only** ("packets heard this week"), never the messages |
+| Amateur and CubeSat telemetry | Many, scheduled by the SatNOGS network | About 435–438 MHz | EggNOGS, 436.5 MHz board | Uputronics 435 MHz filtered preamp | The station's observations, shared with SatNOGS under CC BY-SA 4.0 |
+| Later: the hydrogen line | The Milky Way (radio astronomy) | 1420 MHz | The same dish with a hydrogen-line feed | In the feed | A small radio-astronomy section (not in the first order) |
+
+Not received or not published: NOAA's APT broadcasts (ended in 2025), Inmarsat messages (private), Metop and other
+polar HRPT (needs a tracking rotator), and anything addressed to specific people.
+
+## How a picture gets from space to the site
+
+| Step | Where | What happens |
+|---|---|---|
+| 1. The antenna | Roof | Collects the satellite's signal. A geostationary GOES satellite stays at one point in the sky, so the dish is aimed once; the polar satellites and the ISS cross the sky in a few minutes, so their antennas are omnidirectional and never move. |
+| 2. The amplifier (LNA) | Roof, at the antenna | Boosts the weak signal before the long cable can weaken it, and filters out strong nearby signals such as FM radio. |
+| 3. The coax | Roof, wall, wall entry | About 42 m of RG6 carries the signal down to the station box, and carries power up to the LNA on the same wire (a bias tee). A ground block at the wall entry protects the house. |
+| 4. The radio (SDR) | Station box | An RTL-SDR dongle turns the signal into numbers the computer can read. Each antenna has its own radio, so all four can receive at the same time. |
+| 5. The Raspberry Pi | Station box | Decodes the numbers into pictures and data (SatDump, the SatNOGS client), resizes the pictures for the web and removes their metadata, checks every file (`dev/check_data.py`) and uploads them. |
+| 6. NEDAP-NGS-Data | GitHub | Holds the published pictures and `index.json` on its `data` branch. |
+| 7. The NGS page | The NEDAP site | Reads `index.json` and shows the newest results beside the agencies' data. |
+
+## The station's layout
+
+- **Roof:** one grounded mast carries the four antennas. The dish sits lower on the mast, aimed south at the GOES
+  satellite; the three omnidirectional antennas sit higher, spaced apart so they do not affect one another. The two
+  LNAs that are not built into an antenna sit in bought weatherproof (IP65) boxes right at their antennas.
+- **Cables:** four runs of RG6 coax, about 42 m each (an estimated 40 m route plus slack), clipped along the roof and
+  down the wall, each with a drip loop before the wall entry, and each through a ground block where it enters the
+  house. One ground wire runs from the mast.
+- **Wall entry:** an existing hole made for cables, sealed after the cables are through. Never a furnace air intake, a
+  vent or a gas line opening.
+- **Station box (indoors):** the Raspberry Pi 5 (8 GB) in its case, the four radios on a powered USB hub, the four
+  bias tees with their 5 V supply, and the coax ends. It sits off the floor and clear of the furnace and its flue,
+  with a wall outlet for power and one Ethernet cable to the home network.
+- **No cable to any other computer:** the station runs on its own, day and night. It is checked from any computer on
+  the home network through its status page or a remote login.
+
+## The antennas
+
+All four are bought; 3D printing is used only for what no bought part does (decided Dec 4, 2026).
+
+| Antenna | Type | How it is obtained |
+|---|---|---|
+| Discovery Dish with the L-band weather feed | A 3-petal aluminium dish with a filtered, amplified feed | Bought (KrakenRF, through Mouser Canada); the feed comes with 6 m of LMR-240-equivalent coax |
+| Diamond DP-KE137 | Quadrifilar helix (QFH), right-hand circular, 127–139 MHz, about 1 m long | Bought ready-made |
+| EggNOGS, 145.9 MHz | Two loops fed 90° apart (an "eggbeater"), on a 2-inch PVC mast | Bought kit (phasing board, balun, stainless hardware, PVC cap); the loops, the ground plane and the PVC pipe are supplied and assembled by the developer |
+| EggNOGS, 436.5 MHz | The same design for the 70 cm band | As above |
+
+Each EggNOGS kit carries one band's phasing board, so the two bands are two kits. Both are ordered with the Type-F
+connector, which takes the RG6 coax directly.
+
+## Cables and power
+
+**The coax is RG6 with a solid bare copper centre conductor** (not copper-clad steel), one 1,000 ft (305 m) box for
+the four runs (168 m), with compression F connectors. RG6 loses less signal than LMR-240 at 1.7 GHz (Belden 7916A,
+nominal: 7.8 dB per 100 ft at 1450 MHz; Times Microwave LMR-240: 9.9 dB per 100 ft at 1500 MHz) and costs a fraction
+as much. Its 75 Ω against the radios' 50 Ω costs about 0.2 dB at each end, negligible here.
+
+Signal lost in one 42 m run, against the gain of the amplifier at the antenna:
+
+| Run | Lost in 42 m of RG6 | Amplifier gain at the antenna | Margin |
+|---|---|---|---|
+| GOES, 1694 MHz | About 11.5 dB, plus 2.1 dB in the feed's own 6 m cable | About 38 dB (in the feed) | Ample |
+| Meteor, 137 MHz | About 2.8 dB | 20 dB (SAWbird NOAA) | Ample |
+| ISS, 145.9 MHz | About 2.9 dB | 40 dB (SAWbird+ 2m) | Ample |
+| SatNOGS, 436.5 MHz | About 5.2 dB | The Uputronics preamp's gain (checked on delivery) | Good |
+
+Loss per 100 ft interpolated from Belden 7916A's nominal figures (2.6 dB at 211 MHz, 4.1 dB at 500 MHz, 7.8 dB at
+1450 MHz, 8.6 dB at 1800 MHz).
+
+**Power for the amplifiers comes from external bias tees, not from the radios** (decided Dec 4, 2026). The RTL-SDR
+Blog V4L's own bias tee gives 4.5 V and at most 180 mA. The SAWbird+ 2m draws about 200 mA and the dish feed a similar
+amount, more than the radio can give, and 42 m of cable drops about 0.4 V at 200 mA (a loop of about 1.8 Ω, from 18 AWG
+copper and an estimated shield resistance). Four bias tees (DC injectors), fed from one regulated 5 V supply in the
+station box, put about 4.6 V at each LNA, inside every LNA's range (the SAWbird+ series runs on 3.3–5 V). The radios'
+own bias tees stay off. The voltage at each antenna end is measured during the first tests.
+
+## The station computer and software
+
+- **Raspberry Pi 5, 8 GB** (CanaKit starter kit, with a 128 GB microSD card, case and power supply). The 8 GB model was
+  chosen for headroom: SatDump decoding GOES all day, Meteor and the ISS during passes, and the SatNOGS client, on one
+  computer.
+- **Four RTL-SDR Blog V4L radios**, one per antenna, on a **powered USB hub**: the Pi 5 gives at most 1.6 A to all of
+  its USB ports together, and four radios need about 1 A before anything else is plugged in.
+- **Software:** SatDump (GOES HRIT, Meteor LRPT, SSTV), the SatNOGS client (scheduled observations), and the NGS upload
+  in `NEDAP-NGS-Data/station/` (collect, prepare, prune, check, push, queue when offline), with a status page on the home
+  network.
+- **Bring-up order:** GOES first (it never moves, so it is the easiest to test), then Meteor and the ISS, then
+  SatNOGS. All the parts are bought together; they are brought into service one at a time.
+
+## From the station to the site
+
+The station publishes to its own public repository, `NEDAP-NGS-Data`, and the site reads it the way it reads any
+other source. Its rules are in that repository's `docs/`:
+
+- **Two branches.** `main` holds the documents, the checks and the station's software, with its history kept. `data`
+  holds only the published data (`index.json` and the files it lists) and is rebuilt as a single commit on every
+  upload, so old pictures leave the repository completely and its size stays bounded.
+- **Each upload** happens after a pass or a batch (at most every 15 minutes for GOES), with pictures resized for the
+  web and their metadata removed, the old ones pruned to a 7-day window (300 MB at most), and every file checked by
+  `dev/check_data.py` before the push. When the internet is down, uploads wait in a queue and are retried; nothing is
+  lost or doubled.
+- **The format** is schema 1 of `index.json` (`docs/FORMAT.md` in `NEDAP-NGS-Data`); the site reads it from
+  `https://raw.githubusercontent.com/mcsyme11-byte/NEDAP-NGS-Data/data/index.json`, which GitHub caches for about
+  5 minutes.
+- **The station's key** writes only to `NEDAP-NGS-Data` and is kept only on the station.
+- The Data Updates chat adds an "NGS" entry to the site's daily health check once the station uploads, so the control
+  room shows whether it is online, its last picture and any failed passes.
+
+## Privacy and the law
+
+- **The station's location is never published**, in any form: not in pages, data files, file metadata, photos, commit
+  messages or documents. Pictures are published without metadata; SatDump's product files, which can hold the
+  position, are never uploaded; Meteor and ISS times are published to the hour only, because exact pass times and a
+  satellite's orbit give away where a station is; no pass predictions are shown for the station. SatNOGS shows each
+  station's position on its own public page, rounded by its owner; NGS enters it rounded to one decimal (about 11 km)
+  or coarser, and whether the site names its SatNOGS page is the developer's decision.
+- **Only signals broadcast for the public are published.** In Canada, listening is not prohibited, but divulging or
+  using non-broadcast radiocommunications without the senders' permission is an offence under the Radiocommunication
+  Act; broadcasting is exempt (ISED). Weather-satellite broadcasts, amateur-satellite telemetry and ARISS SSTV events
+  are published; ISS packet radio carries other people's call signs and positions, so only counts are published.
+- **Photos of the station** show the hardware only: no house, street, skyline or landmark.
+- **Receive only.** The station never transmits, so it needs no radio licence.
+
+## Safety
+
+- Mast and roof work is never done alone, and always away from power lines.
+- The mast and every coax run are grounded (a ground block on each run at the wall entry), following the Canadian
+  Electrical Code.
+- The cables use a hole made for cables only, sealed after; never a furnace intake, vent or gas line opening.
+- The station box sits off the floor, clear of the furnace and its flue, and never blocks the furnace's air supply.
+
+## Choosing the GOES satellite: the sky check
+
+Both GOES satellites sit low in the southern sky. Before the dish is ordered, the developer checks from the dish's
+spot on the roof, in daylight, which satellite's direction is clear, with a phone compass set to true north and a
+level app:
+
+1. Face the satellite's compass direction (worked out for the station's area; kept out of this repository, because
+   together with the elevation it would place the station).
+2. Measure the angle to the top of the highest obstacle in that direction (ridge, tree, chimney), and again 10° to
+   either side, because the dish sees a wide area, not a line.
+3. A direction is clear when the highest of the three readings is at least 5° below the satellite's height in the sky;
+   within 5° it is borderline; above it, blocked. Never sight toward the Sun.
+4. If both are clear, the higher satellite is chosen; if one, that one; if neither, another spot on the roof is tried.
+
+## The page on the site
+
+`ground-station/` will hold the NGS page, built from the shared components only, starting as a mock-up the developer
+approves: the latest GOES picture, the latest Meteor pass, the ISS (SSTV pictures during events, packet counts), the
+station's status, how the station works, and the credits. Other parts of the site link to it once it is live: the
+Image Explorer ("From the NEDAP Ground Station"), Orbit Watch ("Last heard by NGS" on GOES, Meteor and the ISS) and a
+Learn lesson on how a satellite picture reaches the site. On this site the NGS patch appears only on the NGS pages; the
+top bar and footer keep the NEDAP marks (decided Dec 4, 2026; `docs/DESIGN.md`, "Logo and icons").
+
+## The NGS patch
+
+The station's logo is the NGS patch, a companion to the NEDAP mission patch: the same brass rim, colours and
+star-and-year bottom, "NEDAP · GROUND STATION" on the ring, and a receiving dish taking in radio waves at the centre. Its master
+copy and rules are in `NEDAP-NGS-Data/brand/` (adopted Dec 4, 2026).
+
+## Decisions
+
+- **Dec 4, 2026:** NEDAP gets its own receiving station, the NEDAP Ground Station (NGS), owned by the Ground Station
+  (NGS) chat (`ground-station/`, `NEDAP-NGS-Data`). It adds to the site's sources and replaces none.
+- **Dec 4, 2026:** NOAA (GOES), Roshydromet/Roscosmos (Meteor), SatNOGS and ARISS approved as sources. Facts about
+  them come from the operators and credible references, each recorded with its date.
+- **Dec 4, 2026:** quality first; the budget is flexible and does not decide choices (about CA$1,300 expected at first;
+  the priced plan comes to about CA$2,600–2,700, `ground-station/BUDGET.md`).
+- **Dec 4, 2026:** Raspberry Pi 5, 8 GB; the separate data repository `NEDAP-NGS-Data`, with the transfer handled as
+  above; SatNOGS joined with the coarsest position that works.
+- **Dec 4, 2026:** antennas on the roof, the station box indoors at the cable entry, connected by Ethernet; no cable
+  to another computer.
+- **Dec 4, 2026:** buy first; 3D printing (PETG) only for what no bought part does or what is specific to NGS.
+- **Dec 4, 2026:** four antennas, four radios, four coax runs; the ISS on its own antenna, since the Diamond QFH is
+  built for 127–139 MHz.
+- **Dec 4, 2026:** the cable route is estimated at 40 m; RG6 with a solid copper conductor; external bias tees on a
+  5 V supply power the LNAs.
+- **Dec 4, 2026:** the NGS patch is the station's logo, used on the NGS pages and in `NEDAP-NGS-Data` only.
+
+## Still to do
+
+Every open item is in `docs/ROADMAP.md`, section 7: the sky check and the choice of GOES satellite; confirming
+EggNOGS's currency and shipping to Canada, a Canadian seller of the Diamond antenna, and the Uputronics preamp's stock;
+the order (the developer orders and pays); the MS3D handoff for the few printed parts; the station's software; the page
+mock-up; the Data Updates handoff; and later the hydrogen-line feed.
