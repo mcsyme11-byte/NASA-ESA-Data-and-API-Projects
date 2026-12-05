@@ -72,6 +72,12 @@ time and the health check's allowance for age cover this.
     and runs only when a source is due, so a late or skipped run never makes it miss a cycle. The first such sources
     are "Within reach" (`reach`, `phys`; every 28 days, allowed 45), in the Asteroid data workflow's job `reach`,
     which can also be started by hand (Run workflow › "reach").
+11. **One run at a time, from the newest main** (since Dec 5, 2026). Each workflow has a `concurrency` group named
+    after the job (`cancel-in-progress: false`), so a second run waits for the first. The job that fetches checks
+    out `ref: main`, not the commit the run was started from: a run that waited in the queue then sees the status
+    file and data the run before it saved. Without it, a run on Dec 4, 2026 read the astronaut photos after the run
+    before it had recorded them as failed, compared its result with the older status ("ok", no change) and saved
+    nothing, so the failure stayed on the control room although the photos had been read.
 
 ## Status files
 

@@ -81,6 +81,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
+        # the newest main, not the commit the run was started from: a queued run must see the status and data
+        # saved by the run before it (decided Dec 5, 2026)
+        with:
+          ref: main
       # If one source cannot be read, the run is marked with a warning but what was read is still saved (the
       # previous file is kept for the other). "-u" writes the log line by line, so a run that is stopped still shows
       # how far it got.

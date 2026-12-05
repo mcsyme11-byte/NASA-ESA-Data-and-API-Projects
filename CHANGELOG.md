@@ -2,6 +2,14 @@
 
 # Change log
 
+## December 5, 2026 — Data updates: every data job starts from the newest main
+
+- **The stale-status fix:** the job that fetches in each of the nine data workflows checks out `ref: main` instead of
+  the commit the run was started from. On Dec 4, 2026 a queued Astronaut photos run read the photos after the run
+  before it had recorded a failure (NASA's photo site out of reach for one run at 19:07 UTC), compared its result
+  with the older status and saved nothing, so the control room kept showing the source as failed. Rule 11 of
+  `docs/DATA-UPDATES.md`.
+
 ## December 4, 2026 (evening) — A spacecraft's pictures
 
 Decided by the developer the same day.

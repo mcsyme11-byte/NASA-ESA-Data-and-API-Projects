@@ -82,6 +82,10 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
+        # the newest main, not the commit the run was started from: a queued run must see the status and data
+        # saved by the run before it (decided Dec 5, 2026)
+        with:
+          ref: main
       - name: Fetch close approaches
         id: cad
         run: python3 asteroid-tracker/fetch_close_approaches.py ${{ inputs.all && '--all' || '' }}

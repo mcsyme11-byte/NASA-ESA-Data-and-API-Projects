@@ -68,6 +68,10 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
+        # the newest main, not the commit the run was started from: a queued run must see the status and data
+        # saved by the run before it (decided Dec 5, 2026)
+        with:
+          ref: main
       # the copy of CelesTrak's lists kept between runs of this job and Spacecraft data, with the time of the last
       # request (asked_at); CelesTrak is asked only when that is two hours or more ago (decided Nov 20, 2026)
       - name: The kept CelesTrak copy

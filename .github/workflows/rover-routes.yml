@@ -57,6 +57,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
+        # the newest main, not the commit the run was started from: a queued run must see the status and data
+        # saved by the run before it (decided Dec 5, 2026)
+        with:
+          ref: main
       # exits 1 only when no rover could be read; the previous file is then kept
       - name: Fetch the rovers' routes
         id: routes

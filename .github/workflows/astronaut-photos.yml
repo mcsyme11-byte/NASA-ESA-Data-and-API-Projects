@@ -57,6 +57,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
+        # the newest main, not the commit the run was started from: a queued run must see the status and data
+        # saved by the run before it (decided Dec 5, 2026)
+        with:
+          ref: main
       # If the photos cannot be read, the previous file is kept and the state is recorded.
       - name: Fetch astronaut photos
         id: photos
