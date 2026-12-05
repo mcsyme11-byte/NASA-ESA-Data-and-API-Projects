@@ -54,8 +54,8 @@ polar HRPT (needs a tracking rotator), and anything addressed to specific people
   house. One ground wire runs from the mast.
 - **Wall entry:** an existing hole made for cables, sealed after the cables are through. Never a furnace air intake, a
   vent or a gas line opening.
-- **Station box (indoors):** the Raspberry Pi 5 (8 GB) in its case, the four radios on a powered USB hub, the four
-  bias tees with their 5 V supply, and the coax ends. It sits off the floor and clear of the furnace and its flue,
+- **Station box (indoors):** the Raspberry Pi 5 (8 GB) in its case, the four radios, the two external bias tees with
+  their 5 V supply, and the coax ends. It sits off the floor and clear of the furnace and its flue,
   with a wall outlet for power and one Ethernet cable to the home network.
 - **No cable to any other computer:** the station runs on its own, day and night. It is checked from any computer on
   the home network through its status page or a remote login.
@@ -93,20 +93,29 @@ Signal lost in one 42 m run, against the gain of the amplifier at the antenna:
 Loss per 100 ft interpolated from Belden 7916A's nominal figures (2.6 dB at 211 MHz, 4.1 dB at 500 MHz, 7.8 dB at
 1450 MHz, 8.6 dB at 1800 MHz).
 
-**Power for the amplifiers comes from external bias tees, not from the radios** (decided Dec 4, 2026). The RTL-SDR
-Blog V4L's own bias tee gives 4.5 V and at most 180 mA. The SAWbird+ 2m draws about 200 mA and the dish feed a similar
-amount, more than the radio can give, and 42 m of cable drops about 0.4 V at 200 mA (a loop of about 1.8 Ω, from 18 AWG
-copper and an estimated shield resistance). Four bias tees (DC injectors), fed from one regulated 5 V supply in the
-station box, put about 4.6 V at each LNA, inside every LNA's range (the SAWbird+ series runs on 3.3–5 V). The radios'
-own bias tees stay off. The voltage at each antenna end is measured during the first tests.
+**Power for the amplifiers comes up the coax (bias tees), sized to each amplifier** (decided Dec 4, 2026). The
+RTL-SDR Blog V4L's own bias tee gives 4.5 V and at most 180 mA, and 42 m of cable is a loop of about 1.8 Ω (18 AWG
+copper and an estimated shield resistance):
+
+| Amplifier | Current | Voltage lost in 42 m | Powered by |
+|---|---|---|---|
+| SAWbird NOAA (Meteor) | 30 mA | 0.05 V | Its radio's own bias tee (4.45 V at the amplifier) |
+| Uputronics 435 MHz preamp (SatNOGS) | About 50 mA (to confirm on delivery) | 0.09 V | Its radio's own bias tee (4.4 V at the amplifier) |
+| SAWbird+ 2m (ISS) | About 200 mA | 0.36 V | An external bias tee on a regulated 5 V supply (about 4.6 V at the amplifier) |
+| Dish feed (GOES) | About 200–240 mA | Up to 0.43 V | An external bias tee on the same 5 V supply (about 4.6 V at the feed) |
+
+The two larger amplifiers draw more than a radio can give, so they get external bias tees (DC injectors) from one 5 V
+supply in the station box, and their radios' own bias tees stay off. Every amplifier runs on 3.3–5 V (the SAWbird+
+series' range), so all four get enough. The voltage at each antenna end is measured during the first tests.
 
 ## The station computer and software
 
 - **Raspberry Pi 5, 8 GB** (CanaKit starter kit, with a 128 GB microSD card, case and power supply). The 8 GB model was
   chosen for headroom: SatDump decoding GOES all day, Meteor and the ISS during passes, and the SatNOGS client, on one
   computer.
-- **Four RTL-SDR Blog V4L radios**, one per antenna, on a **powered USB hub**: the Pi 5 gives at most 1.6 A to all of
-  its USB ports together, and four radios need about 1 A before anything else is plugged in.
+- **Four RTL-SDR Blog V4L radios**, one per antenna. The Pi 5 gives at most 1.6 A to all of its USB ports together;
+  four radios draw about 1.1 A (250–270 mA each) and the two small amplifiers they power about 80 mA more, about
+  1.2 A in all. A powered USB hub is added only if the first tests show the Pi short of power.
 - **Software:** SatDump (GOES HRIT, Meteor LRPT, SSTV), the SatNOGS client (scheduled observations), and the NGS upload
   in `NEDAP-NGS-Data/station/` (collect, prepare, prune, check, push, queue when offline), with a status page on the home
   network.
@@ -155,6 +164,40 @@ other source. Its rules are in that repository's `docs/`:
 - The cables use a hole made for cables only, sealed after; never a furnace intake, vent or gas line opening.
 - The station box sits off the floor, clear of the furnace and its flue, and never blocks the furnace's air supply.
 
+## Winter and weather
+
+The station is built for Alberta winters: heavy snow at times, long spells far below freezing, freeze-thaw cycles and
+strong winds. Everything that minds the cold most (the Raspberry Pi, the radios and the bias tees) stays indoors in a
+heated room; only the antennas, three amplifiers in their boxes, the coax and the mast face the weather. In order of
+risk:
+
+1. **Water that gets in and freezes.** Melted snow that reaches a connector or a box freezes, expands and opens the
+   seal further; the signal then fades a little more each week. This causes more failures than the cold itself.
+2. **Wind, snow and ice loads,** above all strong winter gusts on the dish and the mast.
+3. **Plastic and cable jackets made brittle by deep cold,** which crack when bent or struck.
+4. **Snow on the dish,** which weakens the GOES signal but damages nothing.
+
+| Part | Protection |
+|---|---|
+| Dish and L-band feed | Waterproof as made (KrakenRF). Mounted rigidly so wind cannot shift its aim. Light snow barely affects the 1.7 GHz signal; heavy wet snow weakens it, which the station's status shows as fewer GOES pictures. Snow is cleared only when it is safe to do so, never from an icy roof |
+| Diamond DP-KE137 | A finished outdoor antenna; no extra care |
+| EggNOGS antennas | No weather rating is stated: the PVC cap holding the phasing board is sealed, with a small drain hole at its lowest point for condensation. PVC grows brittle below freezing; it carries the antenna's weight well but can crack if struck, so it is mounted clear of anything that could hit it |
+| Amplifier boxes (IP65) | Cables enter from below through cable glands, so water runs away from the seals; a small drain hole and a desiccant pack in each. Each amplifier's rated operating temperature is checked before ordering (to −40 °C wanted) |
+| Outdoor connectors | Compression F connectors (sealed by their O-rings), wrapped in self-amalgamating tape, then electrical tape against the sun; every connector faces down or sideways, never up |
+| Coax | Outdoor-rated, UV-resistant, with a PE (polyethylene) jacket, which stays flexible in deep cold where PVC stiffens and cracks; clipped every metre or so, with no tight bends; a drip loop before the wall entry so water drips off instead of following the cable inside |
+| Mast and mounts | Galvanized steel with stainless hardware, sized for wind and ice; a wall or chimney mount rather than holes in the roof, where ice dams cause leaks; bolts checked and tightened after the first winter, since freeze-thaw loosens them |
+| Wall entry | Sealed with outdoor-rated sealant, so it lets in neither water nor cold air |
+| 3D-printed parts | Indoors or inside the sealed boxes only, never carrying a load outdoors |
+| Grounding | Ground blocks at the entry and a grounded mast, as in Safety above |
+
+**Installation timing.** Roof work is never done on snow or ice. In winter the parts are ordered and everything is
+built and tested indoors first: the Raspberry Pi, the radios and the software, with the antennas on a stand in the
+yard or at a window. The antennas go on the roof on a dry, mild day, or in spring if the roof is not safe before then.
+Coax is also easier to handle, and less likely to crack, above freezing.
+
+**After each winter:** check every connector's wrap, the drain holes, the desiccant packs (replaced when spent), the
+mast bolts and the dish's aim.
+
 ## Choosing the GOES satellite: the sky check
 
 Both GOES satellites sit low in the southern sky. Before the dish is ordered, the developer checks from the dish's
@@ -191,7 +234,8 @@ copy and rules are in `NEDAP-NGS-Data/brand/` (adopted Dec 4, 2026).
 - **Dec 4, 2026:** NOAA (GOES), Roshydromet/Roscosmos (Meteor), SatNOGS and ARISS approved as sources. Facts about
   them come from the operators and credible references, each recorded with its date.
 - **Dec 4, 2026:** quality first; the budget is flexible and does not decide choices (about CA$1,300 expected at first;
-  the priced plan comes to about CA$2,600–2,700, `ground-station/BUDGET.md`).
+  the priced plan comes to about CA$2,580–2,660, `ground-station/BUDGET.md`, with two savings options for the
+  developer).
 - **Dec 4, 2026:** Raspberry Pi 5, 8 GB; the separate data repository `NEDAP-NGS-Data`, with the transfer handled as
   above; SatNOGS joined with the coarsest position that works.
 - **Dec 4, 2026:** antennas on the roof, the station box indoors at the cable entry, connected by Ethernet; no cable
@@ -199,8 +243,11 @@ copy and rules are in `NEDAP-NGS-Data/brand/` (adopted Dec 4, 2026).
 - **Dec 4, 2026:** buy first; 3D printing (PETG) only for what no bought part does or what is specific to NGS.
 - **Dec 4, 2026:** four antennas, four radios, four coax runs; the ISS on its own antenna, since the Diamond QFH is
   built for 127–139 MHz.
-- **Dec 4, 2026:** the cable route is estimated at 40 m; RG6 with a solid copper conductor; external bias tees on a
-  5 V supply power the LNAs.
+- **Dec 4, 2026:** the cable route is estimated at 40 m; RG6 with a solid copper conductor and a PE jacket; the two
+  small amplifiers run from their radios' bias tees, the dish feed and the 2 m amplifier from external bias tees on a
+  5 V supply.
+- **Dec 4, 2026:** the station is protected for winter as in "Winter and weather"; nothing is installed on a snowy or
+  icy roof.
 - **Dec 4, 2026:** the NGS patch is the station's logo, used on the NGS pages and in `NEDAP-NGS-Data` only.
 - **Dec 4, 2026:** the page mock-up approved, with the NGS patch beside the page title; the page gets its own item in
   the top menu, **Station**, after Map, added when the page goes live ("Ground Station" was tested and makes the page

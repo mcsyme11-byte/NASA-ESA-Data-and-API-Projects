@@ -21,7 +21,7 @@ not decide choices.
 | Nooelec SAWbird NOAA (137 MHz LNA, 20 dB, 30 mA) | Nooelec | 100852 | US$39.95 | 56.89 | Ships to Canada |
 | Nooelec SAWbird+ 2m (145 MHz LNA, 40 dB, about 200 mA) | Nooelec | 100836 | US$59.95 | 85.37 | Barebones (no case; it goes in an IP65 box) |
 | Raspberry Pi 5 8 GB starter kit (CanaKit, aluminium case, 128 GB microSD, power supply) | RobotShop Canada | RB-Can-51 | CA$312.41 | 312.41 | Made to order |
-| RG6 coax, 1,000 ft, solid bare copper conductor, outdoor, black | Staples.ca | TygerWire RG6521000BO | CA$149.99 | 149.99 | Four runs of about 42 m (168 m) |
+| RG6 coax, 1,000 ft, solid bare copper conductor, outdoor, black | Staples.ca | TygerWire RG6521000BO | CA$149.99 | 149.99 | Four runs of about 42 m (168 m); a PE jacket is required for winter: to confirm, or another solid-copper RG6 that lists one |
 | **Confirmed subtotal** | | | | **1,869.17** | |
 
 ## Estimates (to be priced before ordering)
@@ -31,21 +31,39 @@ not decide choices.
 | Uputronics 435 MHz Cubesat filtered preamp (430–440 MHz) | 80 | Listed at €48 by one reseller (last items); stock and the current bias-tee voltage to confirm |
 | EggNOGS loops and ground plane material, ×2 | 40 | Copper or aluminium rod and sheet, cut to the kit's measurements |
 | 2-inch Schedule 40 PVC pipe, ×2 | 25 | The EggNOGS masts |
-| Bias tees (DC injectors), ×4, and one regulated 5 V supply | 100 | Broadband (to 2 GHz or more), SMA |
-| Powered USB 3 hub | 40 | For the four radios |
+| Bias tees (DC injectors), ×2, and one regulated 5 V supply | 60 | Broadband (to 2 GHz or more), SMA; for the dish feed and the SAWbird+ 2m only (the other two amplifiers run from their radios) |
 | Compression F connectors, compression tool, coax stripper | 60 | Spare connectors included |
 | F-to-SMA adapters and short SMA jumpers | 40 | From each coax end to its bias tee and radio |
 | Coax ground blocks ×4, and ground wire | 40 | One per run at the wall entry |
 | IP65 weatherproof boxes ×3 | 45 | For the three LNAs not built into an antenna |
 | Mast, roof or wall mount, clamps | 120 | Chosen with the developer's helper for the roof |
 | Cable clips, sealant, wall-entry plate | 30 | |
-| **Estimates subtotal** | **620** | |
+| Winter protection: self-amalgamating tape, electrical tape, cable glands ×6, drain vents, desiccant packs | 50 | "Winter and weather" in `ground-station/README.md` |
+| **Estimates subtotal** | **590** | |
 | Shipping and duties | 120–200 | Several retailers, three of them outside Canada |
 
 ## Total
 
-**About CA$2,610–2,690** (the confirmed subtotal, the estimates and shipping). Each estimate is replaced by a confirmed
+**About CA$2,580–2,660** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
 price, with its date, before the order is placed.
+
+## Savings (reviewed Dec 4, 2026)
+
+Applied, with no loss of quality:
+
+| Change | Saving (CAD) | Why it costs nothing |
+|---|---|---|
+| Two external bias tees, not four | About 40 | The SAWbird NOAA (30 mA) and the Uputronics preamp (about 50 mA) are well within the radio's own 180 mA bias tee, losing under 0.1 V in 42 m |
+| No powered USB hub at first | About 40 | Four radios and the two small amplifiers draw about 1.2 A of the Pi 5's 1.6 A; the hub is bought only if the first tests show the Pi short of power |
+| Winter protection added | −50 | Not a saving: the parts in "Winter and weather" |
+
+For the developer's choice (each trades something):
+
+| Option | Saving (CAD) | What changes |
+|---|---|---|
+| A. An EggNOGS kit with the 137.5 MHz board (Type-F) for Meteor, in place of the Diamond DP-KE137 | About 286, plus the shipping and duty of a separate US order | The same design as the other two antennas, also circularly polarized and omnidirectional, made for weather satellites; assembled by the developer and sealed for winter, where the Diamond comes finished and weather-rated |
+| B. Raspberry Pi 5 4 GB (board CA$110.29, made to order, with a power supply, case and microSD bought separately) in place of the 8 GB kit | About 155 | The same processor; less memory headroom for running all four receivers at once |
+| A and B together | About 440, plus shipping | Total about CA$2,140–2,220 |
 
 ## Later, not in the first order
 

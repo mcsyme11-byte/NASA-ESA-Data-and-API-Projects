@@ -2,6 +2,15 @@
 
 # Change log
 
+## December 4, 2026 — NGS: winter protection and savings
+
+- `ground-station/README.md`, "Winter and weather": how each outdoor part is protected against water, freezing, wind,
+  ice and snow, when the antennas are installed (never on a snowy or icy roof), and the check after each winter.
+- Power for the amplifiers sized to each: the two small ones run from their radios' bias tees, the dish feed and the
+  2 m amplifier from two external bias tees; no USB hub unless the first tests need one.
+- `ground-station/BUDGET.md`: winter parts added; savings reviewed (about CA$80 applied, two more options for the
+  developer); total about CA$2,580–2,660.
+
 ## December 4, 2026 (late) — Where the NGS logo sits
 
 - `docs/DESIGN.md` ("Logo and icons") records the NGS logo's place from the approved NGS page mock-up: beside the page
