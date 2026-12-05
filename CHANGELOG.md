@@ -2,6 +2,23 @@
 
 # Change log
 
+## December 5, 2026 (later) — The accuracy check, and rows that wrap on a computer
+
+- **The accuracy check** (`dev/check_accuracy.mjs`, before every push and on GitHub; `docs/CHECKS.md`, "The accuracy
+  check"): the solar system map's craft are built with the map's own code from the data files and checked against
+  Horizons' samples, against positions copied from Horizons (`dev/accuracy_reference.json`: the planets, the Moon and
+  five spacecraft), against where each kind of craft can be, and every path line against its craft. The audit that
+  came with it is `docs/documents/2026-12-05 - Solar system map accuracy audit.md`.
+- **The time scale of Horizons' samples:** they are given in TDB, 69.184 s ahead of the map's UTC clock, and are now
+  moved to UTC when read (`buildCraft`, moved from `map/app.js` to `spacecraft/spacemap.js`); the Moon's theory is
+  given dynamical time. Before, every Horizons craft was shown where it was 69 s earlier (115 km for a lunar orbiter).
+- **Lunar and Mars orbiters on dates outside their two days of samples** keep no path line from another day's samples.
+- **Rows of choices wrap on a computer** (`shared/theme.css`): wider than a phone, a segmented control that does not
+  fit takes another line instead of scrolling sideways with its scroll bar hidden (the map's famous close passes had
+  Apophis and 2024 YR4 out of reach of a mouse). The page check's `segcut` now covers every such row from 761 px.
+- **Roman** in the picture library's Spacecraft filter, under NASA's keyword "Nancy Grace Roman Space Telescope".
+- Version tag 2026120501.
+
 ## December 5, 2026 — Paths near L1 and L2, and photos from every spacecraft's card
 
 - **The path of a craft near L1 or L2** (Roman, James Webb, Euclid, Aditya-L1, Carruthers and the others) is drawn

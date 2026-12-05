@@ -1,0 +1,28 @@
+{
+  "about": "Reference positions for dev/check_accuracy.mjs, copied from NASA/JPL Horizons (ssd.jpl.nasa.gov/api/horizons.api, vectors, ecliptic and mean equinox of J2000) on Dec 5, 2026. Planets and spacecraft relative to the Sun's centre (500@10) in au; the Moon relative to the Earth's centre (500@399) and JWST relative to the Earth's centre, LRO relative to the Moon's centre (500@301), in km. The epoch is in TDB; the map's clock is UTC (TDB - UTC = 69.18 s in 2026).",
+  "source": "NASA/JPL Horizons, fetched Dec 5, 2026",
+  "epochs": [
+    {
+      "tdb": "2026-12-05 00:00",
+      "jd_tdb": 2461379.5,
+      "planets_au": {
+        "Mercury": [-3.906402645780880e-01, -1.429098341476701e-01, 2.414881184421951e-02],
+        "Venus": [-9.592572305086867e-02, 7.126879219474131e-01, 1.532923187857284e-02],
+        "Earth": [2.967945232580402e-01, 9.398429303247021e-01, -5.783520549786204e-05],
+        "Mars": [-7.202859890211943e-01, 1.458211434391075e+00, 4.821993505993359e-02],
+        "Jupiter": [-3.850858635204301e+00, 3.680845513821761e+00, 7.086771879384164e-02],
+        "Saturn": [9.164197104456116e+00, 2.120559867893636e+00, -4.017218340700169e-01],
+        "Uranus": [8.700633879352964e+00, 1.737241922470079e+01, -4.829295123228692e-02],
+        "Neptune": [2.982574850136104e+01, 1.584975087591784e+00, -7.199687618316298e-01]
+      },
+      "moon_km": [-3.496644810278852e+05, -1.798729712902159e+05, -3.110931859445779e+04],
+      "craft": {
+        "juno": { "center": "Sun", "au": [-3.841090110396363e+00, 3.674100564929563e+00, 3.634673266285630e-02] },
+        "voyager1": { "center": "Sun", "au": [-3.224071638090328e+01, -1.373355763475998e+02, 9.936431847479561e+01] },
+        "newhorizons": { "center": "Sun", "au": [2.104639042760482e+01, -6.274459088331454e+01, 2.308966536175340e+00] },
+        "jwst": { "center": "Earth", "km": [2.796397674647716e+05, 1.639248208221265e+06, -3.479401964127116e+05] },
+        "lro": { "center": "Moon", "km": [1.369191642567488e+03, 5.146363337262421e+02, 1.066516357287464e+03] }
+      }
+    }
+  ]
+}

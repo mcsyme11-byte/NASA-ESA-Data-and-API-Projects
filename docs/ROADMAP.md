@@ -107,6 +107,16 @@ Plan confirmed Nov 11, 2026 (see PROJECT-NOTES.md): three missions, updated auto
 The standard and the jobs are in [DATA-UPDATES.md](DATA-UPDATES.md); the daily Data health check reports problems in
 one GitHub issue labelled `data-health`.
 
+- [ ] Solar system map accuracy (audit of Dec 5, 2026, `docs/documents/2026-12-05 - Solar system map accuracy
+  audit.md`): the spacecraft job saves Horizons' position for each craft at a moment between two samples, so the
+  accuracy check compares the map's interpolation with Horizons on every run (Data updates; handoff of Dec 5, 2026).
+- [ ] Solar system map accuracy, open items for General: Juno from Horizons relative to Jupiter every hour, tried in a
+  run of the data job first; the developer's decision on Juno's status (NASA's extended mission ended Sep 30, 2025);
+  the planets from Horizons instead of JPL's approximate elements; TESS, Tianwen-1, Tianwen-2 and Chang'e-7 missing
+  from the data files; the cards of lunar and Mars orbiters on dates away from today.
+- [ ] Roman's first images (released Dec 7, 2026, 3:30 p.m. Eastern): checked on Dec 8, 2026 in NASA's Image and Video
+  Library under "Nancy Grace Roman Space Telescope", the keyword of the picture library's Spacecraft filter.
+
 - [ ] Confirm the monthly refresh of `asteroid-tracker/data/famous.json` around December 9, 2026: the script asks
   Horizons again 30 days after the file's `updated` date (Nov 9, 2026), not on the first of the month, so nothing ran
   on Dec 1 (checked Dec 2, 2026). The log then shows "famous.json written" or "famous.json: no change". Note for the

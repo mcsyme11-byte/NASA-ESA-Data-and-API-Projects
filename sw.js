@@ -10,7 +10,7 @@
 //   4. VERSION follows the site's version tag (?v=YYYYMMDDNN, raised with every change of the shared files;
 //      dev/check_styles.py refuses one that differs): a new version starts a new store and deletes the old.
 
-const VERSION = 'nedap-2026120406';
+const VERSION = 'nedap-2026120501';
 const MAX_ITEMS = 250, MAX_BYTES = 3e6;
 const OFFLINE = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>No connection · NASA and ESA Data Projects</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#141B26;

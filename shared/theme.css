@@ -350,6 +350,10 @@ details.howto b { color: var(--ink); font-weight: 400; }
 .seg { display: inline-flex; gap: 2px; padding: 3px; max-width: 100%; overflow-x: auto; scrollbar-width: none;
   border: 1px solid var(--line); border-radius: 11px; background: var(--bg2); vertical-align: middle; }
 .seg::-webkit-scrollbar { display: none; }
+/* Dec 5, 2026: wider than a phone, a segmented control that does not fit wraps onto another line. Scrolled sideways with
+   its scroll bar hidden, its last buttons could not be reached with a mouse (the map's famous close passes: Apophis and
+   2024 YR4 out of reach at 1280 px). Phones keep the sideways scroll with the fade. */
+@media (min-width: 761px) { .seg { flex-wrap: wrap; } }
 .seg button, .seg a { font: 400 14.5px/1.2 var(--ui); color: var(--ink2); background: transparent; border: 0; border-radius: 8px;
   min-height: 34px; padding: 0 var(--sp4); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; }
 .seg button:hover, .seg a:hover { color: var(--ink); background: rgba(255, 255, 255, .04); }

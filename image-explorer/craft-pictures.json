@@ -5,6 +5,7 @@
     "iss": { "name": "ISS", "preset": "space station" },
     "hubble": { "name": "Hubble", "kw": "Hubble", "esa": "hubble" },
     "jwst": { "name": "James Webb", "kw": "James Webb Space Telescope", "esa": "webb" },
+    "roman": { "name": "Roman", "kw": "Nancy Grace Roman Space Telescope" },
     "chandra": { "name": "Chandra", "kw": "Chandra X-ray Observatory" },
     "sdo": { "name": "SDO", "kw": "Solar Dynamics Observatory" },
     "parker": { "name": "Parker Solar Probe", "kw": "Parker Solar Probe" },

@@ -18,7 +18,7 @@
 //   ../spacecraft/data/positions.json, routes.json   NASA/JPL Horizons; data/tle.json CelesTrak; data/links.json
 // How close each asteroid's orbit comes to Earth's is worked out here, in a background thread (moid.js).
 
-import { SpaceMap, relAt, R_EARTH, R_MOON, R_MARS, AU_KM, jdFromMs, msFromJd, moonGeo } from '../spacecraft/spacemap.js';
+import { SpaceMap, buildCraft, relAt, R_EARTH, R_MOON, R_MARS, AU_KM, jdFromMs, msFromJd, moonGeo } from '../spacecraft/spacemap.js';
 import { Asteroids, CLASSES, COL, classOf, COMET_CODES, hermiteAt, hermiteVel, wrap180 } from '../asteroid-tracker/skymap.js';
 import { planetPosition, dist, LD_AU } from '../asteroid-tracker/orbit.js';
 import { fmt, sizeText, sizePicture, diameterM, LD_KM } from '../asteroid-tracker/format.js';
@@ -27,10 +27,10 @@ import { riskDesignations, forgetLists } from '../asteroid-tracker/esa.js';
 import { takeShared, linkWith, shareButton } from '../asteroid-tracker/share.js';
 import { placeKeeper, scrollBack } from '../asteroid-tracker/back.js';
 import { satrecOf } from '../shared/sats.js';
-import { reloadPage } from '../shared/reload.js?v=2026120406';
-import { mapFrame } from '../shared/mapframe.js?v=2026120406';
-import { pageName } from '../shared/footer.js?v=2026120406';
-import { downloadIcs } from '../shared/ics.js?v=2026120406';
+import { reloadPage } from '../shared/reload.js?v=2026120501';
+import { mapFrame } from '../shared/mapframe.js?v=2026120501';
+import { pageName } from '../shared/footer.js?v=2026120501';
+import { downloadIcs } from '../shared/ics.js?v=2026120501';
 
 const $ = (id) => document.getElementById(id);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -161,35 +161,8 @@ async function loadCraft(again) {
   }
   const P = pos.status === 'fulfilled' ? pos.value : { craft: {} }, T = tle.status === 'fulfilled' ? tle.value : { sats: [] };
   if (links.status === 'fulfilled') broken = new Set(links.value.broken || []);
-  const tleBy = Object.fromEntries((T.sats || []).map((s) => [s.key, s]));
-  const all = [];
-  for (const info of cat.value.craft) {
-    if (info.src.tle) {
-      const t = tleBy[info.key], rec = t && satrecOf(t);
-      if (rec) all.push({ key: info.key, info, parent: 'Earth', rec, tle: t });
-    } else if (info.src.site) {
-      all.push({ key: info.key, info, parent: info.src.center, site: info.src.site, local: true });
-    } else {
-      const s = P.craft && P.craft[info.key];
-      if (s && s.xyz && s.xyz.length >= 6) {
-        const samples = [s.jd0, s.step];
-        for (const v of s.xyz) samples.push(v / AU_KM);
-        all.push({ key: info.key, id: info.key, info, parent: s.parent, samples, local: !!info.src.local, horizons: s.horizons });
-      }
-    }
-  }
   const R = routes.status === 'fulfilled' ? routes.value : { craft: {}, now: {} };
-  const samplesOf = (s) => { const out = [s.jd0, s.step]; for (const v of s.xyz) out.push(v / AU_KM); return out; };
-  for (const info of past.status === 'fulfilled' ? past.value.craft : []) {
-    info.past = true;
-    const r = R.craft && R.craft[info.key], d = R.now && R.now[info.key], rs = info.rest;
-    const route = r && r.xyz && r.xyz.length >= 6 ? { key: info.key + ':route', parent: r.parent, samples: samplesOf(r) } : null;
-    let rest = null, parent = 'Sun', local = false;
-    if (rs && rs.site) { rest = { parent: 'Mars', site: rs.site, local: true }; parent = 'Mars'; local = true; }
-    else if (rs && rs.body) { rest = { body: rs.body }; if (rs.body === 'Moon') { parent = 'Moon'; local = true; } }
-    else if (rs === 'drift' && d && d.xyz) rest = { parent: 'Sun', samples: samplesOf(d) };
-    all.push({ key: info.key, info, past: true, parent, local, route, rest });
-  }
+  const all = buildCraft(cat.value, P, T, past.status === 'fulfilled' ? past.value : { craft: [] }, R, satrecOf);
   for (const c of all) c.ag = c.info.agencies.find((a) => MAIN_AGENCY.has(a)) || 'Other';
   craft = all;
   counts = { active: all.filter((c) => !c.past && !c.info.fleet).length, past: all.filter((c) => c.past).length, fleet: all.filter((c) => c.info.fleet).length };

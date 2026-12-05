@@ -4,7 +4,7 @@
 // (asteroid-tracker/data/preview.json, about 2,500) as fine dots and the spacecraft as small diamonds in their agency's
 // colour, with the planets. Not interactive: a click opens the full map. Pauses when off screen or in a background
 // tab, and stays still for people who prefer reduced motion. Either half works without the other.
-import { SpaceMap } from '../spacecraft/spacemap.js';
+import { SpaceMap, TDB_UTC } from '../spacecraft/spacemap.js';  // Horizons' TDB sample times to UTC (Dec 5, 2026)
 import { Asteroids } from '../asteroid-tracker/skymap.js';
 import { satrecOf } from '../shared/sats.js';
 import { AU_KM, jdFromMs } from '../asteroid-tracker/orbit.js';
@@ -26,7 +26,7 @@ export async function mountMapPreview(canvas, root, { onCount } = {}) {
       if (info.src.tle) { const rec = tleBy[info.key] && satrecOf(tleBy[info.key]); if (rec) craft.push({ key: info.key, info, ag, parent: 'Earth', rec }); continue; }
       if (info.src.site) { craft.push({ key: info.key, info, ag, parent: info.src.center, site: info.src.site, local: true }); continue; }
       const s = P[info.key];
-      if (s && s.xyz && s.xyz.length >= 6) craft.push({ key: info.key, id: info.key, info, ag, parent: s.parent, local: !!info.src.local, samples: [s.jd0, s.step, ...s.xyz.map((v) => v / AU_KM)] });
+      if (s && s.xyz && s.xyz.length >= 6) craft.push({ key: info.key, id: info.key, info, ag, parent: s.parent, local: !!info.src.local, samples: [s.jd0 - TDB_UTC, s.step, ...s.xyz.map((v) => v / AU_KM)] });
     }
   }
   const rows = neos.status === 'fulfilled' ? neos.value.rows : [];

@@ -41,7 +41,7 @@ compared with it. A page not yet published carries `{ soon: true }` there and is
 
 ## Step 1. The automatic checks
 
-All four pass with no problems (GitHub runs them after every push; run them by hand first):
+All five pass with no problems (GitHub runs them after every push; run them by hand first):
 
 ```
 python3 dev/check_html.py       # the structure of every page's HTML: no link or button inside another, no misnested
@@ -51,6 +51,7 @@ python3 dev/check_styles.py     # shared components only, no page styles, one ve
 python3 dev/check_docs.py       # every place below names every live project; roadmap shape; links between documents;
                                 # every page's preview card tags (dev/build_social.py --check); the credit and patch
                                 # on every document and file of code (dev/brand_files.py --check)
+node dev/check_accuracy.mjs     # what the solar system map shows is true (since Dec 5, 2026; "The accuracy check" below)
 ```
 
 ## Step 2. Every place that describes the whole site
@@ -394,3 +395,43 @@ correct.md`).
     the results inside the window, and Esc to close it. The footer's "Search the site" opens the same field where the
     bar shows it (checked too), and the search panel on phones, where the panel is tried as before; the menu must be
     within reach again once the search closes.
+
+## The accuracy check (decided Dec 5, 2026)
+
+On Dec 4, 2026 the path of the Roman telescope near L2 was drawn as a huge arc round the Earth: every point of it was a
+correct position from NASA/JPL Horizons, but drawn in a frame that does not turn with the Earth and the Sun, so the line
+showed six months of the Sun's direction instead of Roman's loop around L2. Every check of the time passed, because they
+measured how pages look, not whether what they show is true. `dev/check_accuracy.mjs` (Node, no browser) builds the
+map's craft with the map's own code (`buildCraft`, `relAt`, `craftPos` and `pathPoints` in `spacecraft/spacemap.js`)
+from the data files, and fails when:
+
+1. **source:** a craft's position at its sample times, read from the raw data file with Horizons' TDB time moved to
+   UTC in the check itself, is not the sample Horizons gave (a slip of frame, unit or time);
+2. **reference:** a planet, the Moon or a spacecraft differs from the positions copied from Horizons
+   (`dev/accuracy_reference.json`) by more than the stated accuracy of the map's formulas (JPL Table 1 for the
+   planets, three times its nominal error plus 10″; 300 km for the Moon; the interpolation of each craft's samples);
+3. **limits:** a craft is where its kind of craft cannot be: L1 and L2 craft outside 0.9 to 2.1 million km from the
+   Earth or more than 45° from the direction of their point; a satellite outside its perigee and apogee; a lunar orbiter more than 100,000 km from the Moon; a Mars orbiter more
+   than 120,000 km from Mars, or a rover more than 25 km from its surface; the Voyagers or New Horizons outside their
+   distances from the Sun;
+4. **path:** a path line misses its craft by more than 1 km, leaves the region its kind of craft can be in, or jumps by
+   more than a quarter of its own size (an L1 or L2 craft's line may come from the Earth, on its way out; beyond
+   0.9 million km it stays within 60° of its point).
+
+Printed as notes, not failures, because they depend on the day and the Data health check reports stale data: a craft
+with no data for the date shown (the map would put it at its planet's centre, or leave it out), orbital elements over
+14 days old, and craft in the catalogue but missing from the data files. The check was tried against the faults it is
+meant to catch: without the time shift it fails 40 craft, and with the L2 paths drawn unturned (the fault of Dec 4,
+2026) it fails James Webb, Euclid and Roman. A finding owned by another chat goes into
+`dev/known_issues.json` with `"check": "accuracy"`, the craft's key and the start of the message (`"starts"`).
+`node dev/check_accuracy.mjs YYYY-MM-DD` runs it for another date (the data files cover about today, so other dates show
+what the map does away from its data). Rules that follow from it:
+
+1. **Time scales:** Horizons gives its sample times in TDB, 69.184 s ahead of the map's UTC clock; the samples are moved
+   to UTC when they are read (`buildCraft`), and the Moon's theory (Meeus) is given dynamical time. Read as UTC, they put
+   a lunar orbiter 115 km from where Horizons has it, and Parker Solar Probe up to 13,000 km.
+2. **A path is drawn in the frame that shows its shape:** craft near L1 and L2 turn with the Earth–Sun line; a
+   craft held at its planet on a date outside its samples has no line.
+3. **A drawing that is new on the map is checked against a source before it is pushed**, by a line in the accuracy
+   check, not by eye alone.
+

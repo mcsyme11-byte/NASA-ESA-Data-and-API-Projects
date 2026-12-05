@@ -12,6 +12,12 @@ python3 dev/check_html.py
 python3 dev/check_wording.py
 python3 dev/check_styles.py
 python3 dev/check_docs.py
+# what the solar system map shows is true (Dec 5, 2026); Node 22 or later
+if ! command -v node >/dev/null 2>&1; then
+  echo "The accuracy check needs Node.js 22 or later (node dev/check_accuracy.mjs)." >&2
+  exit 1
+fi
+node dev/check_accuracy.mjs
 # the page check needs a browser; commits that change only data files (the data jobs) need none
 if git diff --name-only origin/main 2>/dev/null | grep -qvE '/data/|^shared/data/status/|Project Record\.pdf$'; then
   if ! python3 -c "import playwright" 2>/dev/null; then

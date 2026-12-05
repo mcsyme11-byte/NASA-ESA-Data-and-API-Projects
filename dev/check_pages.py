@@ -27,7 +27,8 @@
 #   squeezed   six or more words held in a column under eight letters wide
 #   map        a map outside a map card, or a map frame under 60 % of the window's height (50 % on a phone)
 #   longlist   a table of more than 15 rows taller than 900 px that is not in a scroll box (.scrollbox)
-#   segcut     on a computer (1024 px and wider), a row of up to five choices (.seg) cut off and scrolling sideways
+#   segcut     wider than a phone (761 px and up), a row of choices (.seg) cut off and scrolling sideways (since Dec 5,
+#              2026 any number of choices; up to five at 1024 px and wider before)
 #   (Dec 1, 2026; every page is also checked in light mode, at 375 and 1280 px)
 #   contrast   text under 4.5:1 against what is behind it (3:1 for large text), in either mode
 #   topline    the reading-progress line away from the top edge of the top bar (it doubled the menu's underline)
@@ -267,9 +268,11 @@ JS = r"""
     const n = t.querySelectorAll(':scope > tbody > tr').length, h = t.getBoundingClientRect().height;
     if (n > 15 && h > 900) (out.longlist = out.longlist || []).push(desc(t).slice(0, 50) + ` (${n} rows, ${Math.round(h)} px)`);
   }
-  // (Nov 20, 2026) on a computer a set of up to five choices is shown whole, never cut off in a sideways scroll
-  if (W >= 1024) for (const g of document.querySelectorAll('main .seg')) {
-    if (!vis(g) || g.querySelectorAll('button, a').length > 5) continue;
+  // (Nov 20, 2026) on a computer a set of up to five choices is shown whole, never cut off in a sideways scroll;
+  // since Dec 5, 2026 every set of choices wider than a phone, however many (the map's eight famous close passes were cut
+  // off at 1280 px, out of reach of a mouse); those rows now wrap (shared/theme.css)
+  if (W >= 761) for (const g of document.querySelectorAll('main .seg')) {
+    if (!vis(g)) continue;
     if (g.scrollWidth > g.clientWidth + 2) (out.segcut = out.segcut || []).push(desc(g).slice(0, 60) + ` (${g.scrollWidth} px in ${g.clientWidth})`); }
   // (Nov 20, 2026) a message (no results, loading, could not load) in a grid of cards spans the grid, never one column
   for (const m of document.querySelectorAll('main :is(.state, .notice, .empty)')) {

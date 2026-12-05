@@ -26,8 +26,8 @@ export const R_EARTH = 6371, R_MOON = 1737.4, R_MARS = 3389.5;
 export { AU_KM, jdFromMs, msFromJd };
 
 // ---------------------------------------------------------------- positions
-export function moonGeo(jd) {                      // the Moon from Earth's centre, au, ecliptic J2000
-  const m = moonEcliptic(jd), T = (jd - 2451545) / 36525;
+export function moonGeo(jd) {                      // the Moon from Earth's centre, au, ecliptic J2000 (jd in UTC)
+  const m = moonEcliptic(jd + 69.184 / 86400), T = (jd - 2451545) / 36525;   // Meeus's theory runs on dynamical time (Dec 5, 2026)
   const l = (m.lon - 1.3969713 * T) * RAD, b = m.lat * RAD, r = m.km / AU_KM;
   return [r * Math.cos(b) * Math.cos(l), r * Math.cos(b) * Math.sin(l), r * Math.sin(b)];
 }
@@ -69,6 +69,45 @@ export function craftPos(c, jd, earth) {
   if (!r) return c.local ? parentAt(c.parent, jd, earth) : null;   // a Mars or Moon craft outside its day of samples: at its planet
   const p = parentAt(c.parent, jd, earth);
   return [p[0] + r[0], p[1] + r[1], p[2] + r[2]];
+}
+
+// Every craft of the map from the data files (moved here from map/app.js on Dec 5, 2026, so the map and the accuracy check,
+// dev/check_accuracy.mjs, build them with the same code): cat catalogue.json, P data/positions.json, T data/tle.json,
+// past past.json, R data/routes.json; satrecOf(tle) from shared/sats.js.
+// Horizons gives its sample times in TDB (Barycentric Dynamical Time), 69.184 s ahead of UTC since 2017; the map's clock
+// is UTC, so the samples are moved to UTC here (Dec 5, 2026: read as UTC they put a lunar orbiter 115 km and Parker
+// Solar Probe up to 13,000 km from where Horizons has them at that moment).
+export const TDB_UTC = 69.184 / 86400;            // days
+export function buildCraft(cat, P, T, past, R, satrecOf) {
+  const tleBy = Object.fromEntries((T.sats || []).map((s) => [s.key, s]));
+  const all = [];
+  for (const info of cat.craft) {
+    if (info.src.tle) {
+      const t = tleBy[info.key], rec = t && satrecOf(t);
+      if (rec) all.push({ key: info.key, info, parent: 'Earth', rec, tle: t });
+    } else if (info.src.site) {
+      all.push({ key: info.key, info, parent: info.src.center, site: info.src.site, local: true });
+    } else {
+      const s = P.craft && P.craft[info.key];
+      if (s && s.xyz && s.xyz.length >= 6) {
+        const samples = [s.jd0 - TDB_UTC, s.step];
+        for (const v of s.xyz) samples.push(v / AU_KM);
+        all.push({ key: info.key, id: info.key, info, parent: s.parent, samples, local: !!info.src.local, horizons: s.horizons });
+      }
+    }
+  }
+  const samplesOf = (s) => { const out = [s.jd0 - TDB_UTC, s.step]; for (const v of s.xyz) out.push(v / AU_KM); return out; };
+  for (const info of past.craft || []) {
+    info.past = true;
+    const r = R.craft && R.craft[info.key], d = R.now && R.now[info.key], rs = info.rest;
+    const route = r && r.xyz && r.xyz.length >= 6 ? { key: info.key + ':route', parent: r.parent, samples: samplesOf(r) } : null;
+    let rest = null, parent = 'Sun', local = false;
+    if (rs && rs.site) { rest = { parent: 'Mars', site: rs.site, local: true }; parent = 'Mars'; local = true; }
+    else if (rs && rs.body) { rest = { body: rs.body }; if (rs.body === 'Moon') { parent = 'Moon'; local = true; } }
+    else if (rs === 'drift' && d && d.xyz) rest = { parent: 'Sun', samples: samplesOf(d) };
+    all.push({ key: info.key, info, past: true, parent, local, route, rest });
+  }
+  return all;
 }
 
 // ---------------------------------------------------------------- icons
@@ -276,10 +315,11 @@ export class SpaceMap extends SolarMap {
   // The selected craft's path: for Earth satellites one orbit around this moment, for the rest the stretch of their
   // samples (deep-space craft: up to the date shown, and ahead faintly), drawn relative to the parent's current place.
   // Craft near L1 and L2 are turned with the Earth–Sun line, so the path shows their loop around the point.
-  _path(c) {
+  // pathPoints: the points of the line, [up to the date shown, ahead], in au (also read by dev/check_accuracy.mjs).
+  pathPoints(c) {
     const lagrange = !c.past && c.parent === 'Earth' && /^L[12]$/.test((c.info && c.info.where) || '');
-    if (c.past) { if (!c.route) return; c = c.route; }   // a past mission: its whole route, bright up to the date shown
-    const ctx = this.ctx, dpr = this.dpr, proj = this.proj, earth = (j) => this.earthAt(j);
+    if (c.past) { if (!c.route) return [[], []]; c = c.route; }   // a past mission: its whole route, bright up to the date shown
+    const earth = (j) => this.earthAt(j);
     const P = parentAt(c.parent, this.jd, earth), pts = [], ahead = [];
     if (c.rec) {
       const period = (2 * Math.PI / c.rec.no) / 1440;   // days (no: the mean motion, radians a minute)
@@ -289,6 +329,9 @@ export class SpaceMap extends SolarMap {
       }
       if (pts.length && ahead.length) ahead.unshift(pts[pts.length - 1]);
     } else if (c.samples) {
+      // a craft kept at its planet's centre on a date outside its samples (Moon and Mars orbiters: two days of samples
+      // around today) has no line: its samples belong to other days (Dec 5, 2026)
+      if (c.local && !relAt(c, this.jd)) return [[], []];
       const tr = craftTrack(c);
       // Craft near L1 and L2 (Horizons samples relative to Earth) are drawn turning with the Earth–Sun line (Dec 5, 2026):
       // in a fixed frame their months of samples sweep round the Earth with the Sun's direction, a huge arc that is not
@@ -303,6 +346,10 @@ export class SpaceMap extends SolarMap {
       const now = relAt(c, this.jd);
       if (now) { const q = c.parent === 'Sun' ? now : [P[0] + now[0], P[1] + now[1], P[2] + now[2]]; pts.push(q); ahead.unshift(q); }
     }
+    return [pts, ahead];
+  }
+  _path(c) {
+    const ctx = this.ctx, dpr = this.dpr, proj = this.proj, [pts, ahead] = this.pathPoints(c);
     const draw = (list, stroke, dash) => {
       if (list.length < 2) return;
       ctx.beginPath(); let pen = false;
