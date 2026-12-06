@@ -1,7 +1,7 @@
 {
  "job": "spacecraft-data",
  "workflow": ".github/workflows/spacecraft-data.yml",
- "last_data_change": "2026-12-06T05:28:57Z",
+ "last_data_change": "2026-12-06T17:59:31Z",
  "sources": {
   "checks": {
    "state": "ok",
