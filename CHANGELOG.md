@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 6, 2026 — NGS photo list
+
+- The printable list of the photos taken for the NEDAP Ground Station's installation plan was added to
+  `docs/documents/` (PDF and HTML source). The photos are not kept in the repository, since they show where the
+  station is; the directions of the two GOES satellites appear only as "sky-check direction".
+
 ## December 5, 2026 (morning) — The map page filled in
 
 Decided by the developer the same day (the mock-up `docs/documents/source/2026-12-05 - Map page layout mock-up.html`,
