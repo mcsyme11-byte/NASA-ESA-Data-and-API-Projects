@@ -1,7 +1,7 @@
 {
  "job": "mars-data",
  "workflow": ".github/workflows/mars-data.yml",
- "last_data_change": "2026-12-03T09:24:44Z",
+ "last_data_change": "2026-12-07T09:24:42Z",
  "sources": {
   "archive": {
    "state": "ok",
