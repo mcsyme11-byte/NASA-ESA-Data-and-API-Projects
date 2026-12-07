@@ -65,6 +65,12 @@ not decide choices.
 **About CA$3,340–3,420** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
 price, with its date, before the order is placed.
 
+## Recommended addition to the first order (Dec 7, 2026; for the developer to decide)
+
+| Part | Retailer | Part number | Price | CAD | Notes |
+|---|---|---|---|---|---|
+| Raspberry Pi SSD Kit, 256 GB (NVMe SSD on the M.2 HAT+) | DigiKey.ca | SC1675 | CA$63.56 | 63.56 | GOES writes pictures all day, which wears a microSD card; the station boots and works from the SSD, and the kit's microSD card is kept as a recovery copy (`NEDAP-NGS-Data/station/DESIGN.md`, "Storage"). Not in the totals above |
+
 ## Additions (planned Dec 7, 2026; priced separately)
 
 The three additions of the handoff of Dec 7, 2026 (ADS-B, the meteor radar and the sky camera), priced on Dec 7, 2026,

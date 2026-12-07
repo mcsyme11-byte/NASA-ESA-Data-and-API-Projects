@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 7, 2026 — NGS: SSD recommended
+
+- `ground-station/BUDGET.md`: the Raspberry Pi SSD Kit (256 GB, CA$63.56) recommended as an addition to the first
+  order, for the developer to decide; not in the totals.
+
 ## December 7, 2026 — NGS: ADS-B question to ISED
 
 - `ground-station/README.md` and `docs/ROADMAP.md`: no ISED guidance specific to aircraft data found; the question
