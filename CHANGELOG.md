@@ -8,7 +8,8 @@
   live feed, planned after the first stages.
 - `ground-station/README.md`: the gable-wall mast, the cable route, the new wall entry, the powerline link and the
   safety rules brought up to the decisions of Dec 6 and 7; the additions and their privacy and legal rules added.
-- `ground-station/BUDGET.md`: the additions priced as a separate budget (about CA$1,240–1,290).
+- `ground-station/BUDGET.md`: the additions priced as a separate budget (about CA$1,265–1,315, with a small network
+  switch for the camera found while drawing the cable diagram).
 - `docs/ROADMAP.md`: the additions' items (legal check, radar, sky camera and its program, page sections, MS3D parts).
 
 ## December 7, 2026 — NGS: parts list trimmed

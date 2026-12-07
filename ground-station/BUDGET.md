@@ -97,11 +97,12 @@ apart from the first order and approved separately after it. US-dollar prices at
 | 1-1/2 in. conduit and fittings in place of 1-1/4 in. (difference) | Estimate | 25 | Six coax runs and the camera's network cable |
 | Two more coax ground blocks | Estimate | 20 |  |
 | Camera mount at the top of the mast, crossarm extension, U-bolts | Estimate | 40 |  |
+| Small network switch (5 ports), for the station Pi and the camera on one powerline adapter | Estimate | 25 | |
 | Extra F connectors and SMA adapters | Estimate | 20 | The coax for the two extra runs comes from the same 1,000 ft spool (six runs of about 35 m use about 210 m of its 305 m) |
-| **Parts subtotal** | | **1,141** | ADS-B 241, meteor radar 94, sky camera 646, shared 160 |
+| **Parts subtotal** | | **1,166** | ADS-B 241, meteor radar 94, sky camera 646, shared 185 |
 | Shipping and duties | | 100–150 | |
 
-**Additions total: about CA$1,240–1,290.** Ladders, tools and the electrician are on hand, as for the first order.
+**Additions total: about CA$1,265–1,315.** Ladders, tools and the electrician are on hand, as for the first order.
 
 ## Savings (reviewed Dec 4, 2026)
 
