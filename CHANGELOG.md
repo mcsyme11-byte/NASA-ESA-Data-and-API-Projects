@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 7, 2026 — NGS: parts list trimmed
+
+- `ground-station/BUDGET.md`: ladders, scaffolding, safety gear, general tools and the electrician's visit removed
+  (already on hand); total about CA$3,340–3,420, or CA$2,900–2,980 with options A and B.
+
 ## December 7, 2026 — NGS: the full parts list
 
 - `ground-station/BUDGET.md`: the mounting, cable run, grounding and electrical, network, safety and tool items

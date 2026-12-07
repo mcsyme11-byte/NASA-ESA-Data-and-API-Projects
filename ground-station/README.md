@@ -237,7 +237,8 @@ copy and rules are in `NEDAP-NGS-Data/brand/` (adopted Dec 4, 2026).
   the priced plan came to about CA$2,755–2,835, `ground-station/BUDGET.md`, with two savings options for the
   developer).
 - **Dec 7, 2026:** the mast on the back gable wall; mounting, cable-run, grounding, network, safety and tool items
-  added to `ground-station/BUDGET.md`, which now comes to about CA$4,035–4,115.
+  added to `ground-station/BUDGET.md`, which now comes to about CA$3,340–3,420
+  (ladders, scaffolding, safety gear, general tools and the electrician are already on hand).
 - **Dec 4, 2026:** Raspberry Pi 5, 8 GB; the separate data repository `NEDAP-NGS-Data`, with the transfer handled as
   above; SatNOGS joined with the coarsest position that works.
 - **Dec 4, 2026:** antennas on the roof, the station box indoors at the cable entry, connected by Ethernet; no cable

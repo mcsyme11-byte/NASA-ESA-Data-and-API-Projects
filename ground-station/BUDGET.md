@@ -49,28 +49,20 @@ not decide choices.
 | UV-rated split loom tubing, 1-1/4 in., about 5 m | 25 | From the mast down to the conduit, and at the drip loops |
 | UV-rated black cable ties and coax clips | 20 | |
 | Weatherproof wall entry (sealed entry box or bushing), a siding mounting block, exterior polyurethane sealant | 40 | The new hole beside the meter |
-| **Grounding and electrical** (sizes confirmed by an electrician under the Canadian Electrical Code) | | |
+| **Grounding and electrical** (sizes checked against the Canadian Electrical Code before installation) | | |
 | Coax ground blocks ×4 (or one four-port block) | 40 | One per run at the wall entry |
-| Copper ground wire for the mast and the ground blocks, about 20 m | 50 | #10 AWG or larger, as the electrician confirms |
+| Copper ground wire for the mast and the ground blocks, about 20 m | 50 | #10 AWG or larger, as the Code requires |
 | Mast ground clamp, ground-wire clamps and an intersystem bonding bridge at the service | 35 | Bonds the station's grounds to the house's electrical ground |
-| A ground rod, only if the electrician requires one (bonded to the service ground) | 40 | Contingent |
-| Electrician's visit to check the grounding and bonding | 200 | Estimate; quoted before booking |
+| A ground rod, only if the Code check requires one (bonded to the service ground) | 40 | Contingent |
 | Surge protector (CSA-listed) for the station's outlet | 40 | |
 | **Network** (decided Dec 6, 2026) | | |
 | Powerline adapter pair (gigabit) and two network cables | 90 | Bought from a store with easy returns; tested once all the equipment is in hand |
-| **Safety and access** (installation day) | | |
-| Scaffold tower rental, or a lift, for a weekend | 250 | Estimate; the high work is done from it |
-| Ladder stabilizer (standoff) | 60 | For any work from a ladder |
-| Rope (UV-resistant, about 15 m) and a pulley | 40 | The mast and antennas are raised by rope, never carried up a ladder |
-| Safety glasses, work gloves ×2, a hard hat for the helper below | 60 | |
-| **Tools** (unless already owned or borrowed) | | |
-| Stud finder, long 3/8 in. drill bit, angle finder for aiming the dish | 85 | |
-| **Estimates subtotal** | **1,870** | Mounting, cable run, grounding, network, safety and tools added on Dec 7, 2026 (they replace three earlier lines totalling 190) |
+| **Estimates subtotal** | **1,175** | Mounting, cable run, grounding and network added on Dec 7, 2026 (they replace three earlier lines totalling 190). Not bought (decided Dec 7, 2026): ladders, scaffolding, safety gear, general tools and the electrician, which the developer already has |
 | Shipping and duties | 120–200 | Several retailers, three of them outside Canada |
 
 ## Total
 
-**About CA$4,035–4,115** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
+**About CA$3,340–3,420** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
 price, with its date, before the order is placed.
 
 ## Savings (reviewed Dec 4, 2026)
@@ -89,7 +81,7 @@ For the developer's choice (each trades something):
 |---|---|---|
 | A. An EggNOGS kit with the 137.5 MHz board (Type-F) for Meteor, in place of the Diamond DP-KE137 | About 286, plus the shipping and duty of a separate US order | The same design as the other two antennas, also circularly polarized and omnidirectional, made for weather satellites; assembled by the developer and sealed for winter, where the Diamond comes finished and weather-rated |
 | B. Raspberry Pi 5 4 GB (board CA$110.29, made to order, with a power supply, case and microSD bought separately) in place of the 8 GB kit | About 155 | The same processor; less memory headroom for running all four receivers at once |
-| A and B together | About 440, plus shipping | Total about CA$3,595–3,675 |
+| A and B together | About 440, plus shipping | Total about CA$2,900–2,980 |
 
 ## Checked on Dec 4, 2026 (evening), with a fallback for each
 
