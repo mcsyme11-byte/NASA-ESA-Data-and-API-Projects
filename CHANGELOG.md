@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 7, 2026 — NGS: the budget after the detail drawings
+
+- `ground-station/BUDGET.md`: four short USB extension cables and a USB-C adapter for the radios; the conduit is
+  1-1/2 in. from the start (moved from the additions); the wall-entry materials listed. First order about
+  CA$3,560–3,640; additions about CA$1,240–1,290. README decision and roadmap updated.
+
 ## December 7, 2026 — NGS: a mini PC as the station computer
 
 - `ground-station/BUDGET.md` and `README.md`: the station computer is a mini PC (Intel N150, 16 GB, 500 GB SSD, about

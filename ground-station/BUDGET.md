@@ -43,11 +43,11 @@ not decide choices.
 | Backer board (pressure-treated 2 × 8) and through-bolts with a plate | 30 | Where a bracket falls between studs, fitted from the attic |
 | U-bolts and clamps for the QFH, the dish arm and the amplifier boxes | 30 | Stainless or galvanized |
 | **Cable run** (down the back corner, along the side wall to the entry) | | |
-| 1-1/4 in. rigid PVC electrical conduit, 10 ft, ×5 | 60 | Holds the four coax runs with room to spare; a small drain hole at each low point |
+| 1-1/2 in. rigid PVC electrical conduit, 10 ft, ×5 | 85 | Bought at this size now (decided Dec 7, 2026), so the run is not redone for the additions: six coax runs and the camera's Cat6 fill about 20 %; a small drain hole at each low point |
 | Conduit straps, couplings, two LB fittings or sweeps, PVC cement | 40 | |
 | UV-rated split loom tubing, 1-1/4 in., about 5 m | 25 | From the mast down to the conduit, and at the drip loops |
 | UV-rated black cable ties and coax clips | 20 | |
-| Weatherproof wall entry (sealed entry box or bushing), a siding mounting block, exterior polyurethane sealant | 40 | The new hole beside the meter |
+| Weatherproof wall entry: 1-1/2 in. PVC sleeve and 90° elbow, a siding mounting block, exterior polyurethane sealant, low-expansion foam, duct seal, sheathing tape; a 2-1/8 in. hole saw if not on hand | 50 | Through the rim joist beside the meter (decided Dec 7, 2026) |
 | **Grounding and electrical** (sizes checked against the Canadian Electrical Code before installation) | | |
 | Coax ground blocks ×4 (or one four-port block) | 40 | One per run at the wall entry |
 | Copper ground wire for the mast and the ground blocks, about 20 m | 50 | #10 AWG or larger, as the Code requires |
@@ -58,14 +58,15 @@ not decide choices.
 | Powerline adapter pair (gigabit) and two network cables | 90 | Bought from a store with easy returns; tested once all the equipment is in hand |
 | **Station computer** (decided Dec 7, 2026; replaces the Raspberry Pi 5 kit, CA$312.41, and its SSD kit, CA$63.56) | | |
 | Mini PC with an Intel N150 processor, 16 GB memory and a 500 GB SSD (for example the Beelink Mini S13 or EQ14) | 420 | CA$418.93 on Amazon.ca for a Beelink N150 16 GB / 500 GB (price checked Oct 30, 2026, cloudzat.com); the cheapest suitable model is chosen on the day of ordering: at least four USB-A ports (or three and a USB-C to USB-A adapter), wired Ethernet, its own power supply, a seller with returns. Comes with Windows, which is replaced by Debian Linux at setup; no Microsoft account is used. A USB stick, a screen and a keyboard for the one-time setup are on hand |
+| Short USB 3 extension cables ×4 (0.3–0.5 m) and one USB-C to USB-A adapter | 25 | The radios are too wide to plug in side by side, and the computer has three USB-A ports and one USB-C |
 | **Furnace room** (added Dec 7, 2026) | | |
 | Wall shelf with brackets and wall anchors, about 24 in. wide and 12 in. deep (steel or wood) | 50 | Holds the station computer, the radios, the bias tees and their supply, the switch, the powerline adapter and the camera's PoE injector; bought by the developer at a local hardware store, not online; placed by the shelf rules (clear of the electrical panel and the water heater's flue, off the floor) |
-| **Estimates subtotal** | **1,645** | Mounting, cable run, grounding and network added on Dec 7, 2026 (they replace three earlier lines totalling 190); the furnace-room shelf and the station computer added the same day. Not bought (decided Dec 7, 2026): ladders, scaffolding, safety gear, general tools and the electrician, which the developer already has |
+| **Estimates subtotal** | **1,705** | Mounting, cable run, grounding and network added on Dec 7, 2026 (they replace three earlier lines totalling 190); the furnace-room shelf, the station computer, its USB cables and the larger conduit added the same day. Not bought (decided Dec 7, 2026): ladders, scaffolding, safety gear, general tools and the electrician, which the developer already has |
 | Shipping and duties | 120–200 | Several retailers, three of them outside Canada |
 
 ## Total
 
-**About CA$3,500–3,580** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
+**About CA$3,560–3,640** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
 price, with its date, before the order is placed.
 
 ## Additions (planned Dec 7, 2026; priced separately)
@@ -96,16 +97,15 @@ apart from the first order and approved separately after it. US-dollar prices at
 | High-endurance microSD card, 128 GB | Estimate | 25 |  |
 | ASA filament for the housing (printed by MS3D) | Estimate | 40 | PETG from the first order may do instead |
 | **Shared by the additions** | | | |
-| Powered USB 3 hub, for six radios on the station Pi | Estimate | 55 | Six radios exceed the Pi 5's 1.6 A of USB power |
-| 1-1/2 in. conduit and fittings in place of 1-1/4 in. (difference) | Estimate | 25 | Six coax runs and the camera's network cable |
+| Powered USB 3 hub, for six radios on the station computer | Estimate | 55 | Six radios need more ports than the computer has |
 | Two more coax ground blocks | Estimate | 20 |  |
 | Camera mount at the top of the mast, crossarm extension, U-bolts | Estimate | 40 |  |
-| Small network switch (5 ports), for the station Pi and the camera on one powerline adapter | Estimate | 25 | |
+| Small network switch (5 ports), for the station computer and the camera on one powerline adapter | Estimate | 25 | |
 | Extra F connectors and SMA adapters | Estimate | 20 | The coax for the two extra runs comes from the same 1,000 ft spool (six runs of about 35 m use about 210 m of its 305 m) |
-| **Parts subtotal** | | **1,166** | ADS-B 241, meteor radar 94, sky camera 646, shared 185 |
+| **Parts subtotal** | | **1,141** | ADS-B 241, meteor radar 94, sky camera 646, shared 160 (the larger conduit moved to the first order on Dec 7, 2026) |
 | Shipping and duties | | 100–150 | |
 
-**Additions total: about CA$1,265–1,315.** Ladders, tools and the electrician are on hand, as for the first order.
+**Additions total: about CA$1,240–1,290.** Ladders, tools and the electrician are on hand, as for the first order.
 
 ## Savings (reviewed Dec 4, 2026)
 
@@ -122,7 +122,7 @@ For the developer's choice (each trades something):
 | Option | Saving (CAD) | What changes |
 |---|---|---|
 | A. An EggNOGS kit with the 137.5 MHz board (Type-F) for Meteor, in place of the Diamond DP-KE137 | About 286, plus the shipping and duty of a separate US order | The same design as the other two antennas, also circularly polarized and omnidirectional, made for weather satellites; assembled by the developer and sealed for winter, where the Diamond comes finished and weather-rated |
-| With option A | | Total about CA$3,215–3,295. (Option B, a smaller Raspberry Pi, was withdrawn on Dec 7, 2026, when the station computer became a mini PC.) |
+| With option A | | Total about CA$3,270–3,350. (Option B, a smaller Raspberry Pi, was withdrawn on Dec 7, 2026, when the station computer became a mini PC.) |
 
 ## Checked on Dec 4, 2026 (evening), with a fallback for each
 

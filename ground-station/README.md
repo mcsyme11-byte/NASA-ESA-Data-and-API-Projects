@@ -279,6 +279,10 @@ copy and rules are in `NEDAP-NGS-Data/brand/` (adopted Dec 4, 2026).
   Raspberry Pi 5 and its SSD kit, for headroom for the project's own decoders; the cheapest suitable model is bought.
   The station's software is written for the project as far as possible, starting on proven decoders. The first order
   now comes to about CA$3,500–3,580.
+- **Dec 7, 2026:** the detailed drawings for the build: the entry goes through the rim joist beside the meter (it
+  opens into the furnace room's ceiling); the conduit is 1-1/2 in. from the start, so it is not redone for the
+  additions; four short USB extension cables for the radios. The first order now comes to about CA$3,560–3,640, the
+  additions to about CA$1,240–1,290.
 - **Dec 4, 2026:** Raspberry Pi 5, 8 GB; the separate data repository `NEDAP-NGS-Data`, with the transfer handled as
   above; SatNOGS joined with the coarsest position that works.
 - **Dec 4, 2026:** antennas on the roof, the station box indoors at the cable entry, connected by Ethernet; no cable
