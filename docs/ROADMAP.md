@@ -228,7 +228,10 @@ places and pays for every order.
   shipping), asked Dec 4, 2026 (Nooelec answered on the SAWbird temperature on Dec 7); order the dish once the
   L-band feed is back in stock (expected Dec 11, 2026).
 - [ ] NGS: the station software in `NEDAP-NGS-Data/station/`, from its research and design (`station/DESIGN.md`,
-  Dec 6, 2026): the receiving set-up of the four chains and the upload; then the Data Updates handoff for an "NGS" entry in `dev/data_jobs.json`.
+  Dec 6, 2026): the receiving set-up of the four chains (the upload was written and tested on Dec 7, 2026,
+  `station/upload/`); then the Data Updates handoff for an "NGS" entry in `dev/data_jobs.json`.
+- [ ] NGS: the developer's decision on the SSD (Raspberry Pi SSD Kit, CA$63.56, recommended Dec 7, 2026,
+  `ground-station/BUDGET.md`); then the bench build, following `NEDAP-NGS-Data/docs/build/1-bench-build.md`.
 - [ ] NGS: the developer's decision on whether the site names or links the station's SatNOGS page (SatNOGS shows each
   station's rounded position publicly); the credit terms of NOAA, Roshydromet/Roscosmos and ARISS, and the frequencies
   marked "to confirm" in `NEDAP-NGS-Data/docs/SOURCES.md`.

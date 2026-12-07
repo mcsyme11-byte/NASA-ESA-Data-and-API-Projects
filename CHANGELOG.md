@@ -2,6 +2,10 @@
 
 # Change log
 
+## December 7, 2026 — NGS: roadmap after the upload and build guide 1
+
+- `docs/ROADMAP.md`: the upload written and tested (in NEDAP-NGS-Data); the SSD decision and the bench build added.
+
 ## December 7, 2026 — NGS: SSD recommended
 
 - `ground-station/BUDGET.md`: the Raspberry Pi SSD Kit (256 GB, CA$63.56) recommended as an addition to the first
