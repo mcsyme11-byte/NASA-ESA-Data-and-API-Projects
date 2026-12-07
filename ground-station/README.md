@@ -2,8 +2,8 @@
 
 # NEDAP Ground Station (NGS)
 
-The **NEDAP Ground Station (NGS)** is the project's own receiving station: four antennas on a roof, a Raspberry Pi
-and four software-defined radios indoors, and a data repository that carries what the station receives to the NEDAP
+The **NEDAP Ground Station (NGS)** is the project's own receiving station: an antenna mast on the house's back gable
+wall, a Raspberry Pi and its software-defined radios indoors, and a data repository that carries what the station receives to the NEDAP
 site. Where every other part of the site shows data published by NASA, ESA and others, NGS shows data received
 first-hand: full-Earth pictures straight from a GOES weather satellite, Meteor weather pictures of passes overhead,
 pictures sent down from the International Space Station during ARISS events, and observations of small satellites
@@ -27,6 +27,9 @@ National Geodetic Survey.
 | ISS SSTV pictures | The International Space Station, during announced ARISS events | 145.800 MHz | EggNOGS, 145.9 MHz board | Nooelec SAWbird+ 2m (40 dB, about 200 mA) | The pictures received during each event |
 | ISS packet radio (APRS) | The International Space Station | 145.825 MHz | Same as SSTV | Same | **Counts only** ("packets heard this week"), never the messages |
 | Amateur and CubeSat telemetry | Many, scheduled by the SatNOGS network | About 435–438 MHz | EggNOGS, 436.5 MHz board | Uputronics 435 MHz filtered preamp | The station's observations, shared with SatNOGS under CC BY-SA 4.0 |
+| Later (planned Dec 7, 2026): aircraft (ADS-B) | Aircraft, not satellites | 1090 MHz | A 1090 MHz vertical antenna at the end of the crossarm | A filtered 1090 MHz LNA, bias-tee powered | **Statistics only** (aircraft heard per hour and day, busiest hours, records), never callsigns, registrations, tracks or positions, until the legal check allows more |
+| Later (planned Dec 7, 2026): meteor radar | Echoes of a distant FM broadcast station off meteor trails | An FM channel (88–108 MHz) chosen by listening | A small FM-band Yagi pointed at the transmitter | None at first | Meteors per hour, shower nights against normal nights, echo spectrograms; never the station's program, and never which transmitter is used |
+| Later (planned Dec 7, 2026): the sky camera | The sky itself (aurora, meteors, clouds, stars) | Visible light | A Raspberry Pi HQ camera with a 1.55 mm fisheye lens under a dome, at the top of the mast | None | The latest frame, tonight's timelapse, last night's keogram, star trails and meteor count |
 | Later: the hydrogen line | The Milky Way (radio astronomy) | 1420 MHz | The same dish with a hydrogen-line feed | In the feed | A small radio-astronomy section (not in the first order) |
 
 Not received or not published: NOAA's APT broadcasts (ended in 2025), Inmarsat messages (private), Metop and other
@@ -36,9 +39,9 @@ polar HRPT (needs a tracking rotator), and anything addressed to specific people
 
 | Step | Where | What happens |
 |---|---|---|
-| 1. The antenna | Roof | Collects the satellite's signal. A geostationary GOES satellite stays at one point in the sky, so the dish is aimed once; the polar satellites and the ISS cross the sky in a few minutes, so their antennas are omnidirectional and never move. |
-| 2. The amplifier (LNA) | Roof, at the antenna | Boosts the weak signal before the long cable can weaken it, and filters out strong nearby signals such as FM radio. |
-| 3. The coax | Roof, wall, wall entry | About 42 m of RG6 carries the signal down to the station box, and carries power up to the LNA on the same wire (a bias tee). A ground block at the wall entry protects the house. |
+| 1. The antenna | The mast | Collects the satellite's signal. A geostationary GOES satellite stays at one point in the sky, so the dish is aimed once; the polar satellites and the ISS cross the sky in a few minutes, so their antennas are omnidirectional and never move. |
+| 2. The amplifier (LNA) | The mast, at the antenna | Boosts the weak signal before the long cable can weaken it, and filters out strong nearby signals such as FM radio. |
+| 3. The coax | The mast, the wall, the wall entry | About 25–35 m of RG6 carries the signal down to the station box, and carries power up to the LNA on the same wire (a bias tee). A ground block at the wall entry protects the house. |
 | 4. The radio (SDR) | Station box | An RTL-SDR dongle turns the signal into numbers the computer can read. Each antenna has its own radio, so all four can receive at the same time. |
 | 5. The Raspberry Pi | Station box | Decodes the numbers into pictures and data (SatDump, the SatNOGS client), resizes the pictures for the web and removes their metadata, checks every file (`dev/check_data.py`) and uploads them. |
 | 6. NEDAP-NGS-Data | GitHub | Holds the published pictures and `index.json` on its `data` branch. |
@@ -46,17 +49,24 @@ polar HRPT (needs a tracking rotator), and anything addressed to specific people
 
 ## The station's layout
 
-- **Roof:** one grounded mast carries the four antennas. The dish sits lower on the mast, aimed south at the GOES
-  satellite; the three omnidirectional antennas sit higher, spaced apart so they do not affect one another. The two
-  LNAs that are not built into an antenna sit in bought weatherproof (IP65) boxes right at their antennas.
-- **Cables:** four runs of RG6 coax, about 42 m each (an estimated 40 m route plus slack), clipped along the roof and
-  down the wall, each with a drip loop before the wall entry, and each through a ground block where it enters the
-  house. One ground wire runs from the mast.
-- **Wall entry:** an existing hole made for cables, sealed after the cables are through. Never a furnace air intake, a
-  vent or a gas line opening.
+- **The mast (decided Dec 7, 2026):** one grounded, galvanized steel mast on the house's back gable wall, near the
+  peak, held off the wall by two stand-off brackets lag-bolted into the wall framing; nothing is fixed to the roof.
+  The dish sits lower on the mast, aimed south at the GOES satellite; the three omnidirectional antennas sit higher,
+  on the mast and a crossarm, spaced apart so they do not affect one another. The LNAs that are not built into an
+  antenna sit in bought weatherproof (IP65) boxes right at their antennas. The planned additions (Dec 7, 2026) put
+  the sky camera at the very top, the 1090 MHz antenna at the end of the crossarm and the meteor-radar Yagi lower on
+  the mast.
+- **Cables (decided Dec 7, 2026):** one RG6 coax run per antenna, about 25–35 m each, cut from one spool: under the
+  gable's roof-edge trim to the back corner, down the corner in PVC conduit, along the side wall at about head
+  height, each with a drip loop, and each through a ground block where it enters the house. Never along the soffit, in
+  the gutter or over the roof. One ground wire runs from the mast.
+- **Wall entry:** a new hole made for these cables only, beside the electricity meter, sealed after the cables are
+  through. Never a furnace air intake, a vent or a gas line opening, and not the existing opening that carries other
+  services.
 - **Station box (indoors):** the Raspberry Pi 5 (8 GB) in its case, the four radios, the two external bias tees with
   their 5 V supply, and the coax ends. It sits off the floor and clear of the furnace and its flue,
-  with a wall outlet for power and one Ethernet cable to the home network.
+  with a wall outlet for power, through a surge protector, and a short Ethernet cable to a powerline
+  adapter, which carries the network through the house wiring to the router (decided Dec 6, 2026).
 - **No cable to any other computer:** the station runs on its own, day and night. It is checked from any computer on
   the home network through its status page or a remote login.
 
@@ -81,7 +91,8 @@ the four runs (168 m), with compression F connectors. RG6 loses less signal than
 nominal: 7.8 dB per 100 ft at 1450 MHz; Times Microwave LMR-240: 9.9 dB per 100 ft at 1500 MHz) and costs a fraction
 as much. Its 75 Ω against the radios' 50 Ω costs about 0.2 dB at each end, negligible here.
 
-Signal lost in one 42 m run, against the gain of the amplifier at the antenna:
+Signal lost in one 42 m run (the first estimate; the measured route of Dec 7, 2026 is 25–35 m, so these figures are
+the worst case), against the gain of the amplifier at the antenna:
 
 | Run | Lost in 42 m of RG6 | Amplifier gain at the antenna | Margin |
 |---|---|---|---|
@@ -115,7 +126,10 @@ series' range), so all four get enough. The voltage at each antenna end is measu
   computer.
 - **Four RTL-SDR Blog V4L radios**, one per antenna. The Pi 5 gives at most 1.6 A to all of its USB ports together;
   four radios draw about 1.1 A (250–270 mA each) and the two small amplifiers they power about 130 mA more, about
-  1.2 A in all. A powered USB hub is added only if the first tests show the Pi short of power.
+  1.2 A in all. A powered USB hub is added only if the first tests show the Pi short of power. With the planned
+  ADS-B and meteor-radar radios (Dec 7, 2026), six radios exceed what the Pi's USB ports supply, so the hub is part of
+  that later order. The sky camera has a Raspberry Pi of its own at the top of the mast, powered over its network cable
+  (PoE).
 - **Software:** SatDump (GOES HRIT, Meteor LRPT, SSTV), the SatNOGS client (scheduled observations), and the NGS upload
   in `NEDAP-NGS-Data/station/` (collect, prepare, prune, check, push, queue when offline), with a status page on the home
   network.
@@ -153,15 +167,28 @@ other source. Its rules are in that repository's `docs/`:
   using non-broadcast radiocommunications without the senders' permission is an offence under the Radiocommunication
   Act; broadcasting is exempt (ISED). Weather-satellite broadcasts, amateur-satellite telemetry and ARISS SSTV events
   are published; ISS packet radio carries other people's call signs and positions, so only counts are published.
+- **ADS-B (planned Dec 7, 2026)** is not broadcasting: under subsection 9(2) of the Radiocommunication Act, no one may
+  intercept and use or divulge a radiocommunication other than broadcasting, except as prescribed or with the
+  originator's permission (Justice Laws, the Act as current to 2026-05-26). Until ISED's position on aircraft data has
+  been checked and recorded with its source, the site shows aggregate statistics only, with no callsigns,
+  registrations, tracks, positions, coverage map or range ring; whether even statistics count as "use" is part of
+  that check.
+- **The meteor radar** records only the timing, strength and length of echoes, never the program it reflects; which
+  transmitter it uses is kept private, because its direction narrows down the station's area.
+- **The sky camera** pushes its pictures outward only; its own web page is never opened to the internet. The
+  pictures carry no location overlay and no metadata (decided Dec 7, 2026: the sky itself is not a location concern).
 - **Photos of the station** show the hardware only: no house, street, skyline or landmark.
 - **Receive only.** The station never transmits, so it needs no radio licence.
 
 ## Safety
 
-- Mast and roof work is never done alone, and always away from power lines.
+- Work at height is never done alone: from a scaffold or a stabilised ladder with a helper, the mast and antennas
+  raised by rope, always well clear of the electrical service wire, on a dry, calm day.
 - The mast and every coax run are grounded (a ground block on each run at the wall entry), following the Canadian
   Electrical Code.
-- The cables use a hole made for cables only, sealed after; never a furnace intake, vent or gas line opening.
+- The cables use a new hole made for them only, sealed after; never a furnace intake, vent or gas line opening.
+- The brackets' lag bolts go into the wall framing (found from the attic), never the siding or sheathing alone; siding
+  mounting blocks and sealant keep water out of the wall.
 - The station box sits off the floor, clear of the furnace and its flue, and never blocks the furnace's air supply.
 
 ## Winter and weather
@@ -179,20 +206,20 @@ risk:
 
 | Part | Protection |
 |---|---|
-| Dish and L-band feed | Waterproof as made (KrakenRF). Mounted rigidly so wind cannot shift its aim. Light snow barely affects the 1.7 GHz signal; heavy wet snow weakens it, which the station's status shows as fewer GOES pictures. Snow is cleared only when it is safe to do so, never from an icy roof |
+| Dish and L-band feed | Waterproof as made (KrakenRF). Mounted rigidly so wind cannot shift its aim. Light snow barely affects the 1.7 GHz signal; heavy wet snow weakens it, which the station's status shows as fewer GOES pictures. Snow is cleared only when it is safe to do so, never from an icy roof or ladder |
 | Diamond DP-KE137 | A finished outdoor antenna; no extra care |
 | EggNOGS antennas | No weather rating is stated: the PVC cap holding the phasing board is sealed, with a small drain hole at its lowest point for condensation. PVC grows brittle below freezing; it carries the antenna's weight well but can crack if struck, so it is mounted clear of anything that could hit it |
 | Amplifier boxes (IP65) | Cables enter from below through cable glands, so water runs away from the seals; a small drain hole and a desiccant pack in each. Each amplifier's rated operating temperature is checked before ordering (to −40 °C wanted) |
 | Outdoor connectors | Compression F connectors (sealed by their O-rings), wrapped in self-amalgamating tape, then electrical tape against the sun; every connector faces down or sideways, never up |
 | Coax | Outdoor-rated, UV-resistant, with a PE (polyethylene) jacket, which stays flexible in deep cold where PVC stiffens and cracks; clipped every metre or so, with no tight bends; a drip loop before the wall entry so water drips off instead of following the cable inside |
-| Mast and mounts | Galvanized steel with stainless hardware, sized for wind and ice; a wall or chimney mount rather than holes in the roof, where ice dams cause leaks; bolts checked and tightened after the first winter, since freeze-thaw loosens them |
+| Mast and mounts | Galvanized steel with stainless hardware, sized for wind and ice; a gable-wall mount, with no holes in the roof, where ice dams cause leaks; bolts checked and tightened after the first winter, since freeze-thaw loosens them |
 | Wall entry | Sealed with outdoor-rated sealant, so it lets in neither water nor cold air |
 | 3D-printed parts | Indoors or inside the sealed boxes only, never carrying a load outdoors |
 | Grounding | Ground blocks at the entry and a grounded mast, as in Safety above |
 
-**Installation timing.** Roof work is never done on snow or ice. In winter the parts are ordered and everything is
+**Installation timing.** Work at height is never done on snow or ice. In winter the parts are ordered and everything is
 built and tested indoors first: the Raspberry Pi, the radios and the software, with the antennas on a stand in the
-yard or at a window. The antennas go on the roof on a dry, mild day, or in spring if the roof is not safe before then.
+yard or at a window. The mast goes up on a dry, calm day, most likely in spring.
 Coax is also easier to handle, and less likely to crack, above freezing.
 
 **After each winter:** check every connector's wrap, the drain holes, the desiccant packs (replaced when spent), the
@@ -201,7 +228,7 @@ mast bolts and the dish's aim.
 ## Choosing the GOES satellite: the sky check
 
 Both GOES satellites sit low in the southern sky. Before the dish is ordered, the developer checks from the dish's
-spot on the roof, in daylight, which satellite's direction is clear, with a phone compass set to true north and a
+spot, in daylight, which satellite's direction is clear, with a phone compass set to true north and a
 level app:
 
 1. Face the satellite's compass direction (worked out for the station's area; kept out of this repository, because
@@ -210,7 +237,7 @@ level app:
    either side, because the dish sees a wide area, not a line.
 3. A direction is clear when the highest of the three readings is at least 5° below the satellite's height in the sky;
    within 5° it is borderline; above it, blocked. Never sight toward the Sun.
-4. If both are clear, the higher satellite is chosen; if one, that one; if neither, another spot on the roof is tried.
+4. If both are clear, the higher satellite is chosen; if one, that one; if neither, another spot is tried.
 
 ## The page on the site
 
@@ -242,7 +269,8 @@ copy and rules are in `NEDAP-NGS-Data/brand/` (adopted Dec 4, 2026).
 - **Dec 4, 2026:** Raspberry Pi 5, 8 GB; the separate data repository `NEDAP-NGS-Data`, with the transfer handled as
   above; SatNOGS joined with the coarsest position that works.
 - **Dec 4, 2026:** antennas on the roof, the station box indoors at the cable entry, connected by Ethernet; no cable
-  to another computer.
+  to another computer. (The antennas' place became the gable-wall mast on Dec 7, and the connection powerline on
+  Dec 6.)
 - **Dec 4, 2026:** buy first; 3D printing (PETG) only for what no bought part does or what is specific to NGS.
 - **Dec 4, 2026:** four antennas, four radios, four coax runs; the ISS on its own antenna, since the Diamond QFH is
   built for 127–139 MHz.
@@ -255,10 +283,25 @@ copy and rules are in `NEDAP-NGS-Data/brand/` (adopted Dec 4, 2026).
 - **Dec 4, 2026:** the page mock-up approved, with the NGS patch beside the page title; the page gets its own item in
   the top menu, **Station**, after Map, added when the page goes live ("Ground Station" was tested and makes the page
   scroll sideways between 901 and 928 px wide; "Station" fits at every width).
+- **Dec 6, 2026:** the network link from the station to the router is a pair of powerline adapters through the house
+  wiring (the router brings the internet in over the house coax, so networking over coax (MoCA) could slow it);
+  tested as soon as the equipment arrives, with Wi-Fi as the fallback.
+- **Dec 7, 2026:** the mast on the back gable wall, with no holes in the roof (a roof mount needs holes, and weighted
+  mounts slide with the snow); the cable route down the wall in conduit to a new entry beside the meter (over the
+  roof was rejected: no fixing without holes, sliding snow, ice dams); the budget sent for approval without the
+  savings options.
+- **Dec 7, 2026:** three additions planned after the first stages (handoff of Dec 7, 2026): an ADS-B receiver,
+  a meteor radar and an all-sky camera with a live feed on the site. The meteor radar goes up with the rest in spring,
+  not for the Quadrantids; the camera is the Raspberry Pi HQ camera with a fisheye lens, at the top of the mast; its
+  software is written for NGS (capture, mask, timelapses, keograms, star trails, meteor detection, the push to the site),
+  in place of Allsky or indi-allsky; ADS-B is shown on the site first, and shared with a public network (FlightAware or
+  others) only later, after the legal check. The sky images themselves are not a location concern (the developer, Dec 7,
+  2026); the station's position, the radar's transmitter and any coverage map stay private.
 
 ## Still to do
 
 Every open item is in `docs/ROADMAP.md`, section 7: the sky check and the choice of GOES satellite; confirming
 EggNOGS's currency and shipping to Canada, a Canadian seller of the Diamond antenna, and the Uputronics preamp's stock;
 the order (the developer orders and pays); the MS3D handoff for the few printed parts; the station's software; the page
-mock-up; the Data Updates handoff; and later the hydrogen-line feed.
+mock-up; the Data Updates handoff; the three additions of Dec 7, 2026 (ADS-B, the meteor radar and the sky camera,
+priced separately in `ground-station/BUDGET.md`); and later the hydrogen-line feed.

@@ -2,6 +2,15 @@
 
 # Change log
 
+## December 7, 2026 — NGS: three additions planned
+
+- Handoff of Dec 7, 2026 saved (`docs/handoffs/`): an ADS-B receiver, a meteor radar and an all-sky camera with a
+  live feed, planned after the first stages.
+- `ground-station/README.md`: the gable-wall mast, the cable route, the new wall entry, the powerline link and the
+  safety rules brought up to the decisions of Dec 6 and 7; the additions and their privacy and legal rules added.
+- `ground-station/BUDGET.md`: the additions priced as a separate budget (about CA$1,240–1,290).
+- `docs/ROADMAP.md`: the additions' items (legal check, radar, sky camera and its program, page sections, MS3D parts).
+
 ## December 7, 2026 — NGS: parts list trimmed
 
 - `ground-station/BUDGET.md`: ladders, scaffolding, safety gear, general tools and the electrician's visit removed

@@ -65,6 +65,44 @@ not decide choices.
 **About CA$3,340–3,420** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
 price, with its date, before the order is placed.
 
+## Additions (planned Dec 7, 2026; priced separately)
+
+The three additions of the handoff of Dec 7, 2026 (ADS-B, the meteor radar and the sky camera), priced on Dec 7, 2026,
+apart from the first order and approved separately after it. US-dollar prices at 1.424 CAD per USD.
+
+| Part | Source or status | CAD | Notes |
+|---|---|---|---|
+| **ADS-B (aircraft)** | | | |
+| 1090 MHz outdoor vertical antenna, about 66 cm, N-type, with mast bracket | Estimate | 100 | FlightAware or AirNav class; an N-to-F adapter for the RG6 |
+| RTL-SDR Blog ADS-B triple-filtered LNA, bias-tee powered | rtl-sdr.com, US$39.95 | 56.89 | Out of stock on Dec 7, 2026; fallback GPIO Labs' pre-filtered 1090 MHz LNA (made in Canada). Goes at the antenna, before the coax |
+| RTL-SDR Blog V4L radio | rtl-sdr.com, US$37.95 | 54.04 | Its own bias tee powers the LNA |
+| IP65 box, cable gland, adapters | Estimate | 30 |  |
+| **Meteor radar** | | | |
+| RTL-SDR Blog V4L radio | rtl-sdr.com, US$37.95 | 54.04 |  |
+| FM-band Yagi elements (aluminium tube and rod), balun and hardware | Estimate | 40 | The frame printed by MS3D |
+| **Sky camera** | | | |
+| Raspberry Pi 5, 4 GB (board) | RobotShop Canada | 110.29 | Its own computer, in the camera housing, so the radio work is not slowed |
+| Raspberry Pi HQ camera (IMX477), CS mount | PiShop.ca | 72.45 | No lens included |
+| Fisheye lens, 1.55 mm, f/1.5–2.0, CS mount, 180–185°, all-sky class | eBay listing (Arecont 1.55 mm), US$129.99 | 185.10 | Estimate until a Canadian or direct seller is found; the cheaper M12 fisheye with an adapter is the fallback |
+| Clear acrylic dome, about 100 mm | Estimate | 30 |  |
+| Dew and frost heater for the dome | Estimate | 20 | Needed in an Alberta winter |
+| PoE HAT for the Pi 5 (802.3af/at, 5 V and 12 V outputs) | Waveshare, PoE HAT (F) | 28.42 | Power and network over one cable |
+| PoE+ injector (802.3at), indoors | Estimate | 40 |  |
+| Outdoor-rated Cat6 cable, about 40 m, with plugs | Estimate | 60 | Runs with the coax in the conduit |
+| Ethernet surge protector, grounded, at the wall entry | Estimate | 35 |  |
+| High-endurance microSD card, 128 GB | Estimate | 25 |  |
+| ASA filament for the housing (printed by MS3D) | Estimate | 40 | PETG from the first order may do instead |
+| **Shared by the additions** | | | |
+| Powered USB 3 hub, for six radios on the station Pi | Estimate | 55 | Six radios exceed the Pi 5's 1.6 A of USB power |
+| 1-1/2 in. conduit and fittings in place of 1-1/4 in. (difference) | Estimate | 25 | Six coax runs and the camera's network cable |
+| Two more coax ground blocks | Estimate | 20 |  |
+| Camera mount at the top of the mast, crossarm extension, U-bolts | Estimate | 40 |  |
+| Extra F connectors and SMA adapters | Estimate | 20 | The coax for the two extra runs comes from the same 1,000 ft spool (six runs of about 35 m use about 210 m of its 305 m) |
+| **Parts subtotal** | | **1,141** | ADS-B 241, meteor radar 94, sky camera 646, shared 160 |
+| Shipping and duties | | 100–150 | |
+
+**Additions total: about CA$1,240–1,290.** Ladders, tools and the electrician are on hand, as for the first order.
+
 ## Savings (reviewed Dec 4, 2026)
 
 Applied, with no loss of quality:
