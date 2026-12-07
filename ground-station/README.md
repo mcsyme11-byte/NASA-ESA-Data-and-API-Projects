@@ -3,7 +3,7 @@
 # NEDAP Ground Station (NGS)
 
 The **NEDAP Ground Station (NGS)** is the project's own receiving station: an antenna mast on the house's back gable
-wall, a Raspberry Pi and its software-defined radios indoors, and a data repository that carries what the station receives to the NEDAP
+wall, a small Linux computer (a mini PC) and its software-defined radios indoors, and a data repository that carries what the station receives to the NEDAP
 site. Where every other part of the site shows data published by NASA, ESA and others, NGS shows data received
 first-hand: full-Earth pictures straight from a GOES weather satellite, Meteor weather pictures of passes overhead,
 pictures sent down from the International Space Station during ARISS events, and observations of small satellites
@@ -43,7 +43,7 @@ polar HRPT (needs a tracking rotator), and anything addressed to specific people
 | 2. The amplifier (LNA) | The mast, at the antenna | Boosts the weak signal before the long cable can weaken it, and filters out strong nearby signals such as FM radio. |
 | 3. The coax | The mast, the wall, the wall entry | About 25–35 m of RG6 carries the signal down to the station box, and carries power up to the LNA on the same wire (a bias tee). A ground block at the wall entry protects the house. |
 | 4. The radio (SDR) | Station box | An RTL-SDR dongle turns the signal into numbers the computer can read. Each antenna has its own radio, so all four can receive at the same time. |
-| 5. The Raspberry Pi | Station box | Decodes the numbers into pictures and data (SatDump, the SatNOGS client), resizes the pictures for the web and removes their metadata, checks every file (`dev/check_data.py`) and uploads them. |
+| 5. The station computer (mini PC) | Station box | Decodes the numbers into pictures and data (proven decoders first, then the project's own, chain by chain; the SatNOGS client), resizes the pictures for the web and removes their metadata, checks every file (`dev/check_data.py`) and uploads them. |
 | 6. NEDAP-NGS-Data | GitHub | Holds the published pictures and `index.json` on its `data` branch. |
 | 7. The NGS page | The NEDAP site | Reads `index.json` and shows the newest results beside the agencies' data. |
 
@@ -63,7 +63,7 @@ polar HRPT (needs a tracking rotator), and anything addressed to specific people
 - **Wall entry:** a new hole made for these cables only, beside the electricity meter, sealed after the cables are
   through. Never a furnace air intake, a vent or a gas line opening, and not the existing opening that carries other
   services.
-- **Station box (indoors):** the Raspberry Pi 5 (8 GB) in its case, the four radios, the two external bias tees with
+- **Station box (indoors):** the station computer (a mini PC), the four radios, the two external bias tees with
   their 5 V supply, and the coax ends. It sits off the floor and clear of the furnace and its flue,
   with a wall outlet for power, through a surge protector, and a short Ethernet cable to a powerline
   adapter, which carries the network through the house wiring to the router (decided Dec 6, 2026).
@@ -121,16 +121,21 @@ series' range), so all four get enough. The voltage at each antenna end is measu
 
 ## The station computer and software
 
-- **Raspberry Pi 5, 8 GB** (CanaKit starter kit, with a 128 GB microSD card, case and power supply). The 8 GB model was
-  chosen for headroom: SatDump decoding GOES all day, Meteor and the ISS during passes, and the SatNOGS client, on one
-  computer.
-- **Four RTL-SDR Blog V4L radios**, one per antenna. The Pi 5 gives at most 1.6 A to all of its USB ports together;
-  four radios draw about 1.1 A (250–270 mA each) and the two small amplifiers they power about 130 mA more, about
-  1.2 A in all. A powered USB hub is added only if the first tests show the Pi short of power. With the planned
-  ADS-B and meteor-radar radios (Dec 7, 2026), six radios exceed what the Pi's USB ports supply, so the hub is part of
-  that later order. The sky camera has a Raspberry Pi of its own at the top of the mast, powered over its network cable
+- **A mini PC with an Intel N150 processor, 16 GB of memory and a 500 GB SSD** (decided Dec 7, 2026, in place of the
+  Raspberry Pi 5 planned on Dec 4). It is roughly 1.5 to 2 times as fast as a Pi 5, which leaves room for the
+  project's own decoders, arrives assembled with its SSD and power supply, and costs about CA$45 more than the Pi 5
+  kit with its SSD kit. It runs Debian Linux in place of the Windows it ships with, and is reached over the home
+  network from the developer's computer; no screen, keyboard or Microsoft account is needed after setup.
+- **Four RTL-SDR Blog V4L radios**, one per antenna, one per USB 3 port. Each radio draws 250–270 mA, and two of
+  them also power a small amplifier (about 130 mA together), well within the 900 mA each USB 3 port supplies. The
+  planned ADS-B and meteor-radar radios (Dec 7, 2026) need more ports than the computer has, so a powered USB hub is
+  part of that later order. The sky camera has a Raspberry Pi of its own at the top of the mast, powered over its network cable
   (PoE).
-- **Software:** SatDump (GOES HRIT, Meteor LRPT, SSTV), the SatNOGS client (scheduled observations), and the NGS upload
+- **Software (decided Dec 7, 2026: as much as possible written for the project):** the station starts on proven
+  decoders (SatDump for GOES HRIT, Meteor LRPT and SSTV), so it publishes from the first day; each chain is then
+  replaced by the project's own decoder, run beside the proven one until their outputs match. Kept as they are: the
+  radio driver (librtlsdr) and the SatNOGS client, which the SatNOGS network requires. Written for the project: the
+  decoders, the scheduling, the sky camera, the meteor radar and the NGS upload
   in `NEDAP-NGS-Data/station/` (collect, prepare, prune, check, push, queue when offline), with a status page on the home
   network.
 - **Bring-up order:** GOES first (it never moves, so it is the easiest to test), then Meteor and the ISS, then
@@ -194,7 +199,7 @@ other source. Its rules are in that repository's `docs/`:
 ## Winter and weather
 
 The station is built for Alberta winters: heavy snow at times, long spells far below freezing, freeze-thaw cycles and
-strong winds. Everything that minds the cold most (the Raspberry Pi, the radios and the bias tees) stays indoors in a
+strong winds. Everything that minds the cold most (the station computer, the radios and the bias tees) stays indoors in a
 heated room; only the antennas, three amplifiers in their boxes, the coax and the mast face the weather. In order of
 risk:
 
@@ -218,7 +223,7 @@ risk:
 | Grounding | Ground blocks at the entry and a grounded mast, as in Safety above |
 
 **Installation timing.** Work at height is never done on snow or ice. In winter the parts are ordered and everything is
-built and tested indoors first: the Raspberry Pi, the radios and the software, with the antennas on a stand in the
+built and tested indoors first: the station computer, the radios and the software, with the antennas on a stand in the
 yard or at a window. The mast goes up on a dry, calm day, most likely in spring.
 Coax is also easier to handle, and less likely to crack, above freezing.
 
@@ -270,6 +275,10 @@ copy and rules are in `NEDAP-NGS-Data/brand/` (adopted Dec 4, 2026).
   high-endurance microSD cards for the longest life; the first order now comes to about CA$3,405–3,485.
 - **Dec 7, 2026:** a wall shelf for the furnace room (about CA$50), bought by the developer at a local hardware
   store; the first order now comes to about CA$3,455–3,535.
+- **Dec 7, 2026:** the station computer is a mini PC (Intel N150, 16 GB, 500 GB SSD, about CA$420), in place of the
+  Raspberry Pi 5 and its SSD kit, for headroom for the project's own decoders; the cheapest suitable model is bought.
+  The station's software is written for the project as far as possible, starting on proven decoders. The first order
+  now comes to about CA$3,500–3,580.
 - **Dec 4, 2026:** Raspberry Pi 5, 8 GB; the separate data repository `NEDAP-NGS-Data`, with the transfer handled as
   above; SatNOGS joined with the coarsest position that works.
 - **Dec 4, 2026:** antennas on the roof, the station box indoors at the cable entry, connected by Ethernet; no cable

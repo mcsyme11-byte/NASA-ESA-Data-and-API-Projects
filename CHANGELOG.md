@@ -2,6 +2,13 @@
 
 # Change log
 
+## December 7, 2026 — NGS: a mini PC as the station computer
+
+- `ground-station/BUDGET.md` and `README.md`: the station computer is a mini PC (Intel N150, 16 GB, 500 GB SSD, about
+  CA$420, the cheapest suitable model bought) in place of the Raspberry Pi 5 kit and its SSD kit; savings option B
+  withdrawn; the first order now about CA$3,500–3,580. The station's software is written for the project as far as
+  possible, starting on proven decoders; `docs/ROADMAP.md` gains the own-decoders item.
+
 ## December 7, 2026 — NGS: the furnace-room shelf
 
 - `ground-station/BUDGET.md`: a wall shelf for the station's equipment (about CA$50, bought locally); the first order

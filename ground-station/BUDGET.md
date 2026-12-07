@@ -20,10 +20,8 @@ not decide choices.
 | RTL-SDR Blog V4L, dongle only, ×4 | rtl-sdr.com | V4L | 4 × US$37.95 | 216.16 | Ships from China; 2–4 weeks or more; the buyer pays any duties |
 | Nooelec SAWbird NOAA (137 MHz LNA, 20 dB, about 80 mA) | Nooelec | 100852 | US$39.95 | 56.89 | Ships to Canada |
 | Nooelec SAWbird+ 2m (145 MHz LNA, 40 dB, about 200 mA) | Nooelec | 100836 | US$59.95 | 85.37 | Barebones (no case; it goes in an IP65 box) |
-| Raspberry Pi 5 8 GB starter kit (CanaKit, aluminium case, 128 GB microSD, power supply) | RobotShop Canada | RB-Can-51 | CA$312.41 | 312.41 | Made to order |
 | RG6 quad-shield coax, 1,000 ft, 18 AWG solid bare copper, outdoor, PE jacket, black | trueCABLE | 6QSCMXBCBLK_1Krl | US$228.99 | 326.08 | Four runs of about 42 m (168 m). Chosen over TygerWire (CA$149.99, Staples.ca), whose listing does not state a PE jacket, which winter needs; shipping to Canada (or Newegg.ca) to confirm |
-| Raspberry Pi SSD Kit, 256 GB (NVMe SSD on the M.2 HAT+), checked Dec 7, 2026 | DigiKey.ca | SC1675 | CA$63.56 | 63.56 | Added Dec 7, 2026: the station runs from the SSD, which is built for constant writing; the kit's microSD card is kept as a recovery copy (`NEDAP-NGS-Data/station/DESIGN.md`, "Storage") |
-| **Confirmed subtotal** | | | | **2,108.82** | |
+| **Confirmed subtotal** | | | | **1,732.85** | |
 
 ## Estimates (to be priced before ordering)
 
@@ -58,14 +56,16 @@ not decide choices.
 | Surge protector (CSA-listed) for the station's outlet | 40 | |
 | **Network** (decided Dec 6, 2026) | | |
 | Powerline adapter pair (gigabit) and two network cables | 90 | Bought from a store with easy returns; tested once all the equipment is in hand |
+| **Station computer** (decided Dec 7, 2026; replaces the Raspberry Pi 5 kit, CA$312.41, and its SSD kit, CA$63.56) | | |
+| Mini PC with an Intel N150 processor, 16 GB memory and a 500 GB SSD (for example the Beelink Mini S13 or EQ14) | 420 | CA$418.93 on Amazon.ca for a Beelink N150 16 GB / 500 GB (price checked Oct 30, 2026, cloudzat.com); the cheapest suitable model is chosen on the day of ordering: at least four USB-A ports (or three and a USB-C to USB-A adapter), wired Ethernet, its own power supply, a seller with returns. Comes with Windows, which is replaced by Debian Linux at setup; no Microsoft account is used. A USB stick, a screen and a keyboard for the one-time setup are on hand |
 | **Furnace room** (added Dec 7, 2026) | | |
 | Wall shelf with brackets and wall anchors, about 24 in. wide and 12 in. deep (steel or wood) | 50 | Holds the station computer, the radios, the bias tees and their supply, the switch, the powerline adapter and the camera's PoE injector; bought by the developer at a local hardware store, not online; placed by the shelf rules (clear of the electrical panel and the water heater's flue, off the floor) |
-| **Estimates subtotal** | **1,225** | Mounting, cable run, grounding and network added on Dec 7, 2026 (they replace three earlier lines totalling 190); the furnace-room shelf added the same day. Not bought (decided Dec 7, 2026): ladders, scaffolding, safety gear, general tools and the electrician, which the developer already has |
+| **Estimates subtotal** | **1,645** | Mounting, cable run, grounding and network added on Dec 7, 2026 (they replace three earlier lines totalling 190); the furnace-room shelf and the station computer added the same day. Not bought (decided Dec 7, 2026): ladders, scaffolding, safety gear, general tools and the electrician, which the developer already has |
 | Shipping and duties | 120–200 | Several retailers, three of them outside Canada |
 
 ## Total
 
-**About CA$3,455–3,535** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
+**About CA$3,500–3,580** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
 price, with its date, before the order is placed.
 
 ## Additions (planned Dec 7, 2026; priced separately)
@@ -114,7 +114,7 @@ Applied, with no loss of quality:
 | Change | Saving (CAD) | Why it costs nothing |
 |---|---|---|
 | Two external bias tees, not four | About 40 | The SAWbird NOAA (about 80 mA) and the Uputronics preamp (about 50 mA) are within the radio's own 180 mA bias tee, losing under 0.15 V in 42 m |
-| No powered USB hub at first | About 40 | Four radios and the two small amplifiers draw about 1.2 A of the Pi 5's 1.6 A; the hub is bought only if the first tests show the Pi short of power |
+| No powered USB hub at first | About 40 | Four radios and the two small amplifiers draw about 1.2 A, about 300 mA per port, within the 900 mA each USB 3 port supplies; the hub comes with the additions (six radios) |
 | Winter protection added | −50 | Not a saving: the parts in "Winter and weather" |
 
 For the developer's choice (each trades something):
@@ -122,8 +122,7 @@ For the developer's choice (each trades something):
 | Option | Saving (CAD) | What changes |
 |---|---|---|
 | A. An EggNOGS kit with the 137.5 MHz board (Type-F) for Meteor, in place of the Diamond DP-KE137 | About 286, plus the shipping and duty of a separate US order | The same design as the other two antennas, also circularly polarized and omnidirectional, made for weather satellites; assembled by the developer and sealed for winter, where the Diamond comes finished and weather-rated |
-| B. Raspberry Pi 5 4 GB (board CA$110.29, made to order, with a power supply, case and microSD bought separately) in place of the 8 GB kit | About 155 | The same processor; less memory headroom for running all four receivers at once |
-| A and B together | About 440, plus shipping | Total about CA$3,015–3,095 |
+| With option A | | Total about CA$3,215–3,295. (Option B, a smaller Raspberry Pi, was withdrawn on Dec 7, 2026, when the station computer became a mini PC.) |
 
 ## Checked on Dec 4, 2026 (evening), with a fallback for each
 
@@ -147,4 +146,5 @@ For the developer's choice (each trades something):
 - Mouser's Canadian-dollar prices include duty on select shipping methods; shipping is free on most orders over
   CA$100.
 - Fake or overpriced "RTL-SDR Blog V4" listings exist on marketplaces; the radios are bought from rtl-sdr.com.
-- The Raspberry Pi's price rose in 2026; the 8 GB kit's price is checked again on the day of ordering.
+- Computer prices rose in 2026 with the price of memory; the mini PC's price is checked again on the day of ordering,
+  and the cheapest model that meets the notes above is bought.

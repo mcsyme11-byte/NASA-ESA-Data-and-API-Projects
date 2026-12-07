@@ -223,15 +223,18 @@ places and pays for every order.
 - [ ] NGS: the sky check confirmed at aiming (the developer's review of the site photos on Dec 6, 2026 found at least
   one GOES satellite in view; the site details are not published), and the cable route measured on installation day.
 - [ ] NGS: the order (the developer orders and pays), from `ground-station/BUDGET.md` (priced Dec 4, 2026; about
-  CA$3,455–3,535 with the SSD and the furnace-room shelf added Dec 7, 2026, or about CA$3,015–3,095 with savings options
-  A and B; the shelf is bought locally): replace each estimate with a confirmed price;
+  CA$3,500–3,580 with the mini PC and the furnace-room shelf of Dec 7, 2026, or about CA$3,215–3,295 with savings option
+  A; the shelf is bought locally; the mini PC's price is confirmed on the day of ordering): replace each estimate with a confirmed price;
   the replies of Halibut Electronics (EggNOGS: currency, shipping to Canada) and Uputronics (which preamp, stock,
   shipping), asked Dec 4, 2026 (Nooelec answered on the SAWbird temperature on Dec 7); order the dish once the
   L-band feed is back in stock (expected Dec 11, 2026).
 - [ ] NGS: the station software in `NEDAP-NGS-Data/station/`, from its research and design (`station/DESIGN.md`,
   Dec 6, 2026): the receiving set-up of the four chains (the upload was written and tested on Dec 7, 2026,
   `station/upload/`); then the Data Updates handoff for an "NGS" entry in `dev/data_jobs.json`.
-- [ ] NGS: the bench build (with the SSD, decided Dec 7, 2026), following `NEDAP-NGS-Data/docs/build/1-bench-build.md`.
+- [ ] NGS: the project's own decoders (decided Dec 7, 2026), one chain at a time, each run beside the proven decoder
+  until their outputs match, then taking its place: ADS-B, then ISS packet radio (APRS), ISS SSTV, pass prediction
+  and scheduling, Meteor LRPT and, last, GOES HRIT; the radio driver and the SatNOGS client are kept.
+- [ ] NGS: the bench build (on the mini PC, decided Dec 7, 2026), following `NEDAP-NGS-Data/docs/build/1-bench-build.md`.
 - [ ] NGS: the developer's decision on whether the site names or links the station's SatNOGS page (SatNOGS shows each
   station's rounded position publicly); the credit terms of Roshydromet/Roscosmos (NOAA's, ARISS's and GOES-19's
   details were confirmed on Dec 7, 2026, `NEDAP-NGS-Data/docs/SOURCES.md`).
