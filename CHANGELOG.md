@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 7, 2026 — NGS: the furnace-room shelf
+
+- `ground-station/BUDGET.md`: a wall shelf for the station's equipment (about CA$50, bought locally); the first order
+  now about CA$3,455–3,535.
+
 ## December 7, 2026 — NGS: the SSD in the first order
 
 - `ground-station/BUDGET.md`: the Raspberry Pi SSD Kit (CA$63.56) moved into the confirmed prices (decided Dec 7,

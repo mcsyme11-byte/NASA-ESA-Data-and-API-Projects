@@ -58,12 +58,14 @@ not decide choices.
 | Surge protector (CSA-listed) for the station's outlet | 40 | |
 | **Network** (decided Dec 6, 2026) | | |
 | Powerline adapter pair (gigabit) and two network cables | 90 | Bought from a store with easy returns; tested once all the equipment is in hand |
-| **Estimates subtotal** | **1,175** | Mounting, cable run, grounding and network added on Dec 7, 2026 (they replace three earlier lines totalling 190). Not bought (decided Dec 7, 2026): ladders, scaffolding, safety gear, general tools and the electrician, which the developer already has |
+| **Furnace room** (added Dec 7, 2026) | | |
+| Wall shelf with brackets and wall anchors, about 24 in. wide and 12 in. deep (steel or wood) | 50 | Holds the station computer, the radios, the bias tees and their supply, the switch, the powerline adapter and the camera's PoE injector; bought by the developer at a local hardware store, not online; placed by the shelf rules (clear of the electrical panel and the water heater's flue, off the floor) |
+| **Estimates subtotal** | **1,225** | Mounting, cable run, grounding and network added on Dec 7, 2026 (they replace three earlier lines totalling 190); the furnace-room shelf added the same day. Not bought (decided Dec 7, 2026): ladders, scaffolding, safety gear, general tools and the electrician, which the developer already has |
 | Shipping and duties | 120–200 | Several retailers, three of them outside Canada |
 
 ## Total
 
-**About CA$3,405–3,485** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
+**About CA$3,455–3,535** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
 price, with its date, before the order is placed.
 
 ## Additions (planned Dec 7, 2026; priced separately)
@@ -121,7 +123,7 @@ For the developer's choice (each trades something):
 |---|---|---|
 | A. An EggNOGS kit with the 137.5 MHz board (Type-F) for Meteor, in place of the Diamond DP-KE137 | About 286, plus the shipping and duty of a separate US order | The same design as the other two antennas, also circularly polarized and omnidirectional, made for weather satellites; assembled by the developer and sealed for winter, where the Diamond comes finished and weather-rated |
 | B. Raspberry Pi 5 4 GB (board CA$110.29, made to order, with a power supply, case and microSD bought separately) in place of the 8 GB kit | About 155 | The same processor; less memory headroom for running all four receivers at once |
-| A and B together | About 440, plus shipping | Total about CA$2,965–3,045 |
+| A and B together | About 440, plus shipping | Total about CA$3,015–3,095 |
 
 ## Checked on Dec 4, 2026 (evening), with a fallback for each
 

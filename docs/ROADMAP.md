@@ -223,7 +223,8 @@ places and pays for every order.
 - [ ] NGS: the sky check confirmed at aiming (the developer's review of the site photos on Dec 6, 2026 found at least
   one GOES satellite in view; the site details are not published), and the cable route measured on installation day.
 - [ ] NGS: the order (the developer orders and pays), from `ground-station/BUDGET.md` (priced Dec 4, 2026; about
-  CA$3,405–3,485 with the SSD added Dec 7, 2026, or about CA$2,965–3,045 with savings options A and B): replace each estimate with a confirmed price;
+  CA$3,455–3,535 with the SSD and the furnace-room shelf added Dec 7, 2026, or about CA$3,015–3,095 with savings options
+  A and B; the shelf is bought locally): replace each estimate with a confirmed price;
   the replies of Halibut Electronics (EggNOGS: currency, shipping to Canada) and Uputronics (which preamp, stock,
   shipping), asked Dec 4, 2026 (Nooelec answered on the SAWbird temperature on Dec 7); order the dish once the
   L-band feed is back in stock (expected Dec 11, 2026).

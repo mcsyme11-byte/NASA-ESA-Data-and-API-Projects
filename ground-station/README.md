@@ -268,6 +268,8 @@ copy and rules are in `NEDAP-NGS-Data/brand/` (adopted Dec 4, 2026).
   (ladders, scaffolding, safety gear, general tools and the electrician are already on hand).
 - **Dec 7, 2026:** the station computer runs from an SSD (Raspberry Pi SSD Kit, CA$63.56), chosen over
   high-endurance microSD cards for the longest life; the first order now comes to about CA$3,405–3,485.
+- **Dec 7, 2026:** a wall shelf for the furnace room (about CA$50), bought by the developer at a local hardware
+  store; the first order now comes to about CA$3,455–3,535.
 - **Dec 4, 2026:** Raspberry Pi 5, 8 GB; the separate data repository `NEDAP-NGS-Data`, with the transfer handled as
   above; SatNOGS joined with the coarsest position that works.
 - **Dec 4, 2026:** antennas on the roof, the station box indoors at the cable entry, connected by Ethernet; no cable
