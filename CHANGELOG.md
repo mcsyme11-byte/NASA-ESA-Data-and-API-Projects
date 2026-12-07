@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 7, 2026 — NGS: the full parts list
+
+- `ground-station/BUDGET.md`: the mounting, cable run, grounding and electrical, network, safety and tool items
+  added (estimates subtotal CA$1,870; total about CA$4,035–4,115, or CA$3,595–3,675 with options A and B).
+
 ## December 7, 2026 — NGS: SAWbird temperature range confirmed
 
 - `ground-station/BUDGET.md`: Nooelec's answer recorded (rated 0 to 70 °C; expected to work from −40 to 85 °C,

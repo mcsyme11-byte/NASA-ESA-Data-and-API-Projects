@@ -34,17 +34,43 @@ not decide choices.
 | Bias tees (DC injectors), ×2, and one regulated 5 V supply | 60 | Broadband (to 2 GHz or more), SMA; for the dish feed and the SAWbird+ 2m only (the other two amplifiers run from their radios) |
 | Compression F connectors, compression tool, coax stripper | 60 | Spare connectors included |
 | F-to-SMA adapters and short SMA jumpers | 40 | From each coax end to its bias tee and radio |
-| Coax ground blocks ×4, and ground wire | 40 | One per run at the wall entry |
 | IP65 weatherproof boxes ×3 | 45 | For the three LNAs not built into an antenna |
-| Mast, roof or wall mount, clamps | 120 | Chosen with the developer's helper for the roof |
-| Cable clips, sealant, wall-entry plate | 30 | |
 | Winter protection: self-amalgamating tape, electrical tape, cable glands ×6, drain vents, desiccant packs | 50 | "Winter and weather" in `ground-station/README.md` |
-| **Estimates subtotal** | **590** | |
+| **Mounting** (decided Dec 7, 2026: a mast on the back gable wall) | | |
+| Galvanized steel mast pipe, about 1-7/8 in. outside diameter, 14 gauge, 10 ft | 90 | Hot-dip galvanized; heavier than a 1-1/4 in. TV mast, because of the dish; shipping included |
+| Y-style wall brackets with an 18 in. standoff, pair | 45 | Galvanized; the standoff clears the roof overhang |
+| Crossarm (5 ft of the same pipe) and two crossover clamps | 50 | Carries the two EggNOGS about 1 m apart |
+| Stainless lag bolts 3/8 in. × 4 in. with washers (×8), and two siding mounting blocks | 50 | Into the wall framing; the blocks keep the vinyl siding free to move |
+| Backer board (pressure-treated 2 × 8) and through-bolts with a plate | 30 | Where a bracket falls between studs, fitted from the attic |
+| U-bolts and clamps for the QFH, the dish arm and the amplifier boxes | 30 | Stainless or galvanized |
+| **Cable run** (down the back corner, along the side wall to the entry) | | |
+| 1-1/4 in. rigid PVC electrical conduit, 10 ft, ×5 | 60 | Holds the four coax runs with room to spare; a small drain hole at each low point |
+| Conduit straps, couplings, two LB fittings or sweeps, PVC cement | 40 | |
+| UV-rated split loom tubing, 1-1/4 in., about 5 m | 25 | From the mast down to the conduit, and at the drip loops |
+| UV-rated black cable ties and coax clips | 20 | |
+| Weatherproof wall entry (sealed entry box or bushing), a siding mounting block, exterior polyurethane sealant | 40 | The new hole beside the meter |
+| **Grounding and electrical** (sizes confirmed by an electrician under the Canadian Electrical Code) | | |
+| Coax ground blocks ×4 (or one four-port block) | 40 | One per run at the wall entry |
+| Copper ground wire for the mast and the ground blocks, about 20 m | 50 | #10 AWG or larger, as the electrician confirms |
+| Mast ground clamp, ground-wire clamps and an intersystem bonding bridge at the service | 35 | Bonds the station's grounds to the house's electrical ground |
+| A ground rod, only if the electrician requires one (bonded to the service ground) | 40 | Contingent |
+| Electrician's visit to check the grounding and bonding | 200 | Estimate; quoted before booking |
+| Surge protector (CSA-listed) for the station's outlet | 40 | |
+| **Network** (decided Dec 6, 2026) | | |
+| Powerline adapter pair (gigabit) and two network cables | 90 | Bought from a store with easy returns; tested once all the equipment is in hand |
+| **Safety and access** (installation day) | | |
+| Scaffold tower rental, or a lift, for a weekend | 250 | Estimate; the high work is done from it |
+| Ladder stabilizer (standoff) | 60 | For any work from a ladder |
+| Rope (UV-resistant, about 15 m) and a pulley | 40 | The mast and antennas are raised by rope, never carried up a ladder |
+| Safety glasses, work gloves ×2, a hard hat for the helper below | 60 | |
+| **Tools** (unless already owned or borrowed) | | |
+| Stud finder, long 3/8 in. drill bit, angle finder for aiming the dish | 85 | |
+| **Estimates subtotal** | **1,870** | Mounting, cable run, grounding, network, safety and tools added on Dec 7, 2026 (they replace three earlier lines totalling 190) |
 | Shipping and duties | 120–200 | Several retailers, three of them outside Canada |
 
 ## Total
 
-**About CA$2,755–2,835** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
+**About CA$4,035–4,115** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
 price, with its date, before the order is placed.
 
 ## Savings (reviewed Dec 4, 2026)
@@ -63,7 +89,7 @@ For the developer's choice (each trades something):
 |---|---|---|
 | A. An EggNOGS kit with the 137.5 MHz board (Type-F) for Meteor, in place of the Diamond DP-KE137 | About 286, plus the shipping and duty of a separate US order | The same design as the other two antennas, also circularly polarized and omnidirectional, made for weather satellites; assembled by the developer and sealed for winter, where the Diamond comes finished and weather-rated |
 | B. Raspberry Pi 5 4 GB (board CA$110.29, made to order, with a power supply, case and microSD bought separately) in place of the 8 GB kit | About 155 | The same processor; less memory headroom for running all four receivers at once |
-| A and B together | About 440, plus shipping | Total about CA$2,315–2,395 |
+| A and B together | About 440, plus shipping | Total about CA$3,595–3,675 |
 
 ## Checked on Dec 4, 2026 (evening), with a fallback for each
 
