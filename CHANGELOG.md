@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 7, 2026 — NGS: the SSD in the first order
+
+- `ground-station/BUDGET.md`: the Raspberry Pi SSD Kit (CA$63.56) moved into the confirmed prices (decided Dec 7,
+  2026); the first order now about CA$3,405–3,485. README decision and roadmap updated; the ISED question noted as
+  sent.
+
 ## December 7, 2026 — NGS: roadmap after the upload and build guide 1
 
 - `docs/ROADMAP.md`: the upload written and tested (in NEDAP-NGS-Data); the SSD decision and the bench build added.

@@ -223,15 +223,14 @@ places and pays for every order.
 - [ ] NGS: the sky check confirmed at aiming (the developer's review of the site photos on Dec 6, 2026 found at least
   one GOES satellite in view; the site details are not published), and the cable route measured on installation day.
 - [ ] NGS: the order (the developer orders and pays), from `ground-station/BUDGET.md` (priced Dec 4, 2026; about
-  CA$3,340–3,420, or about CA$2,900–2,980 with savings options A and B): replace each estimate with a confirmed price;
+  CA$3,405–3,485 with the SSD added Dec 7, 2026, or about CA$2,965–3,045 with savings options A and B): replace each estimate with a confirmed price;
   the replies of Halibut Electronics (EggNOGS: currency, shipping to Canada) and Uputronics (which preamp, stock,
   shipping), asked Dec 4, 2026 (Nooelec answered on the SAWbird temperature on Dec 7); order the dish once the
   L-band feed is back in stock (expected Dec 11, 2026).
 - [ ] NGS: the station software in `NEDAP-NGS-Data/station/`, from its research and design (`station/DESIGN.md`,
   Dec 6, 2026): the receiving set-up of the four chains (the upload was written and tested on Dec 7, 2026,
   `station/upload/`); then the Data Updates handoff for an "NGS" entry in `dev/data_jobs.json`.
-- [ ] NGS: the developer's decision on the SSD (Raspberry Pi SSD Kit, CA$63.56, recommended Dec 7, 2026,
-  `ground-station/BUDGET.md`); then the bench build, following `NEDAP-NGS-Data/docs/build/1-bench-build.md`.
+- [ ] NGS: the bench build (with the SSD, decided Dec 7, 2026), following `NEDAP-NGS-Data/docs/build/1-bench-build.md`.
 - [ ] NGS: the developer's decision on whether the site names or links the station's SatNOGS page (SatNOGS shows each
   station's rounded position publicly); the credit terms of Roshydromet/Roscosmos (NOAA's, ARISS's and GOES-19's
   details were confirmed on Dec 7, 2026, `NEDAP-NGS-Data/docs/SOURCES.md`).
@@ -250,7 +249,7 @@ places and pays for every order.
   `ground-station/BUDGET.md` ("Additions", estimates of Dec 7, 2026) confirmed part by part, then its own approval
   request, after the first order.
 - [ ] NGS: the ADS-B legal check: ISED's answer to the question of Dec 7, 2026 (no ADS-B-specific guidance found),
-  recorded with its date in `NEDAP-NGS-Data/docs/SOURCES.md`; nothing from ADS-B is published before it. Sharing with a public
+  recorded with its date in `NEDAP-NGS-Data/docs/SOURCES.md` (the question was sent on Dec 7, 2026); nothing from ADS-B is published before it. Sharing with a public
   network (FlightAware or others) is decided after it, with what each network shows of the station checked first.
 - [ ] NGS: the meteor radar: a clear FM channel with a strong station 300–1,500 km away, found by listening at night
   (the choice kept in the private repository only); the echo logger in `NEDAP-NGS-Data/station/`; first showers after

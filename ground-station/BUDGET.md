@@ -22,7 +22,8 @@ not decide choices.
 | Nooelec SAWbird+ 2m (145 MHz LNA, 40 dB, about 200 mA) | Nooelec | 100836 | US$59.95 | 85.37 | Barebones (no case; it goes in an IP65 box) |
 | Raspberry Pi 5 8 GB starter kit (CanaKit, aluminium case, 128 GB microSD, power supply) | RobotShop Canada | RB-Can-51 | CA$312.41 | 312.41 | Made to order |
 | RG6 quad-shield coax, 1,000 ft, 18 AWG solid bare copper, outdoor, PE jacket, black | trueCABLE | 6QSCMXBCBLK_1Krl | US$228.99 | 326.08 | Four runs of about 42 m (168 m). Chosen over TygerWire (CA$149.99, Staples.ca), whose listing does not state a PE jacket, which winter needs; shipping to Canada (or Newegg.ca) to confirm |
-| **Confirmed subtotal** | | | | **2,045.26** | |
+| Raspberry Pi SSD Kit, 256 GB (NVMe SSD on the M.2 HAT+), checked Dec 7, 2026 | DigiKey.ca | SC1675 | CA$63.56 | 63.56 | Added Dec 7, 2026: the station runs from the SSD, which is built for constant writing; the kit's microSD card is kept as a recovery copy (`NEDAP-NGS-Data/station/DESIGN.md`, "Storage") |
+| **Confirmed subtotal** | | | | **2,108.82** | |
 
 ## Estimates (to be priced before ordering)
 
@@ -62,14 +63,8 @@ not decide choices.
 
 ## Total
 
-**About CA$3,340–3,420** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
+**About CA$3,405–3,485** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
 price, with its date, before the order is placed.
-
-## Recommended addition to the first order (Dec 7, 2026; for the developer to decide)
-
-| Part | Retailer | Part number | Price | CAD | Notes |
-|---|---|---|---|---|---|
-| Raspberry Pi SSD Kit, 256 GB (NVMe SSD on the M.2 HAT+) | DigiKey.ca | SC1675 | CA$63.56 | 63.56 | GOES writes pictures all day, which wears a microSD card; the station boots and works from the SSD, and the kit's microSD card is kept as a recovery copy (`NEDAP-NGS-Data/station/DESIGN.md`, "Storage"). Not in the totals above |
 
 ## Additions (planned Dec 7, 2026; priced separately)
 
@@ -126,7 +121,7 @@ For the developer's choice (each trades something):
 |---|---|---|
 | A. An EggNOGS kit with the 137.5 MHz board (Type-F) for Meteor, in place of the Diamond DP-KE137 | About 286, plus the shipping and duty of a separate US order | The same design as the other two antennas, also circularly polarized and omnidirectional, made for weather satellites; assembled by the developer and sealed for winter, where the Diamond comes finished and weather-rated |
 | B. Raspberry Pi 5 4 GB (board CA$110.29, made to order, with a power supply, case and microSD bought separately) in place of the 8 GB kit | About 155 | The same processor; less memory headroom for running all four receivers at once |
-| A and B together | About 440, plus shipping | Total about CA$2,900–2,980 |
+| A and B together | About 440, plus shipping | Total about CA$2,965–3,045 |
 
 ## Checked on Dec 4, 2026 (evening), with a fallback for each
 
