@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 6, 2026 — NGS: station software researched
+
+- The NEDAP Ground Station's software was researched and designed (NEDAP-NGS-Data, `station/DESIGN.md`); the NGS
+  items in `docs/ROADMAP.md` were brought up to date (sky check reviewed, the sellers asked, the software designed).
+
 ## December 6, 2026 — NGS photo list
 
 - The printable list of the photos taken for the NEDAP Ground Station's installation plan was added to

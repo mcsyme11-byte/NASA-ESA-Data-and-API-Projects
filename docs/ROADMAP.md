@@ -220,15 +220,15 @@ to the agencies' data; it adds to the current sources and replaces none. Owned b
 and only signals broadcast for the public are published. Nothing is built before an approved mock-up; the developer
 places and pays for every order.
 
-- [ ] NGS: the sky check for GOES-18 or GOES-19 and the measured cable route from the roof to the station computer
-  (the answers so far are in the handoff of Dec 4, 2026).
+- [ ] NGS: the sky check confirmed at aiming (the developer's review of the site photos on Dec 6, 2026 found at least
+  one GOES satellite in view; the site details are not published), and the cable route measured on installation day.
 - [ ] NGS: the order (the developer orders and pays), from `ground-station/BUDGET.md` (priced Dec 4, 2026; about
   CA$2,755–2,835, or about CA$2,315–2,395 with savings options A and B): replace each estimate with a confirmed price;
-  confirm EggNOGS's currency and shipping to Canada, a Canadian seller of the Diamond DP-KE137, and the Uputronics 435
-  MHz preamp's stock and bias-tee voltage; order the dish once the L-band feed is back in stock (expected Dec 11,
+  the replies of Halibut Electronics (EggNOGS: currency, shipping to Canada), Nooelec (SAWbird temperature ranges) and
+  Uputronics (which preamp, stock, shipping), asked Dec 4, 2026; order the dish once the L-band feed is back in stock (expected Dec 11,
   2026).
-- [ ] NGS: the station's upload software in `NEDAP-NGS-Data/station/` (the repository, its rules and its data check were
-  set up on Dec 4, 2026), and the Data Updates handoff for an "NGS" entry in `dev/data_jobs.json`.
+- [ ] NGS: the station software in `NEDAP-NGS-Data/station/`, from its research and design (`station/DESIGN.md`,
+  Dec 6, 2026): the receiving set-up of the four chains and the upload; then the Data Updates handoff for an "NGS" entry in `dev/data_jobs.json`.
 - [ ] NGS: the developer's decision on whether the site names or links the station's SatNOGS page (SatNOGS shows each
   station's rounded position publicly); the credit terms of NOAA, Roshydromet/Roscosmos and ARISS, and the frequencies
   marked "to confirm" in `NEDAP-NGS-Data/docs/SOURCES.md`.
