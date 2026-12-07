@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 7, 2026 — NGS: ADS-B question to ISED
+
+- `ground-station/README.md` and `docs/ROADMAP.md`: no ISED guidance specific to aircraft data found; the question
+  put to ISED; nothing from ADS-B is published before its answer.
+
 ## December 7, 2026 — NGS: three additions planned
 
 - Handoff of Dec 7, 2026 saved (`docs/handoffs/`): an ADS-B receiver, a meteor radar and an all-sky camera with a

@@ -169,10 +169,10 @@ other source. Its rules are in that repository's `docs/`:
   are published; ISS packet radio carries other people's call signs and positions, so only counts are published.
 - **ADS-B (planned Dec 7, 2026)** is not broadcasting: under subsection 9(2) of the Radiocommunication Act, no one may
   intercept and use or divulge a radiocommunication other than broadcasting, except as prescribed or with the
-  originator's permission (Justice Laws, the Act as current to 2026-05-26). Until ISED's position on aircraft data has
-  been checked and recorded with its source, the site shows aggregate statistics only, with no callsigns,
-  registrations, tracks, positions, coverage map or range ring; whether even statistics count as "use" is part of
-  that check.
+  originator's permission (Justice Laws, the Act as current to 2026-05-26). No ISED guidance specific to aircraft data was found
+  (Dec 7, 2026), so the question was put to ISED; nothing from ADS-B is published before its answer, and then
+  aggregate statistics at most (no callsigns, registrations, tracks, positions, coverage map or range ring) unless the
+  answer allows more.
 - **The meteor radar** records only the timing, strength and length of echoes, never the program it reflects; which
   transmitter it uses is kept private, because its direction narrows down the station's area.
 - **The sky camera** pushes its pictures outward only; its own web page is never opened to the internet. The

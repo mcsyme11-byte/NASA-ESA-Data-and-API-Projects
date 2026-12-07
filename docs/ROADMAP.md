@@ -246,8 +246,8 @@ places and pays for every order.
 - [ ] NGS additions (handoff of Dec 7, 2026; decisions in `ground-station/README.md`): the separate budget in
   `ground-station/BUDGET.md` ("Additions", estimates of Dec 7, 2026) confirmed part by part, then its own approval
   request, after the first order.
-- [ ] NGS: the ADS-B legal check: ISED's position on publishing aircraft data, recorded with its source and date in
-  `NEDAP-NGS-Data/docs/SOURCES.md`; until then the site shows aggregate statistics only. Sharing with a public
+- [ ] NGS: the ADS-B legal check: ISED's answer to the question of Dec 7, 2026 (no ADS-B-specific guidance found),
+  recorded with its date in `NEDAP-NGS-Data/docs/SOURCES.md`; nothing from ADS-B is published before it. Sharing with a public
   network (FlightAware or others) is decided after it, with what each network shows of the station checked first.
 - [ ] NGS: the meteor radar: a clear FM channel with a strong station 300–1,500 km away, found by listening at night
   (the choice kept in the private repository only); the echo logger in `NEDAP-NGS-Data/station/`; first showers after
