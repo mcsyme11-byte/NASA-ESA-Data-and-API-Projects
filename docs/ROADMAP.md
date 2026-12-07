@@ -233,8 +233,8 @@ places and pays for every order.
 - [ ] NGS: the developer's decision on the SSD (Raspberry Pi SSD Kit, CA$63.56, recommended Dec 7, 2026,
   `ground-station/BUDGET.md`); then the bench build, following `NEDAP-NGS-Data/docs/build/1-bench-build.md`.
 - [ ] NGS: the developer's decision on whether the site names or links the station's SatNOGS page (SatNOGS shows each
-  station's rounded position publicly); the credit terms of NOAA, Roshydromet/Roscosmos and ARISS, and the frequencies
-  marked "to confirm" in `NEDAP-NGS-Data/docs/SOURCES.md`.
+  station's rounded position publicly); the credit terms of Roshydromet/Roscosmos (NOAA's, ARISS's and GOES-19's
+  details were confirmed on Dec 7, 2026, `NEDAP-NGS-Data/docs/SOURCES.md`).
 - [ ] NGS: the page `ground-station/`, from the mock-up approved Dec 4, 2026 (`docs/documents/source/2026-12-04 - NGS
   page mock-up.html`), with the NGS patch beside the title; when it goes live, the note to General for the top-menu
   item "Station" (handoff of Dec 4, 2026), then the Image Explorer, Orbit Watch and Learn handoffs.
