@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 7, 2026 — NGS: SAWbird temperature range confirmed
+
+- `ground-station/BUDGET.md`: Nooelec's answer recorded (rated 0 to 70 °C; expected to work from −40 to 85 °C,
+  without warranty outside the rated range); the plan stands.
+
 ## December 6, 2026 — NGS: station software researched
 
 - The NEDAP Ground Station's software was researched and designed (NEDAP-NGS-Data, `station/DESIGN.md`); the NGS

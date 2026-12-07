@@ -224,9 +224,9 @@ places and pays for every order.
   one GOES satellite in view; the site details are not published), and the cable route measured on installation day.
 - [ ] NGS: the order (the developer orders and pays), from `ground-station/BUDGET.md` (priced Dec 4, 2026; about
   CA$2,755–2,835, or about CA$2,315–2,395 with savings options A and B): replace each estimate with a confirmed price;
-  the replies of Halibut Electronics (EggNOGS: currency, shipping to Canada), Nooelec (SAWbird temperature ranges) and
-  Uputronics (which preamp, stock, shipping), asked Dec 4, 2026; order the dish once the L-band feed is back in stock (expected Dec 11,
-  2026).
+  the replies of Halibut Electronics (EggNOGS: currency, shipping to Canada) and Uputronics (which preamp, stock,
+  shipping), asked Dec 4, 2026 (Nooelec answered on the SAWbird temperature on Dec 7); order the dish once the
+  L-band feed is back in stock (expected Dec 11, 2026).
 - [ ] NGS: the station software in `NEDAP-NGS-Data/station/`, from its research and design (`station/DESIGN.md`,
   Dec 6, 2026): the receiving set-up of the four chains and the upload; then the Data Updates handoff for an "NGS" entry in `dev/data_jobs.json`.
 - [ ] NGS: the developer's decision on whether the site names or links the station's SatNOGS page (SatNOGS shows each
