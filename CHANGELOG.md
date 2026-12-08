@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 8, 2026 — Roman's first images
+
+- Roman's card on the solar system map links to NASA's page of Roman's first images (released Dec 7, 2026), and its
+  timeline lists the launch and the release, which also shows in the map page's "Spacecraft news". NASA's Image and
+  Video Library does not yet hold the images; a handoff to Image Explorer shows them in the picture library meanwhile.
+
 ## December 8, 2026 — NGS: Meteor credit and SatNOGS link decided
 
 - `docs/ROADMAP.md`, section 7: the item on the SatNOGS link and the Meteor credit removed, both decided on Dec 7,

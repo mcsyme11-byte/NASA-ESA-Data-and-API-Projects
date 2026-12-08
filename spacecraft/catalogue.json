@@ -551,11 +551,24 @@
    "vehicle": "Falcon Heavy, Kennedy Space Center",
    "where": "L2",
    "about": "NASA's wide-field infrared telescope, with a view a hundred times wider than Hubble's at the same sharpness, working near L2.",
-   "timeline": [],
+   "timeline": [
+    [
+     "2026-08",
+     "Launched on a Falcon Heavy from Kennedy Space Center"
+    ],
+    [
+     "2026-12",
+     "First science images released by NASA (Dec 7)"
+    ]
+   ],
    "links": [
     {
      "label": "NASA: Roman",
      "url": "https://science.nasa.gov/mission/roman-space-telescope/"
+    },
+    {
+     "label": "NASA: Roman's first images",
+     "url": "https://science.nasa.gov/mission/roman-space-telescope/first-images/"
     }
    ],
    "src": {

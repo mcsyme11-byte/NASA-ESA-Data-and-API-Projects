@@ -76,6 +76,9 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
 - [ ] Picture library: tune the ranking further as the developer reviews searches (the weights are in `scoreOf` in
   `image-explorer/app.js`; second and third rounds applied Nov 17, 2026).
 - [ ] Further rounds of changes to the globe, as the developer reviews it.
+- [ ] Roman's first images (released Dec 7, 2026) in the picture library from a list checked by hand, until NASA's
+  Image and Video Library carries them (Image Explorer; handoff of Dec 8, 2026). A weekly check reports when the
+  library has them.
 
 ## 3. Mars Data (live Nov 12, 2026)
 
