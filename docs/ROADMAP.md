@@ -238,8 +238,11 @@ places and pays for every order.
   and scheduling, Meteor LRPT and, last, GOES HRIT; the radio driver and the SatNOGS client are kept.
 - [ ] NGS: the bench build (on the mini PC, decided Dec 7, 2026), following `NEDAP-NGS-Data/docs/build/1-bench-build.md`.
 - [ ] NGS: the developer's decision on whether the site names or links the station's SatNOGS page (SatNOGS shows each
-  station's rounded position publicly); the credit terms of Roshydromet/Roscosmos (NOAA's, ARISS's and GOES-19's
-  details were confirmed on Dec 7, 2026, `NEDAP-NGS-Data/docs/SOURCES.md`).
+  station's rounded position publicly); the credit terms of Roshydromet/Roscosmos, researched on Dec 7, 2026
+  (`NEDAP-NGS-Data/docs/SOURCES.md`, "Meteor terms"): LRPT is a broadcast and Roshydromet's open-data terms ask for the
+  source to be credited, but no operator statement on pictures received directly was found, so the credit stays "to
+  confirm" until the operators' terms page is read directly, SRC Planeta answers, or the developer decides to publish
+  with "Roshydromet / Roscosmos" (NOAA's, ARISS's and GOES-19's details were confirmed on Dec 7, 2026).
 - [ ] NGS: the page `ground-station/`, from the mock-up approved Dec 4, 2026 (`docs/documents/source/2026-12-04 - NGS
   page mock-up.html`), with the NGS patch beside the title; when it goes live, the note to General for the top-menu
   item "Station" (handoff of Dec 4, 2026), then the Image Explorer, Orbit Watch and Learn handoffs.

@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 8, 2026 — NGS: Meteor terms researched
+
+- `docs/ROADMAP.md`, section 7: the Roshydromet/Roscosmos credit terms for Meteor pictures were researched on Dec 7,
+  2026 and recorded in `NEDAP-NGS-Data/docs/SOURCES.md`; the credit line stays "to confirm" and what confirms it is
+  listed.
+
 ## December 8, 2026 — The NEDAP Ground Station's own Claude Project
 
 - The NGS handoff of Dec 7, 2026 received and done: the roadmap's item on the Claude project's instructions and the
