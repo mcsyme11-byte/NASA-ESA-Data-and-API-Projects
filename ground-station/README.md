@@ -13,7 +13,8 @@ planet, while the station sees only its own sky.
 **Status: planned** (decided Dec 4, 2026). The parts are chosen and priced (`ground-station/BUDGET.md`); nothing is
 ordered yet. The station's page on the site (`ground-station/`) starts as a mock-up the developer approves. Its data
 repository, [`NEDAP-NGS-Data`](https://github.com/mcsyme11-byte/NEDAP-NGS-Data), was set up on Dec 4, 2026. The
-work is looked after by the Ground Station (NGS) chat; its to-dos are section 7 of `docs/ROADMAP.md`.
+work is looked after by the NGS chats, in their own Claude Project since Dec 7, 2026 (NGS General, Build & Install,
+Station Software, Data & Publishing); its to-dos are section 7 of `docs/ROADMAP.md`.
 
 The name is written in full, "NEDAP Ground Station (NGS)", the first time on each page: NGS also stands for NOAA's
 National Geodetic Survey.

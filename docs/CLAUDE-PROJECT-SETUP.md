@@ -16,9 +16,9 @@ instructions below name every live project and tool.
      the README, the list of chats); handoffs that belong to no other chat go here;
    - **Repo/Files Maintenance** (since Dec 4, 2026): only the checks and upkeep of the repository and its files, on
      the developer's instructions; it takes no handoffs from other chats and builds nothing;
-   - **Ground Station (NGS)** (since Dec 4, 2026): the NEDAP Ground Station, its page (`ground-station/`) and the
-     data repository `NEDAP-NGS-Data`;
    - **Data Updates:** every scheduled data job (`docs/DATA-UPDATES.md`); other chats send it hand-offs;
+   - the NEDAP Ground Station is not a chat here: it has its own Claude Project, **NEDAP Ground Station (NGS)**
+     (since Dec 7, 2026), reached through handoffs (`docs/handoffs/README.md`);
    - one chat per project or tool: **Asteroid Tracker** (with Sky Finder and the asteroid mining view), **Mars Data**,
      **Image Explorer**, **Orbit Watch**, **Space Weather**, **Exoplanets**, **Planetary Maps**.
 4. When a project or tool is added, add it to the instructions below (and to the project in Claude) in the same
@@ -65,10 +65,14 @@ shared look, Learn, the solar system map and the project-wide documents;
 hand-offs that belong to no other chat go here); Repo/Files Maintenance (only
 the checks and upkeep of the repo and its files, on Malcolm's instructions; it
 takes no hand-offs); Data Updates (owns every scheduled data job; other chats
-send it hand-offs); Ground Station (NGS) (the NEDAP Ground Station); and one
-chat per project: Asteroid Tracker, Mars Data, Image Explorer, Orbit Watch,
-Space Weather, Exoplanets, Planetary Maps. Each chat works only on its own
-project, inside its own folder.
+send it hand-offs); and one chat per project: Asteroid Tracker, Mars Data,
+Image Explorer, Orbit Watch, Space Weather, Exoplanets, Planetary Maps. Each
+chat works only on its own project, inside its own folder. The NEDAP Ground
+Station (NGS) has its own Claude Project, "NEDAP Ground Station (NGS)" (since
+Dec 7, 2026; chats NGS General, Build & Install, Station Software, Data &
+Publishing). Both projects stay in step through docs/handoffs/: any change
+that affects the other project's chats gets a handoff, and the receiver marks
+it Received and Done (docs/handoffs/README.md).
 
 Start every chat by reading the repo: CLAUDE.md, docs/PROJECT-NOTES.md,
 docs/ROADMAP.md, docs/DATA-SOURCES.md, docs/DESIGN.md, docs/DATA-UPDATES.md

@@ -35,10 +35,13 @@ looked after by the General chat; its lessons read the projects' data files and 
 look in `shared/`, Learn, the solar system map in `map/`, and the content of the project-wide documents such as this
 file, the README and the list of chats); **Repo/Files Maintenance** (only the checks and upkeep of the repository and
 its files, on the developer's instructions; it takes no handoffs and builds nothing); **Data Updates** (every
-scheduled data job); **Ground Station (NGS)** (the NEDAP Ground Station: `ground-station/`, not built yet, and the data
-repository `NEDAP-NGS-Data`); and one chat per project or tool, each in its own folder. A handoff goes to the chat
-that owns the work: a project's folder to that project's chat, a data job to Data Updates, anything else to General
-(`docs/handoffs/README.md`).
+scheduled data job); and one chat per project or tool, each in its own folder. The NEDAP Ground Station
+(`ground-station/` and the repositories `NEDAP-NGS-Data` and `NEDAP-NGS-Private`) has its own Claude Project, **NEDAP
+Ground Station (NGS)**, since Dec 7, 2026, with the chats **NGS General**, **Build & Install**, **Station Software**
+and **Data & Publishing**. A handoff goes to the chat that owns the work: a project's folder to that project's chat,
+a data job to Data Updates, the ground station to NGS General, anything else to General. The two Claude Projects
+are kept in step through `docs/handoffs/`: no change that affects the other project's chats goes without a handoff
+(`docs/handoffs/README.md`, "Keeping NEDAP and NGS in step").
 
 Shared code and the look are in `shared/`; documents in `docs/`. It is separate from the Flight Deck Suite and Hot Mic
 (their own repositories), but shares their look.

@@ -214,8 +214,9 @@ item. The Mars Express archive and Gaia are checked first, as the soonest likely
 ## 7. NEDAP Ground Station (NGS) (decided Dec 4, 2026)
 
 The NEDAP Ground Station (NGS) is a receiver built by the developer, so the site can show data received first-hand next
-to the agencies' data; it adds to the current sources and replaces none. Owned by the Ground Station (NGS) chat
-(`ground-station/`, the data repository `NEDAP-NGS-Data`); the plan is in the handoff of Dec 4, 2026
+to the agencies' data; it adds to the current sources and replaces none. Owned by the NGS chats, in their own Claude
+Project since Dec 7, 2026 (`ground-station/`, the data repository `NEDAP-NGS-Data`; handoffs both ways,
+`docs/handoffs/README.md`); the plan is in the handoff of Dec 4, 2026
 (`docs/handoffs/2026-12-04 - portfolio - NGS - the ground station.md`). The station's location is never published,
 and only signals broadcast for the public are published. Nothing is built before an approved mock-up; the developer
 places and pays for every order.

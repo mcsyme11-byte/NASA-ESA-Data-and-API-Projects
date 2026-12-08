@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 7, 2026 — NGS: its own Claude Project
+
+- The NEDAP Ground Station moved to its own Claude Project (NGS General, Build & Install, Station Software, Data &
+  Publishing). `CLAUDE.md`, `docs/CLAUDE-PROJECT-SETUP.md`, `ground-station/README.md` and `docs/ROADMAP.md` updated;
+  `docs/handoffs/README.md` gains "Keeping NEDAP and NGS in step"; a handoff tells General.
+
 ## December 7, 2026 — Picture library order; dropdowns in the look
 
 - The picture library's filters gain Order: Best match, Newest and Oldest. NASA's library cannot sort by date, so
