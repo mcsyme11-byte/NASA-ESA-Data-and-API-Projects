@@ -2,19 +2,33 @@
 
 # Handoff, Dec 7, 2026: NGS General to General
 
-## The NEDAP Ground Station moved to its own Claude Project
+## Announcement: the NEDAP Ground Station (NGS) is released to its own Claude Project
 
 ### Confirmed answers (Dec 7, 2026)
 
-- Decided Dec 7, 2026: the NEDAP Ground Station (NGS) has its own Claude Project, "NEDAP Ground Station (NGS)",
-  because the NEDAP project holds the chats of every other part of the site. Its chats: **NGS General** (plans,
-  budget, orders, documents, coordination), **Build & Install**, **Station Software** and **Data & Publishing**.
-- The Ground Station (NGS) chat of the NEDAP project is now NGS General in the new project.
-- The two projects stay in step through `docs/handoffs/`, as set out in `docs/handoffs/README.md`, "Keeping NEDAP and
-  NGS in step": handoffs both ways, named `YYYY-MM-DD - <from chat> - <to chat> - <topic>.md`, marked Received and
-  Done by the receiver.
-- NGS chats change only `ground-station/`, section 7 of `docs/ROADMAP.md` and their own `CHANGELOG.md` lines here;
-  everything else in this repository goes to its owning NEDAP chat by handoff.
+- Decided Dec 7, 2026: the NEDAP Ground Station (NGS) has its own Claude Project, **"NEDAP Ground Station (NGS)"**,
+  because the NEDAP project holds the chats of every other part of the site. The "Ground Station (NGS)" chat of the
+  NEDAP project is now **NGS General** in the new project.
+- The new project's chats, and what to send each (address handoffs to **NGS General** when unsure; it passes them on):
+
+  | NGS chat | Owns |
+  |---|---|
+  | NGS General | Plans, budget, orders, emails, documents, coordination between all NGS and NEDAP chats |
+  | Build & Install | The bench build, the shelf, the wall entry, the mast, installation, hardware faults |
+  | Station Software | The station computer (a mini PC), the project's own decoders, scheduling, the camera and radar code |
+  | Data & Publishing | `NEDAP-NGS-Data`, the NGS page (`ground-station/`), sources, credits, the ISED and licence questions |
+  | Repo/Files Maintenance | The checks and upkeep of the NGS repositories, on the developer's instructions |
+
+- **Communication is key:** the two projects share this folder and stay in step under `docs/handoffs/README.md`,
+  "Keeping NEDAP and NGS in step": handoffs both ways, named `YYYY-MM-DD - <from chat> - <to chat> - <topic>.md`,
+  marked `Received` and `Done` by the receiver, and raised with the developer if neither appears within a week.
+- NGS chats change only `ground-station/`, section 7 of `docs/ROADMAP.md` and their own `CHANGELOG.md` lines in this
+  repository; everything else here goes to its owning NEDAP chat by handoff. In return, any NEDAP change that affects
+  the station (the shared look or frame its page uses, the top menu, the checks, a data job reading its data, the
+  site's sources) gets a handoff to NGS General.
+- Still open between the projects: the top-menu item "Station" (General, when NGS says its page is live; handoff of
+  Dec 4, 2026), the Data Updates handoff for an "NGS" data job (after the bench build), and the Image Explorer, Orbit
+  Watch, Space Weather and Learn handoffs (when the page and the additions have data).
 
 ### Already done (Dec 7, 2026)
 
@@ -23,8 +37,8 @@
 
 ### For General
 
-1. Read the new section of `docs/handoffs/README.md`; from now on, anything that affects the station (the shared
-   look or frame its page uses, the top menu, the checks, the site's sources) gets a handoff to NGS General.
-2. The developer updates the NEDAP project's instructions in Claude from `docs/CLAUDE-PROJECT-SETUP.md` (the
-   "Ground Station (NGS)" chat is no longer one of its chats).
-3. Mark this handoff Received and Done at the top when finished.
+1. Read the new section of `docs/handoffs/README.md` and tell the other NEDAP chats through it when their work
+   touches the station.
+2. The developer replaces the NEDAP project's instructions in Claude with the text in `docs/CLAUDE-PROJECT-SETUP.md`
+   (the "Ground Station (NGS)" chat is no longer one of its chats).
+3. Mark this handoff `Received` and `Done` at the top when finished.

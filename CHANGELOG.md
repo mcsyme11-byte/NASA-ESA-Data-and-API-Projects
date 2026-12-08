@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 7, 2026 — NGS: the announcement to General
+
+- The handoff to General announcing the NGS project rewritten with its five chats and what each owns; Repo/Files
+  Maintenance added to the NGS chats in `CLAUDE.md`, `docs/handoffs/README.md`, `docs/CLAUDE-PROJECT-SETUP.md` and
+  `ground-station/README.md`.
+
 ## December 7, 2026 — NGS: its own Claude Project
 
 - The NEDAP Ground Station moved to its own Claude Project (NGS General, Build & Install, Station Software, Data &

@@ -70,7 +70,7 @@ Image Explorer, Orbit Watch, Space Weather, Exoplanets, Planetary Maps. Each
 chat works only on its own project, inside its own folder. The NEDAP Ground
 Station (NGS) has its own Claude Project, "NEDAP Ground Station (NGS)" (since
 Dec 7, 2026; chats NGS General, Build & Install, Station Software, Data &
-Publishing). Both projects stay in step through docs/handoffs/: any change
+Publishing, Repo/Files Maintenance). Both projects stay in step through docs/handoffs/: any change
 that affects the other project's chats gets a handoff, and the receiver marks
 it Received and Done (docs/handoffs/README.md).
 
