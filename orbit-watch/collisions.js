@@ -12,7 +12,7 @@
 // 4. The biggest breakups so far (facts.json, from NASA's Orbital Debris Quarterly News).
 
 import { $, $$, esc, load, fmt, big, utc, day, KINDS } from './common.js';
-import { reloadPart } from '../shared/reload.js?v=2026120503';
+import { reloadPart } from '../shared/reload.js?v=2026120701';
 
 
 // ------------------------------------------------------------------ 1. close approaches

@@ -209,7 +209,7 @@ const fillFrame = () => FlatMap.fillFrame(map, view !== 'world');   /* no empty 
 map.once('change:size', fillFrame); if (map.getSize()) fillFrame();
 /* the map's controls (shared/mapframe.js, the same on every map of the site, Nov 20, 2026): + − back to the whole
    world, full screen and the arrow pad, which moves the map a quarter of its width */
-import('../shared/mapframe.js?v=2026120503').then(m => m.mapFrame($('eFrame'), {
+import('../shared/mapframe.js?v=2026120701').then(m => m.mapFrame($('eFrame'), {
   zoomIn: () => map.getView().animate({ zoom: map.getView().getZoom() + 1, duration: 250 }),
   zoomOut: () => map.getView().animate({ zoom: map.getView().getZoom() - 1, duration: 250 }),
   reset: () => fillFrame(),
@@ -388,7 +388,7 @@ async function reloadAll() {
   showNewest();
   return ok;
 }
-import('../shared/reload.js?v=2026120503').then(m => m.reloadPage($('reloadAll'), reloadAll));
+import('../shared/reload.js?v=2026120701').then(m => m.reloadPage($('reloadAll'), reloadAll));
 
 /* play: one step per tick; waits for the map to finish drawing before the next day */
 let timer = null;
@@ -1055,6 +1055,10 @@ $('libFix').addEventListener('click', e => { if (e.target.closest('button')) lib
 const lib = { page: 1, q: '', st: null, busy: false, seq: 0 };
 const libSel = document.querySelectorAll('.libfilters select');
 const typeChips = document.querySelectorAll('.libfilters .seg.type .chip');
+const orderChips = document.querySelectorAll('.libfilters .seg.order .chip');   /* Best match, Newest, Oldest (Dec 7, 2026) */
+const orderOf = () => document.querySelector('.libfilters .seg.order [aria-pressed="true"]')?.dataset.order || 'best';
+/* a picture's date for sorting: NASA's date taken, ESA's year; pictures without one go last either way */
+const dateOf = x => (x.lib ? String(x.year || '') : String(x[2] || '')).slice(0, 10);
 const fromChips = document.querySelectorAll('.libfilters .seg.from .chip');
 /* ---------- one spacecraft's pictures (Dec 4, 2026) ----------
  * craft-pictures.json maps each spacecraft of the solar system map (its key in spacecraft/catalogue.json or past.json)
@@ -1167,8 +1171,13 @@ async function mixedPics(term, n = 6) {
 }
 /* one page of a search: NASA's library (a mission's several phrasings asked together) and ESA's two archives, merged.
    Pictures are sorted by score, taking turns between the libraries within the same score. */
-async function runSearch(q, page, st) {
-  const f = filters(), from = fromSel(), key = fold(q), c = craftOf();
+async function runSearch(q, page, st, wide = !!st?.wide) {
+  const f = filters(), from = fromSel(), key = fold(q), c = craftOf(), order = orderOf();
+  /* Newest (Dec 7, 2026): NASA's library cannot sort by date, so without a From year it is asked for the last two
+     years first (the newest pictures are then among those read), and for every year when that finds nothing */
+  let recent = false;
+  const userFrom = f.year_start;                   /* ESA's pictures are filtered by the years chosen only */
+  if (order === 'new' && !f.year_start && !wide && from !== 'esa') { f.year_start = String((+f.year_end || new Date().getUTCFullYear()) - 2); recent = true; }
   let terms = PRESETS[key] || [q], words = PRESETS[key] ? null : wordsOf(q);
   let esaBase = ESA_PRESETS[key] || (PRESETS[key] ? [] : Object.keys(ESA).map(k => [k, q]));
   if (c) {                                         /* a spacecraft chosen: its pictures, narrowed by any words typed */
@@ -1191,7 +1200,7 @@ async function runSearch(q, page, st) {
   const done = await Promise.allSettled(jobs.map(j => j.p));
   if (jobs.length && done.every(d => d.status === 'rejected')) throw new Error('out of reach');
   const next = { nasa: from !== 'esa' ? terms.map((_, i) => st?.nasa[i] ?? 0) : [], esa: { ...(st?.esa || {}) } }, failed = new Set();
-  const y0 = +f.year_start || 0, y1 = +f.year_end || 9999, byYear = !!(f.year_start || f.year_end);
+  const y0 = +userFrom || 0, y1 = +f.year_end || 9999, byYear = !!(userFrom || f.year_end);
   const ids = new Set(page > 1 ? PICS.map(x => (x.lib || 'nasa') + ' ' + x[7] + ' ' + x[0]) : []), list = [], seen = {};
   jobs.forEach((j, n) => {
     const d = done[n];
@@ -1205,7 +1214,13 @@ async function runSearch(q, page, st) {
       x.n = seen[j.who === 'nasa' ? 'nasa' : x.lib]; list.push(x);
     }
   });
-  list.sort((a, b) => rankOf(b) - rankOf(a) || a.n - b.n);
+  if (recent && page === 1 && !next.nasa.some(Boolean)) return runSearch(q, 1, null, true);
+  next.wide = wide; next.recent = recent || !!st?.recent;
+  if (order === 'best') list.sort((a, b) => rankOf(b) - rankOf(a) || a.n - b.n);
+  else {
+    const dir = order === 'new' ? -1 : 1;
+    list.sort((a, b) => (!dateOf(a) - !dateOf(b)) || dir * dateOf(a).localeCompare(dateOf(b)) || rankOf(b) - rankOf(a));
+  }
   const counts = [];
   if (from !== 'esa' && next.nasa.length) counts.push(['NASA', Math.max(0, ...next.nasa)]);
   for (const a of esaAsk) counts.push([ESA[a[0]].name + (a[2] === 'videos' ? ' videos' : kinds.length > 1 ? ' pictures' : ''), next.esa[slot(a)] ?? 0]);
@@ -1261,7 +1276,11 @@ async function libSearch(append = false, opt = {}) {
       $('libFix').innerHTML = `Showing results for <b>${esc(used)}</b> · <button type="button">search for “${esc(typed)}” instead</button>`;
       $('libFix').hidden = false;
     } else if (!append) $('libFix').hidden = true;
-    render(append, r.list);
+    if (append && orderOf() !== 'best') {        /* Newest, Oldest: the pictures read so far sorted together again */
+      const all = [...PICS, ...r.list], dir = orderOf() === 'new' ? -1 : 1;
+      all.sort((a, b) => (!dateOf(a) - !dateOf(b)) || dir * dateOf(a).localeCompare(dateOf(b)) || rankOf(b) - rankOf(a));
+      render(false, all);
+    } else render(append, r.list);
     const main = $('gallery').querySelectorAll('.pic').length, back = $('gallery2').querySelectorAll('.pic').length;
     if (!append && !r.list.length) say($('gallery'), c ? `No pictures of ${esc(c.name)} found${typed ? ` for “${esc(typed)}”` : ''}${fromSel() === 'esa' && !c.esa ? ' in ESA’s archives; its pictures are in NASA’s library' : ''}. Try fewer words, another library, or pictures and videos.`
       : `Nothing found for “${esc(typed)}”. Try fewer words, another spelling, or pictures and videos.`);
@@ -1271,6 +1290,7 @@ async function libSearch(append = false, opt = {}) {
     const parts = r.counts.filter(c => c[1]).map(([w, n]) => `${w}: ${n.toLocaleString('en-GB')} found`);
     if (r.list.length || PICS.length) parts.push(`${main} shown`);
     if (back) parts.push(`${back} behind the scenes`);
+    if (orderOf() !== 'best' && PICS.length) parts.push(r.st.recent ? 'newest of the last two years' : 'sorted by date');
     parts.push(...r.failed);
     $('libCount').innerHTML = r.total || r.failed.length ? parts.map(p => `<span>${esc(p)}</span>`).join(' · ') : '';
     document.querySelector('.more').hidden = !r.more;
@@ -1279,7 +1299,7 @@ async function libSearch(append = false, opt = {}) {
   } finally { if (my === lib.seq) lib.busy = false; }
 }
 for (const s of libSel) s.addEventListener('change', () => libSearch(false, { exact: true }));
-for (const set of [typeChips, fromChips]) set.forEach((c, i) => c.addEventListener('click', () => { set.forEach((x, j) => x.setAttribute('aria-pressed', i === j)); libSearch(false, { exact: true }); }));
+for (const set of [typeChips, fromChips, orderChips]) set.forEach((c, i) => c.addEventListener('click', () => { set.forEach((x, j) => x.setAttribute('aria-pressed', i === j)); libSearch(false, { exact: true }); }));
 document.querySelector('.more .btn').addEventListener('click', () => libSearch(true));
 $('btsToggle').addEventListener('click', () => setBts($('gallery2').hidden));
 $('gallery2').addEventListener('click', e => { const b = e.target.closest('.pic'); if (b) openViewer(PICS[+b.dataset.j]); });

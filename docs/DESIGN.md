@@ -182,7 +182,7 @@ The parts every page shares, made quiet and alike, in the manner of Apple's own 
 | Updated notice | `.toasts` › `.toast` (`.bad`), from `toast(text)` in `shared/motion.js` | A small notice at the bottom left for 3 seconds, "Updated 13:20" after live data refreshes, or a failure in red; read out politely by screen readers. Added Nov 18, 2026 for Space Weather; any page with live data may use it |
 | Period bar | `.periodbar` › `.seg`, `.period` (`.lbl` + `strong` or a field), `.grow`, a button | Step through weeks, years or days |
 | Filters | `.filters` › `.seg`, `label` + `select`/`input`, `.count` | The filter row above a chart or list |
-| Fields | `input`, `select`, `.field` | 44 px, dark, brass ring on focus |
+| Fields | `input`, `select`, `.field` | 44 px, dark, brass ring on focus. A dropdown's open list is drawn in the look (a card, brass highlight, group titles in small capitals) where the browser allows it (Chrome and Edge 135 and later, since Dec 7, 2026); `shared/footer.js` keeps each dropdown as wide as its longest choice |
 | Search box | `label.bigsearch` › icon `svg`, `input[type=search]`, `.qclear` | Clear appears once there is something to clear; `.large` for a page's main search |
 | Badges | `.badge`, `.badge.nasa`, `.badge.esa`, `.badge.live`, `.badge.warn` | The agency of a source, a status; `.pill`, `.tag`, `.agency` are older names of the same component |
 | What you need | `.need.n-eye`, `.n-bino`, `.n-small`, `.n-large`, `.n-faint` | What is needed to see an object in the sky (Asteroid Tracker and Sky Finder), one colour per instrument |

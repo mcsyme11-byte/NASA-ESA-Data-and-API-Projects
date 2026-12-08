@@ -121,7 +121,7 @@
 
 /* picture library */
 .libfilters { margin-top: var(--sp4); }
-.libfilters select { min-width: 120px; }
+.libfilters select { min-width: max(120px, min(var(--fit, 0px), calc(100vw - 48px))); }   /* at least 120 px; the longest choice where shared/footer.js measures it */
 .gallery > .wide { grid-column: 1 / -1; }
 .gallery { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .pic { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);

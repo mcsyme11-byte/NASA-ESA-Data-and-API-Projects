@@ -487,6 +487,29 @@ select { cursor: pointer; padding-right: var(--sp6); }
 input:hover, select:hover { border-color: var(--brass-dim); }
 input:focus, select:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px rgba(192, 160, 98, .15); }
 input::placeholder { color: var(--faint); font-style: italic; opacity: 1; }
+/* Dropdowns (Dec 7, 2026, after the developer found the browser's own lists glitchy and out of keeping with the look):
+   where the browser lets a page style its dropdown (Chrome and Edge 135 and later), the open list is drawn in the look,
+   on a card with a brass highlight, its groups' titles in small capitals, and the arrow turns as it opens; other
+   browsers keep their own list. Replaces nothing: the closed field keeps the field rules above. */
+@supports (appearance: base-select) {
+  select, select::picker(select) { appearance: base-select; }
+  select { display: inline-flex; align-items: center; gap: var(--sp2); padding-right: var(--sp3); white-space: nowrap; overflow: hidden;
+    min-width: min(var(--fit, 0px), calc(100vw - 48px)); }   /* --fit: the longest choice, set by shared/footer.js */
+  select::picker-icon { flex: none; margin-left: auto; color: var(--brass); transition: rotate .15s var(--ease); }
+  select:open::picker-icon { rotate: 180deg; }
+  select::picker(select) { background: var(--card); color: var(--ink); border: 1px solid var(--line2); border-radius: var(--r-sm);
+    padding: var(--sp1) 0; margin-block: var(--sp1); max-height: min(60vh, 440px); overflow-y: auto;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .45); scrollbar-color: var(--line2) transparent; }
+  select option { min-height: 40px; padding: var(--sp2) var(--sp3); gap: var(--sp2); color: var(--ink); background: none; }
+  select option::checkmark { color: var(--brass); }
+  select option:hover, select option:focus-visible { background: rgba(192, 160, 98, .1); color: var(--brass-bright); outline: none; }
+  select option:checked { color: var(--brass-bright); }
+  select optgroup { padding: var(--sp2) 0 0 var(--sp3); font-size: 11.5px; font-weight: 400; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--brass); }
+  @media (max-width: 760px) { .filters label select { min-width: 0; } }   /* the filter rows' own phone widths stand */
+  select optgroup option { margin-left: calc(-1 * var(--sp3)); padding-left: var(--sp5); font-size: 16px; letter-spacing: 0;
+    text-transform: none; color: var(--ink); }
+}
 /* the search box: an icon, the field and a Clear button that appears once there is something to clear */
 .bigsearch { display: flex; align-items: center; gap: var(--sp3); min-height: 52px; padding: 0 var(--sp3) 0 var(--sp4); background: var(--bg2);
   border: 1px solid var(--line2); border-radius: var(--r); color: var(--brass); }

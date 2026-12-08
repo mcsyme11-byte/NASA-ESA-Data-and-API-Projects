@@ -2,6 +2,17 @@
 
 # Change log
 
+## December 7, 2026 — Picture library order; dropdowns in the look
+
+- The picture library's filters gain Order: Best match, Newest and Oldest. NASA's library cannot sort by date, so
+  Newest asks it for the last two years first (every year when that finds nothing in NASA's library; ESA's pictures
+  keep the years chosen only); the pictures read, with those added by Show more, are sorted together by date, those
+  without a date last, and the count line says "newest of the last two years" or "sorted by date".
+- Dropdowns across the site: where the browser allows it (Chrome and Edge 135 and later), the open list is drawn in
+  the look instead of the browser's own (a card, brass highlight, group titles in small capitals, the arrow turning as
+  it opens); `shared/footer.js` keeps each dropdown as wide as its longest choice, as before, and long choices stay
+  on one line. Other browsers keep their own list. Style version tag raised to 2026120701.
+
 ## December 7, 2026 — NGS: the budget after the detail drawings
 
 - `ground-station/BUDGET.md`: four short USB extension cables and a USB-C adapter for the radios; the conduit is

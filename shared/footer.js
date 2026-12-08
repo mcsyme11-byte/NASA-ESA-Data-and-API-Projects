@@ -916,7 +916,34 @@ function appBar() {
   document.documentElement.classList.add('has-appbar');
 }
 
+/* Dropdowns drawn in the look (shared/theme.css, Dec 7, 2026) take the width of their current choice; the browser's own
+   took the width of the longest, so a dropdown did not change size as it was used. Each dropdown is given that width
+   (--fit, read by theme.css), measured from its choices' text and measured again when its choices change. */
+function fitSelects() {
+  if (!(window.CSS && CSS.supports('appearance', 'base-select'))) return;
+  const ctx = document.createElement('canvas').getContext('2d');
+  const fit = s => {
+    const cs = getComputedStyle(s);
+    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    let w = 0;
+    for (const o of s.options) w = Math.max(w, ctx.measureText(o.textContent.trim()).width);
+    const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) * 2;
+    s.style.setProperty('--fit', `${Math.ceil(w + pad + parseFloat(cs.fontSize) * 1.5)}px`);   /* the text, the padding and the arrow */
+  };
+  const watch = () => {
+    for (const s of document.querySelectorAll('select:not([data-fit])')) {
+      s.dataset.fit = '';
+      fit(s);
+      new MutationObserver(() => fit(s)).observe(s, { childList: true, subtree: true, characterData: true });
+    }
+  };
+  watch();
+  new MutationObserver(watch).observe(document.body, { childList: true, subtree: true });
+  document.fonts?.ready.then(() => document.querySelectorAll('select[data-fit]').forEach(fit));   /* again in the page's own fonts */
+}
+
 function siteTools() {
+  try { fitSelects(); } catch { /* dropdowns keep the width of their current choice */ }
   try { searchButtons(); shortcuts(); sectionLinks(); dropLastVisit(); spy(); } catch { /* the page works without them */ }
   try { termTips(); downloads(); installButton(); offlineCopy(); appBar(); } catch { /* the page works without them */ }
 }
