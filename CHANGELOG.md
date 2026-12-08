@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 8, 2026 (evening) — NGS: the GOES HRIT decoder
+
+- Roadmap section 7: the station's GOES HRIT decoder is finished in software and tested (`NEDAP-NGS-Data`, commit
+  1255bb0); its check on the real station is part of the bench build (NGS Station Software handoff of Dec 8, 2026).
+
 ## December 8, 2026 — Credit wording
 
 - README, the About page and the Project Record credit the developer with the design, direction and testing, and state
