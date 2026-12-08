@@ -259,3 +259,7 @@ python3 dev/check_pages.py --changed   # the pages changed since origin/main, at
 python3 dev/compare_pages.py    # each changed page beside its live version (--all after a change to a shared file)
 sh dev/setup.sh                 # once per copy: the check before every push, and the page check's browser
 ```
+
+## Credit wording (decided Dec 8, 2026)
+
+The developer is credited with the idea, design, direction and testing of the work. AI assistance is stated once, plainly, where the project is credited (README, About page, Project Record): "the code is written with Claude, an AI coding assistant". Never "built with Claude" or "prepared with Claude", and no repeated AI credits elsewhere.

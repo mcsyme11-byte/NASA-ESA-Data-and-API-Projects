@@ -3,7 +3,7 @@
 # NASA and ESA Data Projects
 
 **Learning-and-exploring projects built on real data from NASA and ESA (the European Space Agency) and their APIs.**
-Designed by **Malcolm Syme** and built with Claude.
+Designed, directed and tested by **Malcolm Syme**; the code is written with Claude, an AI coding assistant.
 
 **The site:** https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/
 

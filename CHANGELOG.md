@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 8, 2026 — Credit wording
+
+- README, the About page and the Project Record credit the developer with the design, direction and testing, and state
+  the AI assistance once: the code is written with Claude, an AI coding assistant. The record's cover reads "Compiled
+  automatically, from the project repository". The rule is in `CLAUDE.md` ("Credit wording").
+
 ## December 8, 2026 — Roman's first images
 
 - Roman's card on the solar system map links to NASA's page of Roman's first images (released Dec 7, 2026), and its

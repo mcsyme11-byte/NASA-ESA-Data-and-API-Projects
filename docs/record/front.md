@@ -9,7 +9,7 @@ It is built from the project's public GitHub repository (mcsyme11-byte/NASA-ESA-
 | | |
 |---|---|
 | **Developer** | Malcolm Syme · mcsyme11@gmail.com |
-| **Built with** | Claude (Anthropic) |
+| **Development** | Designed, directed and tested by the developer; code written with Claude (Anthropic), an AI coding assistant |
 | **Repository** | github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects (public) |
 | **The site** | mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects |
 | **Licence** | MIT License (the project's own code and documents); outside data and libraries keep their own terms |
