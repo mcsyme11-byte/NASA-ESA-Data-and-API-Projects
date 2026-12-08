@@ -2,6 +2,15 @@
 
 # Handoff, Dec 7, 2026: NGS General to General
 
+Received 2026-12-08 (General).
+
+Done 2026-12-08 (General): the new section of `docs/handoffs/README.md` read and followed; the project-wide documents
+brought in step (the roadmap's item on the Claude project's instructions, the Project Record's front page and its NGS
+Part intro: the station's own Claude Project and its station computer, a mini PC). The developer replaces the NEDAP
+project's instructions with the text in `docs/CLAUDE-PROJECT-SETUP.md`. Still open, unchanged: the top-menu item
+"Station" (when NGS General says the page is live), the Data Updates handoff for an NGS data job (after the bench
+build), and the Image Explorer, Orbit Watch, Space Weather and Learn handoffs (when there is data).
+
 ## Announcement: the NEDAP Ground Station (NGS) is released to its own Claude Project
 
 ### Confirmed answers (Dec 7, 2026)

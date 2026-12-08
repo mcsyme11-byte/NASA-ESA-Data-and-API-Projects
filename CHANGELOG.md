@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 8, 2026 — The NEDAP Ground Station's own Claude Project
+
+- The NGS handoff of Dec 7, 2026 received and done: the roadmap's item on the Claude project's instructions and the
+  Project Record's front page and NGS Part now say the station has its own Claude Project, "NEDAP Ground Station
+  (NGS)", and that its station computer is a mini PC.
+
 ## December 7, 2026 — NGS: the announcement to General
 
 - The handoff to General announcing the NGS project rewritten with its five chats and what each owns; Repo/Files

@@ -51,7 +51,8 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   showed a layout shift of 0.19 (the week's view drawn first, then hidden for the risk view); the re-run passed and
   local runs pass. Choosing the view before the first frame (from the address, in `<head>`) would remove the race.
 - [ ] The claude.ai project's description and instructions to be pasted again from `docs/CLAUDE-PROJECT-SETUP.md`
-  (they now name Learn, `map/` and the chats of Dec 4, 2026: General, Repo/Files Maintenance and Ground Station (NGS)).
+  (they now name Learn, `map/`, the chats of Dec 4, 2026, General and Repo/Files Maintenance, and, since Dec 7, 2026,
+  the NEDAP Ground Station's own Claude Project in place of a Ground Station chat here).
 - [ ] Polish left from the independent review of Dec 1, 2026 (drawings inside the projects' maps and charts, for their
   chats): place names cut at the edge of Planetary Maps' map; names piling up at the solar system map's starting view
   (Mars and Psyche; Earth, Webb and OSIRIS-APEX); the "0 °C, water freezes" label over the data on Mars Data's daily
