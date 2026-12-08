@@ -6,7 +6,7 @@
 
 - `docs/ROADMAP.md`, section 7: the Roshydromet/Roscosmos credit terms for Meteor pictures were researched on Dec 7,
   2026 and recorded in `NEDAP-NGS-Data/docs/SOURCES.md`; the credit line stays "to confirm" and what confirms it is
-  listed.
+  listed. Roshydromet's and SRC Planeta's own sites, read the same day, state no terms for LRPT pictures.
 
 ## December 8, 2026 — The NEDAP Ground Station's own Claude Project
 
