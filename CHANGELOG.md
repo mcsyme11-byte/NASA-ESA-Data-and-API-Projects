@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 8, 2026 — NGS: Meteor credit and SatNOGS link decided
+
+- `docs/ROADMAP.md`, section 7: the item on the SatNOGS link and the Meteor credit removed, both decided on Dec 7,
+  2026 (`NEDAP-NGS-Data/docs/SOURCES.md` and `docs/PRIVACY.md`); the page item now carries both.
+
 ## December 8, 2026 — NGS: Meteor terms researched
 
 - `docs/ROADMAP.md`, section 7: the Roshydromet/Roscosmos credit terms for Meteor pictures were researched on Dec 7,
