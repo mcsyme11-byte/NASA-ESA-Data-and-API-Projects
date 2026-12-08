@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 8, 2026 — NGS: the GOES products published
+
+- `docs/handoffs/`: Data & Publishing to Station Software, the GOES products published (the seven full-disk bands
+  and the false-colour picture once made; no mesoscale) and the upload's window to be kept per product.
+
 ## December 8, 2026 (evening) — NGS: the GOES HRIT decoder
 
 - Roadmap section 7: the station's GOES HRIT decoder is finished in software and tested (`NEDAP-NGS-Data`, commit
