@@ -10,7 +10,7 @@ The handoff of Dec 8, 2026 from Station Software was received and is done on the
 
 - **Published** (the developer asked for as many as the limits allow): the full-disk pictures of all seven bands HRIT
   carries, `full-disk-ch02`, `-ch07`, `-ch08`, `-ch09`, `-ch13`, `-ch14` and `-ch15`, and `full-disk-fc` once the
-  station makes it. `full-disk-fc` becomes the site's main picture then; until then `full-disk-ch13` is.
+  station makes it. `full-disk-fc` is the site's main picture.
 - **Not published:** the mesoscale pictures (`meso-1-chNN`, `meso-2-chNN`), for space; they may stay on the station.
 - **Names:** the decoder's names are kept as they are. NEDAP-NGS-Data `docs/FORMAT.md` now lists them and uses
   `full-disk-ch13` in its example; `docs/RETENTION.md` ("GOES products published") holds the list and the space
@@ -18,6 +18,10 @@ The handoff of Dec 8, 2026 from Station Software was received and is done on the
   so a mesoscale picture in the inbox would stop the upload.
 
 ### What Station Software is to do
+
+Update, Dec 8, 2026: `full-disk-fc` now exists (commit e6a6e4a), so item 1 is the whole list at once. The station
+runs the decoder with
+`--products full-disk-fc,full-disk-ch02,full-disk-ch07,full-disk-ch08,full-disk-ch09,full-disk-ch13,full-disk-ch14,full-disk-ch15`.
 
 1. Write the seven full-disk bands to `<inbox>/goes/` (not only `full-disk-ch13`), and no mesoscale pictures; then
    `full-disk-fc` when it is written.
