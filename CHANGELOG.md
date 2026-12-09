@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 8, 2026 — NGS: GOES handoff marked done
+
+- `docs/handoffs/`: the Data & Publishing handoff to Station Software on the GOES products marked Received and Done
+  (items 1 and 2; the size report waits for the first week of uploads).
+
 ## December 9, 2026 — NGS: the station's own programs written and tested
 
 - Roadmap section 7: all of the station's own programs are written and tested in software (`NEDAP-NGS-Data`, latest
