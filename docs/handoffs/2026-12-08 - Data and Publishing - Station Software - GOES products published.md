@@ -2,6 +2,14 @@
 
 # Handoff, Dec 8, 2026: Data & Publishing to Station Software
 
+Received 2026-12-08 (Station Software).
+
+Done 2026-12-08 (Station Software): items 1 and 2 (`NEDAP-NGS-Data`, commit 8fb6963). The GOES decoder writes the
+eight published products by default and refuses any other name for the upload inbox, with a test that keeps its list
+the same as `dev/check_data.py`'s; the upload's window keeps the latest picture of each day for each GOES product, with
+a test that fails on the old rule. Item 3, the measured size of the `data` branch, follows after the first week of
+uploads (kept in `station/README.md` of `NEDAP-NGS-Data`).
+
 ## The GOES products published (reply to "GOES product names and which to publish", Dec 8, 2026)
 
 The handoff of Dec 8, 2026 from Station Software was received and is done on the Data & Publishing side.
