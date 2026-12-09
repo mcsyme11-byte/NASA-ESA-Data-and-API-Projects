@@ -238,11 +238,13 @@ places and pays for every order.
   `station/upload/`); then the Data Updates handoff for an "NGS" entry in `dev/data_jobs.json`.
 - [ ] NGS: the project's own decoders (decided Dec 7, 2026), one chain at a time, each run beside the proven decoder
   until their outputs match, then taking its place: ADS-B, then ISS packet radio (APRS), ISS SSTV, pass prediction
-  and scheduling, Meteor LRPT and, last, GOES HRIT; the radio driver and the SatNOGS client are kept. The GOES HRIT
-  decoder is finished in software and tested (Dec 8, 2026; `NEDAP-NGS-Data`, commit 1255bb0); it is still to be
-  checked on the real station at the bench build.
-- [ ] NGS: the bench build (on the mini PC, decided Dec 7, 2026), following `NEDAP-NGS-Data/docs/build/1-bench-build.md`,
-  including the check of the GOES HRIT decoder on the real station.
+  and scheduling, Meteor LRPT and, last, GOES HRIT; the radio driver and the SatNOGS client are kept. All of the
+  station's own programs are written and tested in software (Dec 8, 2026; `NEDAP-NGS-Data`, latest commit df9259e):
+  the GOES HRIT decoder (eight published products, false colour included), Meteor, SSTV, APRS, ADS-B, and the pass
+  scheduler with its runner. What remains needs the bench build: the side-by-side runs beside the proven decoders
+  before each program takes its place.
+- [ ] NGS: the bench build (on the mini PC, decided Dec 7, 2026), following `NEDAP-NGS-Data/docs/build/1-bench-build.md`:
+  each radio's settings, installing the station's services, and the side-by-side runs of the station's own programs.
 - [ ] NGS: the page `ground-station/`, from the mock-up approved Dec 4, 2026 (`docs/documents/source/2026-12-04 - NGS
   page mock-up.html`), with the NGS patch beside the title, the Meteor credit "Roshydromet / Roscosmos" and the link to the station's
   SatNOGS page once its position there is checked as rounded (both decided Dec 7, 2026); when it goes live, the note to General for the top-menu

@@ -2,6 +2,13 @@
 
 # Change log
 
+## December 9, 2026 — NGS: the station's own programs written and tested
+
+- Roadmap section 7: all of the station's own programs are written and tested in software (`NEDAP-NGS-Data`, latest
+  commit df9259e): the GOES HRIT decoder (eight products, false colour included), Meteor, SSTV, APRS, ADS-B and the
+  pass scheduler with its runner; the radios' settings, the services and the side-by-side runs wait for the bench
+  build (NGS Station Software handoff of Dec 8, 2026).
+
 ## December 8, 2026 — NGS: the GOES products published
 
 - `docs/handoffs/`: Data & Publishing to Station Software, the GOES products published (the seven full-disk bands
