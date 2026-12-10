@@ -135,6 +135,13 @@ one GitHub issue labelled `data-health`.
   `phys.json` (or found them unchanged), and the status file shows both parts ok.
 - [ ] Developer testing of the control room (`control-room/`, live since Nov 17, 2026): the page on a phone and a
   computer, and the "Copy for the chat" message when something is wrong.
+- [ ] General (for its chat; handoff of Dec 10, 2026, "Parker Solar Probe at the Sun"): since the Spacecraft data
+  run of Dec 9, 2026 05:25 UTC, `spacecraft/data/positions.json` holds 534 zero positions for Parker Solar Probe
+  (Nov 22, 2026 to about Apr 5, 2027), so the map draws it at the Sun; listed in `dev/known_issues.json` (accuracy)
+  until `spacecraft/fetch_spacecraft.py` skips or replaces them.
+- [ ] Developer decision: add a step to the Spacecraft data job that runs `node dev/check_accuracy.mjs` before the
+  data is saved and keeps the previous `positions.json` when it finds something not already known (the zero
+  positions of Dec 9, 2026 were saved because the data guard does not look at positions).
 - [ ] Mars data is weekly since Dec 10, 2026 (Mondays 09:23 UTC; 14 of 14 runs since Nov 16 successful, no health
   or alert issue): the outside clock's timer "NEDAP Mars data 09:23 UTC" at cron-job.org still starts it on Thursdays
   too; untick Thursday in that timer's schedule (with the developer's approval), then remove this item.

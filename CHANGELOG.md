@@ -8,6 +8,9 @@
   14) succeeded with no data-health or alert issue. `mars-data.yml`, `dev/data_jobs.json` (`runs`, `cron`,
   `max_age_hours` 108 → 192), `docs/DATA-UPDATES.md` and the data collection page changed together; the outside
   clock's Mars timer is left to change at cron-job.org (`docs/ROADMAP.md`, section 4).
+- **Parker Solar Probe at the Sun:** the accuracy check found 534 zero positions for Parker in
+  `spacecraft/data/positions.json` since the Spacecraft data run of Dec 9, 2026 05:25 UTC; recorded in
+  `dev/known_issues.json` and handed to the General chat (handoff of Dec 10, 2026).
 
 ## December 8, 2026 — NGS: GOES handoff marked done
 
