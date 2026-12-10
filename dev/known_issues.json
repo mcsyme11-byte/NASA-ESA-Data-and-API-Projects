@@ -1,21 +1,4 @@
 {
   "_about": "Findings of dev/check_pages.py that are known, handed to the chat that owns the page, and listed in docs/ROADMAP.md. The page check still prints them (marked 'known') but does not fail on them. Each entry: page (as the page check names it), the check, the owning chat, the date and why it waits. Remove an entry in the same change that fixes it; an entry older than 14 days is reported as overdue.",
-  "issues": [
-    {
-      "check": "accuracy",
-      "craft": "parker",
-      "starts": "limits",
-      "owner": "General (the solar system map, spacecraft/fetch_spacecraft.py)",
-      "date": "2026-12-10",
-      "why": "Since the Spacecraft data run of Dec 9, 2026 05:25 UTC, positions.json holds 534 zero positions for Parker Solar Probe (Horizons -96), 2026-11-22 17:24 to about 2027-04-05 UTC, and its check point is 0, 0, 0; the map draws it at the Sun. Handoff of Dec 10, 2026."
-    },
-    {
-      "check": "accuracy",
-      "craft": "parker",
-      "starts": "path",
-      "owner": "General (the solar system map, spacecraft/fetch_spacecraft.py)",
-      "date": "2026-12-10",
-      "why": "Since the Spacecraft data run of Dec 9, 2026 05:25 UTC, positions.json holds 534 zero positions for Parker Solar Probe (Horizons -96), 2026-11-22 17:24 to about 2027-04-05 UTC, and its check point is 0, 0, 0; the map draws it at the Sun. Handoff of Dec 10, 2026."
-    }
-  ]
+  "issues": []
 }

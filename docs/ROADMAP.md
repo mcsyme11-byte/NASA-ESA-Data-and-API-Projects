@@ -219,6 +219,9 @@ item. The Mars Express archive and Gaia are checked first, as the soonest likely
 - [ ] **Exoplanets:** ESA PLATO (launch planned January 2027): its card's note to be updated once it flies.
 - [ ] **Planetary Maps:** Artemis landing regions on the South view, once NASA publishes a current list (DATA-SOURCES.md, Planetary Maps).
   A scheduled task checks NASA's position on the 1st of each month (from Dec 1, 2026) and reports; it changes nothing.
+- [ ] Parker Solar Probe on the solar system map: NASA/JPL Horizons gives 0, 0, 0 km for it from Nov 22, 2026 to about
+  Apr 5, 2027 (seen Dec 9, 2026); the map leaves it out meanwhile and shows it again by itself once Horizons has its
+  positions. If the gap is still there in January 2027, the question goes to JPL's Horizons team (General).
 
 ## 7. NEDAP Ground Station (NGS) (decided Dec 4, 2026)
 

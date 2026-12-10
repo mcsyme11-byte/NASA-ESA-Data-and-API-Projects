@@ -119,6 +119,31 @@ def vectors(hid, center, start, stop, step):
     return res.get('result', '') + res.get('error', '')
 
 
+def covered(rows):
+    """The rows Horizons really has. Since Dec 9, 2026 Horizons gives 0, 0, 0 km for Parker Solar Probe (-96) from
+    Nov 22, 2026 to about Apr 5, 2027, a gap in its trajectory file; a position of exactly 0, 0, 0 is no position (no
+    craft is at the centre of its body), so only the unbroken run of real rows around today is kept, or else the last
+    run before today (the map then has no position for the craft after that run, instead of one at the centre)."""
+    if not rows or not any(r[1] == 0 and r[2] == 0 and r[3] == 0 for r in rows):
+        return rows
+    runs, cur = [], []
+    for r in rows:
+        if r[1] == 0 and r[2] == 0 and r[3] == 0:
+            if cur:
+                runs.append(cur)
+            cur = []
+        else:
+            cur.append(r)
+    if cur:
+        runs.append(cur)
+    jd_now = 2440587.5 + time.time() / 86400
+    for run in runs:
+        if run[0][0] <= jd_now <= run[-1][0]:
+            return run
+    before = [run for run in runs if run[-1][0] < jd_now]
+    return before[-1] if before else (runs[0] if runs else [])
+
+
 def table(hid, center, rng, step):
     """Horizons vectors over rng (a two-item list, changed in place to the dates Horizons covers): (lines, text)."""
     text = ''
@@ -143,7 +168,7 @@ def table(hid, center, rng, step):
         p = [v.strip() for v in line.split(',')]
         if len(p) >= 5:
             rows.append((float(p[0]), round(float(p[2])), round(float(p[3])), round(float(p[4]))))
-    return rows, text
+    return covered(rows), text
 
 
 def route_for(p, now):
@@ -216,14 +241,18 @@ def samples_for(c, now):
     if '$$SOE' not in text:
         print('  %-28s %s: no positions (%s)' % (c['name'], hid, text.strip()[:160].replace('\n', ' ')))
         return None
-    xyz, jd0 = [], None
+    rows = []
     for line in text.split('$$SOE', 1)[1].split('$$EOE', 1)[0].strip().splitlines():
         p = [v.strip() for v in line.split(',')]
-        if len(p) < 5:
-            continue
-        jd0 = float(p[0]) if jd0 is None else jd0
-        xyz += [round(float(p[2])), round(float(p[3])), round(float(p[4]))]
-    print('  %-28s %s: %d positions around %s, from %s' % (c['name'], hid, len(xyz) // 3, center, rng[0]))
+        if len(p) >= 5:
+            rows.append((float(p[0]), round(float(p[2])), round(float(p[3])), round(float(p[4]))))
+    n_all, rows = len(rows), covered(rows)
+    if len(rows) < 3:
+        print('  %-28s %s: no positions (Horizons gives 0, 0, 0 for its dates)' % (c['name'], hid))
+        return None
+    jd0, xyz = rows[0][0], [v for row in rows for v in row[1:]]
+    gap = '' if len(rows) == n_all else ' (%d of %d: Horizons gives 0, 0, 0 for the rest)' % (len(rows), n_all)
+    print('  %-28s %s: %d positions around %s, from %s%s' % (c['name'], hid, len(xyz) // 3, center, rng[0], gap))
     out = {'horizons': hid, 'parent': center, 'jd0': jd0, 'step': step_days, 'xyz': xyz}
     if center == 'Sun' and step_days > 0.1:
         # every 2 hours for 10 days either side of today (Dec 5, 2026): samples days apart cut the corners of a flyby
@@ -252,7 +281,8 @@ def check_point(hid, center, jd0, step, n, now, name=''):
         p = [v.strip() for v in line.split(',')]
         if abs(float(p[0]) - mid) > 1e-5:
             return None
-        return [float(p[0]), round(float(p[2])), round(float(p[3])), round(float(p[4]))]
+        pt = [float(p[0]), round(float(p[2])), round(float(p[3])), round(float(p[4]))]
+        return None if pt[1:] == [0, 0, 0] else pt          # 0, 0, 0: Horizons has no position there (Parker, Dec 2026)
     except Exception as e:                                 # never stops the run
         print('    %s: no check point this run (%s)' % (name, str(e)[:80]))
         return None

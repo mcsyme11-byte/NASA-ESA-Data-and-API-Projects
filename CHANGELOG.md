@@ -2,6 +2,13 @@
 
 # Change log
 
+## December 10, 2026 — Parker Solar Probe no longer drawn at the Sun
+
+- Since Dec 9, 2026 NASA/JPL Horizons gives 0, 0, 0 km for Parker Solar Probe (-96) from Nov 22, 2026 to about
+  Apr 5, 2027, and the map drew it at the Sun. `spacecraft/fetch_spacecraft.py` now treats a position of exactly
+  0, 0, 0 as no position; Parker's data ends on Nov 22, 2026, the map leaves it out and says so under "How to read
+  this" until Horizons has its positions again, and the accuracy check passes without the two known issues.
+
 ## December 10, 2026 — ESA NEOCC's answer recorded
 
 - ESA's NEO Coordination Centre answered on Dec 10, 2026: the credit line "ESA NEO Coordination Centre (©ESA)" with

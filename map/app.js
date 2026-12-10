@@ -1208,6 +1208,14 @@ function belowMap() {
   const set = (id, html) => { const e = $(id); if (e && e.innerHTML !== html) e.innerHTML = html; };
   if (ast) set('nsAst', fmt(ast.n));
   const act = craft.filter((c) => !c.past && !c.info.fleet), at = {};
+  // a craft Horizons gives no position for today (Parker Solar Probe since Dec 9, 2026: 0, 0, 0 km from Nov 22, 2026 to
+  // about Apr 5, 2027, left out of the data by spacecraft/fetch_spacecraft.py): named here, with its last position's date
+  const jdNow = Date.now() / DAY + 2440587.5;
+  const gaps = act.filter((c) => c.samples && !c.local && !c.rec && !c.site && !relAt(c, jdNow)).map((c) => {
+    const s = c.samples, last = s[0] + s[1] * ((s.length - 2) / 3 - 1);
+    return `${esc(c.info.name)} (NASA/JPL Horizons has no position for it after ${esc(new Date(msFromJd(last)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }))}; it returns when Horizons does)`;
+  });
+  set('gapNote', gaps.length ? ` Also left out for now: ${gaps.join('; ')}.` : '');
   for (const c of act) { const w = placeOf(c); at[w] = (at[w] || 0) + 1; }
   if (craftOk === false) { set('nsCraft', '—'); set('nsCraftNote', 'could not be loaded just now'); }
   if (act.length) {

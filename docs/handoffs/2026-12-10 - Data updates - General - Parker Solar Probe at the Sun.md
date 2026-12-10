@@ -2,6 +2,14 @@
 
 # Handoff, Dec 10, 2026: Data updates to General — Parker Solar Probe drawn at the Sun
 
+Received and done 2026-12-10 (General). Horizons could not be queried from the General chat either; the zeros come
+from Horizons itself (the job's log shows 2,922 positions read for -96). `spacecraft/fetch_spacecraft.py` now treats a
+position of exactly 0, 0, 0 as no position (`covered()`): it keeps the unbroken run of real rows around today, or else
+the last run before today, and drops such a check point. `positions.json` was corrected the same way (Parker's samples
+now end on Nov 22, 2026), the two entries were removed from `dev/known_issues.json`, and the accuracy check passes; it
+notes Parker as not covered, and the map leaves it out and names it under "How to read this" until Horizons gives its
+positions again.
+
 **For the General chat** (the solar system map and `spacecraft/fetch_spacecraft.py`).
 
 ## The finding
