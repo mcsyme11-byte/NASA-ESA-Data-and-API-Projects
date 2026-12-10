@@ -1,7 +1,7 @@
 {
  "job": "spacecraft-data",
  "workflow": ".github/workflows/spacecraft-data.yml",
- "last_data_change": "2026-12-09T17:58:44Z",
+ "last_data_change": "2026-12-10T05:29:30Z",
  "sources": {
   "checks": {
    "state": "ok",
@@ -17,7 +17,6 @@
  "notes": [
   "Tianwen-2 not found in Horizons (Tianwen-2, Tianwen 2)",
   "Tianwen-1 not found in Horizons (Tianwen-1, Tianwen 1)",
-  "Chang'e 7 not found in Horizons (Chang'e 7, Chang'e-7, Change 7, CE-7)",
-  "not found: CelesTrak stopped answering (HTTP 500); no further CelesTrak request this run; 63 craft read, 2 kept from the previous file"
+  "Chang'e 7 not found in Horizons (Chang'e 7, Chang'e-7, Change 7, CE-7)"
  ]
 }
