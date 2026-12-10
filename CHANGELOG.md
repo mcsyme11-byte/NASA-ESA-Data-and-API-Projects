@@ -11,6 +11,9 @@
 - **Parker Solar Probe at the Sun:** the accuracy check found 534 zero positions for Parker in
   `spacecraft/data/positions.json` since the Spacecraft data run of Dec 9, 2026 05:25 UTC; recorded in
   `dev/known_issues.json` and handed to the General chat (handoff of Dec 10, 2026).
+- **The famous passes refreshed:** the Asteroid data run of Dec 10, 2026 at 06:17 UTC wrote
+  `asteroid-tracker/data/famous.json` (8 passes, `updated` moved to Dec 10), 30 days after Nov 9; the next run did
+  not ask Horizons again, so no handoff to the Asteroid Tracker chat was needed. Roadmap item closed.
 
 ## December 8, 2026 — NGS: GOES handoff marked done
 

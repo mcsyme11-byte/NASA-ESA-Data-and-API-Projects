@@ -114,11 +114,6 @@ one GitHub issue labelled `data-health`.
 - [ ] Roman's first images (released Dec 7, 2026, 3:30 p.m. Eastern): checked on Dec 8, 2026 in NASA's Image and Video
   Library under "Nancy Grace Roman Space Telescope", the keyword of the picture library's Spacecraft filter.
 
-- [ ] Confirm the monthly refresh of `asteroid-tracker/data/famous.json` around December 9, 2026: the script asks
-  Horizons again 30 days after the file's `updated` date (Nov 9, 2026), not on the first of the month, so nothing ran
-  on Dec 1 (checked Dec 2, 2026). The log then shows "famous.json written" or "famous.json: no change". Note for the
-  Asteroid Tracker chat: when nothing changed, `updated` is not moved forward, so from then on every run asks Horizons
-  for the famous passes again (twice a day) until a pass changes.
 - [ ] Confirm the retry of a failed source by the late scheduled run (added Dec 4, 2026, `failed_sources` in
   `dev/datajob.py`): the next time a source fails, the gate of GitHub's late start says "goes ahead as the retry"
   and the source is read again (CelesTrak only after its two hours). Occasion: on Dec 3, 2026 CelesTrak timed out for
