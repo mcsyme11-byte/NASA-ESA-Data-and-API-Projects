@@ -14,7 +14,7 @@ name: Mars data
 
 on:
   schedule:
-    - cron: '23 9 * * 1,4'    # Mondays and Thursdays, 09:23 UTC
+    - cron: '23 9 * * 1'      # Mondays, 09:23 UTC (weekly since Dec 10, 2026)
   workflow_dispatch:
 
 permissions:

@@ -35,8 +35,8 @@
    }
   },
   "mars-data": {
-   "name": "Mars data", "project": "Mars Data", "href": "mars-data/", "runs": "Mondays and Thursdays",
-   "cron": ["23 9 * * 1,4"], "max_age_hours": 108, "grace_hours": 0,
+   "name": "Mars data", "project": "Mars Data", "href": "mars-data/", "runs": "Mondays",
+   "cron": ["23 9 * * 1"], "max_age_hours": 192, "grace_hours": 0,
    "data": ["mars-data/data/"], "scripts": ["mars-data/analysis/update.py", "mars-data/analysis/validate.py", "mars-data/analysis/make_page_data.py"],
    "about": "New weather measurements from Curiosity and Perseverance as NASA releases them, cleaned, checked and charted.",
    "sources": {

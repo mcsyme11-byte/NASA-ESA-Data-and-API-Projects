@@ -23,7 +23,7 @@ files and the daily health check. Decided Nov 14, 2026.
 | Asteroid data (`asteroid-data.yml`) | 06:17 and 14:47 daily; after a fetch script changes. A second job, "Within reach", about once a month (see below) | NASA/JPL CAD, SBDB, Horizons, Sentry; ESA NEOCC; NASA NeoWs (key: `NASA_API_KEY`); monthly: NASA/JPL NHATS and SBDB physical data | `asteroid-tracker/data/` (monthly: `reach.json`, `phys.json`) | `asteroid-data.json` |
 | Spacecraft data (`spacecraft-data.yml`) | 05:23 and 17:53 daily; after a change to the catalogue or the past missions | NASA/JPL Horizons, CelesTrak (the element groups downloaded once by `orbit-watch/fetch_orbits.py --only gp --keep`, read with `--from`, since Nov 19, 2026); link check once a day; reads `spacecraft/catalogue.json` and `spacecraft/past.json` (both edited by hand) | `spacecraft/data/` (`positions.json`, `tle.json`, `links.json`, `routes.json`) | `spacecraft-data.json` |
 | Astronaut photos (`astronaut-photos.yml`) | 07:41 and 19:11 daily | NASA Gateway to Astronaut Photography of Earth (key: `EOL_API_KEY`, or the public Latest ISS Imagery set) | `image-explorer/data/astronaut.json` | `astronaut-photos.json` |
-| Mars data (`mars-data.yml`) | 09:23 Mondays and Thursdays | NASA PDS (Curiosity REMS, Perseverance MEDA); ESA PSA (Mars Express MaRS) | `mars-data/data/` | `mars-data.json` |
+| Mars data (`mars-data.yml`) | 09:23 Mondays (weekly since Dec 10, 2026; Mondays and Thursdays before) | NASA PDS (Curiosity REMS, Perseverance MEDA); ESA PSA (Mars Express MaRS) | `mars-data/data/` | `mars-data.json` |
 | Place and map lists (`build-places.yml`) | 03:37 on January, April, July and October 2; by hand with "names only" for just the Moon and Mars names | GeoNames; Natural Earth; the IAU's planetary names from NASA Solar System Treks or the USGS Gazetteer | `image-explorer/data/` (features, globe places, map lines, countries, names); `planet-maps/data/names-mars.json`, `names-moon.json` | `build-places.json` |
 | Orbit data (`orbit-data.yml`) | 11:13 and 23:13 daily (at least five hours from Spacecraft data, which also reads CelesTrak's active list) | CelesTrak: elements (CSV) of the active satellites and three debris clouds, the satellite catalogue (`pub/satcat.csv`), SOCRATES Plus close passes | `orbit-watch/data/` (`objects.json`, `heights.json`, `close.json`) | `orbit-data.json` |
 | Exoplanets data (`exoplanets-data.yml`) | 11:43 Tuesdays and Wednesdays; the measurements (`exoplanets-build.yml`) only by hand | NASA Exoplanet Archive (TAP, `pscomppars`) | `exoplanets/data/planets.json`, `summary.json` | `exoplanets-data.json` |
@@ -174,7 +174,7 @@ changes.
 | Asteroid data | 30 | 24 |
 | Spacecraft data | 30 | 24 |
 | Astronaut photos | 30 | 48 |
-| Mars data | 108 | 0 |
+| Mars data | 192 | 0 |
 | Place and map lists | 2400 | 0 |
 | Rover routes | 30 | 48 |
 | Orbit data | 30 | 24 |

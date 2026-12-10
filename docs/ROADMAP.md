@@ -97,7 +97,7 @@ Plan confirmed Nov 11, 2026 (see PROJECT-NOTES.md): three missions, updated auto
   page in the same change.
 
 **Automatic updates**
-- Reducing the job to weekly is listed under Data updates (section 4).
+- The job runs weekly since Dec 10, 2026 (Data updates, section 4).
 
 **Page**
 - [ ] Developer testing of the reload buttons (added Nov 19, 2026) on the Mars Data home page and the charts page, on a
@@ -135,8 +135,9 @@ one GitHub issue labelled `data-health`.
   `phys.json` (or found them unchanged), and the status file shows both parts ok.
 - [ ] Developer testing of the control room (`control-room/`, live since Nov 17, 2026): the page on a phone and a
   computer, and the "Copy for the chat" message when something is wrong.
-- [ ] Mars data: reduce the job to weekly once it has run without trouble for a few weeks (from about December 10,
-  2026); change `mars-data.yml` and `max_age_hours` in `dev/data_jobs.json` (to 192) together.
+- [ ] Mars data is weekly since Dec 10, 2026 (Mondays 09:23 UTC; 14 of 14 runs since Nov 16 successful, no health
+  or alert issue): the outside clock's timer "NEDAP Mars data 09:23 UTC" at cron-job.org still starts it on Thursdays
+  too; untick Thursday in that timer's schedule (with the developer's approval), then remove this item.
 
 ## 5. Orbit & Space Watch (planned Nov 17, 2026; all four tools live since Nov 17)
 

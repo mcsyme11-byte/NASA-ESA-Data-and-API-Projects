@@ -2,6 +2,13 @@
 
 # Change log
 
+## December 10, 2026 — Data updates: Mars data weekly
+
+- **Mars data** runs on Mondays at 09:23 UTC instead of Mondays and Thursdays: every run since Nov 16, 2026 (14 of
+  14) succeeded with no data-health or alert issue. `mars-data.yml`, `dev/data_jobs.json` (`runs`, `cron`,
+  `max_age_hours` 108 → 192), `docs/DATA-UPDATES.md` and the data collection page changed together; the outside
+  clock's Mars timer is left to change at cron-job.org (`docs/ROADMAP.md`, section 4).
+
 ## December 8, 2026 — NGS: GOES handoff marked done
 
 - `docs/handoffs/`: the Data & Publishing handoff to Station Software on the GOES products marked Received and Done
