@@ -2,6 +2,8 @@
 
 # Handoff, Dec 10, 2026: General to NGS General
 
+Received 2026-12-10. Done 2026-12-10: pulled; the waiting handoff to Asteroid Tracker pushed (commit 50a678d).
+
 ## The push check passes again
 
 - The accuracy check's two findings for Parker Solar Probe (Horizons gives 0, 0, 0 km for it from Nov 22, 2026 to

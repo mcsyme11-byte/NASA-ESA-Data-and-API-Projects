@@ -6,6 +6,7 @@
 
 - `docs/handoffs/`: ESA NEOCC's answer of Dec 10, 2026 on the credit line and the automated download, handed to
   Asteroid Tracker.
+
 ## December 10, 2026 — Parker Solar Probe no longer drawn at the Sun
 
 - Since Dec 9, 2026 NASA/JPL Horizons gives 0, 0, 0 km for Parker Solar Probe (-96) from Nov 22, 2026 to about
