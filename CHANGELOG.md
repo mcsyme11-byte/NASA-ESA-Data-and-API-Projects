@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 10, 2026 — NGS: the Finance chat
+
+- The NGS project's sixth chat, Finance (funding and grants for the station), added to the chat lists in `CLAUDE.md`,
+  `docs/handoffs/README.md`, `docs/CLAUDE-PROJECT-SETUP.md` and `ground-station/README.md`.
+
 ## December 10, 2026 — Handoff: ESA NEOCC's answer
 
 - `docs/handoffs/`: ESA NEOCC's answer of Dec 10, 2026 on the credit line and the automated download, handed to

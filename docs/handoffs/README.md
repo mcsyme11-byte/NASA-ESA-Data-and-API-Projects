@@ -21,7 +21,8 @@ not an instruction to it.
 ## Keeping NEDAP and NGS in step (decided Dec 7, 2026)
 
 The NEDAP Ground Station moved to its own Claude Project on Dec 7, 2026, with five chats: NGS General (plans, budget,
-orders, documents, coordination), Build & Install, Station Software, Data & Publishing and Repo/Files Maintenance. The two Claude Projects
+orders, documents, coordination), Build & Install, Station Software, Data & Publishing, Repo/Files Maintenance and Finance (funding and
+grants, since Dec 10, 2026). The two Claude Projects
 share this folder, so neither is left behind:
 
 - **Name:** `YYYY-MM-DD - <from chat> - <to chat> - <topic>.md`, for example

@@ -38,7 +38,7 @@ its files, on the developer's instructions; it takes no handoffs and builds noth
 scheduled data job); and one chat per project or tool, each in its own folder. The NEDAP Ground Station
 (`ground-station/` and the repositories `NEDAP-NGS-Data` and `NEDAP-NGS-Private`) has its own Claude Project, **NEDAP
 Ground Station (NGS)**, since Dec 7, 2026, with the chats **NGS General**, **Build & Install**, **Station Software**,
-**Data & Publishing** and **Repo/Files Maintenance**. A handoff goes to the chat that owns the work: a project's folder to that project's chat,
+**Data & Publishing**, **Repo/Files Maintenance** and **Finance** (funding and grants, since Dec 10, 2026). A handoff goes to the chat that owns the work: a project's folder to that project's chat,
 a data job to Data Updates, the ground station to NGS General, anything else to General. The two Claude Projects
 are kept in step through `docs/handoffs/`: no change that affects the other project's chats goes without a handoff
 (`docs/handoffs/README.md`, "Keeping NEDAP and NGS in step").
