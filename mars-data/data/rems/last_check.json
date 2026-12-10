@@ -1,15 +1,27 @@
 {
-  "checked": "2026-12-07 09:24 UTC",
-  "archive_chunks": 42,
-  "archive_last_chunk": "SOL_04710_04843",
-  "last_sol": 4843,
-  "processed_chunks": [],
+  "checked": "2026-12-10 09:32 UTC",
+  "archive_chunks": 43,
+  "archive_last_chunk": "SOL_04844_04967",
+  "last_sol": 4967,
+  "processed_chunks": [
+    "SOL_04844_04967"
+  ],
   "processed_uv_files": [],
-  "new_sols": [],
-  "errata_sha256": "b12c15435bc715d67f8917bbf9be5d9f92fe8167404caf2db941443b4c9adb99",
-  "errata_changed": false,
-  "meda_processed_chunks": [],
-  "meda_new_sols": [],
-  "meda_last_sol": 1859,
+  "new_sols": [
+    4844,
+    4967,
+    124
+  ],
+  "errata_sha256": "a5f1ef035deb5bea1ea8ff14348af9ef6f57b2309b0bc025f62dd726ee10a41a",
+  "errata_changed": true,
+  "meda_processed_chunks": [
+    "sol_1860_1979"
+  ],
+  "meda_new_sols": [
+    1860,
+    1979,
+    107
+  ],
+  "meda_last_sol": 1979,
   "mex_profiles": 0
 }
