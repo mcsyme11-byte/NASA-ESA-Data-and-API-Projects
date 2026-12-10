@@ -2,6 +2,14 @@
 
 # Change log
 
+## December 10, 2026 — ESA NEOCC's answer recorded
+
+- ESA's NEO Coordination Centre answered on Dec 10, 2026: the credit line "ESA NEO Coordination Centre (©ESA)" with
+  the list's date is appropriate, downloading the lists twice a day is acceptable, and an original NEOCC graphic keeps
+  its NEOCC attribution; a new, stable NEOCC API is planned, to run beside the present addresses for a while. Recorded
+  in `docs/DATA-SOURCES.md` (NEOCC section) and `docs/PROJECT-NOTES.md` (the Nov 9 decision, confirmed). No page shows
+  an NEOCC graphic. The roadmap item now watches for the new API.
+
 ## December 10, 2026 — Data updates: Mars data weekly
 
 - **Mars data** runs on Mondays at 09:23 UTC instead of Mondays and Thursdays: every run since Nov 16, 2026 (14 of

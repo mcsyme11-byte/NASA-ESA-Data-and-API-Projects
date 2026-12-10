@@ -1398,3 +1398,12 @@ filter), next to NASA's figures, never in place of them. Checked against ESA's "
 - **Credit line, shown wherever the figures appear:** "ESA NEO Coordination Centre (©ESA)", with the list's date. If
   ESA asks for a different form, it is changed in `index.html`, `object.html`, `map.html`, `risk.js`, `object.js`,
   `app.js`, `CREDITS.md` and the Credits page. Contact for questions: the NEOCC (`neocc@esa.int`).
+- **NEOCC's answer, Dec 10, 2026** (to the email of Dec 5, 2026):
+  - the credit line "ESA NEO Coordination Centre (©ESA)" with the list's date is appropriate, so it stays as it is;
+  - downloading the lists automatically twice a day is acceptable;
+  - NEOCC plans a new, stable API. The present download addresses and the new API will run in parallel for a
+    transition period, and the new API will be announced in a news item on the NEOCC portal
+    (`https://neo.ssa.esa.int/`). When it is announced, the job (`asteroid-tracker/fetch_risk.py`, run by the Data
+    updates chat's workflow) moves to it within the transition period;
+  - no further terms, except that any original NEOCC graphic reproduced on the site keeps its NEOCC attribution.
+    Checked Dec 10, 2026: no page shows an NEOCC graphic; the site uses the lists' figures and links to NEOCC's pages.

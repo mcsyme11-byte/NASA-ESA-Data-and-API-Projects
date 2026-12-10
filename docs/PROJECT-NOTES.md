@@ -364,7 +364,9 @@ How NASA and ESA Data Projects is built, the decisions made so far, and how to r
 - **Decided Nov 9, 2026 (licence position):** ESA's NEOCC portal has no licence of its own and refers to ESA's general
   terms, which allow educational and informational use with ESA's credit. The figures are shown with the credit
   "ESA NEO Coordination Centre (©ESA)" and no ESA logo; if a question arises, the NEOCC is asked by email
-  (`neocc@esa.int`).
+  (`neocc@esa.int`). Confirmed by the NEOCC on Dec 10, 2026: the credit line with the list's date is appropriate,
+  downloading twice a day is acceptable, and an original NEOCC graphic, if one is ever reproduced, keeps its NEOCC
+  attribution; a new, stable NEOCC API is planned (`docs/DATA-SOURCES.md`, NEOCC section).
 - **Decided Nov 11, 2026 (Image Explorer):** the developer asked for fixes to the map's tap card ("Open water" in the
   Sahara), more detail on the Earth map, more points on the globe, and astronaut photos without waiting for the key.
   Done: country, feature and distance on the tap card; Blue Marble under the day's pictures; coastlines, borders,

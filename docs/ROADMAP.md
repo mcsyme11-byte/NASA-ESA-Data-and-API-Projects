@@ -68,8 +68,10 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   on Nov 14, 2026): calibration on the Moon or a planet and the Calibrate button's dot turning green; the markers
   lining up with the real Moon, planets and bright stars; an asteroid's diamond and path; switching target with the
   row of names in the camera view; the ISS or Tiangong passes.
-- [ ] ESA NEOCC's answer on the credit line and on downloading the risk list twice a day: email to `neocc@esa.int`
-  drafted Nov 19, 2026, sent by the developer; record the answer in `docs/DATA-SOURCES.md`.
+- [ ] ESA NEOCC's new, stable API (NEOCC's answer of Dec 10, 2026, `docs/DATA-SOURCES.md`): watch the news on the
+  NEOCC portal (`https://neo.ssa.esa.int/`); when the API is announced, check it against its documentation, move
+  `asteroid-tracker/fetch_risk.py` to it during the transition period while the old addresses still answer, and send
+  the Data updates chat a hand-off if the job's workflow, schedule or files change.
 
 ## 2. Image Explorer (version 1 live Nov 9, 2026; home page Nov 12)
 
