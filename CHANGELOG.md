@@ -2,6 +2,16 @@
 
 # Change log
 
+## December 11, 2026 — NGS: prices, the ISS amplifier, the coax source and the sky-quality sensor
+
+- `ground-station/BUDGET.md`: the SAWbird NOAA at US$49.95 (was US$39.95); the Nooelec SAWbird+ 2m, no longer sold,
+  replaced by the RTL-SDR Blog Wideband LNA V2 behind a GPIO Labs 144–148 MHz bandpass filter, still powered by an
+  external bias tee; the coax from Amazon.ca if about CA$330 or less delivered, otherwise from trueCABLE and collected
+  in the US; the Uputronics estimate at CA$126 (£67 with UK VAT). First order about CA$3,630–3,710 (about
+  CA$3,340–3,420 with option A).
+- Additions: a sky-quality sensor (Adafruit TSL2591, read by the sky camera's Pi with the project's own software),
+  about CA$20; additions about CA$1,260–1,310. `ground-station/README.md` and `docs/ROADMAP.md` (section 7) updated.
+
 ## December 10, 2026 — NGS: the Finance chat
 
 - The NGS project's sixth chat, Finance (funding and grants for the station), added to the chat lists in `CLAUDE.md`,

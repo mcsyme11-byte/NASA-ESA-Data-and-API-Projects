@@ -18,19 +18,20 @@ not decide choices.
 | EggNOGS kit, 145.9 MHz phasing board, Type-F connector (ISS) | Halibut Electronics | EggNOGS | $79.00 + $10.00 | 126.74 | Currency (taken as USD) and shipping to Canada to be confirmed with the seller |
 | EggNOGS kit, 436.5 MHz phasing board, Type-F connector (SatNOGS) | Halibut Electronics | EggNOGS | $79.00 + $10.00 | 126.74 | As above |
 | RTL-SDR Blog V4L, dongle only, ×4 | rtl-sdr.com | V4L | 4 × US$37.95 | 216.16 | Ships from China; 2–4 weeks or more; the buyer pays any duties |
-| Nooelec SAWbird NOAA (137 MHz LNA, 20 dB, about 80 mA) | Nooelec | 100852 | US$39.95 | 56.89 | Ships to Canada |
-| Nooelec SAWbird+ 2m (145 MHz LNA, 40 dB, about 200 mA) | Nooelec | 100836 | US$59.95 | 85.37 | Barebones (no case; it goes in an IP65 box) |
-| RG6 quad-shield coax, 1,000 ft, 18 AWG solid bare copper, outdoor, PE jacket, black | trueCABLE | 6QSCMXBCBLK_1Krl | US$228.99 | 326.08 | Four runs of about 42 m (168 m). Chosen over TygerWire (CA$149.99, Staples.ca), whose listing does not state a PE jacket, which winter needs; shipping to Canada (or Newegg.ca) to confirm |
-| **Confirmed subtotal** | | | | **1,732.85** | |
+| Nooelec SAWbird NOAA (137 MHz LNA, 20 dB, about 80 mA) | Nooelec | 100852 | US$49.95 | 71.13 | Ships to Canada; price checked Dec 11, 2026 (was US$39.95) |
+| RTL-SDR Blog Wideband LNA V2 (100 MHz–6 GHz, noise figure under 1 dB, 3–5 V bias-tee powered) | rtl-sdr.com | Wideband-LNA-V2 | US$19.95 | 28.41 | The ISS amplifier (decided Dec 11, 2026), in place of the Nooelec SAWbird+ 2m, no longer sold; ordered with the radios; in its own case, inside an IP65 box. Checked Dec 11, 2026 |
+| GPIO Labs 144–148 MHz bandpass filter (SMA, about 2.8 dB loss; 45 dB down at 88 MHz, 28 dB at 108 MHz) | GPIO Labs (Toronto, via Tindie) | 144–148 MHz BPF | US$48.00 | 68.35 | Between the antenna and the LNA, so FM broadcast, airband and pager signals cannot overload it; covers all of 144–148 MHz (SSTV and APRS); ships from Canada. Checked Dec 11, 2026 |
+| RG6 quad-shield coax, 1,000 ft, 18 AWG solid bare copper, outdoor, PE jacket, black | Amazon.ca (trueCABLE) | ASIN B094STH648 | To be read on the day | 326.08 | Four runs of about 42 m (168 m). Chosen over TygerWire (CA$149.99, Staples.ca), whose listing does not state a PE jacket, which winter needs. trueCABLE ships within the US only (Dec 10, 2026). Decided Dec 11, 2026: bought on Amazon.ca if the delivered price is about CA$330 or less; otherwise from trueCABLE (US$228.99 less a 5% code) and collected in the US. The CAD shown is trueCABLE's price until Amazon.ca's is read |
+| **Confirmed subtotal** | | | | **1,758.48** | |
 
 ## Estimates (to be priced before ordering)
 
 | Part | CAD (estimate) | Notes |
 |---|---|---|
-| Uputronics 435 MHz Cubesat filtered preamp (430–440 MHz) | 80 | Listed at €48 by one reseller (last items); stock and the current bias-tee voltage to confirm |
+| Uputronics 435 MHz Cubesat filtered preamp (430–440 MHz) | 126 | Uputronics (UK), Dec 11, 2026: 434 MHz HABAmp/CubeSAT £67, 440 MHz CubeSAT £82, with UK VAT (an export order may cost less); at about 1.88 CAD per GBP. Bias-tee input 5 V at most, so the radio's 4.5 V suits it. The variant for 435–438 MHz to confirm with Uputronics |
 | EggNOGS loops and ground plane material, ×2 | 40 | Copper or aluminium rod and sheet, cut to the kit's measurements |
 | 2-inch Schedule 40 PVC pipe, ×2 | 25 | The EggNOGS masts |
-| Bias tees (DC injectors), ×2, and one regulated 5 V supply | 60 | Broadband (to 2 GHz or more), SMA; for the dish feed and the SAWbird+ 2m only (the other two amplifiers run from their radios) |
+| Bias tees (DC injectors), ×2, and one regulated 5 V supply | 60 | Broadband (to 2 GHz or more), SMA; for the dish feed and the 2 m LNA only (the other two amplifiers run from their radios). Kept for the 2 m LNA (decided Dec 11, 2026): its maker gives no current, a reseller gives 150 mA, too close to the radio's 180 mA |
 | Compression F connectors, compression tool, coax stripper | 60 | Spare connectors included |
 | F-to-SMA adapters and short SMA jumpers | 40 | From each coax end to its bias tee and radio |
 | IP65 weatherproof boxes ×3 | 45 | For the three LNAs not built into an antenna |
@@ -61,12 +62,12 @@ not decide choices.
 | Short USB 3 extension cables ×4 (0.3–0.5 m) and one USB-C to USB-A adapter | 25 | The radios are too wide to plug in side by side, and the computer has three USB-A ports and one USB-C |
 | **Furnace room** (added Dec 7, 2026) | | |
 | Wall shelf with brackets and wall anchors, about 24 in. wide and 12 in. deep (steel or wood) | 50 | Holds the station computer, the radios, the bias tees and their supply, the switch, the powerline adapter and the camera's PoE injector; bought by the developer at a local hardware store, not online; placed by the shelf rules (clear of the electrical panel and the water heater's flue, off the floor) |
-| **Estimates subtotal** | **1,705** | Mounting, cable run, grounding and network added on Dec 7, 2026 (they replace three earlier lines totalling 190); the furnace-room shelf, the station computer, its USB cables and the larger conduit added the same day. Not bought (decided Dec 7, 2026): ladders, scaffolding, safety gear, general tools and the electrician, which the developer already has |
+| **Estimates subtotal** | **1,751** | Mounting, cable run, grounding and network added on Dec 7, 2026 (they replace three earlier lines totalling 190); the furnace-room shelf, the station computer, its USB cables and the larger conduit added the same day. Not bought (decided Dec 7, 2026): ladders, scaffolding, safety gear, general tools and the electrician, which the developer already has |
 | Shipping and duties | 120–200 | Several retailers, three of them outside Canada |
 
 ## Total
 
-**About CA$3,560–3,640** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
+**About CA$3,630–3,710** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
 price, with its date, before the order is placed.
 
 ## Additions (planned Dec 7, 2026; priced separately)
@@ -90,6 +91,7 @@ apart from the first order and approved separately after it. US-dollar prices at
 | Fisheye lens, 1.55 mm, f/1.5–2.0, CS mount, 180–185°, all-sky class | eBay listing (Arecont 1.55 mm), US$129.99 | 185.10 | Estimate until a Canadian or direct seller is found; the cheaper M12 fisheye with an adapter is the fallback |
 | Clear acrylic dome, about 100 mm | Estimate | 30 |  |
 | Dew and frost heater for the dome | Estimate | 20 | Needed in an Alberta winter |
+| Sky-quality sensor: Adafruit TSL2591 light sensor (product 1980), under the dome, read by the camera's Pi over I2C | Adafruit, US$6.95 (PiShop.ca in Canada); estimate with wires | 20 | Added Dec 11, 2026. The project's own software turns its readings into sky brightness (magnitudes per square arcsecond): an estimate, not a calibrated reading. Chosen over the Unihedron SQM-LU, about CA$390 with its weatherproof housing |
 | PoE HAT for the Pi 5 (802.3af/at, 5 V and 12 V outputs) | Waveshare, PoE HAT (F) | 28.42 | Power and network over one cable |
 | PoE+ injector (802.3at), indoors | Estimate | 40 |  |
 | Outdoor-rated Cat6 cable, about 40 m, with plugs | Estimate | 60 | Runs with the coax in the conduit |
@@ -102,10 +104,10 @@ apart from the first order and approved separately after it. US-dollar prices at
 | Camera mount at the top of the mast, crossarm extension, U-bolts | Estimate | 40 |  |
 | Small network switch (5 ports), for the station computer and the camera on one powerline adapter | Estimate | 25 | |
 | Extra F connectors and SMA adapters | Estimate | 20 | The coax for the two extra runs comes from the same 1,000 ft spool (six runs of about 35 m use about 210 m of its 305 m) |
-| **Parts subtotal** | | **1,141** | ADS-B 241, meteor radar 94, sky camera 646, shared 160 (the larger conduit moved to the first order on Dec 7, 2026) |
+| **Parts subtotal** | | **1,161** | ADS-B 241, meteor radar 94, sky camera 666, shared 160 (the larger conduit moved to the first order on Dec 7, 2026) |
 | Shipping and duties | | 100–150 | |
 
-**Additions total: about CA$1,240–1,290.** Ladders, tools and the electrician are on hand, as for the first order.
+**Additions total: about CA$1,260–1,310.** Ladders, tools and the electrician are on hand, as for the first order.
 
 ## Savings (reviewed Dec 4, 2026)
 
@@ -122,7 +124,7 @@ For the developer's choice (each trades something):
 | Option | Saving (CAD) | What changes |
 |---|---|---|
 | A. An EggNOGS kit with the 137.5 MHz board (Type-F) for Meteor, in place of the Diamond DP-KE137 | About 286, plus the shipping and duty of a separate US order | The same design as the other two antennas, also circularly polarized and omnidirectional, made for weather satellites; assembled by the developer and sealed for winter, where the Diamond comes finished and weather-rated |
-| With option A | | Total about CA$3,270–3,350. (Option B, a smaller Raspberry Pi, was withdrawn on Dec 7, 2026, when the station computer became a mini PC.) |
+| With option A | | Total about CA$3,340–3,420. (Option B, a smaller Raspberry Pi, was withdrawn on Dec 7, 2026, when the station computer became a mini PC.) |
 
 ## Checked on Dec 4, 2026 (evening), with a fallback for each
 
@@ -133,7 +135,8 @@ For the developer's choice (each trades something):
 | A Canadian seller of the Diamond DP-KE137 | None found (Ham Radio Outlet in the US, WiMo in Germany, UK dealers) | Option A (EggNOGS 137.5 MHz) removes the need; otherwise Ham Radio Outlet, with duty and shipping |
 | SAWbird operating temperature | Answered by Nooelec on Dec 7, 2026: rated 0 to 70 °C; expected to work from −40 to 85 °C, but not warrantied outside the rated range | 1. Settled: the plan stands. 2. Each amplifier sits in a sealed IP65 box where its own heat (under 1 W) keeps it a little above the outside air, and the first winter is watched through the station's status (a failing amplifier shows as missing passes) |
 | SAWbird NOAA current | Nooelec's product page gives about 80 mA (its support table says 30 mA) | Still within the radio's 180 mA bias tee; about 0.14 V lost in 42 m |
-| RG6 with a PE jacket | trueCABLE RG6 quad-shield outdoor (PE jacket, solid copper), above | Shipping to Canada, or the same cable through Newegg.ca, to confirm |
+| RG6 with a PE jacket | trueCABLE RG6 quad-shield outdoor (PE jacket, solid copper), above; trueCABLE ships within the US only and offers no student discount (Dec 10, 2026); Amazon.ca lists the same cable in black (Dec 11, 2026) | 1. Amazon.ca, if about CA$330 or less delivered. 2. Fallback: trueCABLE direct, collected in the US |
+| ISS amplifier | Nooelec's SAWbird+ 2m (100836) is no longer listed (Dec 11, 2026) | 1. Settled: the RTL-SDR Blog Wideband LNA V2 behind the GPIO Labs 144–148 MHz filter, above. 2. Fallback: GPIO Labs' Ultra LNA with the same filter |
 
 ## Later, not in the first order
 

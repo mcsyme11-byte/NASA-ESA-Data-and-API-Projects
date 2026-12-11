@@ -25,12 +25,12 @@ National Geodetic Survey.
 |---|---|---|---|---|---|
 | HRIT full-Earth pictures and EMWIN bulletins | GOES-18 (West, 137.0° W) or GOES-19 (East, 75.2° W), chosen by the sky check | 1694.1 MHz (L-band) | Discovery Dish with its L-band feed | Built into the feed (two LNAs and filters, about 38 dB) | The latest full-Earth pictures, all day and night |
 | LRPT weather pictures | Meteor-M N2-3 and N2-4 | About 137.1 and 137.9 MHz (they change; checked before use) | Diamond DP-KE137 QFH (127–139 MHz) | Nooelec SAWbird NOAA (20 dB, about 80 mA) | The pictures of each pass, a few a day |
-| ISS SSTV pictures | The International Space Station, during announced ARISS events | 145.800 MHz | EggNOGS, 145.9 MHz board | Nooelec SAWbird+ 2m (40 dB, about 200 mA) | The pictures received during each event |
+| ISS SSTV pictures | The International Space Station, during announced ARISS events | 145.800 MHz | EggNOGS, 145.9 MHz board | RTL-SDR Blog Wideband LNA V2 behind a GPIO Labs 144–148 MHz bandpass filter (decided Dec 11, 2026; the SAWbird+ 2m is no longer sold) | The pictures received during each event |
 | ISS packet radio (APRS) | The International Space Station | 145.825 MHz | Same as SSTV | Same | **Counts only** ("packets heard this week"), never the messages |
 | Amateur and CubeSat telemetry | Many, scheduled by the SatNOGS network | About 435–438 MHz | EggNOGS, 436.5 MHz board | Uputronics 435 MHz filtered preamp | The station's observations, shared with SatNOGS under CC BY-SA 4.0 |
 | Later (planned Dec 7, 2026): aircraft (ADS-B) | Aircraft, not satellites | 1090 MHz | A 1090 MHz vertical antenna at the end of the crossarm | A filtered 1090 MHz LNA, bias-tee powered | **Statistics only** (aircraft heard per hour and day, busiest hours, records), never callsigns, registrations, tracks or positions, until the legal check allows more |
 | Later (planned Dec 7, 2026): meteor radar | Echoes of a distant FM broadcast station off meteor trails | An FM channel (88–108 MHz) chosen by listening | A small FM-band Yagi pointed at the transmitter | None at first | Meteors per hour, shower nights against normal nights, echo spectrograms; never the station's program, and never which transmitter is used |
-| Later (planned Dec 7, 2026): the sky camera | The sky itself (aurora, meteors, clouds, stars) | Visible light | A Raspberry Pi HQ camera with a 1.55 mm fisheye lens under a dome, at the top of the mast | None | The latest frame, tonight's timelapse, last night's keogram, star trails and meteor count |
+| Later (planned Dec 7, 2026): the sky camera | The sky itself (aurora, meteors, clouds, stars) | Visible light | A Raspberry Pi HQ camera with a 1.55 mm fisheye lens under a dome, at the top of the mast, with a TSL2591 light sensor for sky brightness (added Dec 11, 2026) | None | The latest frame, tonight's timelapse, last night's keogram, star trails and meteor count |
 | Later: the hydrogen line | The Milky Way (radio astronomy) | 1420 MHz | The same dish with a hydrogen-line feed | In the feed | A small radio-astronomy section (not in the first order) |
 
 Not received or not published: NOAA's APT broadcasts (ended in 2025), Inmarsat messages (private), Metop and other
@@ -99,7 +99,7 @@ the worst case), against the gain of the amplifier at the antenna:
 |---|---|---|---|
 | GOES, 1694 MHz | About 11.5 dB, plus 2.1 dB in the feed's own 6 m cable | About 38 dB (in the feed) | Ample |
 | Meteor, 137 MHz | About 2.8 dB | 20 dB (SAWbird NOAA) | Ample |
-| ISS, 145.9 MHz | About 2.9 dB | 40 dB (SAWbird+ 2m) | Ample |
+| ISS, 145.9 MHz | About 2.9 dB, plus about 2.8 dB in the filter before the LNA | The Wideband LNA V2's gain (not stated by its maker at 145 MHz; measured on delivery) | Good |
 | SatNOGS, 436.5 MHz | About 5.2 dB | The Uputronics preamp's gain (checked on delivery) | Good |
 
 Loss per 100 ft interpolated from Belden 7916A's nominal figures (2.6 dB at 211 MHz, 4.1 dB at 500 MHz, 7.8 dB at
@@ -113,12 +113,12 @@ copper and an estimated shield resistance):
 |---|---|---|---|
 | SAWbird NOAA (Meteor) | About 80 mA (Nooelec's product page) | 0.14 V | Its radio's own bias tee (about 4.35 V at the amplifier) |
 | Uputronics 435 MHz preamp (SatNOGS) | About 50 mA (to confirm on delivery) | 0.09 V | Its radio's own bias tee (4.4 V at the amplifier) |
-| SAWbird+ 2m (ISS) | About 200 mA | 0.36 V | An external bias tee on a regulated 5 V supply (about 4.6 V at the amplifier) |
+| Wideband LNA V2 (ISS) | Not stated by its maker (a reseller gives 150 mA) | Up to 0.27 V | An external bias tee on a regulated 5 V supply (about 4.7 V at the amplifier) |
 | Dish feed (GOES) | About 200–240 mA | Up to 0.43 V | An external bias tee on the same 5 V supply (about 4.6 V at the feed) |
 
-The two larger amplifiers draw more than a radio can give, so they get external bias tees (DC injectors) from one 5 V
-supply in the station box, and their radios' own bias tees stay off. Every amplifier runs on 3.3–5 V (the SAWbird+
-series' range), so all four get enough. The voltage at each antenna end is measured during the first tests.
+The dish feed draws more than a radio can give, and the 2 m LNA's current is not stated by its maker (a reseller gives 150 mA, close to the radio's limit), so they get external bias tees (DC injectors) from one 5 V
+supply in the station box, and their radios' own bias tees stay off. Every amplifier runs on 3.3–5 V or less (3.3–5 V for the
+SAWbird series, 3–5 V for the Wideband LNA V2), so all four get enough. The voltage at each antenna end is measured during the first tests.
 
 ## The station computer and software
 

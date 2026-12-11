@@ -236,11 +236,13 @@ places and pays for every order.
 - [ ] NGS: the sky check confirmed at aiming (the developer's review of the site photos on Dec 6, 2026 found at least
   one GOES satellite in view; the site details are not published), and the cable route measured on installation day.
 - [ ] NGS: the order (the developer orders and pays), from `ground-station/BUDGET.md` (priced Dec 4, 2026; about
-  CA$3,560–3,640 with the mini PC, the furnace-room shelf, the USB cables and the larger conduit of Dec 7, 2026, or
-  about CA$3,270–3,350 with savings option A; the shelf is bought locally; the mini PC's price is confirmed on the day of ordering): replace each estimate with a confirmed price;
+  CA$3,630–3,710 with the mini PC, the furnace-room shelf, the USB cables and the larger conduit of Dec 7, 2026, and the
+  prices of Dec 11, 2026, or about CA$3,340–3,420 with savings option A; the shelf is bought locally; the mini PC's price is confirmed on the day of ordering): replace each estimate with a confirmed price;
   the replies of Halibut Electronics (EggNOGS: currency, shipping to Canada) and Uputronics (which preamp, stock,
   shipping), asked Dec 4, 2026 (Nooelec answered on the SAWbird temperature on Dec 7); order the dish once the
-  L-band feed is back in stock (expected Dec 11, 2026).
+  L-band feed is back in stock (expected Dec 11, 2026); the coax from Amazon.ca if about CA$330 or less delivered,
+  otherwise from trueCABLE and collected in the US, and the ISS amplifier as the RTL-SDR Blog Wideband LNA V2 behind a
+  GPIO Labs 144–148 MHz filter (both decided Dec 11, 2026; the SAWbird+ 2m is no longer sold).
 - [ ] NGS: the station software in `NEDAP-NGS-Data/station/`, from its research and design (`station/DESIGN.md`,
   Dec 6, 2026): the receiving set-up of the four chains (the upload was written and tested on Dec 7, 2026,
   `station/upload/`); then the Data Updates handoff for an "NGS" entry in `dev/data_jobs.json`.
@@ -274,7 +276,9 @@ places and pays for every order.
 - [ ] NGS: the meteor radar: a clear FM channel with a strong station 300–1,500 km away, found by listening at night
   (the choice kept in the private repository only); the echo logger in `NEDAP-NGS-Data/station/`; first showers after
   the spring installation (decided Dec 7, 2026: not the Quadrantids).
-- [ ] NGS: the sky camera and its program (decided Dec 7, 2026: written for NGS): capture with day and night exposure,
+- [ ] NGS: the sky camera and its program (decided Dec 7, 2026: written for NGS), with a sky-quality sensor (an Adafruit
+  TSL2591 under the dome, read by the camera's Pi; decided Dec 11, 2026, the readings turned into sky brightness by the
+  project's own software, as an estimate): capture with day and night exposure,
   the 20° horizon mask, no location overlay or metadata, the latest frame and tonight's timelapse, then keograms and
   star trails, then meteor detection; the push to the `data` branch every 10–15 minutes with the history squashed once
   a night, and the page reading the files from the data repository, so the site is never rebuilt for it (GitHub Pages
