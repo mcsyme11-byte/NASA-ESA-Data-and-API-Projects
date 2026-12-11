@@ -258,7 +258,10 @@ places and pays for every order.
 - [ ] NGS: the page `ground-station/`, from the mock-up approved Dec 4, 2026 (`docs/documents/source/2026-12-04 - NGS
   page mock-up.html`), with the NGS patch beside the title, the Meteor credit "Roshydromet / Roscosmos" and the link to the station's
   SatNOGS page once its position there is checked as rounded (both decided Dec 7, 2026); when it goes live, the note to General for the top-menu
-  item "Station" (handoff of Dec 4, 2026), then the Image Explorer, Orbit Watch and Learn handoffs.
+  item "Station" (handoff of Dec 4, 2026), then the Image Explorer, Orbit Watch and Learn handoffs. When the sections
+  for the additions are planned: whether and how sky brightness from the sky-quality sensor is shown (for example
+  tonight's darkest reading beside the latest sky frame), from a mock-up the developer approves, labelled as an
+  estimate, with the date and hour only (decided Dec 11, 2026; NEDAP-NGS-Data `docs/PRIVACY.md`).
 - [ ] NGS, General: when the NGS chat's note says the page is live, "Station" after Map in the top menu of every page,
   the NEDAP Ground Station in `SECTIONS` and `PAGES`, the menu in `CLAUDE.md` and `docs/DESIGN.md`, then the page check
   at every width (the top bar looked at by eye from 901 to 1040 px) and `dev/compare_pages.py --all` (handoff of

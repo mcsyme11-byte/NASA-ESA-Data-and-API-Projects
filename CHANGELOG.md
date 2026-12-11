@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 11, 2026 — NGS: sky brightness on the station page planned
+
+- `docs/ROADMAP.md`, section 7: the NGS page item gains the sky-quality sensor's sky brightness, shown from an
+  approved mock-up and labelled as an estimate, when the sections for the additions are planned.
+
 ## December 11, 2026 — NGS: prices, the ISS amplifier, the coax source and the sky-quality sensor
 
 - `ground-station/BUDGET.md`: the SAWbird NOAA at US$49.95 (was US$39.95); the Nooelec SAWbird+ 2m, no longer sold,
