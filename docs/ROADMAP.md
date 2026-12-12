@@ -297,8 +297,9 @@ places and pays for every order.
   `dev/data_jobs.json`.
   - Done Dec 11, 2026: the camera's program (`station/skycam/`) and the sky-brightness reader (`station/skyq/`),
     tested on made-up data. Decided Dec 11, 2026 by the developer: the pictures are published, although a starry
-    all-sky picture shows the station's latitude. Open: the published formats (Data & Publishing) and the lens
-    measured at the bench.
+    all-sky picture shows the station's latitude. Done Dec 11–12, 2026: the formats and checks (Data & Publishing)
+    and the upload publishing the camera's, the brightness's and the radar's files (Station Software). Open: the
+    lens measured and the services installed at the bench (Build & Install), and the page sections.
 - [ ] NGS: the page sections for the additions (Live sky, meteors per hour, aircraft statistics), each from a mock-up
   the developer approves; Space Weather (aurora nights) and Learn (how radio hears meteors) by handoff.
 - [ ] NGS later: the hydrogen-line feed (radio astronomy, 1420 MHz; not in the first budget).

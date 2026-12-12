@@ -8,8 +8,6 @@ Done 2026-12-08 (Station Software): items 1 and 2 (NEDAP-NGS-Data commit 8fb6963
 published products by default and refuses others; the upload keeps a daily picture per product, with a test. Item 3
 waits for the first week of uploads.
 
-Received 2026-12-08 (Station Software).
-
 Done 2026-12-08 (Station Software): items 1 and 2 (`NEDAP-NGS-Data`, commit 8fb6963). The GOES decoder writes the
 eight published products by default and refuses any other name for the upload inbox, with a test that keeps its list
 the same as `dev/check_data.py`'s; the upload's window keeps the latest picture of each day for each GOES product, with
