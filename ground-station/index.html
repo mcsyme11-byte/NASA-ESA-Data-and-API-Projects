@@ -28,10 +28,10 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026121101">
-  <link rel="stylesheet" href="station.css?v=2026121101">
-  <script type="module" src="../shared/footer.js?v=2026121101"></script>
-  <script type="module" src="station.js?v=2026121101"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026121201">
+  <link rel="stylesheet" href="station.css?v=2026121201">
+  <script type="module" src="../shared/footer.js?v=2026121201"></script>
+  <script type="module" src="station.js?v=2026121201"></script>
 </head>
 <body>
   <header class="topbar">
@@ -146,6 +146,106 @@
       </div>
     </section>
 
+    <section class="section" id="sky" aria-labelledby="hSky">
+      <div class="section-head">
+        <div><div class="kicker">All-sky camera</div><h2 id="hSky">The night sky</h2></div>
+        <p class="aside">A fisheye camera looks straight up and takes a picture every 15 seconds through the night. North is
+          at the top and east on the left, as when you lie on your back with your head to the north. Everything below 20° is
+          masked.</p>
+      </div>
+      <div class="panels">
+        <figure class="panel">
+          <div class="ph"><h3 id="skyLatestTitle">Latest frame</h3><span class="aside" id="skyLatestWhen"></span></div>
+          <div class="pb" id="skyLatestBody"><p class="loading">Reading the station's data…</p></div>
+        </figure>
+        <figure class="panel">
+          <div class="ph"><h3 id="skyFilmTitle">The night as a film</h3><span class="aside" id="skyFilmWhen"></span></div>
+          <div class="pb" id="skyFilmBody"><p class="loading">Reading the station's data…</p></div>
+        </figure>
+      </div>
+      <div class="seg ngs-nights" id="nightSeg" role="group" aria-label="Night" hidden></div>
+      <div class="panels">
+        <figure class="panel wide">
+          <div class="ph"><h3>Keogram</h3><span class="aside" id="keoWhen"></span></div>
+          <div class="pb" id="keoBody"><p class="loading">Reading the station's data…</p></div>
+          <figcaption class="pf caption">One strip of sky from north (top) to south through the zenith, taken every 2 minutes
+            and laid side by side, so the whole night reads from left to right. Times in UTC.</figcaption>
+        </figure>
+        <figure class="panel">
+          <div class="ph"><h3>Star trails</h3><span class="aside" id="trailsWhen"></span></div>
+          <div class="pb" id="trailsBody"><p class="loading">Reading the station's data…</p></div>
+          <figcaption class="pf caption">The night's frames stacked: each star draws an arc about the celestial pole.</figcaption>
+        </figure>
+        <div class="panel">
+          <div class="ph"><h3>Meteors seen each hour</h3><span class="aside" id="camWhen"></span><span class="dlbar" role="group" aria-label="Download" id="camDl" hidden><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
+          <div class="pb flush" id="camBody"><p class="loading">Reading the station's data…</p></div>
+        </div>
+      </div>
+      <div class="notice"><div><b>What the sky camera shows.</b> Only the sky, above 20°: the horizon, the house and the
+        neighbours are masked. The stars give away roughly how far north the station is; the developer decided to publish
+        the pictures anyway (Dec 11, 2026). Nothing else about the place is shown, the pictures carry no hidden details, and
+        times are to the hour.</div></div>
+    </section>
+
+    <section class="section" id="dark" aria-labelledby="hDark">
+      <div class="section-head">
+        <div><div class="kicker">Sky-quality sensor</div><h2 id="hDark">How dark the sky is</h2></div>
+        <p class="aside">A light sensor beside the camera measures the sky's brightness in magnitudes per square arcsecond,
+          the astronomers' scale: the larger the number, the darker the sky. A town sky reads about 18, a dark country sky
+          21.5.</p>
+      </div>
+      <div class="panels">
+        <figure class="panel wide">
+          <div class="ph"><h3>Hour by hour</h3><span class="aside" id="darkWhen"></span><span class="dlbar" role="group" aria-label="Download" id="darkDl" hidden><button class="dl" type="button" data-dl="png">Image</button></span></div>
+          <div class="pb" id="darkBody"><p class="loading">Reading the station's data…</p></div>
+          <figcaption class="pf caption">Each reading is an estimate from an ordinary light sensor, not a calibrated meter.
+            The sensor cannot tell skies darker than about 20 apart: those hours are marked ▲ at its limit. Shaded hours:
+            the Moon was up. Times in UTC.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="radar" aria-labelledby="hRadar">
+      <div class="section-head">
+        <div><div class="kicker">Forward-scatter radar</div><h2 id="hRadar">Meteors heard by radar</h2></div>
+        <p class="aside">A distant FM radio station is too far away to hear directly. When a meteor burns up between it and
+          the station, its trail of ionised gas reflects the signal for an instant: a ping. The radar counts them day and
+          night, through cloud. The transmitter is not named.</p>
+      </div>
+      <div class="panels">
+        <figure class="panel wide">
+          <div class="ph"><h3 id="radarTitle">Meteors each hour</h3><span class="aside" id="radarWhen"></span><span class="dlbar" role="group" aria-label="Download" id="radarDl" hidden><button class="dl" type="button" data-dl="png">Image</button></span></div>
+          <div class="pb" id="radarBody"><p class="loading">Reading the station's data…</p></div>
+          <figcaption class="pf caption">Meteor echoes counted each hour, UTC. Most meteors arrive before dawn, when the
+            station faces the way the Earth is moving.</figcaption>
+        </figure>
+        <figure class="panel">
+          <div class="ph"><h3 id="echoTitle">The day's strongest echo</h3><span class="aside" id="echoWhen"></span></div>
+          <div class="pb" id="echoPicBody"><p class="loading">Reading the station's data…</p></div>
+          <figcaption class="pf caption">Time runs downwards, frequency across; brighter is stronger. The frequency is given
+            only as an offset from the middle of the channel.</figcaption>
+        </figure>
+        <div class="panel">
+          <div class="ph"><h3>The strongest echoes</h3><span class="aside" id="echoListWhen"></span></div>
+          <div class="pb flush" id="echoBody"><p class="loading">Reading the station's data…</p></div>
+        </div>
+        <div class="panel wide">
+          <div class="ph"><h3>How the radar hears a meteor</h3></div>
+          <div class="pb flush">
+            <table class="table stack">
+              <thead><tr><th>Step</th><th>What happens</th></tr></thead>
+              <tbody>
+                <tr><td data-l="Step">1 · Transmitter</td><td data-l="What happens">An FM station beyond the horizon broadcasts day and night.</td></tr>
+                <tr><td data-l="Step">2 · Meteor</td><td data-l="What happens">A grain of dust burns up 80 to 110 km high and leaves a trail of ionised gas.</td></tr>
+                <tr><td data-l="Step">3 · Echo</td><td data-l="What happens">The trail reflects the broadcast down to the station for a fraction of a second.</td></tr>
+                <tr><td data-l="Step">4 · Count</td><td data-l="What happens">The station's radio and software pick out each ping and count it.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="how" aria-labelledby="hHow">
       <div class="section-head">
         <div><div class="kicker">How it works</div><h2 id="hHow">From space to this page</h2></div>
@@ -196,7 +296,8 @@
 
     <p class="srcline">Received by the NEDAP Ground Station (NGS): full-Earth pictures, NOAA (GOES HRIT); Meteor pictures,
       Roshydromet / Roscosmos (Meteor-M LRPT); ISS pictures, ARISS (SSTV during ARISS events); SatNOGS observations,
-      SatNOGS / Libre Space Foundation, CC BY-SA 4.0. The station's data: NEDAP-NGS-Data on GitHub
+      SatNOGS / Libre Space Foundation, CC BY-SA 4.0; the night sky, the sky's brightness and the meteor radar, the
+      station's own sky camera, sky-quality sensor and radar. The station's data: NEDAP-NGS-Data on GitHub
       (raw.githubusercontent.com).</p>
     <footer class="footer">
       <div class="ftop"><p class="copy">© 2026 <strong>Malcolm Syme</strong> · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></p></div>

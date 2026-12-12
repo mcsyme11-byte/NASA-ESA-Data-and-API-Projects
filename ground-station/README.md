@@ -272,6 +272,12 @@ coastlines, real star positions) and never a stylised stand-in; nothing on it pl
 **The sky camera, sky brightness and meteor radar sections** (mock-up approved by the developer on Dec 12, 2026,
 `docs/documents/source/2026-12-12 - NGS sky and radar mock-up.html`): the night sky (latest frame, the night as a
 film, keogram, star trails, meteors each hour), how dark the sky is, and meteors heard by radar, placed after SatNOGS.
+Built on Dec 12, 2026 in their own module, `sky.js`, with the helpers both scripts share in `lib.js`. They were made
+before the station had real data, so every scale, limit and count that real data may change (the nights offered, the
+brightness chart's range and the sensor's limit, the number of echoes, the echo pictures' colour scale, which copies
+the station's own in `station/radar/ngs_radar/store.py`) is set in `SETTINGS` at the top of `sky.js`, and each section
+is one function. Each part says when there is nothing yet, and when its file cannot be read. The echo pictures are
+drawn as the station writes them: time downwards, frequency across, as an offset from the channel's middle only.
 
 **Kept off the site until there is real data** (decided Dec 11, 2026): listed in `SECTIONS` with `soon: true` (so it is
 in no menu, footer or search), with `noindex` in its head, and no ADS-B before ISED answers. At go-live: `soon` and

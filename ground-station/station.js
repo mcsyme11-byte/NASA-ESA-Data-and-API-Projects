@@ -7,20 +7,10 @@
 // Until the station uploads, the list is empty and every part says so. Nothing here, nor in the data, places the
 // station: Meteor and ISS times carry the date and hour only (NEDAP-NGS-Data docs/PRIVACY.md).
 
-import { reloadPage } from '../shared/reload.js?v=2026121101';
+import { reloadPage } from '../shared/reload.js?v=2026121201';
 
-const DATA = 'https://raw.githubusercontent.com/mcsyme11-byte/NEDAP-NGS-Data/data/';
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// only paths the format allows (goes/, meteor/, iss/sstv/; letters, digits, - and _; a picture's extension)
-const SAFE = /^(goes|meteor|iss\/sstv)\/[\w-]+\.(jpg|png|webp)$/;
-const url = (f) => (SAFE.test(f || '') ? DATA + f : '');
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const day = (y, m, d) => `${MONTHS[m - 1]} ${d}, ${y}`;
-const dayOf = (iso) => { const [y, m, d] = iso.slice(0, 10).split('-').map(Number); return day(y, m, d); };
-const shortDay = (iso) => { const [, m, d] = iso.slice(0, 10).split('-').map(Number); return `${MONTHS[m - 1]} ${d}`; };
-const hhmm = (iso) => iso.slice(11, 16);
-const HOUR = 3600e3, DAY = 24 * HOUR;
+import { DATA, $, esc, url, dayOf, shortDay, hhmm, HOUR, DAY, live, fadeIn, guard, viewer } from './lib.js?v=2026121201';
+import { skyAll, skyFailed } from './sky.js?v=2026121201';
 
 // the GOES products published (NEDAP-NGS-Data docs/RETENTION.md), in the order of the buttons
 const PRODUCTS = [
@@ -35,40 +25,6 @@ const PRODUCTS = [
 ];
 
 let state = { product: null, shown: null };
-// the station has uploaded at least once (an empty list then means nothing new, not a station still being built)
-const live = (ix) => !!(ix.status && ix.status.last_upload);
-
-function fadeIn(root) {
-  for (const im of root.querySelectorAll('img')) {
-    const ok = () => im.classList.add('ok');
-    if (im.complete && im.naturalWidth) ok(); else im.addEventListener('load', ok, { once: true });
-  }
-}
-
-// a picture that cannot be loaded is hidden with its frame and says so (docs/CHECKS.md, rule 10)
-function guard(img, msg, outer) {
-  img.addEventListener('error', () => {
-    const p = Object.assign(document.createElement('p'), { className: 'empty', textContent: msg });
-    const shell = outer && img.closest(outer);
-    if (shell) shell.replaceWith(p);                           // a picture inside a button: the button goes too
-    else (img.closest('.ngs-pic') || img).replaceChildren(p);  // the frame (and its id) stays for the next picture
-  }, { once: true });
-}
-
-function viewer(title, src, alt, facts, credit) {
-  const d = document.createElement('dialog');
-  d.className = 'dlg photo-dlg';
-  d.setAttribute('aria-label', title);
-  d.innerHTML = `<div class="shead2"><h2>${esc(title)}</h2><button class="close" type="button" aria-label="Close">×</button></div>`
-    + `<div class="pbody"><img alt="${esc(alt)}" src="${esc(src)}"></div>`
-    + `<div class="pfoot"><dl class="pfacts">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`
-    + `<p class="pcredit">${esc(credit)}</p></div>`;
-  d.querySelector('.close').addEventListener('click', () => d.close());
-  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
-  d.addEventListener('close', () => d.remove());
-  document.body.append(d);
-  d.showModal();
-}
 
 // ------------------------------------------------------------------ the status tiles and the head's line
 function status(ix) {
@@ -252,6 +208,7 @@ function failed() {
   $('lastPic').textContent = 'Data not available just now';
   $('goesTitle').textContent = 'Full-Earth view';
   for (const id of ['goesWhen', 'meteorWhen', 'sstvWhen']) $(id).textContent = '';
+  skyFailed(msg);
 }
 
 async function load() {
@@ -261,6 +218,7 @@ async function load() {
     const ix = await r.json();
     if (!ix || ix.schema !== 1) throw new Error('schema');
     status(ix); goes(ix); meteor(ix); iss(ix); satnogs(ix);
+    await skyAll(ix);
     return true;
   } catch {
     failed();

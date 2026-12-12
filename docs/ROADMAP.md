@@ -256,15 +256,10 @@ places and pays for every order.
   Credits page, the link to the station's SatNOGS page once its position there is checked as rounded (decided Dec 7,
   2026), a line in What's new; before that, General adds raw.githubusercontent.com (the station's data) to the Privacy
   page; then the note to General for the top-menu item "Station" (handoff of Dec 4, 2026), then the Image Explorer,
-  Orbit Watch and Learn handoffs. When the sections
-  for the additions are planned: whether and how sky brightness from the sky-quality sensor is shown (for example
-  tonight's darkest reading beside the latest sky frame), from a mock-up the developer approves, labelled as an
-  estimate, with the date and hour only, and readings past the sensor's limit (about 20 mag/arcsec², to confirm on
-  the station) written "darker than 20" (decided Dec 11, 2026; NEDAP-NGS-Data `docs/PRIVACY.md` and `docs/SOURCES.md`).
-  The same mock-up covers the sky camera (latest frame, tonight's timelapse, keograms, star trails) and the meteor
-  radar (mock-up approved by the developer on Dec 12, 2026: `docs/documents/source/2026-12-12 - NGS sky and
-  radar mock-up.html`), whose files the upload writes since Dec 12, 2026 (`sky` and `radar` in `index.json`, `null` where a file is
-  missing; until then the page leaves them out, checked with those keys present).
+  Orbit Watch and Learn handoffs. The sky camera, sky brightness and meteor radar sections were built on Dec 12, 2026
+  from the approved mock-up and tested with made-up data only; once real files arrive, their scales and wording are
+  checked against them and adjusted in `SETTINGS` at the top of `ground-station/sky.js` (sky brightness written as an
+  estimate, past the sensor's limit "darker than 20", the limit to confirm on the station).
 - [ ] NGS, General: when the NGS chat's note says the page is live, "Station" after Map in the top menu of every page,
   the NEDAP Ground Station in `SECTIONS` and `PAGES`, the menu in `CLAUDE.md` and `docs/DESIGN.md`, then the page check
   at every width (the top bar looked at by eye from 901 to 1040 px) and `dev/compare_pages.py --all` (handoff of
@@ -296,7 +291,6 @@ places and pays for every order.
     tested on made-up data. Decided Dec 11, 2026 by the developer: the pictures are published, although a starry
     all-sky picture shows the station's latitude. Done Dec 11–12, 2026: the formats and checks (Data & Publishing)
     and the upload publishing the camera's, the brightness's and the radar's files (Station Software). Open: the
-    lens measured and the services installed at the bench (Build & Install), and the page sections.
-- [ ] NGS: the page sections for the additions (Live sky, meteors per hour, aircraft statistics), each from a mock-up
-  the developer approves; Space Weather (aurora nights) and Learn (how radio hears meteors) by handoff.
+    lens measured and the services installed at the bench (Build & Install).
+- [ ] NGS: the page section for aircraft statistics (after ISED's answer), from a mock-up the developer approves; Space Weather (aurora nights) and Learn (how radio hears meteors) by handoff.
 - [ ] NGS later: the hydrogen-line feed (radio astronomy, 1420 MHz; not in the first budget).

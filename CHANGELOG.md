@@ -2,6 +2,18 @@
 
 # Change log
 
+## December 12, 2026 — NGS: the sky camera, sky brightness and meteor radar sections
+
+- `ground-station/`: the three sections of the approved mock-up built into the page (still kept off the site): the
+  night sky (latest frame, the night as a film, keogram and star trails with a choice of night, meteors seen each hour
+  beside the radar's count), how dark the sky is (hourly readings, marked as an estimate, past the sensor's limit
+  "darker than 20", Moon-up hours shaded) and meteors heard by radar (each hour, the strongest echoes with their
+  picture, axes and colour scale). New `sky.js` (settings in one place at the top, for changes once real data arrives)
+  and `lib.js` (helpers shared with `station.js`); `station.css` gained the frame of the sky pictures and films and the
+  chart marks. Charts follow the panel's width, so their text stays readable on phones; a sky or radar file that cannot be used leaves the rest of the page as it is. Tested with made-up data,
+  empty data and unreadable files at 375 and 1280 px, dark and light.
+- Version tag raised to `2026121201` on every page and script, with both `VERSION`s, for the changed `station.css`.
+
 ## December 12, 2026 — NGS: the sky and radar mock-up approved
 
 - `docs/documents/README.md`, `docs/ROADMAP.md` (section 7), `ground-station/README.md`: the mock-up of the sky camera,
