@@ -25,7 +25,7 @@ SKIP_FILES = {'mars-data/mockup.html', 'spacecraft/mockup-more.html'}           
 PROJECT_CSS = ['asteroid-tracker/tracker.css', 'image-explorer/explorer.css', 'mars-data/mars.css',
                'map/map.css', 'sky-finder/sky-finder.css', 'planet-maps/maps.css', 'space-weather/spaceweather.css',
                'orbit-watch/orbit.css',
-               'exoplanets/exoplanets.css', 'learn/learn.css']
+               'exoplanets/exoplanets.css', 'learn/learn.css', 'ground-station/station.css']
 # the shared components (shared/theme.css); a project style sheet may not restyle one of these by itself
 SHARED = ['readbar', 'scrollbox', 'sourcefold', 'totop', 'glide', 'glides', 'reveal', 'btn', 'chip', 'chips', 'card', 'cards', 'panel', 'panels', 'seg', 'tabs', 'notice', 'badge', 'badges', 'pill',
           'tag', 'stat', 'stats', 'tile', 'tiles', 'pagehead', 'phead', 'back', 'backlink', 'howto', 'section',

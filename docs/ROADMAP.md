@@ -256,10 +256,12 @@ places and pays for every order.
   before each program takes its place.
 - [ ] NGS: the bench build (on the mini PC, decided Dec 7, 2026), following `NEDAP-NGS-Data/docs/build/1-bench-build.md`:
   each radio's settings, installing the station's services, and the side-by-side runs of the station's own programs.
-- [ ] NGS: the page `ground-station/`, from the mock-up approved Dec 4, 2026 (`docs/documents/source/2026-12-04 - NGS
-  page mock-up.html`), with the NGS patch beside the title, the Meteor credit "Roshydromet / Roscosmos" and the link to the station's
-  SatNOGS page once its position there is checked as rounded (both decided Dec 7, 2026); when it goes live, the note to General for the top-menu
-  item "Station" (handoff of Dec 4, 2026), then the Image Explorer, Orbit Watch and Learn handoffs. When the sections
+- [ ] NGS: the page `ground-station/`, built Dec 11, 2026 and kept off the site (`soon: true`, `noindex`); go live
+  once the station has real data: remove `soon` and `noindex`, add the station's sources to `CREDITS.md` and the
+  Credits page, the link to the station's SatNOGS page once its position there is checked as rounded (decided Dec 7,
+  2026), a line in What's new; before that, General adds raw.githubusercontent.com (the station's data) to the Privacy
+  page; then the note to General for the top-menu item "Station" (handoff of Dec 4, 2026), then the Image Explorer,
+  Orbit Watch and Learn handoffs. When the sections
   for the additions are planned: whether and how sky brightness from the sky-quality sensor is shown (for example
   tonight's darkest reading beside the latest sky frame), from a mock-up the developer approves, labelled as an
   estimate, with the date and hour only, and readings past the sensor's limit (about 20 mag/arcsec², to confirm on

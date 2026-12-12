@@ -11,7 +11,8 @@ for the SatNOGS network. It adds to the site's sources and replaces none of them
 planet, while the station sees only its own sky.
 
 **Status: planned** (decided Dec 4, 2026). The parts are chosen and priced (`ground-station/BUDGET.md`); nothing is
-ordered yet. The station's page on the site (`ground-station/`) starts as a mock-up the developer approves. Its data
+ordered yet. The station's page on the site (`ground-station/`) was built on Dec 11, 2026 from the mock-up the
+developer approved on Dec 4, and is kept off the site until the station has data (below, "The page on the site"). Its data
 repository, [`NEDAP-NGS-Data`](https://github.com/mcsyme11-byte/NEDAP-NGS-Data), was set up on Dec 4, 2026. The
 work is looked after by the NGS chats, in their own Claude Project since Dec 7, 2026 (NGS General, Build & Install,
 Station Software, Data & Publishing, Repo/Files Maintenance, Finance); its to-dos are section 7 of `docs/ROADMAP.md`.
@@ -247,12 +248,29 @@ level app:
 
 ## The page on the site
 
-`ground-station/` will hold the NGS page, built from the shared components only, from the mock-up the developer
-approved on Dec 4, 2026, with its own top-menu item, Station: the latest GOES picture, the latest Meteor pass, the ISS (SSTV pictures during events, packet counts), the
-station's status, how the station works, and the credits. Other parts of the site link to it once it is live: the
-Image Explorer ("From the NEDAP Ground Station"), Orbit Watch ("Last heard by NGS" on GOES, Meteor and the ISS) and a
-Learn lesson on how a satellite picture reaches the site. On this site the NGS patch appears only on the NGS pages; the
-top bar and footer keep the NEDAP marks (decided Dec 4, 2026; `docs/DESIGN.md`, "Logo and icons").
+Built on Dec 11, 2026 (approved by the developer that day) from the mock-up approved on Dec 4, 2026, with the shared
+components and a small project style sheet:
+
+| File | What it holds |
+|---|---|
+| `index.html` | The page: the NGS patch beside the title, the status tiles, the Earth now (GOES), Meteor passes, the ISS (ARISS pictures and packet counts), SatNOGS, how the station works, its four antennas, where the station is not shown, and the sources |
+| `station.js` | Reads the station's list, `index.json` on the `data` branch of NEDAP-NGS-Data (schema 1, its `docs/FORMAT.md`), then only the pictures named in it; fills every part, with an empty state for each until the station uploads, and a failure state |
+| `station.css` | Only the inside of the page: the patch beside the title (96 px, 72 px above it on phones), the frame of the station's pictures, the bars of the packet chart |
+| `ngs-patch.svg` | A copy of the NGS patch; the master is in NEDAP-NGS-Data `brand/` |
+
+The full-Earth picture is shown one kind of light at a time (the eight GOES products published: false colour, the
+default, and ABI bands 2, 7, 8, 9, 13, 14 and 15), with the last day as a row of pictures about three hours apart.
+Meteor passes and ARISS pictures carry the date and hour, or the date, only (NEDAP-NGS-Data `docs/PRIVACY.md`).
+
+**Kept off the site until there is real data** (decided Dec 11, 2026): listed in `SECTIONS` with `soon: true` (so it is
+in no menu, footer or search), with `noindex` in its head, and no ADS-B before ISED answers. At go-live: `soon` and
+`noindex` are removed, General adds the top-menu item Station (handoff of Dec 4, 2026), visitors' browsers reading
+raw.githubusercontent.com is added to the Privacy page first, and the station's sources to `CREDITS.md` and the Credits
+page. Other parts of the site link to it once it is live: the Image Explorer ("From the NEDAP Ground Station"), Orbit
+Watch ("Last heard by NGS" on GOES, Meteor and the ISS) and a Learn lesson on how a satellite picture reaches the site.
+On this site the NGS patch appears only on the NGS pages; the top bar and footer keep the NEDAP marks (decided Dec 4,
+2026; `docs/DESIGN.md`, "Logo and icons"). The link to the station's SatNOGS page is added once its position there is
+checked as rounded (decided Dec 7, 2026).
 
 ## The NGS patch
 

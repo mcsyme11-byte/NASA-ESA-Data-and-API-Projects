@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<!-- NASA and ESA Data Projects · NEDAP Ground Station (NGS) · © 2026 Malcolm Syme · mcsyme11@gmail.com -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NEDAP Ground Station (NGS) · NASA and ESA Data Projects</title>
+  <meta name="description" content="The project's own receiving station: full-Earth pictures from a GOES weather satellite, Meteor weather pictures, pictures from the space station and SatNOGS observations, received first-hand.">
+  <!-- preview card for shared links (dev/build_social.py) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NASA and ESA Data Projects">
+  <meta property="og:title" content="NEDAP Ground Station (NGS)">
+  <meta property="og:description" content="The project's own receiving station: full-Earth pictures from a GOES weather satellite, Meteor weather pictures, pictures from the space station and SatNOGS observations, received first-hand.">
+  <meta property="og:url" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/ground-station/">
+  <meta property="og:image" content="https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/shared/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NASA and ESA Data Projects: Asteroids, Mars weather, the Earth from orbit, satellites, the Sun and other worlds">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /preview card -->
+  <!-- kept out of search engines until the page goes live (decided Dec 11, 2026); removed at go-live -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#141B26">
+  <script>try{var t=localStorage.getItem("nedap-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#F3EEE3"}}catch(e){}</script>
+  <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="NEDAP">
+  <meta name="application-name" content="NEDAP">
+  <link rel="stylesheet" href="../shared/theme.css?v=2026121101">
+  <link rel="stylesheet" href="station.css?v=2026121101">
+  <script type="module" src="../shared/footer.js?v=2026121101"></script>
+  <script type="module" src="station.js?v=2026121101"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="NASA and ESA Data Projects, home">
+        <svg class="emblem" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="../shared/emblem.svg#e"/></svg><span class="bname">NEDAP</span></a>
+      <nav class="nav" aria-label="Projects">
+        <a href="../asteroid-tracker/">Asteroids</a>
+        <a href="../mars-data/">Mars</a>
+        <a href="../image-explorer/">Images</a>
+        <a href="../space-watch/">Space Watch</a>
+        <a href="../learn/">Learn</a>
+        <a href="../map/">Map</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a class="backlink" id="back" href="../">Home</a>
+    <header class="pagehead compact ngs-head">
+      <img class="patch" src="ngs-patch.svg" alt="The NEDAP Ground Station (NGS) patch" width="96" height="96">
+      <div>
+        <h1>NEDAP Ground Station (NGS)</h1>
+        <p class="lede">The project's own receiving station. Its four antennas pick up weather pictures, the space
+          station and small satellites, all sent down for anyone to receive, and received here first-hand.</p>
+        <p class="meta badges"><span class="badge">NOAA GOES</span><span class="badge">Meteor-M</span><span class="badge">ISS · ARISS</span><span class="badge">SatNOGS</span>
+          <span class="small" id="lastPic">Reading the latest upload…</span>
+          <button class="reload" type="button" id="reloadAll">Reload the station's data</button></p>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><div class="label">Station</div><div class="value" id="sOnline">…</div><div class="note" id="sOnlineNote">&#8199;</div></div>
+      <div class="stat"><div class="label">Full-Earth views, last 24 hours</div><div class="value" id="sGoes">…</div><div class="note" id="sGoesNote">&#8199;</div></div>
+      <div class="stat"><div class="label">Meteor passes this week</div><div class="value" id="sMeteor">…</div><div class="note">with pictures</div></div>
+      <div class="stat"><div class="label">ISS packets this week</div><div class="value" id="sIss">…</div><div class="note">counted only, never published</div></div>
+    </div>
+
+    <section class="section" id="earth" aria-labelledby="hEarth">
+      <div class="section-head">
+        <div><div class="kicker">Received from 35,786 km up</div><h2 id="hEarth">The Earth right now</h2></div>
+        <p class="aside">A GOES satellite stays above one point on the equator, so the dish never moves. It sends a
+          picture of the whole planet every 30 minutes, day and night, and the station keeps the last day of them.</p>
+      </div>
+      <div class="panels">
+        <figure class="panel wide" id="goesPanel">
+          <div class="ph"><h3 id="goesTitle">Full-Earth view</h3><span class="aside" id="goesWhen"></span></div>
+          <div class="pb" id="goesBody"><p class="loading">Reading the station's pictures…</p></div>
+          <figcaption class="pf caption" id="goesCap">Received by the NEDAP Ground Station from the HRIT broadcast of NOAA's GOES
+            satellites (1694.1 MHz). Times in UTC. Choose a kind of light, or a time of day.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="overhead" aria-labelledby="hOver">
+      <div class="section-head">
+        <div><div class="kicker">Passing overhead</div><h2 id="hOver">Meteor weather pictures</h2></div>
+        <p class="aside">Russia's Meteor-M satellites circle the Earth from pole to pole about 820 km up and send a strip
+          of pictures as they cross the sky. A pass lasts up to about fifteen minutes.</p>
+      </div>
+      <div class="panels">
+        <figure class="panel" id="meteorPanel">
+          <div class="ph"><h3>Latest pass</h3><span class="aside" id="meteorWhen"></span></div>
+          <div class="pb" id="meteorBody"><p class="loading">Reading the station's passes…</p></div>
+          <figcaption class="pf caption">The whole strip as received, never cropped. Only the date and hour of each pass
+            are shown.</figcaption>
+        </figure>
+        <div class="panel">
+          <div class="ph"><h3>This week's passes</h3><span class="aside">newest first</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
+          <div class="pb flush scrollbox" id="passBody" tabindex="0" aria-label="This week's Meteor passes">
+            <table class="table stack">
+              <thead><tr><th>Day</th><th>Hour (UTC)</th><th>Satellite</th><th class="r">Pictures</th></tr></thead>
+              <tbody id="passRows"><tr><td colspan="4" class="loading">Reading…</td></tr></tbody>
+            </table>
+          </div>
+          <p class="pf caption">Meteor-M N2-3's antenna did not fully unfold after launch, so its pictures are often
+            fainter.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="iss" aria-labelledby="hIss">
+      <div class="section-head">
+        <div><div class="kicker">The International Space Station</div><h2 id="hIss">Pictures from the ISS</h2></div>
+        <p class="aside">During ARISS events, the station's radio sends pictures down as sound (SSTV) for anyone to
+          receive. Between events, the NEDAP Ground Station only counts the ISS's packet radio, which carries other
+          people's messages.</p>
+      </div>
+      <div class="panels">
+        <figure class="panel" id="sstvPanel">
+          <div class="ph"><h3>Last ARISS event</h3><span class="aside" id="sstvWhen"></span></div>
+          <div class="pb" id="sstvBody"><p class="loading">Reading the station's pictures…</p></div>
+          <figcaption class="pf caption">Received by the NEDAP Ground Station from the ISS's SSTV broadcast during an
+            announced ARISS event. Image credit: ARISS.</figcaption>
+        </figure>
+        <figure class="panel" id="aprsPanel">
+          <div class="ph"><h3>ISS packets heard each week</h3><span class="aside">counts only</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
+          <div class="pb" id="aprsBody"><p class="loading">Reading the station's counts…</p></div>
+          <figcaption class="pf caption">Packets heard from the ISS's packet radio (APRS, 145.825 MHz) each week. The
+            messages themselves are never published.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="satnogs" aria-labelledby="hSat">
+      <div class="section-head">
+        <div><div class="kicker">A worldwide network</div><h2 id="hSat">Small satellites for SatNOGS</h2></div>
+        <p class="aside">SatNOGS links hundreds of amateur stations around the world, so students and satellite teams
+          can hear their small satellites from many places. The NEDAP Ground Station listens when the network asks.</p>
+      </div>
+      <div class="cards two">
+        <div class="card"><div class="kicker">Shared with SatNOGS</div><h3 id="satCount">…</h3><p>Observations scheduled by the
+          SatNOGS network and shared with it under CC BY-SA 4.0.</p></div>
+        <a class="card" href="https://network.satnogs.org/" target="_blank" rel="noopener"><div class="kicker">The network</div>
+          <h3>SatNOGS ↗</h3><p>Every station's observations, the satellites they hear and their signals, on the Libre Space
+          Foundation's site.</p></a>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="hHow">
+      <div class="section-head">
+        <div><div class="kicker">How it works</div><h2 id="hHow">From space to this page</h2></div>
+        <p class="aside">Seven steps, from the satellite's radio to the pictures above.</p>
+      </div>
+      <div class="panels"><div class="panel wide"><div class="pb flush">
+        <table class="table stack">
+          <thead><tr><th>Step</th><th>What happens</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Step">1 · Antenna</td><td data-l="What happens">Collects the satellite's signal: a dish aimed once at GOES, and three antennas that hear the whole sky for the satellites that move.</td></tr>
+            <tr><td data-l="Step">2 · Amplifier</td><td data-l="What happens">Boosts the weak signal right at the antenna, before the long cable can weaken it, and filters out strong signals such as FM radio.</td></tr>
+            <tr><td data-l="Step">3 · Cable</td><td data-l="What happens">A long run of coaxial cable brings the signal down, and carries power up to the amplifier on the same wire.</td></tr>
+            <tr><td data-l="Step">4 · Radio</td><td data-l="What happens">A software-defined radio turns the signal into numbers; one radio for each antenna.</td></tr>
+            <tr><td data-l="Step">5 · Computer</td><td data-l="What happens">A small Linux computer (a mini PC) decodes the numbers into pictures with the project's own software and checks every file.</td></tr>
+            <tr><td data-l="Step">6 · Upload</td><td data-l="What happens">The newest pictures go to the station's public data repository, NEDAP-NGS-Data.</td></tr>
+            <tr><td data-l="Step">7 · This page</td><td data-l="What happens">Reads the station's list of pictures and shows the newest.</td></tr>
+          </tbody>
+        </table>
+      </div><p class="pf caption">The station's software, data format and rules are in its data repository,
+        <a href="https://github.com/mcsyme11-byte/NEDAP-NGS-Data" target="_blank" rel="noopener">NEDAP-NGS-Data ↗</a>.</p></div></div>
+    </section>
+
+    <section class="section" id="station" aria-labelledby="hSt">
+      <div class="section-head">
+        <div><div class="kicker">The station</div><h2 id="hSt">Four antennas, four radios</h2></div>
+      </div>
+      <div class="cards">
+        <div class="card"><div class="kicker">1694.1 MHz</div><h3>The dish</h3><p>A small aluminium dish with an amplified feed, aimed once at a GOES satellite.</p></div>
+        <div class="card"><div class="kicker">137 MHz</div><h3>The QFH</h3><p>A spiral antenna that hears the whole sky, for the Meteor satellites.</p></div>
+        <div class="card"><div class="kicker">145.8 MHz</div><h3>The 2 m eggbeater</h3><p>Two loops fed a quarter-turn apart, for the ISS.</p></div>
+        <div class="card"><div class="kicker">436.5 MHz</div><h3>The 70 cm eggbeater</h3><p>The same design, smaller, for SatNOGS.</p></div>
+      </div>
+      <div class="notice"><div><b>Where is the station?</b> Not shown, on purpose. Pictures carry no location, Meteor and
+        ISS passes are given to the hour only, and photos of the station show the hardware alone. Only signals broadcast
+        for anyone to receive are published.</div></div>
+    </section>
+
+
+    <section class="section" id="sources" aria-labelledby="hSrc">
+      <div class="section-head"><div><div class="kicker">Where the data comes from</div><h2 id="hSrc">Sources</h2></div></div>
+      <div class="sources">
+        <div class="s"><div class="n">Full-Earth pictures <span class="badge">NOAA</span></div><p class="d">Received from the HRIT broadcast of NOAA's GOES satellites.</p><p class="u">github.com/mcsyme11-byte/NEDAP-NGS-Data</p></div>
+        <div class="s"><div class="n">Meteor pictures <span class="badge">Roshydromet / Roscosmos</span></div><p class="d">Received from the LRPT broadcast of Meteor-M N2-3 and N2-4.</p><p class="u">github.com/mcsyme11-byte/NEDAP-NGS-Data</p></div>
+        <div class="s"><div class="n">ISS pictures and counts <span class="badge">ARISS</span></div><p class="d">SSTV pictures during announced events; packet radio counted only.</p><p class="u">github.com/mcsyme11-byte/NEDAP-NGS-Data</p></div>
+        <div class="s"><div class="n">SatNOGS observations <span class="badge">CC BY-SA 4.0</span></div><p class="d">Observations made for the SatNOGS network and shared with it.</p><p class="u">network.satnogs.org</p></div>
+      </div>
+    </section>
+
+    <p class="srcline">Received by the NEDAP Ground Station (NGS): full-Earth pictures, NOAA (GOES HRIT); Meteor pictures,
+      Roshydromet / Roscosmos (Meteor-M LRPT); ISS pictures, ARISS (SSTV during ARISS events); SatNOGS observations,
+      SatNOGS / Libre Space Foundation, CC BY-SA 4.0. The station's data: NEDAP-NGS-Data on GitHub
+      (raw.githubusercontent.com).</p>
+    <footer class="footer">
+      <div class="ftop"><p class="copy">© 2026 <strong>Malcolm Syme</strong> · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></p></div>
+      <p class="fnote">An independent project, not endorsed by NASA, ESA, NOAA, Roshydromet, Roscosmos, ARISS or the Libre
+        Space Foundation.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -62,9 +62,14 @@ def page(path):
 
 def main():
     files = subprocess.run(['git', 'ls-files', '*.html'], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
+    # pages listed in SECTIONS with `soon: true` (built, not live yet) are left out of the search (Dec 11, 2026)
+    js = open(os.path.join(ROOT, 'shared', 'footer.js'), encoding='utf-8').read()
+    soon = tuple(re.findall(r"\['[^']+', '([\w./-]+)', \{ soon: true", js[js.index('const SECTIONS'):js.index('const LEGAL')]))
     pages = []
     for f in sorted(files):
         if 'mockup' in f or '/vendor/' in f or f.startswith(('brand/', 'docs/', 'dev/')) or f.startswith(SKIP):
+            continue
+        if soon and f.startswith(soon):
             continue
         pages.append(page(f))
     # the views of a page listed in the footer (tracker.html#risk, explore.html#globe)

@@ -151,7 +151,8 @@ def main():
     # 6. no folder of pages left out of SECTIONS
     files = subprocess.run(['git', 'ls-files', '*.html'], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
     folders = {f.split('/')[0] for f in files if '/' in f and 'mockup' not in f and '/vendor/' not in f}
-    known = {f for n, f, s in tools} | SITE_PAGES
+    # a page built but not live yet (`soon: true` in SECTIONS, Dec 11, 2026) is known too
+    known = {f for n, f, s in tools} | SITE_PAGES | {u.split('/')[0] for sec, items in sections() for l, u, soon in items if soon}
     for f in sorted(folders - known):
         problems.append(f'{f}/: a folder of pages that is neither in SECTIONS (shared/footer.js) nor a site page '
                         f'(SITE_PAGES in dev/check_docs.py)')

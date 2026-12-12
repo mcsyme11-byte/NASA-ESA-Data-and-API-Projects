@@ -63,7 +63,9 @@ const SECTIONS = [
   ['More', [['Sky Finder', 'sky-finder/', { d: 'Point your phone at tonight\'s passing asteroid' }],
     ['What’s new', 'whats-new/', { added: '2026-12-02', d: 'Every addition to the site, newest first' }],
     ['How the data is collected', 'data-collection/', { d: 'The automatic jobs that keep the data fresh' }],
-    ['About', 'about/', { d: 'What this project is and who made it' }], ['Contact', 'contact/', { d: 'Questions, ideas and corrections' }]]]
+    ['About', 'about/', { d: 'What this project is and who made it' }], ['Contact', 'contact/', { d: 'Questions, ideas and corrections' }],
+    // (Dec 11, 2026) built, kept off the site until the station has data; at go-live it moves to its own "Station" part
+    ['NEDAP Ground Station', 'ground-station/', { soon: true, d: 'The project\'s own receiving station and what it hears' }]]]
 ];
 // `added` (YYYY-MM-DD): the day a page was published, kept as a record (the menu's dot that used it was removed on
 // Dec 4, 2026; What's new lists every addition). Give each new page its date when it is published.
@@ -140,7 +142,9 @@ function buildFooter() {
   const sec = (n) => (SECTIONS.find(([t]) => t === n) || [, []])[1];
   const toolCount = 3 + sec('Space Watch').filter(([l]) => l !== 'Overview').length + 1
     + sec('More').filter(([l]) => /Sky Finder/.test(l)).length + (sec('Map').length ? 1 : 0);
-  const pageCount = Object.keys(PAGES).filter((k) => k !== '404.html').length;
+  // pages built but not live yet (`soon: true`, Dec 11, 2026) are not counted
+  const soonPaths = new Set(SECTIONS.flatMap(([, items]) => items.filter(([, , o]) => o && o.soon).map(([, u]) => u)));
+  const pageCount = Object.keys(PAGES).filter((k) => k !== '404.html' && !soonPaths.has(k)).length;
   const lessons = Object.values(PAGES).filter((v) => v[2] === 'lesson').length;
   const facts = document.createElement('ul');
   facts.className = 'ffacts';
@@ -209,6 +213,7 @@ const PAGES = {
   'asteroid-tracker/mining.html': ['Within reach', 'asteroid-tracker/'],
   'asteroid-tracker/object.html': ['Asteroid', 'asteroid-tracker/'],
   'image-explorer/': ['Image Explorer', ''], 'image-explorer/explore.html': ['The explorer', 'image-explorer/'],
+  'ground-station/': ['NEDAP Ground Station', ''],
   'mars-data/': ['Mars Data', ''], 'mars-data/charts/': ['Charts', 'mars-data/'], 'mars-data/method/': ['How the data is made', 'mars-data/'],
   'space-watch/': ['Space Watch', ''],
   'orbit-watch/': ['Orbit Watch', 'space-watch/'], 'orbit-watch/tracker.html': ['What\'s in orbit', 'orbit-watch/'],

@@ -8,8 +8,8 @@
 
 import { currentPlace, locate, searchPlaces, setPlace, forgetPlace } from '../shared/place.js';
 import { loadSky, resetSky, tonightList, dirText } from './targets.js';
-import { reloadPage } from '../shared/reload.js?v=2026120701';
-import { downloadIcs } from '../shared/ics.js?v=2026120701';
+import { reloadPage } from '../shared/reload.js?v=2026121101';
+import { downloadIcs } from '../shared/ics.js?v=2026121101';
 import { openFromTap } from './view.js';
 
 const $ = (s) => document.querySelector(s);

@@ -1,0 +1,25 @@
+/* NASA and ESA Data Projects · NEDAP Ground Station (NGS): the inside of its page, on top of shared/theme.css ·
+ * © 2026 Malcolm Syme · mcsyme11@gmail.com
+ *
+ * Every general component (page head, stats, sections, panels, segmented controls, the photo rail, tables, cards,
+ * notices, sources) comes from shared/theme.css. This file holds only what is particular to the station's page: the
+ * NGS patch beside the page title (the one logo exception, docs/DESIGN.md "Logo and icons", placement approved with
+ * the mock-up of Dec 4, 2026), the frame of the station's own pictures and the bars of the ISS packet chart.
+ */
+
+/* ============================================================== the NGS patch beside the title: 96 px, 72 px above it on phones */
+.ngs-head { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 22px; align-items: start; }
+.ngs-head .patch { display: block; width: 96px; height: 96px; }
+@media (max-width: 640px) { .ngs-head { grid-template-columns: minmax(0, 1fr); gap: 14px; } .ngs-head .patch { width: 72px; height: 72px; } }
+
+/* ============================================================== the station's pictures */
+.ngs-pic { position: relative; display: block; border-radius: 10px; overflow: hidden; background: #05080D; }
+.ngs-pic img { display: block; width: 100%; height: auto; margin-inline: auto; }
+.ngs-pic.earth img { max-width: 760px; aspect-ratio: 1; }                    /* the full-Earth picture is square */
+.ngs-pic.strip img { max-height: 760px; width: auto; max-width: 100%; }      /* a Meteor pass is a tall strip */
+.ngs-pic + .seg, .seg + .ngs-pic, .ngs-pic + .rail { margin-top: var(--sp3); }
+.rail .shot[aria-pressed="true"] .pic { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* ============================================================== the ISS packet chart */
+.chart .ngs-bar { fill: var(--brass); }
+.chart .ngs-val { fill: var(--ink2); font-size: 11px; }

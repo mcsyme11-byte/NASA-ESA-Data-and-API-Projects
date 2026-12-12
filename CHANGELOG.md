@@ -2,6 +2,17 @@
 
 # Change log
 
+## December 11, 2026 — NGS: the station page built, kept off the site
+
+- `ground-station/`: the NEDAP Ground Station (NGS) page (`index.html`, `station.js`, `station.css`, a copy of the NGS
+  patch), from the mock-up approved Dec 4, 2026; it reads the station's `index.json` on NEDAP-NGS-Data's `data` branch
+  and shows an empty state in every part until the station uploads. Kept off the site until there is real data:
+  `soon: true` in `SECTIONS` (under More), `noindex`, left out of the site search.
+- `shared/footer.js`: the page's line in `SECTIONS` (`soon`) and its name in the page trail.
+- `dev/build_search.py`: pages marked `soon` are left out of the search. `dev/check_docs.py`: the folder of a `soon` page
+  is accepted. `dev/check_styles.py`: `ground-station/station.css` added to the project style sheets.
+- The version tag raised to 2026121101 everywhere (a shared file changed).
+
 ## December 11, 2026 — NGS: Halibut Electronics answered
 
 - `ground-station/BUDGET.md` and `docs/ROADMAP.md` (section 7): the EggNOGS kits are priced in US dollars and ship to
