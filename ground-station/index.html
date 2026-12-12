@@ -100,13 +100,8 @@
             are shown.</figcaption>
         </figure>
         <div class="panel">
-          <div class="ph"><h3>This week's passes</h3><span class="aside">newest first</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
-          <div class="pb flush scrollbox" id="passBody" tabindex="0" aria-label="This week's Meteor passes">
-            <table class="table stack">
-              <thead><tr><th>Day</th><th>Hour (UTC)</th><th>Satellite</th><th class="r">Pictures</th></tr></thead>
-              <tbody id="passRows"><tr><td colspan="4" class="loading">Reading…</td></tr></tbody>
-            </table>
-          </div>
+          <div class="ph"><h3>This week's passes</h3><span class="aside" id="passOrder" hidden>newest first</span><span class="dlbar" role="group" aria-label="Download" id="passDl" hidden><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
+          <div class="pb flush" id="passBody"><p class="loading">Reading the station's passes…</p></div>
           <p class="pf caption">Meteor-M N2-3's antenna did not fully unfold after launch, so its pictures are often
             fainter.</p>
         </div>
@@ -128,7 +123,7 @@
             announced ARISS event. Image credit: ARISS.</figcaption>
         </figure>
         <figure class="panel" id="aprsPanel">
-          <div class="ph"><h3>ISS packets heard each week</h3><span class="aside">counts only</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="png">Image</button></span></div>
+          <div class="ph"><h3>ISS packets heard each week</h3><span class="aside">counts only</span><span class="dlbar" role="group" aria-label="Download" id="aprsDl" hidden><button class="dl" type="button" data-dl="png">Image</button></span></div>
           <div class="pb" id="aprsBody"><p class="loading">Reading the station's counts…</p></div>
           <figcaption class="pf caption">Packets heard from the ISS's packet radio (APRS, 145.825 MHz) each week. The
             messages themselves are never published.</figcaption>

@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 11, 2026 — NGS: the station page's pass list tidied
+
+- `ground-station/`: the week's Meteor passes scroll in their own box only when there are more than 15 (a short list
+  stays a plain table, without the box's darker band); an empty week shows the panel's empty message instead of a
+  table of headings; the download buttons and "newest first" show only when there is data.
+
 ## December 11, 2026 — NGS: the station page built, kept off the site
 
 - `ground-station/`: the NEDAP Ground Station (NGS) page (`index.html`, `station.js`, `station.css`, a copy of the NGS

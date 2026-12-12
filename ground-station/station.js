@@ -172,11 +172,25 @@ function meteor(ix) {
       'Received by the NEDAP Ground Station from the Meteor-M LRPT broadcast. Image credit: Roshydromet / Roscosmos.'));
   }
   const week = passes.filter((p) => Date.now() - Date.parse(p.hour + ':00:00Z') <= 7 * DAY);
-  $('passRows').innerHTML = week.length ? week.map((p) => {
-    const n = (p.pictures || []).length;
-    return `<tr><td data-l="Day">${esc(shortDay(p.hour))}</td><td data-l="Hour (UTC)">${esc(p.hour.slice(11, 13))} h</td>`
-      + `<td data-l="Satellite">${esc(p.satellite)}</td><td data-l="Pictures" class="r">${n || '0, too weak'}</td></tr>`;
-  }).join('') : '<tr><td colspan="4" class="empty">No passes this week yet.</td></tr>';
+  const pb = $('passBody');
+  $('passDl').hidden = !week.length;
+  $('passOrder').hidden = !week.length;
+  if (!week.length) {
+    pb.className = 'pb flush'; pb.removeAttribute('tabindex'); pb.removeAttribute('aria-label');
+    pb.innerHTML = '<p class="empty">No Meteor passes this week yet.</p>';
+    return;
+  }
+  // a long week scrolls inside its own box (docs/DESIGN.md, "Scroll box"); a short one stays plain
+  const long = week.length > 15;
+  pb.className = long ? 'pb flush scrollbox' : 'pb flush';
+  if (long) { pb.tabIndex = 0; pb.setAttribute('aria-label', 'This week\'s Meteor passes'); }
+  else { pb.removeAttribute('tabindex'); pb.removeAttribute('aria-label'); }
+  pb.innerHTML = '<table class="table stack"><thead><tr><th>Day</th><th>Hour (UTC)</th><th>Satellite</th><th class="r">Pictures</th></tr></thead><tbody>'
+    + week.map((p) => {
+      const n = (p.pictures || []).length;
+      return `<tr><td data-l="Day">${esc(shortDay(p.hour))}</td><td data-l="Hour (UTC)">${esc(p.hour.slice(11, 13))} h</td>`
+        + `<td data-l="Satellite">${esc(p.satellite)}</td><td data-l="Pictures" class="r">${n || '0, too weak'}</td></tr>`;
+    }).join('') + '</tbody></table>';
 }
 
 // ------------------------------------------------------------------ the ISS: the last ARISS event and the packet counts
@@ -204,6 +218,7 @@ function iss(ix) {
   }
   const weeks = ((ix.iss && ix.iss.aprs_weeks) || []).slice().sort((a, b) => (a.week_start < b.week_start ? -1 : 1)).slice(-12);
   const ab = $('aprsBody');
+  $('aprsDl').hidden = !weeks.length;
   if (!weeks.length) {
     ab.innerHTML = `<p class="empty">${live(ix) ? 'No packets counted yet.' : 'No packets counted yet: the station is being built.'}</p>`;
     return;
@@ -229,8 +244,9 @@ function satnogs(ix) {
 
 function failed() {
   const msg = 'The station\'s data could not be read just now. Try again in a few minutes.';
-  for (const id of ['goesBody', 'meteorBody', 'sstvBody', 'aprsBody']) $(id).innerHTML = `<p class="empty">${msg}</p>`;
-  $('passRows').innerHTML = '<tr><td colspan="4" class="empty">Not available just now.</td></tr>';
+  for (const id of ['goesBody', 'meteorBody', 'sstvBody', 'aprsBody', 'passBody']) $(id).innerHTML = `<p class="empty">${msg}</p>`;
+  $('passBody').className = 'pb flush'; $('passBody').removeAttribute('tabindex');
+  $('passDl').hidden = true; $('aprsDl').hidden = true; $('passOrder').hidden = true;
   for (const id of ['sOnline', 'sGoes', 'sMeteor', 'sIss']) $(id).textContent = '–';
   $('sOnlineNote').textContent = 'could not be read'; $('satCount').textContent = '–';
   $('lastPic').textContent = 'Data not available just now';
