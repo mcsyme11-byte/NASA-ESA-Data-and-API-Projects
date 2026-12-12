@@ -116,13 +116,6 @@ one GitHub issue labelled `data-health`.
 - [ ] Roman's first images (released Dec 7, 2026, 3:30 p.m. Eastern): checked on Dec 8, 2026 in NASA's Image and Video
   Library under "Nancy Grace Roman Space Telescope", the keyword of the picture library's Spacecraft filter.
 
-- [ ] Confirm the retry of a failed source by the late scheduled run (added Dec 4, 2026, `failed_sources` in
-  `dev/datajob.py`): the next time a source fails, the gate of GitHub's late start says "goes ahead as the retry"
-  and the source is read again (CelesTrak only after its two hours). Occasion: on Dec 3, 2026 CelesTrak timed out for
-  every Orbit data request at 23:13 UTC and answered HTTP 403 for the active list at 02:18 UTC on Dec 4 (its
-  one-download-per-update rule, counted per address; GitHub's machines share addresses), and NASA's astronaut
-  photo site could not be reached at 19:13 UTC; the run by hand at 02:18 UTC read the photos, the catalogue, the
-  debris and the close passes, and the previous active list stayed on the site.
 - [ ] Confirm the first alert by email (added Dec 4, 2026, "Alerts by email" in DATA-UPDATES.md): when a source
   fails two runs in a row, a comment from github-actions appears in the "Data alerts" issue (#6) and GitHub's email
   reaches the developer; a second comment and email follow when it is ok again.

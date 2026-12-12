@@ -2,6 +2,13 @@
 
 # Change log
 
+## December 12, 2026 — Data updates: CelesTrak out of reach, and the late-run retry confirmed
+
+- **Orbit data:** every CelesTrak request of the 11:13 UTC run timed out. GitHub's late start at 12:17 UTC went ahead
+  as the retry ("goes ahead as the retry", `failed_sources`), and CelesTrak's two-hour guard held it back, as
+  designed; a run by hand at 16:16 UTC read every source (71,648 catalogue objects). The roadmap item confirming the
+  retry was closed.
+
 ## December 12, 2026 — NGS: the station page checked with the sky and radar keys
 
 - `docs/ROADMAP.md`, section 7: the station page reads `index.json` with the new `sky` and `radar` keys (their `null`
