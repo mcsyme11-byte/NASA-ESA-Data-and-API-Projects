@@ -262,6 +262,13 @@ The full-Earth picture is shown one kind of light at a time (the eight GOES prod
 default, and ABI bands 2, 7, 8, 9, 13, 14 and 15), with the last day as a row of pictures about three hours apart.
 Meteor passes and ARISS pictures carry the date and hour, or the date, only (NEDAP-NGS-Data `docs/PRIVACY.md`).
 
+**Realistic and official in look (decided Dec 11, 2026 by the developer):** the page, and every map, chart, diagram
+and picture added to it, is made as realistic and official-looking as possible: real data and the station's own
+pictures rather than drawings, true scales, projections and colours, units and times stated exactly, the operators'
+credits, and the look of a real ground station's status page. A map or sky chart shows the real Earth or sky (real
+coastlines, real star positions) and never a stylised stand-in; nothing on it places the station
+(NEDAP-NGS-Data `docs/PRIVACY.md`).
+
 **Kept off the site until there is real data** (decided Dec 11, 2026): listed in `SECTIONS` with `soon: true` (so it is
 in no menu, footer or search), with `noindex` in its head, and no ADS-B before ISED answers. At go-live: `soon` and
 `noindex` are removed, General adds the top-menu item Station (handoff of Dec 4, 2026), visitors' browsers reading

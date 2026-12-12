@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 11, 2026 — NGS: the station page realistic and official in look
+
+- `ground-station/README.md`: decided by the developer: the page and every map, chart and picture on it are as
+  realistic and official-looking as possible (real data and pictures, true scales and colours, exact units and
+  credits), with nothing that places the station.
+
 ## December 11, 2026 — NGS: the station page's pass list tidied
 
 - `ground-station/`: the week's Meteor passes scroll in their own box only when there are more than 15 (a short list
