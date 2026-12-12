@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 11, 2026 — NGS: the sky-quality sensor's limit
+
+- `docs/ROADMAP.md`, section 7: sky brightness past the sensor's limit is written "darker than 20" (limit to confirm
+  on the station).
+
 ## December 11, 2026 — NGS: sky brightness on the station page planned
 
 - `docs/ROADMAP.md`, section 7: the NGS page item gains the sky-quality sensor's sky brightness, shown from an

@@ -261,7 +261,8 @@ places and pays for every order.
   item "Station" (handoff of Dec 4, 2026), then the Image Explorer, Orbit Watch and Learn handoffs. When the sections
   for the additions are planned: whether and how sky brightness from the sky-quality sensor is shown (for example
   tonight's darkest reading beside the latest sky frame), from a mock-up the developer approves, labelled as an
-  estimate, with the date and hour only (decided Dec 11, 2026; NEDAP-NGS-Data `docs/PRIVACY.md`).
+  estimate, with the date and hour only, and readings past the sensor's limit (about 20 mag/arcsec², to confirm on
+  the station) written "darker than 20" (decided Dec 11, 2026; NEDAP-NGS-Data `docs/PRIVACY.md` and `docs/SOURCES.md`).
 - [ ] NGS, General: when the NGS chat's note says the page is live, "Station" after Map in the top menu of every page,
   the NEDAP Ground Station in `SECTIONS` and `PAGES`, the menu in `CLAUDE.md` and `docs/DESIGN.md`, then the page check
   at every width (the top bar looked at by eye from 901 to 1040 px) and `dev/compare_pages.py --all` (handoff of
