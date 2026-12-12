@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 12, 2026 — NGS: the station page checked with the sky and radar keys
+
+- `docs/ROADMAP.md`, section 7: the station page reads `index.json` with the new `sky` and `radar` keys (their `null`
+  cases included) without error; their sections wait for the approved mock-up.
+
 ## December 11, 2026 — NGS: the station page realistic and official in look
 
 - `ground-station/README.md`: decided by the developer: the page and every map, chart and picture on it are as
