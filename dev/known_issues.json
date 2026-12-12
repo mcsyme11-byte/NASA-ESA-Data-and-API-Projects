@@ -1,4 +1,12 @@
 {
   "_about": "Findings of dev/check_pages.py that are known, handed to the chat that owns the page, and listed in docs/ROADMAP.md. The page check still prints them (marked 'known') but does not fail on them. Each entry: page (as the page check names it), the check, the owning chat, the date and why it waits. Remove an entry in the same change that fixes it; an entry older than 14 days is reported as overdue.",
-  "issues": []
+  "issues": [
+    {
+      "page": "planet-maps/",
+      "check": "layout-shift",
+      "owner": "Planetary Maps",
+      "since": "2026-12-11",
+      "why": "At 375 px the stats (#pmStats) grow from 265 to 291 px and a panel shrinks as the data arrives (layout shift 0.128). It is on main before the NGS change of Dec 11, 2026 and is handed to the Planetary Maps chat (docs/handoffs/2026-12-11 - Data and Publishing - Planetary Maps - layout shift on phones.md)."
+    }
+  ]
 }

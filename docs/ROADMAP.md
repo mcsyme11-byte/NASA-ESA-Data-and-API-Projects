@@ -217,6 +217,8 @@ item. The Mars Express archive and Gaia are checked first, as the soonest likely
   the candidates apart from the confirmed planets, credited "ESA/Gaia/DPAC", and send the Data updates chat a
   hand-off.
 - [ ] **Exoplanets:** ESA PLATO (launch planned January 2027): its card's note to be updated once it flies.
+- [ ] **Planetary Maps:** a layout shift of 0.128 on phones (375 px): the stats grow and a panel shrinks as the data
+  arrives (found by the page check on Dec 11, 2026; `dev/known_issues.json`; handoff of Dec 11, 2026).
 - [ ] **Planetary Maps:** Artemis landing regions on the South view, once NASA publishes a current list (DATA-SOURCES.md, Planetary Maps).
   A scheduled task checks NASA's position on the 1st of each month (from Dec 1, 2026) and reports; it changes nothing.
 - [ ] Parker Solar Probe on the solar system map: NASA/JPL Horizons gives 0, 0, 0 km for it from Nov 22, 2026 to about

@@ -12,6 +12,8 @@
 - `dev/build_search.py`: pages marked `soon` are left out of the search. `dev/check_docs.py`: the folder of a `soon` page
   is accepted. `dev/check_styles.py`: `ground-station/station.css` added to the project style sheets.
 - The version tag raised to 2026121101 everywhere (a shared file changed).
+- `dev/known_issues.json`, `docs/ROADMAP.md`: Planetary Maps' layout shift on phones (0.128, already on main), found
+  by the page check before this push and handed to the Planetary Maps chat.
 
 ## December 11, 2026 — NGS: Halibut Electronics answered
 
