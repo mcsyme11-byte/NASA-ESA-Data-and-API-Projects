@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 11, 2026 — NGS: Halibut Electronics answered
+
+- `ground-station/BUDGET.md` and `docs/ROADMAP.md` (section 7): the EggNOGS kits are priced in US dollars and ship to
+  Canada (Halibut Electronics, Dec 11, 2026); the open question is settled.
+
 ## December 11, 2026 — NGS: the sky-quality sensor's limit
 
 - `docs/ROADMAP.md`, section 7: sky brightness past the sensor's limit is written "darker than 20" (limit to confirm

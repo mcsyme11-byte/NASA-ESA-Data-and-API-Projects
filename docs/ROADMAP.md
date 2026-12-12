@@ -238,8 +238,9 @@ places and pays for every order.
 - [ ] NGS: the order (the developer orders and pays), from `ground-station/BUDGET.md` (priced Dec 4, 2026; about
   CA$3,630–3,710 with the mini PC, the furnace-room shelf, the USB cables and the larger conduit of Dec 7, 2026, and the
   prices of Dec 11, 2026, or about CA$3,340–3,420 with savings option A; the shelf is bought locally; the mini PC's price is confirmed on the day of ordering): replace each estimate with a confirmed price;
-  the replies of Halibut Electronics (EggNOGS: currency, shipping to Canada) and Uputronics (which preamp, stock,
-  shipping), asked Dec 4, 2026 (Nooelec answered on the SAWbird temperature on Dec 7); order the dish once the
+  the reply of Uputronics (which preamp, stock,
+  shipping), asked Dec 4, 2026 (Nooelec answered on the SAWbird temperature on Dec 7, Halibut Electronics on the EggNOGS
+  on Dec 11: USD, ships to Canada); order the dish once the
   L-band feed is back in stock (expected Dec 11, 2026); the coax from Amazon.ca if about CA$330 or less delivered,
   otherwise from trueCABLE and collected in the US, and the ISS amplifier as the RTL-SDR Blog Wideband LNA V2 behind a
   GPIO Labs 144–148 MHz filter (both decided Dec 11, 2026; the SAWbird+ 2m is no longer sold).
