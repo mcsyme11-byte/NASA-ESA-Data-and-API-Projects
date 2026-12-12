@@ -269,6 +269,10 @@ credits, and the look of a real ground station's status page. A map or sky chart
 coastlines, real star positions) and never a stylised stand-in; nothing on it places the station
 (NEDAP-NGS-Data `docs/PRIVACY.md`).
 
+**The sky camera, sky brightness and meteor radar sections** (mock-up approved by the developer on Dec 12, 2026,
+`docs/documents/source/2026-12-12 - NGS sky and radar mock-up.html`): the night sky (latest frame, the night as a
+film, keogram, star trails, meteors each hour), how dark the sky is, and meteors heard by radar, placed after SatNOGS.
+
 **Kept off the site until there is real data** (decided Dec 11, 2026): listed in `SECTIONS` with `soon: true` (so it is
 in no menu, footer or search), with `noindex` in its head, and no ADS-B before ISED answers. At go-live: `soon` and
 `noindex` are removed, General adds the top-menu item Station (handoff of Dec 4, 2026), visitors' browsers reading

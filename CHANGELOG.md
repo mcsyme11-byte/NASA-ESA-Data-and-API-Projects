@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 12, 2026 — NGS: the sky and radar mock-up approved
+
+- `docs/documents/README.md`, `docs/ROADMAP.md` (section 7), `ground-station/README.md`: the mock-up of the sky camera,
+  sky brightness and meteor radar sections approved by the developer on Dec 12, 2026.
+
 ## December 12, 2026 — NGS: the mock-up of the sky camera, sky brightness and meteor radar sections
 
 - `docs/documents/`: the mock-up for the developer's approval of the three sections to be added to the NGS page (the
