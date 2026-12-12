@@ -262,7 +262,8 @@ places and pays for every order.
   estimate, with the date and hour only, and readings past the sensor's limit (about 20 mag/arcsec², to confirm on
   the station) written "darker than 20" (decided Dec 11, 2026; NEDAP-NGS-Data `docs/PRIVACY.md` and `docs/SOURCES.md`).
   The same mock-up covers the sky camera (latest frame, tonight's timelapse, keograms, star trails) and the meteor
-  radar, whose files the upload writes since Dec 12, 2026 (`sky` and `radar` in `index.json`, `null` where a file is
+  radar (drafted Dec 12, 2026, for the developer's approval: `docs/documents/source/2026-12-12 - NGS sky and radar
+  mock-up.html`), whose files the upload writes since Dec 12, 2026 (`sky` and `radar` in `index.json`, `null` where a file is
   missing; until then the page leaves them out, checked with those keys present).
 - [ ] NGS, General: when the NGS chat's note says the page is live, "Station" after Map in the top menu of every page,
   the NEDAP Ground Station in `SECTIONS` and `PAGES`, the menu in `CLAUDE.md` and `docs/DESIGN.md`, then the page check

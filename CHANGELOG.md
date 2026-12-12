@@ -2,6 +2,13 @@
 
 # Change log
 
+## December 12, 2026 — NGS: the mock-up of the sky camera, sky brightness and meteor radar sections
+
+- `docs/documents/`: the mock-up for the developer's approval of the three sections to be added to the NGS page (the
+  night sky, how dark the sky is, meteors heard by radar), drawn with the real stars of the Yale Bright Star Catalogue
+  for the night of the Geminids from a made-up place, not the station; with the scripts that make it. Listed in
+  `docs/documents/README.md` and section 7 of `docs/ROADMAP.md`.
+
 ## December 12, 2026 — Data updates: CelesTrak out of reach, and the late-run retry confirmed
 
 - **Orbit data:** every CelesTrak request of the 11:13 UTC run timed out. GitHub's late start at 12:17 UTC went ahead
