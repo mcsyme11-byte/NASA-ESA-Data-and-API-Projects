@@ -281,6 +281,8 @@ places and pays for every order.
 - [ ] NGS: the meteor radar: a clear FM channel with a strong station 300–1,500 km away, found by listening at night
   (the choice kept in the private repository only); the echo logger in `NEDAP-NGS-Data/station/`; first showers after
   the spring installation (decided Dec 7, 2026: not the Quadrantids).
+  - Done Dec 11, 2026: the echo logger (`station/radar/`), tested on made-up signals; radio 6 at 250,000 samples a
+    second. Its thresholds are set from the first nights' echoes; its published format waits for Data & Publishing.
 - [ ] NGS: the sky camera and its program (decided Dec 7, 2026: written for NGS), with a sky-quality sensor (an Adafruit
   TSL2591 under the dome, read by the camera's Pi; decided Dec 11, 2026, the readings turned into sky brightness by the
   project's own software, as an estimate): capture with day and night exposure,
@@ -289,6 +291,10 @@ places and pays for every order.
   a night, and the page reading the files from the data repository, so the site is never rebuilt for it (GitHub Pages
   has a soft limit of 10 builds an hour); then the Data Updates handoff for the sky feed, the radar and ADS-B in
   `dev/data_jobs.json`.
+  - Done Dec 11, 2026: the camera's program (`station/skycam/`) and the sky-brightness reader (`station/skyq/`),
+    tested on made-up data. Open: the developer's decision on publishing the pictures (a starry all-sky picture shows
+    the station's latitude; publishing is off until then), the published formats (Data & Publishing), and the lens
+    measured at the bench.
 - [ ] NGS: the page sections for the additions (Live sky, meteors per hour, aircraft statistics), each from a mock-up
   the developer approves; Space Weather (aurora nights) and Learn (how radio hears meteors) by handoff.
 - [ ] NGS later: the hydrogen-line feed (radio astronomy, 1420 MHz; not in the first budget).
