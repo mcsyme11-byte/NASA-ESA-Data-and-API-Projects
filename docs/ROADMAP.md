@@ -120,9 +120,6 @@ one GitHub issue labelled `data-health`.
   fails two runs in a row, a comment from github-actions appears in the "Data alerts" issue (#6) and GitHub's email
   reaches the developer; a second comment and email follow when it is ok again.
 - [ ] Confirm the first scheduled run of "Place and map lists" on January 2, 2027.
-- [ ] "Within reach" (monthly, since Nov 17, 2026): confirm its first scheduled run, due about December 15, 2026 (28
-  days after the files were built by hand): the Asteroid data run's job "reach" ran, saved `reach.json` and
-  `phys.json` (or found them unchanged), and the status file shows both parts ok.
 - [ ] Developer testing of the control room (`control-room/`, live since Nov 17, 2026): the page on a phone and a
   computer, and the "Copy for the chat" message when something is wrong.
 - [ ] General (for its chat; handoff of Dec 10, 2026, "Parker Solar Probe at the Sun"): since the Spacecraft data

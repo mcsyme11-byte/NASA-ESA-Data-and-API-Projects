@@ -2,6 +2,12 @@
 
 # Change log
 
+## December 16, 2026 — Data updates: the first monthly "Within reach" run
+
+- **Within reach:** the first scheduled monthly run (the Asteroid data job `reach`, 28 days after Nov 18, 2026) ran
+  on Dec 16, 2026 at 06:58 UTC: the launch windows (`reach`) and physical data (`phys`) are ok with `last_ok` that
+  day, and `asteroid-tracker/data/reach.json` and `phys.json` were updated in commit `183c0e1`. Roadmap item closed.
+
 ## December 12, 2026 — NGS: the sky camera, sky brightness and meteor radar sections
 
 - `ground-station/`: the three sections of the approved mock-up built into the page (still kept off the site): the
