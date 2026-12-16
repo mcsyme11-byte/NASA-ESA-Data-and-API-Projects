@@ -1,7 +1,7 @@
 {
  "job": "asteroid-data",
  "workflow": ".github/workflows/asteroid-data.yml",
- "last_data_change": "2026-12-16T06:17:51Z",
+ "last_data_change": "2026-12-16T06:58:55Z",
  "sources": {
   "checks": {
    "state": "ok",
@@ -24,18 +24,18 @@
    "note": ""
   },
   "phys": {
+   "last_ok": "2026-12-16T06:58:55Z",
    "state": "ok",
    "since": "2026-11-18T01:45:00Z",
    "note": "",
-   "last_run": "2026-11-18T01:45:00Z",
-   "last_ok": "2026-11-18T01:45:00Z"
+   "last_run": "2026-12-16T06:58:55Z"
   },
   "reach": {
+   "last_ok": "2026-12-16T06:58:55Z",
    "state": "ok",
    "since": "2026-11-18T01:46:00Z",
    "note": "",
-   "last_run": "2026-11-18T01:46:00Z",
-   "last_ok": "2026-11-18T01:46:00Z"
+   "last_run": "2026-12-16T06:58:55Z"
   },
   "risk-lists": {
    "state": "ok",
