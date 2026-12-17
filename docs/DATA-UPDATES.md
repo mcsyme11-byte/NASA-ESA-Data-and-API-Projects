@@ -29,6 +29,7 @@ files and the daily health check. Decided Nov 14, 2026.
 | Exoplanets data (`exoplanets-data.yml`) | 11:43 Tuesdays and Wednesdays; the measurements (`exoplanets-build.yml`) only by hand | NASA Exoplanet Archive (TAP, `pscomppars`) | `exoplanets/data/planets.json`, `summary.json` | `exoplanets-data.json` |
 | Space weather data (`space-weather-data.yml`) | 12:37 and 00:37 daily (latest); the record weekly, by its age | NASA CCMC DONKI and iSWA (GFZ Kp, NOAA GOES X-rays and Kp forecast through iSWA); the page reads them live, the job keeps a stand-in copy | `space-weather/data/latest.json`, `archive.json` | `space-weather-data.json` |
 | Rover routes (`rover-routes.yml`) | 08:29 and 20:59 daily | NASA/JPL "Where is the rover?" files (mars.nasa.gov/mmgis-maps), one source per rover | `planet-maps/data/routes.json` | `rover-routes.json` |
+| Space events (`space-events-data.yml`, since Dec 17, 2026) | every three hours from 01:41 (01:41, 04:41, … 22:41) | The Space Devs, Launch Library 2 (launches, spacewalks, dockings and landings; the backup, as NASA, ESA and SpaceX publish no launch feed), NASA/JPL Close-Approach Data (passes within one lunar distance, or H ≤ 22 within 0.05 au), NASA eclipse predictions and meteor-shower peaks (`events/reference.json`, checked by hand each year); one step per source, each keeping its last copy in `events/data/parts/`, then a step that joins them and checks every event against the format agreed with General | `events/data/events.json`, `events/data/parts/` | `space-events-data.json` |
 | Data health (`data-health.yml`) | 22:07 daily | the jobs above (reads only); also checks that each schedule in `dev/data_jobs.json` matches its workflow | the `data-health` GitHub issue | none |
 
 Data built once and not refreshed, because its sources do not change: the town list (`places.json`, from the pinned
@@ -180,6 +181,7 @@ changes.
 | Orbit data | 30 | 24 |
 | Exoplanets data | 192 | 0 |
 | Space weather data | 30 (the record: 21 days) | 24 |
+| Space events | 8 | 12 |
 
 ## On the site: the live data status
 

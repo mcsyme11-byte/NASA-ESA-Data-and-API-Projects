@@ -25,6 +25,7 @@ on:
       - 'exoplanets/data/**'
       - 'orbit-watch/data/**'
       - 'space-weather/data/**'
+      - 'events/data/**'
       - 'shared/data/**'
   workflow_dispatch:
 

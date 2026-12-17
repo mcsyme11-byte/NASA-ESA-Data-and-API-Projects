@@ -1,0 +1,112 @@
+# NASA and ESA Data Projects · Space events data · © 2026 Malcolm Syme · mcsyme11@gmail.com
+#
+# Every three hours (since Dec 17, 2026), writes events/data/events.json for the space events calendar (events/) and the
+# home page's "Next launch" countdown (events/fetch_events.py, standard library only, no key). One step per source, so
+# a source that fails keeps its last copy (events/data/parts/<part>.json) while the others are renewed:
+#   launches   launches of the past 30 days and the next 12 months   The Space Devs, Launch Library 2 (the backup;
+#   station    spacewalks, dockings and landings                      NASA, ESA and SpaceX publish no launch feed)
+#   passes     very close asteroid passes                             NASA/JPL Close-Approach Data API
+#   sky        eclipses and meteor-shower peaks                       events/reference.json (NASA, checked by hand)
+#   checks     joins the parts and checks every event against the agreed format (handoffs of Dec 17, 2026); on any
+#              problem events.json is left as it was
+# Launch Library 2 allows 15 requests an hour without a key; a run asks it at most 9 times. Launch times change often,
+# so the job runs every three hours; between runs the countdown ticks in the visitor's browser.
+# Follows the data-job standard in docs/DATA-UPDATES.md: the last step (dev/datajob.py) checks the data before it is
+# saved, records each source in shared/data/status/space-events-data.json and commits with the standard message.
+# Run by hand: Actions › Space events data › Run workflow ("Trial run" saves nothing and keeps the files as an artifact).
+
+name: Space events data
+
+on:
+  schedule:
+    - cron: '41 1,4,7,10,13,16,19,22 * * *'   # 01:41, 04:41, … 22:41 UTC, every three hours
+  workflow_dispatch:
+    inputs:
+      trial:
+        description: 'Trial run: save nothing, keep events.json as a run artifact to look at'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write   # dev/datajob.py: the Data alerts issue
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: space-events-data
+  cancel-in-progress: false
+
+jobs:
+  # GitHub's own schedule is the backup of the outside clock; its late start of a slot that has already run
+  # successfully is skipped (dev/datajob.py --gate), unless a source failed in that run.
+  gate:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: dev
+      - name: Skip GitHub's late start of a slot that already ran
+        id: gate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 dev/datajob.py --gate space-events-data '${{ github.event.schedule }}'
+
+  update:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        # the newest main, not the commit the run was started from: a queued run must see the status and data
+        # saved by the run before it (decided Dec 5, 2026)
+        with:
+          ref: main
+      - name: Launches (Launch Library 2)
+        id: launches
+        continue-on-error: true
+        run: python3 -u events/fetch_events.py --part launches | tee -a "$RUNNER_TEMP/events.log"
+      - name: Spacewalks, dockings and landings (Launch Library 2)
+        id: station
+        continue-on-error: true
+        run: python3 -u events/fetch_events.py --part station | tee -a "$RUNNER_TEMP/events.log"
+      - name: Close asteroid passes (NASA/JPL)
+        id: passes
+        continue-on-error: true
+        run: python3 -u events/fetch_events.py --part passes | tee -a "$RUNNER_TEMP/events.log"
+      - name: Eclipses and meteor showers (NASA, checked by hand)
+        id: sky
+        continue-on-error: true
+        run: python3 -u events/fetch_events.py --part sky | tee -a "$RUNNER_TEMP/events.log"
+      - name: Join the parts and check every event
+        id: checks
+        continue-on-error: true
+        run: python3 -u events/fetch_events.py --part merge | tee -a "$RUNNER_TEMP/events.log"
+      - name: Keep the trial's files (trial runs only)
+        if: always() && inputs.trial
+        uses: actions/upload-artifact@v4
+        with:
+          name: space-events-trial
+          path: events/data/
+      - name: Check, record and commit
+        if: always() && !inputs.trial
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # posts to the Data alerts issue (dev/datajob.py)
+        run: >-
+          python3 dev/datajob.py --job space-events-data
+          --message "Space events: update"
+          --paths ${{ steps.checks.outcome == 'success' && 'events/data' || 'events/data/parts' }}
+          --source launches=${{ steps.launches.outcome }}
+          --source station=${{ steps.station.outcome }}
+          --source passes=${{ steps.passes.outcome }}
+          --source sky=${{ steps.sky.outcome }}
+          --source checks=${{ steps.checks.outcome }}
+          --log "$RUNNER_TEMP/events.log" --watch "not found|not saved|not written"

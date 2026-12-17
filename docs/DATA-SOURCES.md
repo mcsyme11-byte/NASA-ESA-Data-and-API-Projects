@@ -1298,6 +1298,49 @@ eol.jsc.nasa.gov, as the Image Explorer's globe already does) and `planet-maps/d
 - **Used:** the "Photographs" panels, with each picture's own credit line and a link to its page.
 - **Terms and credit:** NASA imagery, generally not under copyright; each credit as NASA gives it.
 
+## Space events (`events/`), checked Dec 17, 2026
+
+Written every three hours by the Data updates job `space-events-data.yml` (`events/fetch_events.py`) into
+`events/data/events.json`, in the format agreed in the handoffs of Dec 17, 2026. Decided Dec 17, 2026 by the developer:
+official sources first; The Space Devs' Launch Library 2 as the backup where no official machine-readable source exists.
+NASA (nasa.gov launch schedule), ESA (esa.int) and SpaceX (spacex.com/launches) publish their launch schedules only as web
+pages, with no feed or API, so launches, spacewalks, dockings and landings come from the backup, and each event links to
+the official page where Launch Library 2 gives one.
+
+### The Space Devs, Launch Library 2 (the backup)
+
+- `https://ll.thespacedevs.com/2.3.0/launches/upcoming/` and `/launches/previous/` (`mode=normal`, `limit=100`,
+  `net__lte` one year ahead, `net__gte` 30 days back), `/events/upcoming/` and `/events/previous/` (`date__gte` 30 days
+  back). No key. Free limit: 15 requests an hour without a key; a run asks at most 9 times, two seconds apart, every three
+  hours. A refused request (HTTP 429) leaves that part's last copy in place.
+- Used: `id`, `name`, `net`, `net_precision` (`SEC`, `MIN`, `HR`, `DAY`, `MONTH`, `Q1`–`Q4`, `H1`/`H2`, `YEAR`),
+  `window_end`, `status.id` (1 Go, 2 TBD, 3 Success, 4 Failure, 5 Hold, 6 In Flight, 7 Partial Failure, 8 TBC,
+  9 Payload Deployed, read as a success), `launch_service_provider` (name, abbreviation, country),
+  `rocket.configuration`, `pad` and its location, `mission` (description, agencies, `info_urls`, `vid_urls`); events:
+  `type.name` (EVA or spacewalk, docking or berthing, landing or splashdown; undockings are left out), `date`,
+  `date_precision`, `duration`, `agencies`, `description`, `info_urls`, `vid_urls`.
+- On Dec 17, 2026 the upcoming list held 471 launches. Credit: "The Space Devs, Launch Library 2".
+
+### NASA/JPL Close-Approach Data API (very close passes)
+
+- `https://ssd-api.jpl.nasa.gov/cad.api` with `date-min` 30 days back, `date-max` one year ahead, `dist-max=0.05`,
+  `diameter=true`, `fullname=true` (the same service as the Asteroid Tracker, above). Kept: every pass within one lunar
+  distance (384,400 km), and passes within 0.05 au of asteroids with H 22 or brighter (about 140 m and larger). The size
+  is the measured diameter when JPL gives one, else the range for albedos 0.25 to 0.05; the time's precision follows
+  JPL's 3-sigma time uncertainty (`t_sigma_f`: to the minute up to 10 minutes, to the hour up to 12 hours, else the day).
+
+### NASA eclipse predictions and meteor showers (`events/reference.json`, checked by hand)
+
+- Eclipses: NASA GSFC decade tables, https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html and
+  https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html (every solar and lunar eclipse to 2030). Times of greatest
+  eclipse are given in Dynamical Time (TD) and converted to UT with Delta T = 70 s. Credit, required by the tables'
+  terms: "Eclipse Predictions by Fred Espenak, NASA's GSFC". NASA's current eclipse pages: https://science.nasa.gov/eclipses/.
+- Meteor showers: NASA's meteor shower page, https://science.nasa.gov/solar-system/meteors-meteorites/meteor-showers/
+  (active dates and peak nights, credited there to the American Meteor Society). The 2027 file holds the Quadrantids,
+  Lyrids, Eta Aquariids, Southern Delta Aquariids, Perseids, Orionids, Leonids and Geminids; the peak nights after May
+  repeat the dates NASA lists for 2026. No peak rates are stored: NASA's page does not give them.
+- Reviewed each November for the next year (`dev/data_jobs.json`, reviews).
+
 ## Using NASA material
 
 - NASA data and imagery are generally free to use and not under copyright in the United States, but NASA's insignia
