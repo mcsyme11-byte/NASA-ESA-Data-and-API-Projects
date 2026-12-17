@@ -186,7 +186,7 @@ def launch_event(l):
     status = STATUS.get((l.get('status') or {}).get('id'))
     window_end = parse_time(l.get('window_end'))
     return clean({
-        'id': 'launch-' + str(l.get('id')),
+        'id': 'launch-' + str(l.get('id'))[:8],   # the first 8 characters of LL2's id: unique, and the same each run
         'type': 'launch',
         'title': str(l.get('name') or 'Launch').replace(' | ', ' · '),
         'start': iso(floor_to(t, prec)),
@@ -232,7 +232,7 @@ def station_event(e):
     if m and (m.group(1) or m.group(2)):
         end = t + dt.timedelta(hours=int(m.group(1) or 0), minutes=int(m.group(2) or 0))
     return clean({
-        'id': 'event-' + str(e.get('id')),
+        'id': 'event-' + str(e.get('id'))[:8],
         'type': kind,
         'title': str(e.get('name') or kind.title()),
         'start': iso(floor_to(t, prec)),
@@ -391,6 +391,17 @@ def check(events):
     return problems
 
 
+def short(text, limit=160):
+    """The first sentences of a description, up to about limit characters (the pages show a line or two)."""
+    text = ' '.join(str(text).split())
+    if len(text) <= limit:
+        return text
+    cut = max(text.rfind('. ', 0, limit), text.rfind('! ', 0, limit), text.rfind('? ', 0, limit))
+    if cut >= 60:
+        return text[:cut + 1]
+    return text[:text.rfind(' ', 0, limit - 1)].rstrip(',;:') + '…'
+
+
 def merge(out_dir):
     lo, hi = NOW - dt.timedelta(days=PAST_DAYS), NOW + dt.timedelta(days=AHEAD_DAYS)
     events, parts = [], {}
@@ -404,6 +415,9 @@ def merge(out_dir):
     for e in events:
         t = parse_time(e.get('start'))
         if t and lo <= t <= hi:
+            for k in ('mission', 'details'):
+                if e.get(k):
+                    e[k] = short(e[k])
             kept.append(e)
     kept.sort(key=lambda e: (e['start'], e['id']))
     problems = check(kept)
