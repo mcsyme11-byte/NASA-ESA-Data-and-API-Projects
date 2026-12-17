@@ -2,6 +2,13 @@
 
 # Change log
 
+## December 17, 2026 — Space events calendar planned
+
+- Decided Dec 17, 2026: a space events calendar (launches of SpaceX, NASA, ESA and others, close asteroid passes,
+  eclipses, meteor showers, ISS flyovers, spacewalks and dockings) with a T-minus countdown on the home page and a
+  full calendar page; official sources first, The Space Devs' Launch Library 2 as the backup. Handoff to General
+  (the pages), with the data file's format; Data updates builds the job after the return handoff.
+
 ## December 16, 2026 — Data updates: the first monthly "Within reach" run
 
 - **Within reach:** the first scheduled monthly run (the Asteroid data job `reach`, 28 days after Nov 18, 2026) ran
