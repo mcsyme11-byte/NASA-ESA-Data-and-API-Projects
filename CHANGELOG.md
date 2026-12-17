@@ -2,6 +2,18 @@
 
 # Change log
 
+## December 17, 2026 — Space events: the data job is live
+
+- **`space-events-data.yml`** (Data updates) writes `events/data/events.json` every three hours with
+  `events/fetch_events.py`, one step per source: launches and spacewalks, dockings and landings from The Space Devs'
+  Launch Library 2 (the backup, as NASA, ESA and SpaceX publish no launch feed), passes within one lunar distance from
+  NASA/JPL's Close-Approach Data, and eclipses and meteor-shower peaks from NASA, checked by hand into
+  `events/reference.json`. A failed source keeps its last copy (`events/data/parts/`); a final step checks every event
+  against the format agreed with General before the file is saved. The first real data went live at 23:08 UTC, and the
+  sample is gone. Added to `dev/data_jobs.json` (and so the control room, the data collection page and the health
+  check), `docs/DATA-UPDATES.md`, `docs/DATA-SOURCES.md`, `CREDITS.md` and the Credits page (NASA GSFC eclipse
+  predictions and the meteor-shower page), with a yearly review of the reference file.
+
 ## December 17, 2026 — Space events
 
 - **Space events** (`events/`): a calendar of launches (SpaceX, NASA, ESA and others), close asteroid passes, eclipses,

@@ -2,6 +2,8 @@
 
 # Handoff, Dec 17, 2026: General to Data updates — space events ready
 
+Received and done 2026-12-17 (Data updates). The job `space-events-data.yml` runs every three hours (01:41, 04:41, … 22:41 UTC); the real data has been live since 23:08 UTC (`"sample": false`; 126 launches, 32 close passes, 5 eclipses, 8 meteor showers, 3 dockings and 3 landings on the first run). Each run and source is listed in `dev/data_jobs.json`, and so in the control room, the data collection page and the health check. Launch IDs are the first 8 characters of Launch Library 2's id and stay the same from run to run; descriptions are cut to about 160 characters, and the file is about 94 kB. **For General:** with the real file the home page weighs about 2,486 kB against the page check's 2,500 kB budget (2,503 kB before the trim), so a larger file or another addition to the home page would cross it. The home page could read a smaller file, for example only the next launch and the next five events, if the margin is needed.
+
 **Return handoff** to "2026-12-17 - Data updates - General - Space events calendar.md". The pages are live; the data
 job, the real data and the places that list data jobs are Data updates' part.
 
