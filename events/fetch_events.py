@@ -16,6 +16,7 @@
 #
 # Sources (checked Dec 17, 2026; docs/DATA-SOURCES.md):
 #   https://ll.thespacedevs.com/2.3.0/launches/upcoming/   /launches/previous/   /events/upcoming/   /events/previous/
+#   (mode=detailed: only the detailed answers carry the webcasts, the mission's agencies and the operator's country)
 #   (free without a key, 15 requests an hour; this script asks at most 9 times a run, two seconds apart)
 #   https://ssd-api.jpl.nasa.gov/cad.api                    (NASA/JPL; no key)
 #
@@ -260,8 +261,8 @@ def ll2_list(path, params, pages=1):
 
 def part_launches():
     lo, hi = NOW - dt.timedelta(days=PAST_DAYS), NOW + dt.timedelta(days=AHEAD_DAYS)
-    rows = ll2_list('launches/previous/', {'limit': 100, 'mode': 'normal', 'net__gte': iso(lo), 'format': 'json'})
-    rows += ll2_list('launches/upcoming/', {'limit': 100, 'mode': 'normal', 'net__lte': iso(hi), 'format': 'json'},
+    rows = ll2_list('launches/previous/', {'limit': 100, 'mode': 'detailed', 'net__gte': iso(lo), 'format': 'json'})
+    rows += ll2_list('launches/upcoming/', {'limit': 100, 'mode': 'detailed', 'net__lte': iso(hi), 'format': 'json'},
                      pages=MAX_PAGES)
     out = {}
     for l in rows:
@@ -275,8 +276,8 @@ def part_launches():
 
 def part_station():
     lo = NOW - dt.timedelta(days=PAST_DAYS)
-    rows = ll2_list('events/previous/', {'limit': 100, 'mode': 'normal', 'date__gte': iso(lo), 'format': 'json'})
-    rows += ll2_list('events/upcoming/', {'limit': 100, 'mode': 'normal', 'format': 'json'})
+    rows = ll2_list('events/previous/', {'limit': 100, 'mode': 'detailed', 'date__gte': iso(lo), 'format': 'json'})
+    rows += ll2_list('events/upcoming/', {'limit': 100, 'mode': 'detailed', 'format': 'json'})
     out = {}
     for r in rows:
         e = station_event(r)
@@ -328,7 +329,7 @@ def part_passes():
         out.append(clean({
             'id': 'pass-' + re.sub(r'[^A-Za-z0-9]+', '-', des).strip('-').lower() + '-' + t.strftime('%Y%m%d'),
             'type': 'close-pass',
-            'title': f'Asteroid {name.strip("()")} passes Earth',
+            'title': f'Asteroid {name[1:-1] if name.startswith("(") and name.endswith(")") else name} passes Earth',
             'start': iso(floor_to(t, prec)),
             'precision': prec,
             'distance_ld': round(km / LD_KM, 2),

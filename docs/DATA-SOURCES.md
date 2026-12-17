@@ -1309,7 +1309,7 @@ the official page where Launch Library 2 gives one.
 
 ### The Space Devs, Launch Library 2 (the backup)
 
-- `https://ll.thespacedevs.com/2.3.0/launches/upcoming/` and `/launches/previous/` (`mode=normal`, `limit=100`,
+- `https://ll.thespacedevs.com/2.3.0/launches/upcoming/` and `/launches/previous/` (`mode=detailed`, which alone carries the webcasts, the mission's agencies and the operator's country; `limit=100`,
   `net__lte` one year ahead, `net__gte` 30 days back), `/events/upcoming/` and `/events/previous/` (`date__gte` 30 days
   back). No key. Free limit: 15 requests an hour without a key; a run asks at most 9 times, two seconds apart, every three
   hours. A refused request (HTTP 429) leaves that part's last copy in place.
