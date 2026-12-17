@@ -44,6 +44,7 @@ Alongside them (since November 12, 2026):
 | Utility | What it is | Data |
 |---|---|---|
 | [**Sky Finder**](sky-finder/) | An installable phone web app: hold the phone up to the sky to find tonight's passing asteroid, with the Moon, planets, bright stars and the space stations to guide you | NASA/JPL close approaches and Horizons; CelesTrak; d3-celestial; GeoNames |
+| [**Space events**](events/) | A calendar of space events in your own time: launches by SpaceX, NASA, ESA and others with a countdown, close asteroid passes, eclipses, meteor showers, spacewalks and dockings, and the space station passing over your place (since December 17, 2026; the home page's "Next launch" counts down to the next launch) | NASA, NASA/JPL, ESA and SpaceX; The Space Devs' Launch Library 2 as the backup; CelesTrak |
 | [**The solar system map**](map/) | The planets, every known near-Earth asteroid and comet, and the active spacecraft of NASA, ESA and others, from low Earth orbit to the Voyagers, on one map with filters for everything on it (since December 4, 2026; it took the place of the Asteroid Tracker's map and the spacecraft map of November 12, 2026) | NASA/JPL Small-Body Database, close-approach data and Horizons; ESA NEOCC; CelesTrak |
 
 Planned (decided December 4, 2026):
@@ -71,6 +72,7 @@ NASA-ESA-Data-and-API-Projects/
 ├── mars-data/          Project 3 (Python analysis + a charts page)
 ├── space-watch/        the Orbit & Space Watch section page
 ├── orbit-watch/ space-weather/ exoplanets/ planet-maps/   the four Orbit & Space Watch tools
+├── events/             Space events, the calendar and the home page's countdown
 ├── sky-finder/         Sky Finder, the phone web app
 ├── map/                the solar system map
 ├── spacecraft/         the spacecraft's facts, their data job and the map's renderer

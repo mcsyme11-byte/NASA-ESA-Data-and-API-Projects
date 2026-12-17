@@ -61,10 +61,6 @@ Everything finished moves to [CHANGELOG.md](../CHANGELOG.md).
   the trail naming the page ("The tracker") while the tab bar marks a view ("Search"); the Mars Data overview's and
   charts' badges naming the instruments differently; the control room's "could not be read" table message off-centre;
   the divider under Exoplanets' "Like the Sun / Red dwarf" choice touching it.
-- [ ] The space events calendar (Data updates handoff of Dec 17, 2026): the developer's decision on the mock-up of
-  Dec 17, 2026 (`docs/documents/source/2026-12-17 - Space events calendar mock-up.html`), then the home page's "Next
-  launch" section and the `events/` page built against a sample `events/data/events.json`, then the return handoff to
-  Data updates (General).
 
 ## 1. Asteroid Tracker (version 1 live Nov 8, 2026)
 

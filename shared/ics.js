@@ -25,13 +25,16 @@ function fold(line) {
   return out.join('\r\n ');
 }
 
-/** The text of a calendar file with these events ({ uid, title, start, end, description, url }; times in ms, UTC). */
+const day = (ms) => stamp(ms).slice(0, 8);
+/** The text of a calendar file with these events ({ uid, title, start, end, description, url, allDay }; times in ms, UTC). */
 export function icsText(events) {
   const now = stamp(Date.now());
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NEDAP//NASA and ESA Data Projects//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
   for (const e of events) {
-    lines.push('BEGIN:VEVENT', `UID:${e.uid}`, `DTSTAMP:${now}`, `DTSTART:${stamp(e.start)}`, `DTEND:${stamp(e.end || e.start + 30 * 60000)}`,
-      `SUMMARY:${text(e.title)}`);
+    // allDay (Dec 17, 2026: the space events calendar): an event known only to the day, on that UTC day
+    const when = e.allDay ? [`DTSTART;VALUE=DATE:${day(e.start)}`, `DTEND;VALUE=DATE:${day(e.start + 864e5)}`]
+      : [`DTSTART:${stamp(e.start)}`, `DTEND:${stamp(e.end || e.start + 30 * 60000)}`];
+    lines.push('BEGIN:VEVENT', `UID:${e.uid}`, `DTSTAMP:${now}`, ...when, `SUMMARY:${text(e.title)}`);
     if (e.description) lines.push(`DESCRIPTION:${text(e.description)}`);
     if (e.url) lines.push(`URL:${e.url}`);
     lines.push('TRANSP:TRANSPARENT', 'END:VEVENT');

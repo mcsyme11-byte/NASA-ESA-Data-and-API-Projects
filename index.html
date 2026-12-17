@@ -26,8 +26,8 @@
   <link rel="manifest" href="site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="shared/theme.css?v=2026121201">
-  <script type="module" src="shared/footer.js?v=2026121201"></script>
+  <link rel="stylesheet" href="shared/theme.css?v=2026121701">
+  <script type="module" src="shared/footer.js?v=2026121701"></script>
 </head>
 <body>
   <svg class="starfield" aria-hidden="true" id="stars"></svg>
@@ -67,6 +67,27 @@
         </label>
         <p class="finder-try"><span class="lbl">Try</span><button class="chip" type="button">Where is the ISS right now?</button><button class="chip" type="button">Biggest asteroid</button><button class="chip" type="button">Bennu</button><button class="chip" type="button">Aurora</button><button class="chip" type="button">How far is Jupiter?</button><button class="chip" type="button">Space junk</button></p>
         <div class="finder-results" id="finderResults" hidden></div>
+      </div>
+    </section>
+
+    <section class="section" id="next-launch" aria-labelledby="hNext">
+      <div class="section-head">
+        <div><div class="kicker">Countdown</div><h2 id="hNext">Next launch</h2></div>
+        <a class="aside" href="events/">The full calendar of space events</a>
+      </div>
+      <div class="launchboard" id="nlBoard">
+        <div class="lb-main">
+          <div class="lb-top"><span class="pill">Starting soon</span></div>
+          <div class="tminus"><span class="tm-words">Countdown soon</span></div>
+          <h3 class="lb-title">The countdown to the next launch</h3>
+          <p class="small">It starts here once the space events calendar’s automatic update begins: the next launch by SpaceX, NASA, ESA or another agency, with its rocket, pad, status and webcast, and what comes after it.</p>
+          <div class="actions"><a class="btn outline" href="events/">Open the calendar</a></div>
+        </div>
+        <div class="lb-side">
+          <div class="kicker">In the calendar</div>
+          <ul class="evlist compact"><li><div class="ev-d" aria-hidden="true"></div><div><div class="ev-k"><span class="tag ev-t t-launch">Launch</span></div><h3><a href="events/?type=launch">Launches by SpaceX, NASA, ESA and others</a></h3><p>A countdown when the time is set</p></div></li><li><div class="ev-d" aria-hidden="true"></div><div><div class="ev-k"><span class="tag ev-t t-close-pass">Close pass</span></div><h3><a href="events/?type=close-pass">Asteroids passing close to the Earth</a></h3><p>How close, in Moon distances</p></div></li><li><div class="ev-d" aria-hidden="true"></div><div><div class="ev-k"><span class="tag ev-t t-meteor-shower">Meteor shower</span></div><h3><a href="events/?type=meteor-shower">Meteor showers and eclipses</a></h3><p>Where and when to look</p></div></li><li><div class="ev-d" aria-hidden="true"></div><div><div class="ev-k"><span class="tag ev-t t-spacewalk">Spacewalk</span></div><h3><a href="events/?type=station">Spacewalks, dockings and landings</a></h3><p>At the space station</p></div></li><li><div class="ev-d" aria-hidden="true"></div><div><div class="ev-k"><span class="tag ev-t t-iss">ISS flyover</span></div><h3><a href="events/?type=iss">The space station over your place</a></h3><p>Working already: choose your place</p></div></li></ul>
+          <a class="btn outline small" href="events/">Full calendar</a>
+        </div>
       </div>
     </section>
 
@@ -346,7 +367,8 @@
     mountSoon(document.getElementById('soon'), 'asteroid-tracker/data/soon.json', 'asteroid-tracker/').catch(() => {});
   </script>
   <script type="module" src="shared/today.js"></script>
-  <script type="module" src="shared/home.js?v=2026121201"></script>
+  <script type="module" src="events/home.js"></script>
+  <script type="module" src="shared/home.js?v=2026121701"></script>
   <script type="module" src="shared/starfield.js"></script>
 </body>
 </html>

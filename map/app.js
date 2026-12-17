@@ -27,10 +27,10 @@ import { riskDesignations, forgetLists } from '../asteroid-tracker/esa.js';
 import { takeShared, linkWith, shareButton } from '../asteroid-tracker/share.js';
 import { placeKeeper, scrollBack } from '../asteroid-tracker/back.js';
 import { satrecOf } from '../shared/sats.js';
-import { reloadPage } from '../shared/reload.js?v=2026121201';
-import { mapFrame } from '../shared/mapframe.js?v=2026121201';
-import { pageName } from '../shared/footer.js?v=2026121201';
-import { downloadIcs } from '../shared/ics.js?v=2026121201';
+import { reloadPage } from '../shared/reload.js?v=2026121701';
+import { mapFrame } from '../shared/mapframe.js?v=2026121701';
+import { pageName } from '../shared/footer.js?v=2026121701';
+import { downloadIcs } from '../shared/ics.js?v=2026121701';
 
 const $ = (id) => document.getElementById(id);
 const $$ = (s) => [...document.querySelectorAll(s)];

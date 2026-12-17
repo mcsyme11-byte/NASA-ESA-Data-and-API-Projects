@@ -47,8 +47,11 @@ Agency), in one public GitHub repository (mcsyme11-byte/NASA-ESA-Data-and-API-Pr
 - image-explorer/  Image Explorer (search space and Earth imagery by date,
   location and mission)
 - Utilities: sky-finder/ (Sky Finder, a phone web app that points to passing
-  asteroids) and map/ (The solar system map: the planets, the near-Earth
-  asteroids and the spacecraft on one map, with filters)
+  asteroids), map/ (The solar system map: the planets, the near-Earth
+  asteroids and the spacecraft on one map, with filters) and events/
+  (Space events: a calendar of launches with a countdown, close passes,
+  eclipses, meteor showers, spacewalks and ISS flyovers; looked after by
+  General)
 - Orbit & Space Watch (live since Nov 17, 2026; its page is space-watch/):
   orbit-watch/ Orbit Watch (satellite and space-debris tracker, collision
   simulator, space-junk cleanup explainer), space-weather/ Space Weather

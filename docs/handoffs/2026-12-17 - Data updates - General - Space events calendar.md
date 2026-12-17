@@ -5,6 +5,10 @@
 Received 2026-12-17 (General). The mock-up for the developer's approval: `docs/documents/source/2026-12-17 - Space
 events calendar mock-up.html`; the tool folder is `events/` (data file `events/data/events.json`).
 
+Done 2026-12-17 (General): the mock-up approved with two changes (a month calendar as the main view; a tapped event
+opens under its week, with the time and the operator in every day), the pages built and published; the return
+handoff is `2026-12-17 - General - Data updates - space events ready.md`.
+
 **For the General chat** (the home page, the shared look, new pages). **Return:** when the pages are live, General
 sends a handoff back to the Data updates chat ("General - Data updates - space events ready"), which then builds the
 data job, replaces the sample data and wires the calendar into every place that lists data jobs.

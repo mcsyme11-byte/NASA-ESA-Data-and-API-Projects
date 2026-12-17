@@ -37,6 +37,7 @@ CARDS = {
     'sky-finder': ('Phone app', 'Sky Finder', 'Hold your phone up to the sky to find tonight’s passing asteroid'),
     'map': ('Map', 'The solar system map', 'The planets, every near-Earth asteroid and the spacecraft, on one map'),
     'learn': ('Learn', 'Learn with real data', 'Lessons and quizzes, a glossary, worlds compared and a timeline of missions'),
+    'events': ('Calendar', 'Space events', 'Launches with a countdown, close passes, eclipses, meteor showers and the space station overhead'),
 }
 SKIP = ('404.html',)
 

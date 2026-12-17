@@ -1627,3 +1627,142 @@ dialog.dlg.photo-dlg { width: min(1100px, calc(100vw - 24px)); max-height: calc(
 .ways .way li a { display: inline-flex; align-items: center; min-height: 32px; color: var(--brass-bright); }
 .ways .way li a::after { content: "›"; margin-left: 6px; }
 @media (max-width: 760px) { .ways .way li a { min-height: 40px; } }
+
+/* ============================================================== the visitor's place (Dec 17, 2026: shared) */
+/* The place card of the sky pages: "Use my location" or a town (shared/place.js), first on the Asteroid Tracker's
+   "Visible from here", since Dec 17, 2026 also for the ISS flyovers of the space events calendar (events/). */
+.placecard { display: flex; flex-wrap: wrap; gap: var(--sp4) var(--sp6); align-items: flex-start; justify-content: space-between; padding: var(--sp5); margin: 0 0 var(--sp5); }
+.placewho { flex: 1 1 260px; min-width: 0; }
+.placewho .label { font-size: 11px; text-transform: uppercase; letter-spacing: .22em; color: var(--brass); }
+.placewho .value { font-size: 22px; color: var(--ink); margin: 2px 0 4px; overflow-wrap: anywhere; }
+.placeact { display: flex; flex-wrap: wrap; gap: var(--sp3) var(--sp4); align-items: flex-end; }
+.placesearch { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.placesearch input { width: min(260px, 80vw); }
+.placehits { position: absolute; top: 100%; left: 0; right: 0; z-index: 30; margin-top: 4px; background: var(--card); border: 1px solid var(--line2);
+  border-radius: var(--r-sm); box-shadow: 0 10px 28px rgba(0, 0, 0, .45); max-height: 320px; overflow: auto; }
+.placehits button { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line);
+  padding: 10px var(--sp3); min-height: 40px; color: var(--ink2); font: 14.5px var(--font); cursor: pointer; }
+.placehits button:last-child { border-bottom: 0; }
+.placehits button:hover, .placehits button[aria-selected="true"] { background: rgba(192, 160, 98, .1); color: var(--ink); }
+.placecard > .note { flex-basis: 100%; margin: 0; color: var(--amber); }
+
+/* ============================================================== space events (Dec 17, 2026) */
+/* .tminus: the T-minus countdown. Tabular figures in groups of a fixed width, so the digits never shift; a label under
+   each group. The figures change every second; screen readers hear a separate line (aria-live) once a minute. */
+.tminus { display: inline-grid; grid-auto-flow: column; align-items: start; gap: 2px; font-family: var(--font);
+  font-variant-numeric: tabular-nums lining-nums; color: var(--ink); line-height: 1; }
+.tminus .tm-sign { font-size: clamp(30px, 7vw, 64px); color: var(--brass); padding-right: 6px; }
+.tminus .tm-g { display: grid; justify-items: center; gap: 8px; min-width: 2ch; font-size: clamp(34px, 8.6vw, 76px); }
+.tminus .tm-g > .tm-n { font-size: clamp(34px, 8.6vw, 76px); text-align: center; }
+.tminus .tm-g > .tm-l { width: 0; display: flex; justify-content: center; white-space: nowrap; font: 400 10.5px/1 var(--ui);
+  letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.tminus .tm-c { font-size: clamp(30px, 7vw, 64px); color: var(--brass-dim); padding: 0 1px; }
+.tminus .tm-words { font-size: clamp(28px, 6vw, 52px); line-height: 1.1; }
+.tminus.up .tm-sign { color: var(--green); }
+/* .launchboard: the next launch (its countdown, status and facts) with the events coming up beside it (home page) */
+.launchboard { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); border: 1px solid var(--line);
+  border-radius: var(--r); background: var(--card); overflow: hidden; }
+.launchboard > .lb-main { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: var(--sp6);
+  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--brass) 9%, transparent), transparent 55%); }
+.launchboard > .lb-side { min-width: 0; padding: var(--sp5) var(--sp5) var(--sp4); border-left: 1px solid var(--line); background: var(--deep); }
+.lb-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp2) var(--sp3); margin-bottom: var(--sp4); }
+.lb-title { font-size: 24px; line-height: 1.25; margin: var(--sp4) 0 var(--sp2); }
+.lb-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp3) var(--sp5); margin: var(--sp4) 0 var(--sp5); }
+.lb-facts dt { font: 400 10.5px/1.2 var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.lb-facts dd { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.lb-side > .kicker { display: block; margin-bottom: var(--sp2); }
+.lb-main > .actions { margin-bottom: var(--sp4); }
+.lb-side > .btn { margin-top: var(--sp3); }
+@media (max-width: 900px) { .launchboard { grid-template-columns: minmax(0, 1fr); }
+  .launchboard > .lb-side { border-left: 0; border-top: 1px solid var(--line); } }
+@media (max-width: 600px) { .launchboard > .lb-main { padding: var(--sp5) var(--sp4); } .launchboard > .lb-side { padding: var(--sp4); }
+  .lb-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+/* .evlist: events in rows (the day and local time, the event, a countdown or status on the right); .compact beside a
+   launch board. Each event's type and operator are tags (.tag, .badge). */
+.evlist { list-style: none; margin: 0; padding: 0; }
+.evlist > li { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: var(--sp4); padding: var(--sp4) 0;
+  border-top: 1px solid var(--line); align-items: start; }
+.evlist > li:first-child { border-top: 0; }
+.evlist .ev-d { font-family: var(--font); line-height: 1.1; }
+.evlist .ev-d b { display: block; font-size: 26px; font-weight: 400; color: var(--ink); }
+.evlist .ev-d span { font: 400 11px/1.2 var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.evlist .ev-d small { display: block; margin-top: 6px; font: 400 13px/1.2 var(--ui); color: var(--ink2); font-variant-numeric: tabular-nums; }
+.evlist h3 { font-size: 17.5px; line-height: 1.35; margin: 4px 0; }
+.evlist .ev-k { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.evlist p { margin: 0 0 var(--sp2); color: var(--ink2); font-size: 15px; }
+.evlist .ev-l { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp1) var(--sp4); font-size: 14px; }
+.evlist .ev-l .linkbtn, .evlist .ev-l a { min-height: 32px; display: inline-flex; align-items: center; }
+.evlist .ev-r { text-align: right; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--ink2); white-space: nowrap; }
+.evlist .ev-r b { display: block; font-family: var(--font); font-weight: 400; font-size: 19px; color: var(--ink); }
+.evlist.compact > li { grid-template-columns: 58px minmax(0, 1fr); padding: var(--sp3) 0; gap: var(--sp3); }
+.evlist.compact .ev-d b { font-size: 21px; }
+.evlist.compact h3 { font-size: 15.5px; margin: 2px 0 0; }
+.evlist.compact h3 a { color: var(--ink); }
+.evlist.compact p { font-size: 13.5px; margin: 0; }
+@media (max-width: 600px) { .evlist > li { grid-template-columns: 58px minmax(0, 1fr); gap: var(--sp3); }
+  .evlist .ev-r { grid-column: 2; text-align: left; } .evlist .ev-r b { display: inline; margin-right: 8px; font-size: 17px; }
+  .evlist .ev-l .linkbtn, .evlist .ev-l a { min-height: 40px; } }
+.monthhead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--sp3);
+  margin: var(--sp6) 0 var(--sp2); padding-bottom: var(--sp2); border-bottom: 1px solid var(--line2); }
+.monthhead:first-child { margin-top: 0; }
+.monthhead h2, .monthhead h3 { font-size: 25px; margin: 0; }
+/* .calgrid: a month as a calendar. On a computer each day lists its events as buttons showing the time and the
+   operator over the title (two at most, then "+n more"); on phones a day shows a coloured dot per event and the whole
+   day is one button. A tapped event, or a tapped day, opens its details in a row under that week (.caldetail). The
+   colour on an event's edge (and its dot) says its type. Days keep a fixed height, so nothing moves as events arrive. */
+.calnav { display: flex; align-items: center; justify-content: space-between; gap: var(--sp3); margin: 0 0 var(--sp3); }
+.calnav h2 { font-size: 25px; margin: 0; text-align: center; flex: 1; }
+.calnav .btn { min-width: 44px; }
+/* .calmore: events of the month whose day is not set yet ("NET January"), above the grid */
+.calmore { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp2); margin: 0 0 var(--sp3); }
+.calmore > .lbl { margin-right: var(--sp2); }
+.calmore .cg-e { width: auto; max-width: 300px; margin: 0; }
+.calmore + .caldetail { margin-bottom: var(--sp3); border: 1px solid var(--line); border-radius: var(--r-sm); }
+.calgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-left: 1px solid var(--line); border-top: 1px solid var(--line);
+  border-radius: var(--r-sm); overflow: hidden; }
+.calgrid > .cg-h { padding: 8px; background: var(--deep); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  font: 400 10.5px/1.2 var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.calgrid > .cg-d { position: relative; min-width: 0; min-height: 132px; padding: 6px 8px 8px; border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); background: var(--card); }
+.calgrid > .cg-out { background: var(--bg); }
+.calgrid > .cg-today { box-shadow: inset 0 0 0 2px var(--brass-dim); }
+.calgrid > .cg-sel { background: var(--card2); box-shadow: inset 0 0 0 2px var(--brass); }
+.calgrid .cg-n { display: inline-flex; align-items: center; min-height: 26px; padding: 0 8px; margin: 0 -8px; border: 0; background: none;
+  font: 400 15px/1.2 var(--font); color: var(--ink2); cursor: pointer; }
+.calgrid .cg-n:hover { color: var(--brass-bright); }
+.calgrid .cg-n:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+.calgrid > .cg-out .cg-n { color: var(--muted); cursor: default; }
+.calgrid > .cg-today .cg-n { color: var(--brass-bright); }
+.calgrid .cg-dots { display: none; }
+:is(.calgrid, .calmore) .cg-e { --c: var(--brass); display: block; width: 100%; margin-top: 4px; padding: 4px 8px 4px 9px; border: 0;
+  border-left: 3px solid var(--c); border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--ink);
+  font: 400 12.5px/1.3 var(--ui); text-align: left; cursor: pointer; }
+:is(.calgrid, .calmore) .cg-e:hover, :is(.calgrid, .calmore) .cg-e[aria-expanded="true"] { background: color-mix(in srgb, var(--brass) 16%, transparent); }
+:is(.calgrid, .calmore) .cg-e:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+:is(.calgrid, .calmore) .cg-e > b { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+:is(.calgrid, .calmore) .cg-e > i { font-style: normal; font-size: 12px; color: var(--ink2); overflow-wrap: anywhere; }
+:is(.calgrid, .calmore) .cg-e > span { display: block; color: var(--ink2); overflow-wrap: anywhere; }
+.calgrid .cg-more { display: block; margin-top: 4px; font: 400 12.5px/1.2 var(--ui); }
+.cg-e.t-launch, .ev-t.t-launch, .cg-dots .t-launch { --c: var(--brass); } .cg-e.t-close-pass, .ev-t.t-close-pass, .cg-dots .t-close-pass { --c: var(--red); }
+.cg-e.t-eclipse, .ev-t.t-eclipse, .cg-e.t-meteor-shower, .ev-t.t-meteor-shower, .cg-dots :is(.t-eclipse, .t-meteor-shower) { --c: var(--blue); }
+.cg-e.t-spacewalk, .ev-t.t-spacewalk, .cg-e.t-docking, .ev-t.t-docking, .cg-e.t-landing, .ev-t.t-landing, .cg-dots :is(.t-spacewalk, .t-docking, .t-landing) { --c: var(--amber); }
+.cg-e.t-iss, .ev-t.t-iss, .cg-dots .t-iss { --c: var(--green); }
+.tag.ev-t { border-color: var(--c); color: var(--c); }
+.caldetail { grid-column: 1 / -1; padding: var(--sp5); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: var(--deep); box-shadow: inset 0 3px 0 var(--brass-dim); }
+.caldetail:focus { outline: none; }
+.caldetail .cd-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp3); margin-bottom: var(--sp2); }
+.caldetail .cd-head h3 { margin: 0; font-size: 19px; }
+.caldetail .evlist > li { padding-top: var(--sp3); }
+@media (min-width: 761px) and (max-width: 1100px) { .calgrid .cg-e > i { display: block; } .calgrid .cg-e > span { display: none; } }
+@media (max-width: 760px) {
+  .calgrid > .cg-h { letter-spacing: 0; padding: 8px 2px; }
+  .calgrid > .cg-d { min-height: 0; height: 58px; padding: 0; overflow: hidden; }
+  .calgrid .cg-n { position: absolute; inset: 0; display: block; margin: 0; padding: 6px 8px; font-size: 14px; text-align: left; }
+  .calgrid .cg-e, .calgrid .cg-more { display: none; }
+  .calgrid .cg-dots { position: absolute; left: 8px; right: 6px; bottom: 7px; display: flex; flex-wrap: wrap; gap: 3px; pointer-events: none; }
+  .calgrid .cg-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+  .calnav h2 { font-size: 20px; }
+  .caldetail { padding: var(--sp4) var(--sp4); }
+}
+@media (prefers-reduced-motion: no-preference) { :is(.calgrid, .calmore) .cg-e { transition: background-color .15s var(--ease); } }

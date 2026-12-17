@@ -27,8 +27,8 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026121201">
-  <script type="module" src="../shared/footer.js?v=2026121201"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026121701">
+  <script type="module" src="../shared/footer.js?v=2026121701"></script>
 </head>
 <body>
   <header class="topbar">
@@ -390,7 +390,7 @@
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Updated" data-demo-icon></button><span class="rnote ok">Updated 13:05</span></span> ·
         <span class="reloader"><button class="reload" type="button" tabindex="-1" aria-label="Failed" data-demo-icon></button><span class="rnote fail">Couldn’t reload, try again</span></span></p>
       <script type="module">
-        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026121201';
+        import { reloadPage, reloadPart } from '../shared/reload.js?v=2026121701';
         const demo = () => new Promise((ok) => setTimeout(() => ok(true), 1000));
         for (const b of document.querySelectorAll('[data-demo-part]')) reloadPart(b, demo);
         reloadPage(document.getElementById('demoReloadAll'), demo);
@@ -488,6 +488,32 @@
       </div>
     </section>
 
+    <section class="section" aria-labelledby="h-events">
+      <div class="section-head"><div><div class="kicker">Section 13</div><h2 id="h-events">Space events</h2></div><p class="aside">The countdown, the launch board, the event list and the calendar.</p></div>
+      <p class="caption">Added Dec 17, 2026 (mock-up approved Dec 17, 2026, with the calendar as the main view and a tapped event opening under its week). <code>.tminus</code> is the T-minus countdown: tabular figures in groups of a fixed width, a label under each group, a separate line for screen readers once a minute; <code>.tm-words</code> for "NET January 2027", <code>.up</code> for T+. <code>.launchboard</code> (<code>.lb-main</code>, <code>.lb-side</code>) is the home page's "Next launch". <code>.evlist</code> lists events (<code>.compact</code> beside a launch board), each with its type (<code>.tag.ev-t.t-…</code>), status (<code>.pill</code>) and operator. <code>.calgrid</code> is a month (<code>.cg-h</code>, <code>.cg-d</code> with <code>button.cg-n</code>, <code>.cg-e</code> with the time and the operator over the title, <code>.cg-dots</code> on phones, <code>.cg-today</code>, <code>.cg-sel</code>, <code>.caldetail</code> under the week), with <code>.calnav</code> above it and <code>.calmore</code> for events whose day is not set. The place card (<code>.placecard</code>) moved here from the Asteroid Tracker's style sheet, shared with the ISS flyovers. Replaces nothing: no earlier component showed a clock, a calendar or a list of dated events.</p>
+      <div class="tminus" aria-hidden="true"><span class="tm-sign">T−</span><span class="tm-g"><span class="tm-n">02</span><span class="tm-l">days</span></span><span class="tm-c">:</span><span class="tm-g"><span class="tm-n">14</span><span class="tm-l">hours</span></span><span class="tm-c">:</span><span class="tm-g"><span class="tm-n">37</span><span class="tm-l">min</span></span><span class="tm-c">:</span><span class="tm-g"><span class="tm-n">09</span><span class="tm-l">sec</span></span></div>
+      <p class="caption">and in words: <span class="tminus"><span class="tm-words">NET January 2027</span></span></p>
+      <ul class="evlist">
+        <li><div class="ev-d"><span>Sun</span><b>20</b><small>7:32 am</small></div>
+          <div><div class="ev-k"><span class="tag ev-t t-launch">Launch</span><span class="pill good">Go for launch</span><span class="badge">SpaceX</span><span class="badge nasa">NASA</span></div>
+            <h3>Falcon 9 · Example space station cargo</h3><p><b>SpaceX for NASA</b> · Sun, Dec 20, 7:32 am</p>
+            <div class="ev-l"><a href="#h-events">Webcast</a><a href="#h-events">Official page</a><span class="small">Source: NASA</span></div></div>
+          <div class="ev-r"><b>T−2d 14:37:09</b>to liftoff</div></li>
+      </ul>
+      <div class="calmore"><span class="lbl">Day not set yet</span><button class="cg-e t-launch" type="button"><b>January 2027</b> <i>NASA</i><span>Example science mission</span></button></div>
+      <div class="calgrid" aria-label="An example week">
+        <div class="cg-h">Sun</div><div class="cg-h">Mon</div><div class="cg-h">Tue</div><div class="cg-h">Wed</div><div class="cg-h">Thu</div><div class="cg-h">Fri</div><div class="cg-h">Sat</div>
+        <div class="cg-d cg-sel"><button class="cg-n" type="button" aria-label="Sunday, December 20, 1 event">20</button><span class="cg-dots" aria-hidden="true"><i class="t-launch"></i></span><button class="cg-e t-launch" type="button" aria-expanded="true"><b>7:32 am</b> <i>SpaceX</i><span>Falcon 9 · Example</span></button></div>
+        <div class="cg-d cg-today"><button class="cg-n" type="button" aria-label="Monday, December 21">21</button></div>
+        <div class="cg-d"><button class="cg-n" type="button" aria-label="Tuesday, December 22, 1 event">22</button><span class="cg-dots" aria-hidden="true"><i class="t-close-pass"></i></span><button class="cg-e t-close-pass" type="button"><b>8:10 pm</b> <i>Close pass</i><span>2026 XA9</span></button></div>
+        <div class="cg-d"><button class="cg-n" type="button" aria-label="Wednesday, December 23, 3 events">23</button><span class="cg-dots" aria-hidden="true"><i class="t-spacewalk"></i><i class="t-iss"></i><i class="t-meteor-shower"></i></span><button class="cg-e t-spacewalk" type="button"><b>5:00 am</b> <i>NASA</i><span>Spacewalk</span></button><button class="cg-e t-iss" type="button"><b>6:12 pm</b> <i>ISS</i><span>Over your place</span></button><button class="linkbtn cg-more" type="button">+1 more</button></div>
+        <div class="cg-d"><button class="cg-n" type="button" aria-label="Thursday, December 24">24</button></div>
+        <div class="cg-d"><button class="cg-n" type="button" aria-label="Friday, December 25">25</button></div>
+        <div class="cg-d cg-out"><button class="cg-n" type="button" tabindex="-1" aria-label="Saturday, December 26">26</button></div>
+        <div class="caldetail"><div class="cd-head"><h3>Sunday, December 20</h3><button class="btn quiet small" type="button">Close</button></div><p class="small">The tapped event's details open here, under its week; on a phone a day shows a dot per event, and tapping the day opens them here.</p></div>
+      </div>
+    </section>
+
     <p class="srcline">Data credits sit here, just above the footer: one line per source. <code>shared/footer.js</code> folds them into "Credits", whose summary names the agencies; the GIBS acknowledgement stays open. A list of sources (<code>.sources</code>) of three or more folds under its heading the same way.</p>
     <footer class="footer">
       <div class="ftop"><p class="copy">© 2026 <strong>Malcolm Syme</strong> · <a href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></p></div>
@@ -496,8 +522,8 @@
   </main>
   <script type="module">
     // the example button opens the real site search
-    import { openSearch } from '../shared/footer.js?v=2026121201';
-    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026121201';
+    import { openSearch } from '../shared/footer.js?v=2026121701';
+    import { mapFrame, svgView } from '../shared/mapframe.js?v=2026121701';
     document.getElementById('demoSearch').addEventListener('click', () => openSearch());
     // the example map gets the same controls as every map of the site
     const demo = document.getElementById('demoMap');

@@ -1,0 +1,310 @@
+{
+ "updated": "2026-12-17T20:00:00Z",
+ "sample": true,
+ "events": [
+  {
+   "id": "launch-s001",
+   "type": "launch",
+   "title": "Falcon 9 · Example broadband satellites",
+   "start": "2026-12-03T02:14:00Z",
+   "precision": "second",
+   "status": "success",
+   "agencies": [
+    "spacex"
+   ],
+   "operator": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "pad": "SLC-40, Cape Canaveral SFS",
+   "mission": "A batch of example communication satellites to low Earth orbit.",
+   "links": {
+    "official": "https://www.spacex.com/launches/",
+    "webcast": "https://www.spacex.com/launches/"
+   },
+   "source": {
+    "name": "SpaceX",
+    "url": "https://www.spacex.com/launches/"
+   }
+  },
+  {
+   "id": "launch-s002",
+   "type": "launch",
+   "title": "Electron · Example Earth-imaging satellite",
+   "start": "2026-12-11T09:30:00Z",
+   "precision": "minute",
+   "status": "success",
+   "agencies": [
+    "other"
+   ],
+   "operator": "Rocket Lab",
+   "rocket": "Electron",
+   "pad": "Launch Complex 1, Mahia, New Zealand",
+   "mission": "A small example satellite that photographs the Earth.",
+   "links": {
+    "official": "https://thespacedevs.com/llapi"
+   },
+   "source": {
+    "name": "The Space Devs, Launch Library 2",
+    "url": "https://thespacedevs.com/llapi"
+   }
+  },
+  {
+   "id": "shower-s001",
+   "type": "meteor-shower",
+   "title": "Geminids peak",
+   "start": "2026-12-14T00:00:00Z",
+   "precision": "day",
+   "visible_from": "The whole sky, both hemispheres; best after midnight",
+   "peak_zhr": 120,
+   "agencies": [
+    "nasa"
+   ],
+   "details": "The year's richest shower: bright, slow meteors from the asteroid 3200 Phaethon.",
+   "links": {
+    "official": "https://science.nasa.gov/solar-system/meteors-meteorites/"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://science.nasa.gov/solar-system/meteors-meteorites/"
+   }
+  },
+  {
+   "id": "launch-s003",
+   "type": "launch",
+   "title": "Falcon 9 · Example space station cargo",
+   "start": "2026-12-20T14:32:00Z",
+   "precision": "second",
+   "window_end": "2026-12-20T16:00:00Z",
+   "status": "go",
+   "agencies": [
+    "spacex",
+    "nasa"
+   ],
+   "operator": "SpaceX for NASA",
+   "rocket": "Falcon 9 Block 5",
+   "pad": "SLC-40, Cape Canaveral SFS",
+   "mission": "An example cargo Dragon with supplies and experiments for the International Space Station.",
+   "links": {
+    "official": "https://www.nasa.gov/",
+    "webcast": "https://plus.nasa.gov/"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://www.nasa.gov/events/"
+   }
+  },
+  {
+   "id": "pass-s001",
+   "type": "close-pass",
+   "title": "Asteroid 2026 XA9 passes Earth",
+   "start": "2026-12-23T03:10:00Z",
+   "precision": "minute",
+   "distance_ld": 0.42,
+   "distance_km": 161000,
+   "size_m": [
+    12,
+    27
+   ],
+   "speed_kms": 9.8,
+   "agencies": [
+    "nasa"
+   ],
+   "designation": "2026 XA9",
+   "links": {
+    "official": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html"
+   },
+   "source": {
+    "name": "NASA/JPL",
+    "url": "https://ssd-api.jpl.nasa.gov/doc/cad.html"
+   }
+  },
+  {
+   "id": "eva-s001",
+   "type": "spacewalk",
+   "title": "Example US spacewalk · solar array work",
+   "start": "2026-12-23T12:00:00Z",
+   "precision": "minute",
+   "end": "2026-12-23T18:30:00Z",
+   "agencies": [
+    "nasa"
+   ],
+   "operator": "NASA",
+   "details": "Two astronauts outside the space station for about 6½ hours.",
+   "links": {
+    "official": "https://www.nasa.gov/",
+    "webcast": "https://plus.nasa.gov/"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://www.nasa.gov/events/"
+   }
+  },
+  {
+   "id": "launch-s004",
+   "type": "launch",
+   "title": "Long March 5 · Example lunar orbiter",
+   "start": "2026-12-26T00:00:00Z",
+   "precision": "day",
+   "status": "tbc",
+   "agencies": [
+    "other"
+   ],
+   "operator": "CASC (China)",
+   "rocket": "Long March 5",
+   "pad": "Wenchang Space Launch Site",
+   "mission": "An example orbiter for the Moon.",
+   "links": {
+    "official": "https://thespacedevs.com/llapi"
+   },
+   "source": {
+    "name": "The Space Devs, Launch Library 2",
+    "url": "https://thespacedevs.com/llapi"
+   }
+  },
+  {
+   "id": "dock-s001",
+   "type": "docking",
+   "title": "Example Dragon docks at the space station",
+   "start": "2026-12-29T06:45:00Z",
+   "precision": "minute",
+   "agencies": [
+    "spacex",
+    "nasa"
+   ],
+   "operator": "SpaceX for NASA",
+   "details": "Docking to the forward port of Harmony.",
+   "links": {
+    "official": "https://www.nasa.gov/",
+    "webcast": "https://plus.nasa.gov/"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://www.nasa.gov/events/"
+   }
+  },
+  {
+   "id": "shower-s002",
+   "type": "meteor-shower",
+   "title": "Quadrantids peak",
+   "start": "2027-01-04T00:00:00Z",
+   "precision": "day",
+   "visible_from": "Northern Hemisphere, best before dawn",
+   "peak_zhr": 110,
+   "agencies": [
+    "nasa"
+   ],
+   "details": "A short, sharp peak of a few hours.",
+   "links": {
+    "official": "https://science.nasa.gov/solar-system/meteors-meteorites/"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://science.nasa.gov/solar-system/meteors-meteorites/"
+   }
+  },
+  {
+   "id": "launch-s005",
+   "type": "launch",
+   "title": "Ariane 6 · Example Earth observation satellite",
+   "start": "2027-01-14T00:00:00Z",
+   "precision": "day",
+   "status": "tbd",
+   "agencies": [
+    "esa"
+   ],
+   "operator": "Arianespace for ESA",
+   "rocket": "Ariane 62",
+   "pad": "ELA-4, Kourou, French Guiana",
+   "mission": "An example ESA satellite that measures the Earth's ice and oceans.",
+   "links": {
+    "official": "https://www.esa.int/"
+   },
+   "source": {
+    "name": "ESA",
+    "url": "https://www.esa.int/"
+   }
+  },
+  {
+   "id": "land-s001",
+   "type": "landing",
+   "title": "Example Dragon splashes down",
+   "start": "2027-01-22T15:20:00Z",
+   "precision": "minute",
+   "agencies": [
+    "spacex",
+    "nasa"
+   ],
+   "operator": "SpaceX for NASA",
+   "details": "The capsule returns experiments to Earth off the coast of Florida.",
+   "links": {
+    "official": "https://www.nasa.gov/"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://www.nasa.gov/events/"
+   }
+  },
+  {
+   "id": "launch-s006",
+   "type": "launch",
+   "title": "Example NASA science mission",
+   "start": "2027-01-01T00:00:00Z",
+   "precision": "month",
+   "status": "tbd",
+   "agencies": [
+    "nasa"
+   ],
+   "operator": "NASA",
+   "rocket": "To be announced",
+   "pad": "Vandenberg SFB",
+   "mission": "An example telescope planned for early 2027.",
+   "links": {
+    "official": "https://www.nasa.gov/"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://www.nasa.gov/events/"
+   }
+  },
+  {
+   "id": "eclipse-s001",
+   "type": "eclipse",
+   "title": "Annular solar eclipse",
+   "start": "2027-02-06T16:00:00Z",
+   "precision": "hour",
+   "visible_from": "Annular from South America and the Atlantic; partial in parts of Africa",
+   "agencies": [
+    "nasa"
+   ],
+   "details": "The Moon covers the Sun's middle, leaving a ring of light.",
+   "links": {
+    "official": "https://science.nasa.gov/eclipses/"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://science.nasa.gov/eclipses/"
+   }
+  },
+  {
+   "id": "launch-s007",
+   "type": "launch",
+   "title": "Vega-C · Example ESA satellite",
+   "start": "2027-01-01T00:00:00Z",
+   "precision": "quarter",
+   "status": "tbd",
+   "agencies": [
+    "esa"
+   ],
+   "operator": "Arianespace for ESA",
+   "rocket": "Vega-C",
+   "pad": "ELV, Kourou, French Guiana",
+   "mission": "An example ESA mission planned for 2027.",
+   "links": {
+    "official": "https://www.esa.int/"
+   },
+   "source": {
+    "name": "ESA",
+    "url": "https://www.esa.int/"
+   }
+  }
+ ]
+}

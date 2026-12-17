@@ -200,21 +200,7 @@ dl.mini dd { margin: 0; }
 .periodbar .sharemsg { flex-basis: 100%; text-align: right; }
 @media (max-width: 600px) { .periodbar .sharemsg { text-align: center; } }
 
-/* ============================================================== Visible from here */
-.placecard { display: flex; flex-wrap: wrap; gap: var(--sp4) var(--sp6); align-items: flex-start; justify-content: space-between; padding: var(--sp5); margin: 0 0 var(--sp5); }
-.placewho { flex: 1 1 260px; min-width: 0; }
-.placewho .label { font-size: 11px; text-transform: uppercase; letter-spacing: .22em; color: var(--brass); }
-.placewho .value { font-size: 22px; color: var(--ink); margin: 2px 0 4px; overflow-wrap: anywhere; }
-.placeact { display: flex; flex-wrap: wrap; gap: var(--sp3) var(--sp4); align-items: flex-end; }
-.placesearch { position: relative; display: flex; flex-direction: column; gap: 4px; }
-.placesearch input { width: min(260px, 80vw); }
-.placehits { position: absolute; top: 100%; left: 0; right: 0; z-index: 30; margin-top: 4px; background: var(--card); border: 1px solid var(--line2);
-  border-radius: var(--r-sm); box-shadow: 0 10px 28px rgba(0, 0, 0, .45); max-height: 320px; overflow: auto; }
-.placehits button { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line);
-  padding: 10px var(--sp3); min-height: 40px; color: var(--ink2); font: 14.5px var(--font); cursor: pointer; }
-.placehits button:last-child { border-bottom: 0; }
-.placehits button:hover, .placehits button[aria-selected="true"] { background: rgba(192, 160, 98, .1); color: var(--ink); }
-.placecard > .note { flex-basis: 100%; margin: 0; color: var(--amber); }
+/* ============================================================== Visible from here (the place card is shared: shared/theme.css, Dec 17, 2026) */
 .tile .value .need { font-size: 15px; padding: 3px 10px; }
 .visgrid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--sp4); align-items: start; margin-top: var(--sp5); }
 .visside { display: grid; gap: var(--sp4); min-width: 0; }

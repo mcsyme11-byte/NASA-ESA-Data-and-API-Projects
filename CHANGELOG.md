@@ -2,6 +2,21 @@
 
 # Change log
 
+## December 17, 2026 — Space events
+
+- **Space events** (`events/`): a calendar of launches (SpaceX, NASA, ESA and others), close asteroid passes, eclipses,
+  meteor showers, spacewalks, dockings and landings in the visitor's own time (UTC on request): a month calendar
+  showing each event's time and operator, a tapped event or day opening under its week, a list by month, filters kept
+  in the address, a search, the past 30 days, "Add to calendar" for one event or the filtered list, and ISS flyovers
+  over the visitor's place worked out in the browser. Mock-up approved Dec 17, 2026 with two changes.
+- The home page's **"Next launch"**: a T-minus countdown to the next launch with its status, rocket, pad and operator,
+  and the next five events; until the Data updates job replaces the sample file it shows what the calendar holds ("Countdown soon").
+- New shared components: the countdown (`.tminus`), the launch board (`.launchboard`), the event list (`.evlist`) and
+  the calendar (`.calgrid`, `.calnav`, `.calmore`, `.caldetail`); the place card moved to the theme. `shared/ics.js`
+  makes all-day entries. Version tag 2026121701.
+- The Space Devs (Launch Library 2) on the Credits page and in `CREDITS.md`; the Privacy page names Space events.
+  Return handoff to Data updates: `docs/handoffs/2026-12-17 - General - Data updates - space events ready.md`.
+
 ## December 17, 2026 — Space events calendar planned
 
 - Decided Dec 17, 2026: a space events calendar (launches of SpaceX, NASA, ESA and others, close asteroid passes,

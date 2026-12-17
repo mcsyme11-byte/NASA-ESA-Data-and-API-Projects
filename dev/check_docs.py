@@ -58,7 +58,7 @@ def live():
         if name == 'Space Watch':
             out += [(l, u.split('/')[0], 'Orbit & Space Watch') for l, u in items if l != 'Overview']
         elif name == 'More':
-            out += [(l, u.split('/')[0], 'Utility') for l, u in items if u in ('sky-finder/', 'map/')]
+            out += [(l, u.split('/')[0], 'Utility') for l, u in items if u in ('sky-finder/', 'map/', 'events/')]   # events/ since Dec 17, 2026
         elif name == 'Map':                 # (Dec 4, 2026) the solar system map: its own section, its views below it
             out += [(l, u.split('/')[0], 'Utility') for l, u in items if u == 'map/']
         elif items:
