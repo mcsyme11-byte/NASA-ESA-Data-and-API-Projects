@@ -1,14 +1,12 @@
 {
  "job": "mars-data",
  "workflow": ".github/workflows/mars-data.yml",
- "last_data_change": "2026-12-14T09:35:46Z",
+ "last_data_change": "2026-12-17T18:02:24Z",
  "sources": {
   "archive": {
-   "state": "failed",
-   "since": "2026-12-17T09:28:56Z",
-   "note": "",
-   "run": "https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects/actions/runs/50019872562",
-   "fails": 1
+   "state": "ok",
+   "since": "2026-12-17T18:02:24Z",
+   "note": ""
   },
   "checks": {
    "state": "ok",
