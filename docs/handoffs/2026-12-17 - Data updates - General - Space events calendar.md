@@ -2,6 +2,9 @@
 
 # Handoff, Dec 17, 2026: Data updates to General — the space events calendar
 
+Received 2026-12-17 (General). The mock-up for the developer's approval: `docs/documents/source/2026-12-17 - Space
+events calendar mock-up.html`; the tool folder is `events/` (data file `events/data/events.json`).
+
 **For the General chat** (the home page, the shared look, new pages). **Return:** when the pages are live, General
 sends a handoff back to the Data updates chat ("General - Data updates - space events ready"), which then builds the
 data job, replaces the sample data and wires the calendar into every place that lists data jobs.

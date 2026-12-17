@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<!-- NASA and ESA Data Projects · docs/documents/source/2026-12-17 - Space events calendar mock-up.html · © 2026 Malcolm Syme · mcsyme11@gmail.com -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space events calendar mock-up</title>
+<style>
+/* NASA and ESA Data Projects · shared look, version 2 · © 2026 Malcolm Syme · mcsyme11@gmail.com
+ *
+ * The "old money" look of the Flight Deck Suite and Hot Mic (navy, brass and cream, serif type), with a night-sky
+ * twist for space data. Every page links this file. docs/DESIGN.md is the catalogue of these components and the rules
+ * for using them; design/index.html shows every one of them.
+ *
+ * Version 2 (decided Nov 13, 2026): one version of every component, used by every page. Real headings instead of
+ * small capitals; a box only for something that can be opened (.card) or for one chart, map or table (.panel); one
+ * spacing scale; five text sizes and three heading sizes. Pages add no styles of their own except for the inside of a
+ * tool (a map, a chart, a 3-D view); see "Page styles" in docs/DESIGN.md.
+ */
+
+/* ============================================================== tokens */
+:root {
+  color-scheme: dark;     /* the browser's own parts (date pickers, dropdowns, scrollbars) drawn for a dark page */
+  --bg: #141B26;          /* navy page */
+  --bg2: #0F1520;         /* bars, inputs */
+  --card: #1A2333;        /* cards */
+  --card2: #1E2839;       /* cards on hover */
+  --deep: #0C1119;        /* panels: charts, maps, tables, image frames */
+  --line: #2A3446;        /* hairlines */
+  --line2: #3A465C;       /* stronger borders */
+  --brass: #C0A062;
+  --brass-bright: #E2C88E;
+  --brass-dim: #7E6A45;
+  --on-brass: #141B26;
+  --ink: #EDE6D3;         /* cream text */
+  --ink2: #B4AFA2;        /* secondary text */
+  --muted: #98A0AB;       /* notes and captions */
+  --faint: #5E6775;       /* disabled, placeholders */
+
+  /* status */
+  --green: #8FB996;
+  --red: #C9675A;
+  --amber: #D1A956;
+  --blue: #8AA9C9;
+
+  /* chart series, in order (see docs/DESIGN.md › Charts) */
+  --s1: #C0A062; --s2: #8AA9C9; --s3: #8FB996; --s4: #C9784A; --s5: #B79AC8; --s6: #D1A956;
+
+  /* type */
+  --font: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;   /* the site's chrome: menu, tabs, footer, search (Dec 3, 2026) */
+  --bar: 64px;                             /* the top bar's height */
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* spacing scale: every margin and padding on the site is one of these */
+  --sp1: 4px; --sp2: 8px; --sp3: 12px; --sp4: 16px; --sp5: 24px; --sp6: 32px; --sp7: 48px; --sp8: 72px;
+
+  /* shape and width */
+  --r: 6px; --r-sm: 4px; --r-pill: 999px;
+  --r-card: 6px; --r-btn: 4px;             /* older names, kept for the tool style sheets */
+  --gutter: 32px;
+  --max: 1200px;                           /* the page's width on large screens */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+@media (max-width: 760px) { :root { --sp7: 36px; --sp8: 52px; --gutter: 16px; } }
+
+/* ============================================================== base */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: radial-gradient(900px 460px at 50% -180px, rgba(192, 160, 98, .09), transparent 70%), var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 var(--font);
+  font-variant-numeric: lining-nums tabular-nums;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: rgba(192, 160, 98, .35); }
+a { color: var(--brass); text-decoration: none; }
+a:hover { color: var(--brass-bright); }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 2px; }
+p { margin: 0 0 var(--sp4); }
+/* no lone word on a paragraph's last line */
+p, li, dd, figcaption { text-wrap: pretty; }
+img { max-width: 100%; }
+code, .mono { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+[hidden] { display: none !important; }
+
+/* text for screen readers only */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+/* ============================================================== type: five text sizes, three heading sizes */
+h1, h2, h3, h4 { font-weight: 400; color: var(--ink); letter-spacing: .005em; margin: 0; text-wrap: balance; }
+h1 { font-size: 46px; line-height: 1.08; }
+h2 { font-size: 30px; line-height: 1.15; }
+h3 { font-size: 21px; line-height: 1.25; }
+h4 { font-size: 17px; line-height: 1.35; }
+@media (max-width: 760px) { h1 { font-size: 34px; } h2 { font-size: 25px; } h3 { font-size: 19px; } }
+
+/* small capitals in brass: only for kickers, labels, tabs and buttons, never for headings */
+.kicker, .eyebrow { font-size: 11.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--brass); line-height: 1.4; }
+.lede { font-size: 20px; line-height: 1.5; color: var(--ink2); margin: 0; }
+@media (max-width: 760px) { .lede { font-size: 18px; } }
+.small { font-size: 14.5px; color: var(--ink2); }
+.caption.after { margin-top: var(--sp4); }
+.caption, .note, .aside { font-size: 13.5px; font-style: italic; color: var(--muted); line-height: 1.5; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ============================================================== frame */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+.topbar { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg2) 78%, transparent);
+  -webkit-backdrop-filter: saturate(170%) blur(20px); backdrop-filter: saturate(170%) blur(20px); border-bottom: 1px solid var(--line); }
+/* The top bar (laid out again Dec 3, 2026, after the developer found it cramped and its hover unlike its selection):
+   the mark and the site's name; the parts of the site in plain words, in the site's chrome type (--ui) with room
+   between them; search, light/dark and, on phones, the menu at the end. One state language everywhere (menu and tab
+   bars): pointing at an item brightens it and shows a faint line under it; the page you are on keeps a brass line. */
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--sp5); min-height: var(--bar); }
+.brand { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--ink); font-size: 18px; white-space: nowrap; }
+.brand:hover { color: var(--brass-bright); }
+/* the NEDAP mark (the small version of the mission patch, shared/emblem.svg) */
+.brand .emblem { width: 32px; height: 32px; flex: none; }
+.nav { display: flex; align-items: stretch; gap: var(--sp1); margin-left: auto; }
+.nav > a, .navmore { position: relative; display: flex; align-items: center; min-height: var(--bar); padding: 0 14px;
+  font: 400 15px/1 var(--ui); letter-spacing: -.005em; text-transform: none; color: var(--ink2); white-space: nowrap; background: none; border: 0; cursor: pointer; }
+.nav > a::after, .navmore::before { content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px;
+  border-radius: 2px; background: transparent; transition: background-color .18s var(--ease); }
+.nav > a:hover, .navmore:hover { color: var(--ink); }
+.nav > a:hover::after, .navmore:hover::before { background: var(--line2); }
+.nav > a[aria-current], .navmore.on { color: var(--ink); }
+.nav > a[aria-current]::after, .navmore.on::before { background: var(--brass); }
+/* Every menu label stays on one line; up to 900 px the labels give way to the Menu button (Dec 1, 2026). Since Dec 4, 2026
+   the top bar names the site by its short name, NEDAP, beside the mark at every width (decided by the developer). */
+.brand .bname { letter-spacing: .06em; }
+@media (max-width: 1040px) { .nav > a, .navmore { padding: 0 10px; font-size: 14.5px; } .nav > a::after, .navmore::before { left: 10px; right: 10px; } }
+
+/* ============================================================== page header: one pattern for every page */
+.pagehead, .phead { padding: var(--sp6) 0 var(--sp6); }
+.pagehead .kicker, .phead .eyebrow { display: block; margin: 0 0 var(--sp3); text-wrap: balance; }   /* no word left alone on a second line */
+.pagehead .back + .kicker, .backlink + .phead .eyebrow { margin-top: var(--sp4); }
+.pagehead h1 + .lede, .phead h1 + .lede { margin-top: var(--sp4); }
+.pagehead .meta { margin-top: var(--sp4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp2) var(--sp4); }
+.pagehead.center { text-align: center; padding-top: var(--sp7); }
+/* centred text stays narrower than the page, with lines of even length (decided Nov 13, 2026) */
+.pagehead.center .lede { margin-left: auto; margin-right: auto; max-width: 40em; text-wrap: balance; }
+.pagehead.center .meta, .pagehead.center .actions { justify-content: center; }
+.pagehead.center .meta.stack { align-items: center; }
+.pagehead .meta.stack { flex-direction: column; gap: var(--sp5); margin-top: var(--sp6); }
+/* the logo on the component page */
+.logo-row { display: flex; align-items: flex-end; justify-content: center; gap: var(--sp4); min-height: 160px; margin: 0 0 var(--sp4); }
+/* the NEDAP mission patch above a centred page head (brand/patch/nedap-patch.svg) */
+.pagehead .medal { display: block; width: 150px; height: 150px; margin: 0 auto var(--sp4); }
+@media (max-width: 760px) { .pagehead .medal { width: 120px; height: 120px; } }
+.pagehead.compact { padding-bottom: var(--sp5); }
+/* Page head with figures beside it (Dec 5, 2026, the solar system map; mock-up approved the same day): the title, lede
+   and meta keep their frame on the left; up to four .stat figures sit in a box on the right, two by two, each one a
+   link to that view. Up to 1000 px the box follows the head as a strip. */
+.pagehead.withstats { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: var(--sp6); align-items: end; }
+.pagehead.withstats > :not(.stats) { grid-column: 1; }
+header.pagehead.withstats > .stats { grid-column: 2; grid-row: 1 / span 4; align-self: end; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line); border-radius: var(--r); background: var(--deep); }
+.pagehead.withstats > .stats > .stat { padding: var(--sp3) var(--sp4); border-left: 0; color: inherit; text-decoration: none; }
+.pagehead.withstats > .stats > .stat:nth-child(2n) { border-left: 1px solid var(--line); }
+.pagehead.withstats > .stats > .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+.pagehead.withstats > .stats > a.stat:hover { background: rgba(201, 168, 106, .06); }
+.pagehead.withstats > .stats > a.stat:focus-visible { outline: 2px solid var(--brass-bright); outline-offset: -2px; }
+.pagehead.withstats > .stats .value { font-size: clamp(18px, 10cqi, 26px); margin: var(--sp1) 0 2px; }
+.pagehead.withstats > .stats .note { font-size: 13px; line-height: 1.35; }
+/* the labels keep room for two lines and sit at the bottom of it, so the figures of a row share one baseline */
+.pagehead.withstats > .stats .label { display: flex; align-items: flex-end; min-height: 2.8em; }
+@media (max-width: 1000px) {
+  .pagehead.withstats { grid-template-columns: minmax(0, 1fr); }
+  header.pagehead.withstats > .stats { grid-column: 1; grid-row: auto; margin-top: var(--sp5); }
+}
+@media (max-width: 340px) {   /* the smallest phones: one figure to a row, as every strip of figures */
+  header.pagehead.withstats > .stats { grid-template-columns: minmax(0, 1fr); }
+  .pagehead.withstats > .stats > .stat:nth-child(2n) { border-left: 0; }
+  .pagehead.withstats > .stats > .stat + .stat { border-top: 1px solid var(--line); }
+}
+
+.pagehead.compact h1 { font-size: 40px; }
+.pagehead.compact .lede { font-size: 18px; }
+@media (max-width: 760px) { .pagehead.compact h1 { font-size: 30px; } .pagehead, .phead { padding: var(--sp5) 0; } }
+
+/* Back: above the page heading (wired by shared/footer.js) */
+.back, .backlink { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 var(--sp3) 0 var(--sp2);
+  margin: var(--sp4) 0 0 calc(-1 * var(--sp2)); border-radius: var(--r-pill); color: var(--ink2); font-size: 15.5px; }
+.back:hover, .backlink:hover { color: var(--brass-bright); background: rgba(192, 160, 98, .08); }
+.back::before, .backlink::before { content: "‹"; font-size: 22px; line-height: 1; margin-top: -3px; color: var(--brass); }
+.backlink + .phead, .back + .pagehead { padding-top: var(--sp3); }
+
+/* ============================================================== sections */
+.section { margin-top: var(--sp8); }
+.section:first-child { margin-top: 0; }
+.section-head, .shead { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap;
+  gap: var(--sp2) var(--sp5); margin: var(--sp8) 0 var(--sp5); }
+.section > .section-head { margin-top: 0; }
+.section-head .kicker { display: block; margin-bottom: var(--sp2); }
+.section-head .aside, .shead .aside { font-size: 14.5px; }
+.section-head > p.aside { margin-bottom: 0; }        /* a note in a paragraph sits on the heading's line, like one in a span (Dec 2, 2026) */
+.shead h2 { font-size: 30px; }
+@media (max-width: 760px) { .shead h2 { font-size: 25px; } }
+
+/* ============================================================== stats: a strip of figures */
+.stats, .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  border-top: 1px solid var(--line2); border-bottom: 1px solid var(--line); }
+.stat, .tile { padding: var(--sp5) var(--sp5) var(--sp5) 0; container-type: inline-size; min-width: 0; }
+.stat + .stat, .tile + .tile { padding-left: var(--sp5); border-left: 1px solid var(--line); }
+.stat .label, .tile .label { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); }
+.stat .value, .tile .value { font-size: 34px; font-size: clamp(19px, 16cqi, 36px); line-height: 1.1; margin: var(--sp2) 0 var(--sp1); white-space: nowrap; }
+.stat .value small, .tile .value small, .tile .value .u { font-size: max(.5em, 11px); color: var(--ink2); margin-left: 3px; letter-spacing: .02em; }
+.stat .value.warn, .tile .value.warn, .tile .value.bad { color: var(--red); }
+.stat .note, .tile .note, .tile .sub { font-size: 14px; font-style: italic; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
+/* four figures sit four in a row, or two and two where the strip is under 760 px wide, never three and one (Dec 1, 2026) */
+@media (min-width: 761px) { :is(.stats, .tiles):has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(clamp(25%, (760px - 100%) * 999, 50%), 1fr)); } }
+@media (max-width: 760px) {
+  .stats, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat, .tile, .stat + .stat, .tile + .tile { padding: var(--sp4) var(--sp3) var(--sp4) 0; border-left: 0; }
+  .stat:nth-child(even), .tile:nth-child(even) { padding-left: var(--sp4); border-left: 1px solid var(--line); }
+  .stat:nth-child(n+3), .tile:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .stat:last-child:nth-child(odd), .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* a strip of four that sits two and two on a computer (narrower than 760 px) takes the phone's borders (Dec 1, 2026) */
+:is(.stats, .tiles):has(> :nth-child(4):last-child) { container: stats / inline-size; }
+@media (min-width: 761px) { @container stats (max-width: 759px) {
+  :is(.stat, .tile):nth-child(odd) { padding-left: 0; border-left: 0; }
+  :is(.stat, .tile):nth-child(n+3) { border-top: 1px solid var(--line); }
+} }
+/* on phones, where labels often take two lines, every label keeps room for two and sits at the bottom of it, so the
+   numbers of a row keep one baseline (Dec 1, 2026) */
+@media (max-width: 760px) { :is(.stat, .tile) > .label { display: flex; align-items: flex-end; min-height: 2.8em; } }
+/* the smallest phones (320 px): one figure to a row, so a figure and its note are never squeezed (Nov 20, 2026) */
+@media (max-width: 340px) {
+  .stats, .tiles { grid-template-columns: minmax(0, 1fr); }
+  .stat:nth-child(even), .tile:nth-child(even) { padding-left: 0; border-left: 0; }
+  .stat + .stat, .tile + .tile { border-top: 1px solid var(--line); }
+}
+
+/* ============================================================== cards: things you open */
+.cards, .grid { display: grid; gap: var(--sp4); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+/* a message in a grid of cards (no results, loading, could not load) spans the whole row (Nov 20, 2026) */
+:is(.cards, .grid, .gallery, .results) > :is(.state, .notice, .empty, .loading) { grid-column: 1 / -1; }
+.cards.three { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 700px) { .cards.two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 400px) { .cards, .grid, .cards.three, .cards.two { grid-template-columns: minmax(0, 1fr); } }
+.card { position: relative; display: flex; flex-direction: column; gap: var(--sp2); padding: var(--sp5); min-width: 0;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r); color: var(--ink); }
+a.card, .card.link { transition: border-color .2s var(--ease), transform .2s var(--ease), background-color .2s var(--ease); }
+a.card:hover, .card.link:hover { color: var(--ink); border-color: var(--brass-dim); background: var(--card2); transform: translateY(-2px); }
+a.card:active { transform: translateY(0); }
+.card > p, .card .d { color: var(--ink2); font-size: 15.5px; line-height: 1.55; margin: 0; }
+.card > p:last-of-type { flex: 1; }
+.card .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp2); margin-top: auto; padding-top: var(--sp3); flex-wrap: wrap; }
+.card .go { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); white-space: nowrap; margin-left: auto; }   /* stays at the right when the badges take a line of their own */
+.card .go::after { content: " →"; letter-spacing: 0; }
+.card .go.ext::after { content: " ↗"; }
+/* in a narrow card (four across) "Open" takes a line of its own under the badges in every card, so the feet line up
+   whether the badges fit one line or not (Dec 1, 2026) */
+.cards > .card { container: card / inline-size; }
+@container card (max-width: 300px) { .card .go { flex-basis: 100%; text-align: right; } }
+a.card:hover .go { color: var(--brass-bright); }
+.card.muted { background: transparent; border-style: dashed; }
+.card.muted h3, .card.muted > p { color: var(--muted); }
+.card.feature { padding: 0; overflow: hidden; }
+.card.feature .media { aspect-ratio: 16 / 9; background: var(--deep); border-bottom: 1px solid var(--line); overflow: hidden; }
+.card.feature .media img, .card.feature .media canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card.feature .body { padding: var(--sp5); display: flex; flex-direction: column; gap: var(--sp2); flex: 1; }
+.card.feature .media.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); }
+.card .list.small { gap: 6px; font-size: 14.5px; margin: var(--sp2) 0 0; }
+.card.feature .body > p { color: var(--ink2); font-size: 15.5px; line-height: 1.55; margin: 0; flex: 1; }
+
+/* ============================================================== control boxes: a group of settings beside a tool, with a small title */
+.ctl { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: var(--sp4) var(--sp5); min-width: 0; }
+.ctl > h2:first-child, .ctl > .ctl-title { font-size: 11.5px; line-height: 1.4; letter-spacing: .24em; text-transform: uppercase; color: var(--brass); margin: 0 0 var(--sp3); }
+.ctl > .caption { margin: var(--sp3) 0 0; }
+
+/* ============================================================== panels: one chart, map or table */
+figure.panel { margin: 0; }
+.panel, .frame { background: var(--deep); border: 1px solid var(--line); border-radius: var(--r); min-width: 0; }
+/* boxes that follow one another down the page keep a gap; in a grid or flex row the gap comes from the row (Dec 1, 2026:
+   two panels, and a panel and the text after it, touched) */
+:where(section, div, article, main) > :is(.panel, .tablewrap, .panels) + :is(.panel, .tablewrap, .panels, .split, .notice) { margin-top: var(--sp5); }
+:is(.panels, .grid2, .split, .maplayout, .mapside, .cards, .grid, .two, .row) > .panel + .panel { margin-top: 0; }
+:where(section, div, article, main) > :is(.panel, .tablewrap, .panels, .grid2) + :is(p, h3) { margin-top: var(--sp5); }
+:where(section, div, article, main) > :is(.stats, .tiles) + :is(.panel, .mapcard) { margin-top: var(--sp5); }
+/* (Dec 3, 2026) a group of boxes and the text or box after it never touch: Planetary Maps' steps and its rules panel,
+   the Control room's tables and the line after them, Exoplanets' method cards and their caption. The page check
+   measures every such pair (touching). */
+:where(section, div, article, main) > :is(.panels, .cards, .steps, .split, .tablewrap, .stats, .tiles, .grid2, .board) + :is(p, .prose, .panel, .notice, details, .cards, figure, .stats) { margin-top: var(--sp5); }
+:where(section, div, article, main) > .panel + .cards { margin-top: var(--sp4); }   /* (Dec 4, 2026) the home page's map and its views */
+.seg + .stats { margin-top: var(--sp4); }
+.frame { overflow: hidden; }
+.panel > .ph { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--sp1) var(--sp4);
+  padding: var(--sp4) var(--sp5) 0; }
+.panel > .ph h3, .panel > .ph h2 { font-size: 18px; line-height: 1.3; }
+.panel > .ph .aside { font-size: 13.5px; }
+.panel > .pb { padding: var(--sp4) var(--sp5); }
+.panel > .pb.flush { padding: 0; }
+.panel > .pf { padding: 0 var(--sp5) var(--sp4); }
+.panels { display: grid; gap: var(--sp4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+.panels > .wide { grid-column: 1 / -1; }
+.panels.three { grid-template-columns: minmax(0, 1fr); }   /* three across over 1100 px, two and one wide under it (Dec 5, 2026) */
+@media (min-width: 761px) { .panels.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .panels.three > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 1101px) { .panels.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .panels.three > :last-child:nth-child(odd) { grid-column: auto; } }
+@media (max-width: 760px) {
+  .panel > .ph, .panel > .pb, .panel > .pf { padding-left: var(--sp4); padding-right: var(--sp4); }
+  .panels { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* "How to read this": one style everywhere, at the foot of a panel */
+details.howto { border-top: 1px solid var(--line); }
+details.howto > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--sp2); min-height: 44px;
+  padding: 0 var(--sp5); font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); user-select: none; }
+details.howto > summary::-webkit-details-marker { display: none; }
+details.howto > summary::before { content: "+"; width: 14px; font-size: 17px; letter-spacing: 0; text-align: center; transition: transform .2s var(--ease); }
+details.howto[open] > summary::before { transform: rotate(45deg); }
+details.howto > summary:hover { color: var(--brass-bright); }
+details.howto > :not(summary) { margin: 0; padding: 0 var(--sp5) var(--sp4); font-size: 15px; line-height: 1.6; color: var(--ink2); }
+details.howto > :not(summary) + :not(summary) { padding-top: 0; }
+@media (max-width: 760px) { details.howto > summary, details.howto > :not(summary) { padding-left: var(--sp4); padding-right: var(--sp4); } }
+
+/* outside a panel, "How to read this" is a box of its own */
+details.howto:not(.panel > details) { border: 1px solid var(--line); border-radius: var(--r); background: var(--deep); margin-top: var(--sp4); }
+details.howto b { color: var(--ink); font-weight: 400; }
+
+/* ============================================================== buttons: primary, outline, quiet */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp2); min-height: 44px; padding: 0 var(--sp5);
+  font: 500 15px/1.2 var(--ui); letter-spacing: -.005em; text-transform: none; white-space: nowrap; cursor: pointer;
+  border-radius: 999px; border: 1px solid var(--brass); background: var(--brass); color: var(--on-brass); text-decoration: none;
+  transition: background-color .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease); }   /* the site's chrome type, in plain words (Dec 3, 2026) */
+.btn:hover { background: var(--brass-bright); border-color: var(--brass-bright); color: var(--on-brass); }
+.btn.outline, .btn.ghost { background: transparent; color: var(--brass); border-color: var(--brass-dim); }
+.btn.outline:hover, .btn.ghost:hover { background: rgba(192, 160, 98, .08); border-color: var(--brass); color: var(--brass-bright); }
+.btn.quiet { background: transparent; border-color: transparent; color: var(--brass); padding: 0 var(--sp3); }
+.btn.quiet:hover { background: rgba(192, 160, 98, .08); color: var(--brass-bright); }
+.btn.small { min-height: 36px; padding: 0 var(--sp4); font-size: 14px; }
+.btn[disabled], .btn:disabled { opacity: .45; cursor: default; }
+@media (max-width: 760px) { .btn.small { min-height: 40px; } }
+/* a label too long for a small phone wraps inside the button instead of pushing the page wider (Nov 18, 2026) */
+.btn { max-width: 100%; }
+@media (max-width: 400px) { .btn { white-space: normal; text-align: center; line-height: 1.35; padding-top: 6px; padding-bottom: 6px; } }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; font-size: inherit; color: var(--brass); cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--brass-dim); text-underline-offset: 3px; }
+.linkbtn:hover { color: var(--brass-bright); text-decoration-color: var(--brass); }
+@media (max-width: 760px) { .linkbtn { min-height: 40px; } }
+.actions { display: flex; flex-wrap: wrap; gap: var(--sp3); align-items: center; }
+
+/* reload buttons (added Nov 18, 2026): a round icon button that fetches a page's data again without reloading the
+   page. .reload sits at the end of the page head's "Readings to …" line and reloads everything; .reload.small sits
+   beside a panel's title and reloads that panel. shared/reload.js adds the icon, the screen-reader label, the spin,
+   the "Updated hh:mm" or "Couldn't reload" note and the 30-second wait between reloads. */
+.reloader { display: inline-flex; align-items: center; gap: var(--sp2); vertical-align: middle; min-width: 0; }
+.reload { position: relative; flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0;
+  border: 1px solid var(--line2); border-radius: 50%; background: transparent; color: var(--brass); cursor: pointer;
+  font-size: 0; }   /* the words are its label for screen readers (shared/reload.js) */
+/* the icon is drawn by the style sheet, so it is there from the first frame, before any script runs (Dec 1, 2026: the
+   button showed empty, then gained its icon a moment later, on every page that was opened) */
+.reload::after { content: ""; width: 15px; height: 15px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9'/%3E%3Cpath d='M20 4v5h-5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.reload:hover { border-color: var(--brass); color: var(--brass-bright); background: rgba(192, 160, 98, .08); }
+.reload:disabled { cursor: default; color: var(--brass-dim); border-color: var(--line); background: transparent; transform: none; }
+.reload[aria-busy="true"] { color: var(--brass); }
+.reload[aria-busy="true"]::after { animation: spin .9s linear infinite; }
+.reload.small { width: 26px; height: 26px; border-color: var(--line); }
+.reload.small::after { width: 13px; height: 13px; }
+.reload::before { content: ""; position: absolute; inset: -5px; }                 /* a 40 px tap target */
+.reload.small::before { inset: -7px; }
+@media (max-width: 760px) { .reload.small::before { inset: -8px; } }                  /* (Dec 4, 2026) 42 px on phones */
+.reloader .rnote { font-size: 13px; color: var(--muted); white-space: nowrap; transition: opacity .5s var(--ease); }
+.reloader .rnote.ok { color: var(--green); }
+.reloader .rnote.fail { color: var(--red); }
+.reloader .rnote.gone { opacity: 0; }
+.panel > .ph > .phtitle { display: inline-flex; flex-wrap: wrap; align-items: flex-start; gap: 2px var(--sp3); min-width: 0; }
+/* beside a panel's title the button stays on the title's line however long the title (the title gives way, not the
+   button); the note takes its own line under the title only while it shows (Nov 18, 2026) */
+.panel > .ph > .phtitle > :is(h2, h3) { flex: 1 1 0; min-width: 0; }
+.panel > .ph > .phtitle > .reloader { display: contents; }
+.panel > .ph > .phtitle .reload { flex: none; }
+.panel > .ph > .phtitle .rnote { flex: 0 0 100%; contain: inline-size; font-size: 12.5px; }   /* adds no width */
+.panel > .ph > .phtitle .rnote.gone { display: none; }
+@media (max-width: 760px) { .reload { width: 34px; height: 34px; } .reload::before { inset: -3px; } }
+
+/* ============================================================== choices */
+/* segmented control: one choice of a few (a time step, a view) */
+.seg { display: inline-flex; gap: 2px; padding: 3px; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  border: 1px solid var(--line); border-radius: 11px; background: var(--bg2); vertical-align: middle; }
+.seg::-webkit-scrollbar { display: none; }
+/* Dec 5, 2026: wider than a phone, a segmented control that does not fit wraps onto another line. Scrolled sideways with
+   its scroll bar hidden, its last buttons could not be reached with a mouse (the map's famous close passes: Apophis and
+   2024 YR4 out of reach at 1280 px). Phones keep the sideways scroll with the fade. */
+@media (min-width: 761px) { .seg { flex-wrap: wrap; } }
+.seg button, .seg a { font: 400 14.5px/1.2 var(--ui); color: var(--ink2); background: transparent; border: 0; border-radius: 8px;
+  min-height: 34px; padding: 0 var(--sp4); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; }
+.seg button:hover, .seg a:hover { color: var(--ink); background: rgba(255, 255, 255, .04); }
+.seg [aria-pressed="true"], .seg [aria-selected="true"], .seg [aria-current] { background: var(--card2); color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line2), 0 1px 2px rgba(0, 0, 0, .25); }
+.seg button:disabled { opacity: .4; cursor: default; }
+/* in a half-width panel or column on a tablet or small computer, choices sit closer so a row of up to five shows whole
+   (Nov 20, 2026; the page check's segcut) */
+@media (min-width: 761px) and (max-width: 1180px) {
+  :is(.panels, .split, .mapside) .seg button, :is(.panels, .split, .mapside) .seg > .chip { padding-left: 9px; padding-right: 9px; } }
+/* chips inside a segmented control take its look; a label inside it sits at its start */
+.seg > .chip { border: 0; border-radius: 8px; min-height: 34px; padding: 0 14px; font-size: 14.5px; background: transparent; }
+.seg > .chip:hover { background: rgba(255, 255, 255, .04); }
+.seg > .chip[aria-pressed="true"] { background: var(--card2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line2), 0 1px 2px rgba(0, 0, 0, .25); }
+.seg > .barlbl, .seg > .lbl { align-self: center; padding: 0 var(--sp2) 0 var(--sp3); white-space: nowrap; font-size: 11px; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--muted); }
+@media (max-width: 760px) { .seg button, .seg a, .seg > .chip { min-height: 38px; } }
+
+/* chips: filters that turn on and off */
+.chips { display: flex; flex-wrap: wrap; gap: var(--sp2); }
+.chip { font: 400 14.5px/1.2 var(--ui); color: var(--ink2); background: transparent; border: 1px solid var(--line2);
+  border-radius: var(--r-pill); min-height: 36px; padding: 0 var(--sp4); cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.chip:hover { border-color: var(--brass-dim); color: var(--ink); }
+.chip[aria-pressed="true"], .chip[aria-selected="true"], .chip.on { border-color: var(--brass); color: var(--brass-bright); background: rgba(192, 160, 98, .1); }
+.chip:disabled, .chip[aria-disabled="true"] { opacity: .4; cursor: default; border-color: var(--line); color: var(--ink2); }
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+/* Quick picks: a labelled row of chips under a search box (.searchopts › .popular › .barlbl + .chip). Moved here from
+   asteroid-tracker/tracker.css on Nov 17, 2026, unchanged: used by the Asteroid Tracker and the Image Explorer. */
+.searchopts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp3) var(--sp5); margin-top: var(--sp3); }
+.popular { display: flex; flex-wrap: wrap; gap: var(--sp2); align-items: center; }
+.searchopts .popular { flex: 1 1 520px; min-width: 0; }   /* too narrow for one row of picks beside the other options: a row of its own (Dec 1, 2026) */
+.popular > .barlbl { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+@media (max-width: 760px) { .popular { flex-wrap: nowrap; } .popular .chip { flex: none; } }
+@media (max-width: 760px) { .chip { min-height: 40px; } }
+
+/* tabs: the views of one tool; they wrap when they don't fit */
+.tabs { display: flex; flex-wrap: wrap; gap: 0 var(--sp5); border-bottom: 1px solid var(--line); margin: 0 0 var(--sp5); }
+.tabs a, .tabs button { font: 400 15px/1.2 var(--ui); letter-spacing: -.005em; text-transform: none; color: var(--ink2);
+  background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 0; min-height: 48px;
+  display: inline-flex; align-items: center; cursor: pointer; white-space: nowrap; }
+.tabs a:hover, .tabs button:hover { color: var(--ink); border-bottom-color: var(--line2); }
+.tabs [aria-selected="true"], .tabs [aria-pressed="true"], .tabs [aria-current] { color: var(--ink); border-bottom-color: var(--brass); }
+@media (max-width: 760px) { .tabs { gap: 0 var(--sp5); } .tabs a, .tabs button { min-height: 44px; font-size: 14.5px; } }
+/* the bar form (since Nov 18, 2026; Space Weather's "On this page" bar, made shared for every project tab bar): it stays
+   under the top bar (61 px) while the page scrolls, on the top bar's own background, across the page's gutters; on
+   phones it is one row that scrolls sideways with the edge fade and keeps the current tab in view (shared/footer.js) */
+.tabs.bar, .tabs.bar.glides { position: sticky; top: calc(var(--bar) + 1px); z-index: 40; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter);
+  gap: 0 var(--sp6); background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: saturate(170%) blur(20px); backdrop-filter: saturate(170%) blur(20px); }
+/* one row at every width (Dec 1, 2026: on tablets it wrapped to a second row, a 95 px bar that followed the page); a row
+   that does not fit scrolls sideways with the edge fade */
+.tabs.bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.tabs.bar::-webkit-scrollbar { display: none; }
+.tabs.bar > a, .tabs.bar > button { flex: none; white-space: nowrap; }
+/* a section reached by a link stops below the top bar and the tab bar */
+html:has(.tabs.bar) [id] { scroll-margin-top: 128px; }
+
+/* toolbar: the controls above a view */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp3) var(--sp4); margin: 0 0 var(--sp4); }
+.toolbar .grow { flex: 1; }
+.toolbar .lbl, .field > span, .lbl { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+
+/* period bar: step through weeks, years or dates, with the period shown beside */
+.periodbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp3) var(--sp5); margin: 0 0 var(--sp5); }
+.periodbar .grow { flex: 1; }
+.period { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.period strong { font-weight: 400; font-size: 22px; line-height: 1.2; }
+.period select { min-height: 40px; }
+@media (max-width: 600px) { .periodbar > .seg { width: 100%; } .periodbar > .seg > * { flex: 1; justify-content: center; } .periodbar .btn { width: 100%; } }
+
+/* filter row: segmented choices, labelled dropdowns, a count at the end */
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp3) var(--sp5); margin: var(--sp6) 0 var(--sp4); }
+.filters label { display: inline-flex; align-items: center; gap: var(--sp2); font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.filters select, .filters input { text-transform: none; letter-spacing: 0; }
+.filters input[type="search"] { width: 220px; }
+.filters .count { margin-left: auto; }
+@media (max-width: 760px) {
+  .filters { gap: var(--sp3); }
+  .filters > .seg { width: 100%; }
+  .filters label { width: 100%; justify-content: space-between; }
+  .filters label select, .filters label input { flex: 1; max-width: 62%; width: auto; }
+  .filters .count { margin-left: 0; width: 100%; }
+}
+/* "Show all" under a list */
+.more { display: flex; justify-content: center; margin-top: var(--sp4); }
+.more:empty { display: none; }
+
+/* the heading of one view of a tool (a tab) */
+.viewhead { margin: var(--sp2) 0 var(--sp5); }
+.viewhead h2 { margin-bottom: var(--sp3); }
+.viewhead .lede { font-size: 17px; }
+.section-head.sub { margin: var(--sp7) 0 var(--sp4); align-items: baseline; }
+.section-head.sub h2 { font-size: 25px; }
+
+/* ============================================================== forms */
+.field { display: inline-flex; flex-direction: column; gap: 6px; }
+.field.row { flex-direction: row; align-items: center; gap: var(--sp2); }
+input[type="text"], input[type="search"], input[type="date"], input[type="number"], input[type="password"], input[type="email"], select {
+  font: inherit; font-size: 16px; color: var(--ink); background: var(--bg2); border: 1px solid var(--line2); border-radius: var(--r-sm);
+  min-height: 44px; padding: 0 var(--sp3); max-width: 100%; }
+select { cursor: pointer; padding-right: var(--sp6); }
+input:hover, select:hover { border-color: var(--brass-dim); }
+input:focus, select:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px rgba(192, 160, 98, .15); }
+input::placeholder { color: var(--faint); font-style: italic; opacity: 1; }
+/* Dropdowns (Dec 7, 2026, after the developer found the browser's own lists glitchy and out of keeping with the look):
+   where the browser lets a page style its dropdown (Chrome and Edge 135 and later), the open list is drawn in the look,
+   on a card with a brass highlight, its groups' titles in small capitals, and the arrow turns as it opens; other
+   browsers keep their own list. Replaces nothing: the closed field keeps the field rules above. */
+@supports (appearance: base-select) {
+  select, select::picker(select) { appearance: base-select; }
+  select { display: inline-flex; align-items: center; gap: var(--sp2); padding-right: var(--sp3); white-space: nowrap; overflow: hidden;
+    min-width: min(var(--fit, 0px), calc(100vw - 48px)); }   /* --fit: the longest choice, set by shared/footer.js */
+  select::picker-icon { flex: none; margin-left: auto; color: var(--brass); transition: rotate .15s var(--ease); }
+  select:open::picker-icon { rotate: 180deg; }
+  select::picker(select) { background: var(--card); color: var(--ink); border: 1px solid var(--line2); border-radius: var(--r-sm);
+    padding: var(--sp1) 0; margin-block: var(--sp1); max-height: min(60vh, 440px); overflow-y: auto;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .45); scrollbar-color: var(--line2) transparent; }
+  select option { min-height: 40px; padding: var(--sp2) var(--sp3); gap: var(--sp2); color: var(--ink); background: none; }
+  select option::checkmark { color: var(--brass); }
+  select option:hover, select option:focus-visible { background: rgba(192, 160, 98, .1); color: var(--brass-bright); outline: none; }
+  select option:checked { color: var(--brass-bright); }
+  select optgroup { padding: var(--sp2) 0 0 var(--sp3); font-size: 11.5px; font-weight: 400; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--brass); }
+  @media (max-width: 760px) { .filters label select { min-width: 0; } }   /* the filter rows' own phone widths stand */
+  select optgroup option { margin-left: calc(-1 * var(--sp3)); padding-left: var(--sp5); font-size: 16px; letter-spacing: 0;
+    text-transform: none; color: var(--ink); }
+}
+/* the search box: an icon, the field and a Clear button that appears once there is something to clear */
+.bigsearch { display: flex; align-items: center; gap: var(--sp3); min-height: 52px; padding: 0 var(--sp3) 0 var(--sp4); background: var(--bg2);
+  border: 1px solid var(--line2); border-radius: var(--r); color: var(--brass); }
+.bigsearch:hover { border-color: var(--brass-dim); }
+.bigsearch:focus-within { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(192, 160, 98, .15); }
+.bigsearch > svg { flex: none; }
+.bigsearch input { flex: 1; min-width: 0; min-height: 48px; border: 0; background: transparent; font-size: 18px; padding: 0; color: var(--ink); }
+.bigsearch input:focus, .bigsearch input:hover { outline: none; box-shadow: none; border: 0; }
+.bigsearch.large { min-height: 60px; } .bigsearch.large input { min-height: 56px; font-size: 20px; }
+input[type=search]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+.qclear { flex: none; background: none; border: 1px solid var(--brass-dim); border-radius: var(--r-sm); color: var(--brass);
+  font: 11.5px var(--font); text-transform: uppercase; letter-spacing: .18em; padding: 0 var(--sp3); min-height: 36px; cursor: pointer; }
+.qclear:hover { border-color: var(--brass); color: var(--brass-bright); }
+.bigsearch:has(input:placeholder-shown) .qclear { display: none; }
+@media (max-width: 760px) { .qclear { min-height: 40px; } .bigsearch input { font-size: 16px; } .bigsearch.large input { font-size: 17px; } }
+input[type="range"] { accent-color: var(--brass); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--brass); }
+
+/* ============================================================== badges: agency and status */
+.badge, .pill, .tag, .agency { display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; white-space: nowrap;
+  border: 1px solid var(--line2); border-radius: var(--r-pill); font-size: 10.5px; font-style: normal; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--ink2); line-height: 1.2; vertical-align: middle; }
+.badge.nasa, .agency { border-color: rgba(192, 160, 98, .5); color: var(--brass); }
+.badge.esa, .agency.esa, .pill.info { border-color: rgba(138, 169, 201, .55); color: var(--blue); }
+.badge.live, .pill.good { border-color: rgba(143, 185, 150, .5); color: var(--green); }
+.badge.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); margin-right: 7px; }
+.badge.warn, .pill.bad, .tag.bad, .tag.haz { border-color: rgba(201, 103, 90, .6); color: var(--red); }
+.pill.warn, .tag.warn { border-color: rgba(209, 169, 86, .55); color: var(--amber); }
+a.tag.link, a.badge { border-color: var(--brass-dim); color: var(--brass); }
+a.tag.link:hover, a.badge:hover { border-color: var(--brass); color: var(--brass-bright); }
+/* what you need to see an object in the sky (Asteroid Tracker and Sky Finder): one colour per kind of instrument */
+.need { --c: var(--muted); display: inline-block; padding: 2px 9px; border-radius: var(--r-pill); border: 1px solid var(--c); color: var(--c);
+  font-size: 13px; line-height: 1.4; white-space: nowrap; }
+.need.n-eye { --c: #E2C88E; } .need.n-bino { --c: #8FB996; } .need.n-small { --c: #8AA9C9; } .need.n-large { --c: #B79AC8; } .need.n-faint { --c: #98A0AB; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* ============================================================== notices and states */
+.notice { display: flex; gap: var(--sp3); align-items: flex-start; flex-wrap: wrap; padding: var(--sp4) var(--sp5);
+  border: 1px solid rgba(192, 160, 98, .28); border-radius: var(--r); background: rgba(192, 160, 98, .06);
+  font-size: 15.5px; color: var(--ink2); }
+.notice::before { content: "i"; flex: none; width: 22px; height: 22px; margin-top: 1px; border: 1px solid var(--brass); border-radius: 50%;
+  display: grid; place-items: center; color: var(--brass); font-size: 13px; font-style: italic; }
+.notice > :first-child, .notice > .t { flex: 1; min-width: 200px; }
+.notice b, .notice strong { color: var(--ink); font-weight: 400; }
+.notice .btn { margin-left: auto; }
+.notice.warn { border-color: rgba(209, 169, 86, .38); background: rgba(209, 169, 86, .07); }
+.notice.warn::before { content: "!"; border-color: var(--amber); color: var(--amber); font-style: normal; }
+.notice.error, .notice.bad { border-color: rgba(201, 103, 90, .42); background: rgba(201, 103, 90, .08); }
+.notice.error::before, .notice.bad::before { content: "×"; border-color: var(--red); color: var(--red); font-style: normal; }
+.state { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--sp2); min-height: 220px; padding: var(--sp5);
+  text-align: center; color: var(--muted); font-style: italic; text-wrap: balance; }
+.state.small { min-height: 120px; }
+.notice { margin-bottom: var(--sp4); }
+.empty, .loading { padding: var(--sp7) var(--sp5); text-align: center; color: var(--muted); font-style: italic; text-wrap: balance; }
+/* loading: three soft lines with a slow brass shimmer passing over them (since Nov 18, 2026; was a spinner) */
+.loading::before { content: ""; display: block; width: min(100%, 360px); height: 56px; margin: 0 auto var(--sp3);
+  background: linear-gradient(100deg, var(--card) 30%, color-mix(in srgb, var(--brass) 22%, var(--card2)) 50%, var(--card) 70%) 0 0 / 220% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 10px no-repeat, linear-gradient(#000 0 0) 0 23px / 86% 10px no-repeat, linear-gradient(#000 0 0) 0 46px / 62% 10px no-repeat;
+  mask: linear-gradient(#000 0 0) 0 0 / 100% 10px no-repeat, linear-gradient(#000 0 0) 0 23px / 86% 10px no-repeat, linear-gradient(#000 0 0) 0 46px / 62% 10px no-repeat;
+  animation: shimmer 1.6s linear infinite; }
+@keyframes shimmer { from { background-position: 110% 0; } to { background-position: -110% 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================================================== tables: one style; rows stack on phones */
+.table, table.credits { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.table th, table.credits th { text-align: left; font-weight: 400; font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--brass); padding: var(--sp3) var(--sp4); border-bottom: 1px solid var(--line2); white-space: nowrap; }
+.table td, table.credits td { padding: var(--sp3) var(--sp4); border-bottom: 1px solid var(--line); vertical-align: top; }
+.table tr:last-child td, table.credits tr:last-child td { border-bottom: 0; }
+.table tbody tr:hover { background: rgba(255, 255, 255, .025); }
+.table .r { text-align: right; white-space: nowrap; }
+.table th.r { white-space: normal; }                 /* long column headings wrap, so a wide table still fits a tablet (Nov 18, 2026) */
+@media (min-width: 761px) and (max-width: 1100px) {   /* tablets: tighter cells, as the asteroid tables have */
+  .table td, .table th { padding-left: var(--sp2); padding-right: var(--sp2); }
+  .table td:first-child, .table th:first-child { padding-left: var(--sp4); }
+  .table td:last-child, .table th:last-child { padding-right: var(--sp4); }
+}
+.table .sub { display: block; font-size: 13px; font-style: italic; color: var(--muted); }
+table.credits td { color: var(--ink2); }
+table.credits td:first-child { color: var(--ink); }
+/* Scroll box (Nov 20, 2026): a long list of rows (more than about a screenful) scrolls inside its own box, so it never
+   takes the whole page. The heading row stays in view; a soft shade at the top and bottom edges shows there is more. */
+.scrollbox { max-height: min(640px, 70svh); overflow: auto; scrollbar-width: thin;
+  scrollbar-color: rgba(192, 160, 98, .45) transparent;
+  background:
+    linear-gradient(var(--deep) 40%, rgba(12, 17, 25, 0)) center top / 100% 36px no-repeat local,
+    linear-gradient(rgba(12, 17, 25, 0), var(--deep) 60%) center bottom / 100% 36px no-repeat local,
+    linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)) center top / 100% 16px no-repeat scroll,
+    linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .55)) center bottom / 100% 16px no-repeat scroll,
+    var(--deep); }
+.scrollbox:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.scrollbox thead th { position: sticky; top: 0; z-index: 2; background: var(--deep); box-shadow: inset 0 -1px 0 var(--line); }
+@media (max-width: 760px) { .scrollbox { max-height: 72svh; } }
+@media (min-width: 761px) { .table td code { white-space: nowrap; } }   /* a job or file name is not broken at its hyphens */
+.tablewrap { overflow-x: auto; margin: 0 0 var(--sp5); background: var(--deep); border: 1px solid var(--line); border-radius: var(--r); }
+@media (max-width: 760px) {
+  .table.stack thead, table.credits thead { display: none; }
+  .table.stack, .table.stack tbody, .table.stack tr, .table.stack td,
+  table.credits, table.credits tbody, table.credits tr, table.credits td { display: block; width: auto; }
+  .table.stack tr, table.credits tr { padding: var(--sp3) var(--sp4); border-bottom: 1px solid var(--line); }
+  .table.stack tr:last-child, table.credits tr:last-child { border-bottom: 0; }
+  .table.stack td, table.credits td { border: 0; padding: 2px 0; }
+  /* label on the left, value on the right; a value that runs to a second line stays in its column (hanging indent), and
+     a label of two lines keeps to its own column beside the value's first line (Dec 1, 2026) */
+  .table.stack td[data-l] { padding-left: 8.4rem; text-indent: -8.4rem; }
+  .table.stack td[data-l] > * { text-indent: 0; }
+  .table.stack td[data-l]::before { content: attr(data-l); display: inline-block; width: 8.4rem; padding-right: var(--sp2);
+    box-sizing: border-box; text-indent: 0; vertical-align: top; line-height: 1.5; white-space: normal; font-size: 11px;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .table.stack td:first-child, table.credits td:first-child { font-size: 17px; margin-bottom: 4px; }
+  .table.stack .r { text-align: left; }
+}
+/* .table.stack.wide: a table of many columns that stacks up to 1024 px, where its columns would be squeezed (Dec 1, 2026) */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .table.stack.wide thead { display: none; }
+  .table.stack.wide, .table.stack.wide tbody, .table.stack.wide tr, .table.stack.wide td { display: block; width: auto; }
+  .table.stack.wide tr { padding: var(--sp3) var(--sp4); border-bottom: 1px solid var(--line); }
+  .table.stack.wide tr:last-child{ border-bottom: 0; }
+  .table.stack.wide td { border: 0; padding: 2px 0; }
+  /* label on the left, value on the right; a value that runs to a second line stays in its column (hanging indent) */
+  .table.stack.wide td[data-l] { padding-left: 8.4rem; text-indent: -8.4rem; }
+  .table.stack.wide td[data-l] > * { text-indent: 0; }
+  .table.stack.wide td[data-l]::before { content: attr(data-l); display: inline-block; width: 8.4rem; padding-right: var(--sp2);
+    box-sizing: border-box; text-indent: 0; vertical-align: top; line-height: 1.5; white-space: normal; font-size: 11px;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .table.stack.wide td:first-child{ font-size: 17px; margin-bottom: 4px; }
+  .table.stack.wide .r { text-align: left; }
+  .table.stack.wide tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp6); }   /* the width of a tablet used in two columns */
+  .table.stack.wide td:first-child { grid-column: 1 / -1; }
+}
+
+/* ============================================================== writing: lists, facts, terms, sources */
+.prose p, .prose li { color: var(--ink2); }
+.prose > p:first-child { color: var(--ink); }
+.prose ul, .prose ol { margin: 0 0 var(--sp4); padding-left: 22px; }
+.prose li { margin-bottom: var(--sp2); }
+.prose li::marker { color: var(--brass-dim); }
+.prose strong, .prose b { color: var(--ink); font-weight: 400; }
+.prose h2 { font-size: 25px; margin: var(--sp7) 0 var(--sp4); }
+@media (max-width: 760px) { .prose h2 { font-size: 22px; } }
+.prose h3 { margin: var(--sp6) 0 var(--sp3); }
+/* a link inside running text is underlined, so it is told from the text by more than its colour (WCAG 1.4.1; since
+   Nov 18, 2026 everywhere, not only in .prose); menus, tab bars, the footer and styled links keep their own look */
+:is(p, li, dd, figcaption, .note, .caption) a:not([class]):not(nav *):not(.footer *) {
+  text-decoration: underline; text-decoration-color: var(--brass-dim); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:is(p, li, dd, figcaption, .note, .caption) a:not([class]):not(nav *):not(.footer *):hover { text-decoration-color: currentColor; }
+.summary { border-left: 2px solid var(--brass); padding: var(--sp1) 0 var(--sp1) var(--sp5); margin: 0 0 var(--sp6); }
+.summary p { color: var(--ink); font-size: 18px; }
+.summary p:last-child { margin-bottom: 0; }
+.updated { margin-top: var(--sp3); font-size: 13.5px; font-style: italic; color: var(--muted); }
+.ack { font-size: 14.5px; font-style: italic; color: var(--muted); }
+
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp3); }
+.list li { position: relative; padding-left: 22px; color: var(--ink2); min-width: 0; overflow-wrap: anywhere; }
+.list li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border: 1px solid var(--brass); transform: rotate(45deg); }
+.list li b, .list li strong { color: var(--ink); font-weight: 400; }
+
+.facts { display: grid; gap: var(--sp5); }
+.facts .f { border-left: 2px solid var(--brass-dim); padding-left: var(--sp4); }
+.facts .f :is(h3, h4) { font-size: 17px; line-height: 1.35; margin-bottom: 4px; }
+.facts .f p { margin: 0; font-size: 15px; color: var(--ink2); }
+
+.terms { display: grid; grid-template-columns: max-content 1fr; gap: var(--sp3) var(--sp6); margin: 0; }
+.terms > div { display: contents; }
+.terms dt { color: var(--brass); }
+.terms dd { margin: 0; color: var(--ink2); }
+@media (max-width: 600px) { .terms { grid-template-columns: 1fr; gap: 2px; } .terms dd { margin-bottom: var(--sp3); } }
+
+.sources { border-top: 1px solid var(--line); }
+.sources .s { display: grid; grid-template-columns: minmax(0, 34%) minmax(0, 1fr) 11em; gap: var(--sp2) var(--sp5); align-items: baseline;
+  padding: var(--sp4) 0; border-bottom: 1px solid var(--line); }
+.sources .s .n { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; color: var(--ink); }
+.sources .s .d { color: var(--ink2); font-size: 15.5px; }
+.sources .s .u { color: var(--muted); font-size: 14px; font-style: italic; text-align: right; }
+@media (max-width: 760px) { .sources .s { grid-template-columns: 1fr; gap: 4px; } .sources .s .u { text-align: left; } }
+
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp5); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); counter-reset: step; }
+* + .steps { margin-top: var(--sp4); }
+.steps li { counter-increment: step; color: var(--ink2); font-size: 15.5px; }
+.steps li::before { content: counter(step); display: block; font-size: 30px; line-height: 1; color: var(--brass); margin-bottom: var(--sp2); }
+.steps li :is(h3, h4) { font-size: 17px; line-height: 1.35; margin-bottom: 4px; color: var(--ink); }
+.steps li b { display: block; color: var(--ink); font-weight: 400; font-size: 17px; margin-bottom: 4px; }
+
+/* two columns: reading on the left, facts on the right */
+.prose .kicker + h2, .prose h2.gap { margin-top: var(--sp2); }
+.split > .prose h2 { font-size: 30px; }
+@media (max-width: 760px) { .split > .prose h2 { font-size: 25px; } }
+.cards + .cards { margin-top: var(--sp4); }
+.split { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--sp7); align-items: start; }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp6); } }
+
+/* ============================================================== chart pieces */
+.legend { display: flex; flex-wrap: wrap; gap: var(--sp2) var(--sp4); font-size: 13.5px; color: var(--ink2); }
+.legend i, .legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legend .s1 { background: var(--s1); } .legend .s2 { background: var(--s2); } .legend .s3 { background: var(--s3); }
+.legend .s4 { background: var(--s4); } .legend .s5 { background: var(--s5); } .legend .s6 { background: var(--s6); }
+.tip { position: fixed; z-index: 60; pointer-events: none; max-width: 280px; background: rgba(15, 21, 32, .97);
+  border: 1px solid var(--brass-dim); border-radius: var(--r-sm); padding: var(--sp2) var(--sp3); font-size: 14px; line-height: 1.45;
+  color: var(--ink); box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+svg.chart, .chart { display: block; width: 100%; height: auto; }
+.chart text { font-family: var(--font); font-size: 11px; fill: var(--muted); }
+.chart .axt { fill: var(--brass); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+.chart .grid line { stroke: var(--line); }
+.chart .dim { opacity: .25; }
+.chartcard > .pb { padding-top: var(--sp3); }
+.tip b { font-weight: 400; color: var(--brass-bright); }
+
+/* Level scale (added Nov 17, 2026, for Space Weather): a reading on a scale of steps (Kp 0 to 9), filled up to the
+   reading, with the steps that matter outlined in brass. Replaces nothing: no earlier component shows where a reading
+   stands against a threshold. Markup: .levels › span (the step's number), .on for filled steps (.mid amber, .high copper),
+   .mark for an outlined step; an aria-label on .levels says it in words. */
+.levels { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; margin: var(--sp3) 0 var(--sp2); }
+.levels > span { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; line-height: 1; color: var(--muted); }
+.levels > span::before { content: ""; align-self: stretch; height: 12px; border-radius: 2px; background: var(--card2); }
+.levels > span.on::before { background: var(--green); }
+.levels > span.on.mid::before { background: var(--amber); }
+.levels > span.on.high::before { background: var(--s4); }
+.levels > span.mark { color: var(--brass-bright); }
+.levels > span.mark::before { box-shadow: inset 0 0 0 1.5px var(--brass); }
+
+/* ============================================================== a large link (the Contact page's address) */
+.display-link { display: inline-block; font-size: 34px; line-height: 1.2; color: var(--brass-bright); border-bottom: 1px solid var(--brass-dim);
+  padding-bottom: 4px; overflow-wrap: anywhere; }
+.display-link:hover { color: var(--ink); border-bottom-color: var(--brass); }
+@media (max-width: 760px) { .display-link { font-size: 24px; } }
+.status { min-height: 22px; margin: var(--sp3) 0 0; color: var(--green); font-style: italic; font-size: 14px; }
+
+/* ============================================================== callout: a line of text with one action beside it */
+.callout { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp3) var(--sp5); }
+.callout > .t { flex: 1 1 300px; min-width: 0; }
+.callout :is(h3, h4) { font-size: 17px; line-height: 1.35; margin: 4px 0 2px; }
+.callout :is(h3, h4) a { color: var(--ink); }
+.callout :is(h3, h4) a:hover { color: var(--brass-bright); }
+.callout .caption { margin: 0; }
+.callout > img { flex: none; border-radius: 12px; }
+
+/* a canvas, picture or map that fills a panel and opens something */
+.stage { position: relative; display: block; height: clamp(300px, 40vw, 460px); background: var(--deep); overflow: hidden; border-radius: var(--r) var(--r) 0 0; color: var(--ink); }
+.stage canvas, .stage img { display: block; width: 100%; height: 100%; }
+a.stage:hover { color: var(--ink); }
+.panel > .pb > .stage { border-radius: var(--r-sm); }
+
+/* the quiet field of stars behind the site's home page (decoration only) */
+.starfield { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5; width: 100%; height: 100%; }
+
+/* ============================================================== data credits and footer */
+.srcline { margin: var(--sp7) 0 0; font-size: 13.5px; font-style: italic; color: var(--muted); }
+.srcline + .srcline { margin-top: var(--sp2); }
+/* the credit lines folded into "Sources and credits", and a list of sources folded under its heading (shared/footer.js,
+   Nov 20, 2026) */
+details.howto.credits { margin-top: var(--sp7); }
+/* until shared/footer.js has folded them, the credit lines hold the folded box's place (46 px), so nothing under them
+   moves as the page loads (Nov 20, 2026) */
+html:not(.folded) main p.srcline { box-sizing: border-box; height: 46px; overflow: hidden; visibility: hidden; }
+html:not(.folded) main p.srcline + p.srcline { display: none; }
+details.howto.credits > summary .who { margin-left: var(--sp2); min-width: 0; line-height: 1.35; font-size: 13px; font-style: italic; letter-spacing: 0; text-transform: none; color: var(--muted); }
+details.howto.credits > .srcline { margin: 0; padding-top: 0; font-size: 13.5px; }
+details.howto.credits > .srcline + .srcline { padding-top: var(--sp2); }
+details.howto.credits + .srcline { margin-top: var(--sp4); }
+details.howto.sourcefold { margin-top: 0; }
+details.howto.sourcefold > .sources { padding: 0; border-top: 0; }
+details.howto.sourcefold > .sources .s { padding-left: var(--sp5); padding-right: var(--sp5); }
+@media (max-width: 760px) { details.howto.sourcefold > .sources .s { padding-left: var(--sp4); padding-right: var(--sp4); } }
+/* The site-map footer (decided Nov 17, 2026; laid out again Dec 3, 2026 in the site's quieter chrome: no boxes, plain
+   words, hairlines), built on every page by shared/footer.js from one list. On a band of its own colour across the
+   whole window:
+     1. the NEDAP mark and name, its line and the site's figures in one row of small type; the tools opposite (search,
+        install, the live data status);
+     2. a column for each part of the site (six in a row; three below 1000 px; folded sections on phones);
+     3. where the data comes from; the copyright with Legal, Source code and the version opposite; the credit line. */
+.footer { position: relative; margin-top: var(--sp8); padding: var(--sp7) 0 var(--sp6); color: var(--muted); font: 400 13.5px/1.5 var(--ui);
+  border-image: linear-gradient(var(--line) 0 1px, var(--bg2) 1px) fill 0 / 0 / 0 100vw; }
+.fmap { display: block; }
+.fband { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp5) var(--sp6); margin-bottom: var(--sp7); }
+.fbrand { display: flex; align-items: flex-start; gap: var(--sp4); min-width: 0; }
+.fbrand .fhome { display: inline-flex; flex: none; color: var(--ink); }
+.fbrand .fhome img { flex: none; display: block; }
+.fbrand .fwho { min-width: 0; padding-top: 2px; }
+.fbrand .fname { display: block; font: 400 19px/1.25 var(--font); color: var(--ink); }
+.fbrand .fname:hover { color: var(--brass-bright); }
+.fbrand .fshort { display: block; margin-top: 6px; font: 600 11.5px/1 var(--ui); letter-spacing: .16em; color: var(--brass); }   /* the short name, on its own line under the title (Dec 3, 2026) */
+@media (max-width: 760px) { .fbrand .fname { display: flex; align-items: center; min-height: 40px; } .fbrand .fshort { margin-top: 0; } }
+.fbrand .ftag { margin: 4px 0 0; font-size: 14px; color: var(--ink2); }
+.ffacts { display: flex; flex-wrap: wrap; gap: 2px 0; list-style: none; margin: var(--sp2) 0 0; padding: 0; font-size: 13px; color: var(--muted); }
+.ffacts li:not(:last-child)::after { content: "·"; margin: 0 8px; color: var(--faint); }
+.ffacts strong { font-weight: 600; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.ftools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--sp2) var(--sp3); max-width: 100%; }
+.ftools .livestatus { flex-basis: 100%; justify-content: flex-end; margin: 0; }
+/* a wide footer keeps the tools beside the name, with a long status line wrapping beside its dot instead of pushing
+   the tools onto a line of their own; the short second part ("latest data shown") is never cut (Dec 4, 2026) */
+@container footer (min-width: 1000px) {
+  .fband { flex-wrap: nowrap; }
+  .ftools { flex: 0 1 440px; min-width: 0; }
+  .ftools .livestatus .ls-t { white-space: normal; flex-shrink: 1; }
+  .ftools .livestatus .ls-s { flex-shrink: 0; }
+}
+.fcols { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp5) var(--sp4); padding-bottom: var(--sp6);
+  border-bottom: 1px solid var(--line); }
+.fhead { display: block; margin: 0 0 var(--sp2); font: 600 12.5px/1.4 var(--ui); letter-spacing: .01em; text-transform: none; color: var(--ink);
+  white-space: nowrap; list-style: none; }
+.fhead::-webkit-details-marker { display: none; }
+.fcol ul { list-style: none; margin: 0; padding: 0; }
+.fcol li a { display: inline-block; padding: 4px 0; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
+.fcol li a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line2); }
+.fcol li a[aria-current] { color: var(--brass-bright); }
+.fsrc { margin: var(--sp5) 0 0; font-size: 13px; color: var(--muted); }
+.fsrc a.fsrclink { display: inline-flex; align-items: center; min-height: 32px; color: var(--brass-bright); white-space: nowrap; }
+.fsrc a.fsrclink::after { content: "›"; margin-left: 5px; }
+.fsrc a.fsrclink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.flegal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp2) var(--sp6);
+  margin-top: var(--sp2); padding-top: var(--sp3); border-top: 1px solid var(--line); }
+.flegal .copy { margin: 0; color: var(--muted); }
+.flegal .copy strong { font-weight: 600; color: var(--ink2); }
+.flegal .copy a { color: var(--ink2); }
+.nowrap { white-space: nowrap; }                     /* words that must stay on one line (the footer's " · email") */
+/* a picture that failed to load (shared/footer.js), with the figure that holds only it */
+/* (any depth, for a picture inside a link; a figure that still has another picture keeps showing) */
+img.img-failed, figure:has(img.img-failed):not(:has(img:not(.img-failed))) { display: none; }
+/* the legal links: Legal | Source code | Version, as Apple's footers set them */
+.flinks { display: flex; flex-wrap: wrap; align-items: center; gap: 0; }
+.flinks a { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; color: var(--muted); }
+.flinks a + a::before { content: ""; width: 1px; height: 12px; margin: 0 12px; background: var(--line2); }
+.flinks a:hover, .flinks a[aria-current] { color: var(--ink); }
+.flinks .ext { color: var(--faint); margin-left: 3px; }
+.footer .fnote { margin: var(--sp1) 0 0; font-size: 12.5px; color: var(--muted); font-style: normal; }
+@media (min-width: 761px) { .fhead { pointer-events: none; } }
+/* the site map follows the footer's own width, not the screen's (since Nov 18, 2026), so a page with a narrow column
+   (Sky Finder) gets the narrow layout on a computer too; the phone layout below still follows the screen */
+.footer { container: footer / inline-size; }
+@media (max-width: 760px) { .footer { padding-bottom: calc(var(--sp6) + 64px); } }   /* room for the back-to-top button over the last line */
+@container footer (max-width: 999px) {
+  .fcols { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp6) var(--sp4); }
+  .ftools { justify-content: flex-start; }
+  .ftools .livestatus { justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  .footer { margin-top: var(--sp7); padding-top: var(--sp6); }
+  .fband { flex-direction: column; margin-bottom: var(--sp5); }
+  .fcols { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line); }
+  .fcol { border-bottom: 1px solid var(--line); }
+  .fcols .fcol:last-child { border-bottom: 0; }
+  .fhead { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 0; font-size: 14px; cursor: pointer; }
+  .fhead::after { content: ""; width: 7px; height: 7px; margin-right: 4px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .2s var(--ease); }
+  .fcol[open] .fhead::after { transform: rotate(-135deg); }
+  .fcol ul { columns: 2; column-gap: var(--sp4); padding-bottom: var(--sp3); }
+  .fcol li { break-inside: avoid; }
+  .fcol li a { display: flex; align-items: center; min-height: 40px; padding: 0; font-size: 14.5px; }
+  .flegal { flex-direction: column; align-items: flex-start; }
+  .flegal .copy a { display: inline-flex; align-items: center; min-height: 40px; }
+  .flinks a, .fsrc a.fsrclink { min-height: 40px; }
+}
+
+/* ============================================================== live data status (decided Nov 14, 2026)
+ * The state of the site's automatic data jobs (shared/datastatus.js): a status light, the footer's live line, and the
+ * status board of the data-collection page. One colour per state, set through --c:
+ *   ok green · updating brass, pulsing · late and partly failed amber · failed red · unknown grey. */
+.light, .livestatus, .board-head, .job, .srcstate { --c: var(--faint); }
+:is(.light, .livestatus, .board-head, .job, .srcstate)[data-state="ok"] { --c: var(--green); }
+:is(.light, .livestatus, .board-head, .job, .srcstate)[data-state="updating"] { --c: var(--brass-bright); }
+:is(.light, .livestatus, .board-head, .job, .srcstate):is([data-state="late"], [data-state="partial"]) { --c: var(--amber); }
+:is(.light, .livestatus, .board-head, .job, .srcstate)[data-state="failed"] { --c: var(--red); }
+
+/* the light: a crisp dot with a faint halo; it breathes slowly when all is well and sends out rings while updating */
+.light { position: relative; display: inline-block; flex: none; vertical-align: middle; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 14%, transparent), 0 0 8px color-mix(in srgb, var(--c) 40%, transparent);
+  transition: background-color .4s var(--ease), box-shadow .4s var(--ease); }
+.light[data-state="ok"] { animation: breathe 3.6s ease-in-out infinite; }
+.light[data-state="updating"]::before, .light[data-state="updating"]::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1.5px solid var(--c); animation: ring 2s cubic-bezier(.2, .6, .3, 1) infinite; }
+.light[data-state="updating"]::after { animation-delay: 1s; }
+.light[data-state="failed"] { animation: blink 1.4s steps(2, jump-none) infinite; }
+.light.large { width: 13px; height: 13px; }
+@keyframes breathe { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 9%, transparent), 0 0 12px color-mix(in srgb, var(--c) 30%, transparent); } }
+@keyframes ring { from { transform: scale(1); opacity: .9; } to { transform: scale(3.2); opacity: 0; } }
+@keyframes blink { 50% { opacity: .45; } }
+
+/* the footer's live line (added by shared/footer.js on every page): under the NEDAP name in the site-map footer, in the
+   footer's own quiet type; a light, the state, and when the newest data arrived. An arrow shows on hover. */
+.livestatus { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 40px; max-width: 100%; color: var(--ink2); font-size: 13px; }
+.livestatus:hover { color: var(--ink); }
+.livestatus .ls-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex-shrink: 0; }
+.livestatus .ls-s { color: var(--muted); font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.livestatus .ls-s::before { content: "·"; margin-right: var(--sp2); color: var(--faint); font-style: normal; }
+.livestatus::after { content: "→"; position: absolute; left: 100%; margin-left: var(--sp2); color: var(--brass); opacity: 0; transform: translateX(-4px);
+  transition: opacity .15s var(--ease), transform .15s var(--ease); }
+.livestatus:hover::after, .livestatus:focus-visible::after { opacity: 1; transform: none; }
+.livestatus[aria-current] { color: var(--ink); }
+/* phones: the line may wrap, so it never makes the page wider than the screen (fixed Nov 17, 2026, after the site-map
+   footer put it in a column that grew to fit it) */
+@media (max-width: 600px) {
+  .livestatus { flex-wrap: wrap; row-gap: 0; padding: var(--sp1) 0; }
+  .livestatus .ls-t, .livestatus .ls-s { flex-shrink: 1; white-space: normal; }
+}
+/* no hover on touch screens, and no room past the line on a phone: the arrow, which sits outside the line, is left out
+   (it made every page 1 px wider than a phone's screen; fixed Nov 17, 2026) */
+@media (hover: none), (max-width: 600px) { .livestatus::after { display: none; } }
+
+/* the status board: a head with the overall state, then one row per data job */
+.board { background: var(--deep); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.board-head { display: flex; align-items: flex-start; gap: var(--sp4); flex-wrap: wrap; padding: var(--sp5) var(--sp5);
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(520px 180px at 0 0, color-mix(in srgb, var(--c) 13%, transparent), transparent 75%); }
+.board-head > div:not(.actions) { flex: 1 1 260px; min-width: 0; }
+.board-head > .actions { margin-left: auto; align-self: center; }
+.board-head > .light { margin-top: 9px; }      /* centred on the headline's first line */
+.board-head h3 { font-size: 24px; }
+.board-head .caption { margin: var(--sp1) 0 0; }
+/* (Dec 3, 2026) on a phone the line under the headline keeps room for two lines from the start, so a longer message
+   ("One source is failing" and why) does not push the jobs down when it arrives */
+@media (max-width: 600px) { .board-head .caption { min-height: calc(2lh); } }
+.board-head .actions { gap: var(--sp2); }
+.jobs { list-style: none; margin: 0; padding: 0; }
+.job { display: grid; grid-template-columns: 16px minmax(0, 1.55fr) minmax(0, 1fr) 9.5em; gap: var(--sp2) var(--sp5);
+  align-items: start; padding: var(--sp5) var(--sp5); border-bottom: 1px solid var(--line);
+  transition: background-color .2s var(--ease); }
+.job:last-child { border-bottom: 0; }
+.job:hover { background: rgba(255, 255, 255, .02); }
+.job > .light { justify-self: center; margin-top: 7px; }   /* centred on the job's name */
+.job h3 { font-size: 18px; }
+.job h3 a { color: var(--ink); }
+.job h3 a:hover { color: var(--brass-bright); }
+.job .job-meta { margin: 2px 0 var(--sp2); font-size: 13.5px; font-style: italic; color: var(--muted); }
+.job .job-srcs { display: flex; flex-wrap: wrap; gap: 6px; }
+.job-when { display: grid; grid-template-columns: 7em 1fr; gap: 2px var(--sp3); align-items: baseline; margin: 2px 0 0; font-size: 14.5px; }
+.job-when dt { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.job-when dd { margin: 0; color: var(--ink); white-space: nowrap; }
+.job-side { display: flex; flex-direction: column; align-items: flex-end; gap: var(--sp3); padding-top: 3px; }
+.job-state { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--c); white-space: nowrap; }
+@media (max-width: 860px) {
+  .job { grid-template-columns: 12px minmax(0, 1fr); padding: var(--sp4); gap: var(--sp3) var(--sp3); }
+  .job-when, .job-side { grid-column: 2; }
+  .job-side { flex-direction: row-reverse; justify-content: space-between; align-items: center; padding-top: 0; }
+  .board-head { padding: var(--sp4); }
+}
+
+/* a source's state inside a job row */
+.srcstate { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 0 9px; border: 1px solid var(--line2);
+  border-radius: var(--r-pill); font-size: 12.5px; color: var(--ink2); white-space: nowrap; max-width: 100%; }
+/* a long source name wraps inside its chip on a small phone instead of running off the screen (Nov 18, 2026) */
+@media (max-width: 400px) { .srcstate { white-space: normal; padding-block: 3px; border-radius: 12px; line-height: 1.3; } }
+.srcstate::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+.srcstate[data-state="failed"] { border-color: color-mix(in srgb, var(--red) 55%, transparent); color: var(--ink); }
+
+/* the latest runs, oldest on the left: one bar per run, green done, red failed, grey cancelled, brass running */
+.ticks { display: flex; align-items: flex-end; gap: 3px; height: 22px; }
+.ticks i { width: 5px; height: 100%; border-radius: 2px; background: var(--green); opacity: .8; transition: opacity .15s var(--ease), transform .15s var(--ease); }
+.ticks i[data-r="failure"] { background: var(--red); opacity: 1; }
+.ticks i[data-r="cancelled"], .ticks i[data-r="skipped"] { background: var(--faint); height: 45%; }
+.ticks i[data-r="running"] { background: var(--brass-bright); animation: blink 1.2s ease-in-out infinite; }
+.ticks a:hover i, .ticks i:hover { opacity: 1; transform: scaleY(1.12); }
+.ticks:empty::before { content: "No recent runs"; font-size: 12.5px; font-style: italic; color: var(--faint); align-self: center; }
+
+/* ============================================================== map card: every map, globe and sky chart
+   (version 2, Nov 20, 2026: bigger, wider than the text column, and the same layout and controls on every map; version
+   1 of Nov 18, 2026 was written for the Asteroid Tracker's solar system map and Orbit Watch's globe)
+   section.panel.mapcard > .maplayout > .mapmain (the .mapframe, then .mapbar rows, a .mapkey and a .caption) and
+   aside.mapside (.ctl boxes, .selcard, .legendbox). In the frame: the map (canvas, SVG or a map library's element,
+   class .mapsurface or any element filling it) and overlays: .ovl-title or .ovl-date (top left), .ovl-find (top
+   right), .ovl-scale (bottom left), and the controls added by shared/mapframe.js: .ovl-zoom (bottom right: + − reset
+   full screen), .ovl-pad (the arrows, left of it) and .ovl-hint. .mapframe.space: a near-black frame for space.
+   The map's own drawing (dots, keys, labels) stays in the project's style sheet. */
+.mapcard { --maph: clamp(500px, calc(100vh - 230px), 980px); --maph: clamp(500px, calc(100svh - 230px), 980px);
+  position: relative; width: min(calc(100vw - 48px), 1760px); margin-left: calc(50% - min(50vw - 24px, 880px)); padding: var(--sp4); }
+.maplayout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp4); align-items: start; }
+/* a map card with a panel head (a title bar): the head and the body keep the panel's own padding */
+.mapcard:has(> .ph) { padding: 0; }
+/* (Dec 4, 2026; option D, decided by the developer) the map card stands on a dark band from one edge of the window to
+   the other, so the map, wider than the page's column, reads as a deliberate full-width section while every page's
+   title stays the same. The band is drawn by a shadow clipped to the card's height plus a margin: it never makes the
+   page scroll sideways. Dark in both modes, like the maps themselves. */
+.mapcard::before { content: ""; position: absolute; z-index: -1; inset: -20px 0; background: #0A0E15;
+  box-shadow: 0 0 0 100vmax #0A0E15; clip-path: inset(0 -100vmax); border-top: 1px solid #222B3A; border-bottom: 1px solid #222B3A; pointer-events: none; }
+:where(main, section, div, article) > .panel.mapcard { margin-top: var(--sp6); margin-bottom: var(--sp6); }   /* room for the band above and below, after any block (Dec 4, 2026) */
+.mapmain, .mapside { min-width: 0; }
+.mapframe { scroll-margin-top: 72px; position: relative; background: var(--deep); border: 1px solid var(--line); border-radius: var(--r-sm);
+  overflow: hidden; height: var(--maph, min(64vh, 760px)); min-height: 360px; touch-action: pan-y; }
+.mapframe.is-full { touch-action: none; }
+.mapframe > .mapsurface, .mapframe > canvas:first-child, .mapframe > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mapframe.space, .mapframe.space .loading { background: #05080D; }
+.mapframe:fullscreen { height: 100vh; height: 100dvh; border-radius: 0; border: 0; }
+.mapframe.pseudo-full { position: fixed; inset: 0; z-index: 100; height: 100vh; height: 100dvh; border-radius: 0; border: 0; }
+body.noscroll { overflow: hidden; }
+.mapframe:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--brass); }
+.mapframe .loading { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; flex-direction: column;
+  padding: var(--sp5); text-align: center; background: var(--deep); }
+/* overlays */
+.ovl { position: absolute; pointer-events: none; z-index: 2; }
+.ovl-date, .ovl-title { left: 14px; top: 12px; display: flex; flex-direction: column; gap: 2px; max-width: calc(100% - 360px); padding: 8px 12px;
+  background: rgba(12, 17, 25, .82); border: 1px solid var(--line); border-radius: var(--r-sm); }
+.ovl-date strong, .ovl-title strong { font-weight: 400; font-size: 19px; line-height: 1.25; color: var(--ink); }
+.ovl-date .note, .ovl-title .note { margin: 0; font-size: 12.5px; font-variant-numeric: lining-nums tabular-nums; }
+.ovl-title a, .ovl-title button { pointer-events: auto; }
+.mbtn { width: 40px; height: 40px; border-radius: var(--r-sm); border: 1px solid var(--line2); background: rgba(12, 17, 25, .92); color: var(--ink);
+  font: 19px/1 var(--font); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0; }
+.mbtn.wide { width: auto; padding: 0 var(--sp3); font-size: 12px; text-transform: uppercase; letter-spacing: .18em; }
+.mbtn:hover, .mbtn:focus-visible { border-color: var(--brass); color: var(--brass); }
+.mbtn[aria-pressed="true"] { border-color: var(--brass); color: var(--brass-bright); background: rgba(192, 160, 98, .16); }
+.mbtn[hidden] { display: none; }
+.ovl-zoom { right: 12px; bottom: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: auto; }
+/* the arrow pad: a cross of four .mbtn to the left of the zoom buttons */
+.ovl-pad { right: 62px; bottom: 12px; display: grid; grid-template-columns: repeat(3, 36px); grid-template-rows: repeat(3, 36px); gap: 3px; pointer-events: auto; }
+.ovl-pad .mbtn { width: 36px; height: 36px; }
+.ovl-pad .pad-up { grid-area: 1 / 2; } .ovl-pad .pad-left { grid-area: 2 / 1; }
+.ovl-pad .pad-right { grid-area: 2 / 3; } .ovl-pad .pad-down { grid-area: 3 / 2; }
+.pad-left svg { transform: rotate(-90deg); } .pad-right svg { transform: rotate(90deg); } .pad-down svg { transform: rotate(180deg); }
+.ovl-find { right: 12px; top: 12px; width: min(320px, 44%); pointer-events: auto; }
+.ovl-find input[type="search"], .findbox input { width: 100%; min-height: 40px; font-size: 15px; background: rgba(12, 17, 25, .94); }
+.ovl-find .bigsearch { background: rgba(12, 17, 25, .94); }
+.findlist, .ovl-find [role="listbox"] { list-style: none; margin: 4px 0 0; padding: 4px 0; background: var(--bg2); border: 1px solid var(--brass-dim);
+  border-radius: var(--r-sm); max-height: min(320px, calc(var(--maph, 600px) - 120px)); overflow: auto; }
+.findlist li { padding: var(--sp2) var(--sp3); font-size: 14.5px; cursor: pointer; display: flex; justify-content: space-between; gap: var(--sp2); align-items: center; }
+.findlist li small { margin-left: auto; color: var(--muted); }
+.findlist li:hover, .findlist li[aria-selected="true"] { background: rgba(192, 160, 98, .1); color: var(--brass-bright); }
+.findlist li.none { color: var(--muted); font-style: italic; cursor: default; }
+.ovl-scale { left: 14px; bottom: 12px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink2); }
+.ovl-scale i { display: block; height: 6px; border: 1.5px solid var(--ink2); border-top: 0; }
+/* the hint: bottom left, above the scale bar when the map has one, clear of the controls on the right */
+.ovl-hint { left: 14px; bottom: 14px; max-width: calc(100% - 220px); font-size: 13px; font-style: italic; color: var(--muted);
+  background: rgba(12, 17, 25, .88); padding: 5px 12px; border-radius: var(--r-sm); transition: opacity .6s; }
+.mapframe:has(.ovl-scale) .ovl-hint, .mapframe:has(.ol-scale-line) .ovl-hint { bottom: 50px; }
+.ovl-hint.gone { opacity: 0; }
+/* "Hold Ctrl and scroll to zoom the map" / "Use two fingers": shown for a moment when a gesture scrolls the page
+   instead of moving the map (shared/mapframe.js, Dec 1, 2026) */
+.ovl-coop { inset: 0; display: grid; place-items: center; padding: var(--sp5); text-align: center; font-size: 17px;
+  color: #EDE6D3; background: rgba(8, 11, 17, .5); opacity: 0; pointer-events: none; transition: opacity .25s var(--ease); z-index: 5; }
+.ovl-coop.on { opacity: 1; }
+.mapframe.is-full .ovl-coop { display: none; }
+/* one finger scrolls the page past a map; the map's own gestures need two (shared/mapframe.js) */
+.mapframe:not(.is-full) :is(canvas, .ol-viewport, .mapsurface, svg) { touch-action: pan-y !important; }
+/* a map library's own scale bar and attribution, in the site's colours, at the bottom left */
+.mapframe .ol-scale-line { left: 14px; bottom: 12px; background: rgba(12, 17, 25, .85); border-radius: var(--r-sm); padding: 3px 6px; }
+.mapframe .ol-scale-line-inner { border-color: var(--ink2); color: var(--ink2); font: 11.5px var(--font); }
+.mapframe .ol-zoom { display: none; }
+/* the rows of controls under the map */
+.mapbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp3) var(--sp4); margin-top: var(--sp3); }
+.mapbar > .grow { flex: 1; }
+.mapbar.famous { padding-top: var(--sp3); border-top: 1px solid var(--line); }
+.mapbar .barlbl, .mapbar.famous > .barlbl { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.mapkey { display: flex; flex-wrap: wrap; gap: var(--sp2) var(--sp4); margin-top: var(--sp3); font-size: 13px; color: var(--ink2); }
+.mapkey > span { display: inline-flex; align-items: center; gap: 6px; }
+.mapmain > .caption { margin-top: var(--sp3); overflow-wrap: anywhere; }   /* long layer names wrap on small phones */
+.mapmain > .periodbar { margin: var(--sp3) 0 0; }
+/* the column beside the map: as tall as the map, scrolling inside when it holds more */
+.mapside { display: flex; flex-direction: column; gap: var(--sp3); }
+/* .mapcard.tall and .maplayout.level (Dec 5, 2026, the solar system map; mock-up approved the same day): a taller map,
+   and a side column that ends level with the map's column and scrolls inside when it holds more (a picked card), so
+   no empty space opens under either. Beside the map only (over 1100 px). */
+@media (min-width: 1101px) {
+  .mapcard.tall { --maph: clamp(560px, calc(100vh - 150px), 1080px); --maph: clamp(560px, calc(100svh - 150px), 1080px); }
+  .maplayout.level { align-items: stretch; }
+  .maplayout.level > .mapside { height: 0; min-height: 100%; overflow-y: auto; scrollbar-width: thin; }
+}
+.mapside > .ctl, .selcard, .legendbox { padding: var(--sp4); }
+.selcard h3 { font-size: 19px; margin: 6px 0 4px; overflow-wrap: anywhere; }
+.mapside .label { font-size: 11px; text-transform: uppercase; letter-spacing: .22em; color: var(--brass); }
+.selcard .dlinks { margin-top: var(--sp3); display: flex; flex-wrap: wrap; gap: var(--sp2); }
+.selcard .btn { min-height: 40px; padding: 0 var(--sp4); font-size: 11.5px; }
+.legendbox .note { margin: var(--sp2) 0 0; }
+/* what sits in the side column is laid out for its width: one column, buttons that wrap their words */
+.mapside .split, .mapside .grid2 { grid-template-columns: minmax(0, 1fr); gap: var(--sp3); }
+.mapside .btn { height: auto; min-height: 40px; padding-block: 8px; line-height: 1.3; white-space: normal; text-align: center; }
+.mapside > .panel > .ph, .mapside > .panel > .pb { padding-left: var(--sp4); padding-right: var(--sp4); }
+/* the side column runs with the page (Dec 1, 2026: it no longer scrolls inside itself); a long list in it scrolls in its
+   own .scrollbox */
+.maplayout { align-items: start; }
+@media (max-width: 1100px) {
+  .maplayout { grid-template-columns: minmax(0, 1fr); }
+  .mapside { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start; }
+}
+@media (max-width: 760px) {
+  .mapcard { --maph: 64vh; --maph: 64svh; width: calc(100vw - 16px); margin-left: calc(50% - 50vw + 8px); padding: 8px; }
+  .mapframe { min-height: 360px; }
+  .ovl-find { left: 10px; right: 10px; top: 10px; width: auto; }
+  .ovl-date, .ovl-title { max-width: calc(100% - 20px); padding: 6px 10px; }
+  .mapframe:has(.ovl-find) .ovl-date, .mapframe:has(.ovl-find) .ovl-title { top: 60px; }
+  .ovl-date strong, .ovl-title strong { font-size: 15px; }
+  .ovl-hint, .ovl-pad { display: none; }
+  .mapside { grid-template-columns: minmax(0, 1fr); }
+  .mapbar { gap: var(--sp2); }
+  .mapbar .seg { width: 100%; }
+  .mapbar .seg > .chip { flex: 1 0 auto; justify-content: center; padding: 0 10px; font-size: 13.5px; }
+  .mapbar .speed { width: 100%; justify-content: space-between; }
+  .mapbar .speed select, .mapbar .speed input { flex: 1; min-width: 0; max-width: 64%; }
+}
+
+/* ============================================================== phones: every tap target at least 40 px tall */
+@media (max-width: 760px) {
+  .seg button, .seg a, .seg > .chip, .chip, .btn.small { min-height: 40px; }
+  input[type="range"] { min-height: 40px; }
+  /* (Dec 4, 2026) type of 16 px or more in every field: below that, iPhone Safari zooms the page in when one is tapped */
+  :is(input:not([type="range"], [type="checkbox"], [type="radio"], [type="color"]), select, textarea) { font-size: max(16px, 1em) !important; }
+  .display-link { padding-top: 8px; }
+  /* small links inside kickers, callout titles and asides: a taller tap area without moving the text */
+  .kicker a, .callout :is(h3, h4) a, .aside a, a.aside, .notice .t a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+  /* link pills keep their size and get an invisible 40 px tap area (Nov 19, 2026) */
+  a.tag.link, a.badge { position: relative; }
+  a.tag.link::after, a.badge::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 40px; transform: translateY(-50%); }
+  /* links in the notes under a figure (added Nov 18, 2026) */
+  .stat .note a, .tile .note a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+  /* the job names on the status board and in the list of sources, and links in table cells (added Nov 17,
+     2026): 40 px and more */
+  .job h3 a, .sources .s .n a, .table td a:not(.btn):not(.chip) { display: inline-block; padding: 10px 0; margin: -10px 0; }
+}
+
+/* ============================================================== motion: quick, quiet feedback on everything pressable */
+a, button, .btn, .chip, .badge, input, select, summary, .backlink, .back, .nav a, .fcol a, .flinks a, .tabs a, .seg button {
+  transition: color .15s var(--ease), background-color .15s var(--ease), border-color .15s var(--ease), box-shadow .15s var(--ease),
+    opacity .15s var(--ease), transform .12s var(--ease); }
+.btn:active:not([disabled]), .chip:active:not(:disabled), .seg button:active, .back:active, .backlink:active { transform: translateY(1px); }
+.reload:active:not(:disabled) { transform: scale(.92); }
+
+/* rows that scroll sideways on small screens: a soft fade marks the side with more (shared/footer.js adds .hs-l / .hs-r) */
+.hscroll { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.hscroll::-webkit-scrollbar { display: none; }
+.hscroll.hs-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+.hscroll.hs-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
+.hscroll.hs-l.hs-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+
+/* Reading progress, back to top, gliding tabs, rising sections (added Nov 18, 2026; set up by shared/motion.js, which
+   footer.js loads on every page). Replaces nothing: no earlier component showed how far down a page the reader is,
+   or offered a way back up. */
+.readbar { position: absolute; left: 0; right: 0; top: 0; height: 2px; pointer-events: none; }   /* the top edge, clear of the menu's underline (Dec 1, 2026) */
+.readbar > i { display: block; height: 100%; transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--brass-dim), var(--brass) 70%, var(--brass-bright));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--brass) 55%, transparent); }
+.totop { position: fixed; z-index: 45; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  width: 46px; height: 46px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  color: var(--brass-bright); background: rgba(15, 21, 32, .92); border: 0;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+  opacity: 0; transform: translateY(10px) scale(.92); pointer-events: none;
+  transition: opacity .25s var(--ease), transform .25s var(--ease), color .2s var(--ease); }
+.totop.on { opacity: 1; transform: none; pointer-events: auto; }
+/* the installed app on a phone (Dec 4, 2026): Home, Map, Search and Learn in a bar at the foot of the screen, added by
+   shared/footer.js only when the site runs as the installed app; the back-to-top button and notices sit above it.
+   .appbar.demo shows it in place on the component page */
+.appbar { display: none; background: var(--bg2); border-top: 1px solid var(--line); font-family: var(--ui); }
+.appbar.demo { display: flex; max-width: 420px; border: 1px solid var(--line); border-radius: var(--r); }
+.appbar a, .appbar button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 58px; padding: 0;
+  border: 0; background: none; color: var(--muted); font: 500 11.5px/1 var(--ui); text-decoration: none; cursor: pointer; transition: color .15s ease; }
+.appbar svg { width: 24px; height: 24px; }
+.appbar a[aria-current] { color: var(--brass-bright); }
+.appbar a:active, .appbar button:active { color: var(--ink); }
+@media (max-width: 760px) {
+  .has-appbar .appbar:not(.demo) { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 48; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  html.has-appbar body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  .has-appbar .totop { bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .has-appbar .toasts { bottom: calc(74px + env(safe-area-inset-bottom)); }
+}
+.totop:hover { color: var(--ink); }
+.totop:active { transform: scale(.94); }
+.totop > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.totop circle { fill: none; stroke-width: 2; }
+.totop .track { stroke: var(--line); }
+.totop .done { stroke: var(--brass); stroke-dasharray: 100; stroke-dashoffset: 100; stroke-linecap: round; }
+.totop .arrow { position: relative; transition: transform .2s var(--ease); }
+.totop:hover .arrow { transform: translateY(-2px); }
+.tabs.glides { position: relative; }
+.tabs.glides [aria-selected="true"], .tabs.glides [aria-pressed="true"], .tabs.glides [aria-current] { border-bottom-color: transparent; }
+.tabs.glides > .glide { position: absolute; left: 0; top: 0; height: 2px; width: 0; pointer-events: none; background: var(--brass);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--brass) 50%, transparent);
+  transition: transform .35s var(--ease), width .35s var(--ease), opacity .2s var(--ease); }
+/* Motion while scrolling (Dec 3, 2026; approved from a mock-up; shared/motion.js): cards, stat tiles, figures and photos
+   below the first screen rise 16 px and fade in once, in under half a second, a few at a time (--d); a chart's line
+   draws itself once. Headings, running text, tables, maps and controls never move; nothing moves with "Reduce motion". */
+.rv { opacity: 0; transform: translateY(16px); }
+.rv.in { opacity: 1; transform: none; transition: opacity .45s ease-out var(--d, 0s), transform .5s cubic-bezier(.2, .7, .2, 1) var(--d, 0s); }
+@media print { .readbar, .totop { display: none; } .rv { opacity: 1; transform: none; } }
+
+/* "Updated 13:20": a small notice at the bottom left after live data refreshes (toast() in shared/motion.js) */
+.toasts { position: fixed; z-index: 46; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: var(--sp2); pointer-events: none; }
+.toast { display: flex; align-items: center; gap: 9px; padding: 9px 14px; border-radius: 999px; font-size: 13.5px; color: var(--ink2);
+  background: rgba(15, 21, 32, .94); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; transform: translateY(8px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.toast.on { opacity: 1; transform: none; }
+.toast::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+.toast.bad::before { background: var(--red); box-shadow: 0 0 8px var(--red); }
+/* the soft brass glow under the pointer on cards and panels (computers only; motion.js sets --mx, --my, --ga) */
+@property --ga { syntax: "<number>"; inherits: false; initial-value: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .card.glow, .panel.glow { transition: --ga .35s var(--ease), border-color .2s var(--ease), transform .2s var(--ease), background-color .2s var(--ease);
+    background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--brass) calc(var(--ga) * 9%), transparent), transparent 65%); }
+  .card.glow:hover, .panel.glow:hover { --ga: 1; }
+}
+@media print { .toasts { display: none; } }
+
+/* never rely on motion */
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* small surprises (shared/eggs.js, Nov 18, 2026): the home page's patch turns once; a comet crosses the screen */
+img.medal.egg-turn { animation: egg-turn 1.2s var(--ease); }
+@keyframes egg-turn { to { transform: rotate(360deg); } }
+.egg-comet { position: fixed; z-index: 90; top: 18vh; left: -160px; width: 140px; height: 2px; pointer-events: none;
+  border-radius: 2px; background: linear-gradient(90deg, transparent, var(--brass-bright));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--brass-bright) 70%, transparent); transform: rotate(14deg);
+  animation: egg-comet 1.6s cubic-bezier(.3, .1, .4, 1) forwards; }
+.egg-comet::after { content: ""; position: absolute; right: -3px; top: -3px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ink); box-shadow: 0 0 10px var(--brass-bright); }
+@keyframes egg-comet { to { left: calc(100vw + 160px); top: 48vh; opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .egg-comet { display: none; } img.medal.egg-turn { animation: none; } }
+
+/* ============================================================== site tools (Nov 19, 2026): search, shortcuts, links to
+   sections, "new" marks, page changes, loading shapes and the "On this page" bar under a project tab bar */
+
+/* smooth changes between pages: the browser fades one page into the next and keeps the top bar in place (View
+   Transitions between documents; browsers without them simply change page) */
+@view-transition { navigation: auto; }
+.topbar { view-transition-name: topbar; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* the search button in the top bar (added by shared/footer.js from 761 px; on phones the footer has "Search the site") */
+.navsearch { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; margin-left: var(--sp2);
+  background: color-mix(in srgb, var(--ink) 7%, transparent); border: 1px solid transparent; border-radius: 10px; color: var(--muted);
+  cursor: pointer; transition: background-color .18s var(--ease), color .18s var(--ease); }
+.navsearch:hover, .navsearch[aria-expanded="true"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 11%, transparent); }
+.navsearch svg { width: 16px; height: 16px; flex: none; }
+/* (Dec 4, 2026) the top bar's search (shared/navfind.js): the icon opens into a field over the menu's words, from the
+   icon leftwards, with the results in a panel under it; up to 760 px the search panel opens instead */
+.navfind { position: relative; display: flex; align-items: center; }
+.navfind-box { display: none; }
+.navfind.open .navfind-box { position: absolute; right: 0; top: 50%; z-index: 62; display: flex; align-items: center; gap: 10px;
+  width: min(460px, 56vw); height: 42px; padding: 0 4px 0 14px; transform: translateY(-50%); background: var(--bg2);
+  border: 1px solid var(--brass-dim); border-radius: 12px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--brass) 16%, transparent), 0 12px 30px rgba(0, 0, 0, .35);
+  animation: navfind-open .22s var(--ease); }
+@keyframes navfind-open { from { width: 40px; opacity: .4; } }
+.navfind-box svg { width: 16px; height: 16px; flex: none; color: var(--muted); }
+.navfind-box input { flex: 1; min-width: 0; height: 40px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 15px/1 var(--ui); outline: none; box-shadow: none; }
+.navfind-box input:focus { border: 0; box-shadow: none; }
+.navfind-box input::placeholder { color: var(--faint); }
+.navfind-box .nf-close { flex: none; width: 34px; height: 34px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: 20px/1 var(--ui); cursor: pointer; }
+.navfind-box .nf-close:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.navfind-list { position: absolute; right: 0; top: calc(100% + 14px); z-index: 61; width: min(580px, calc(100vw - 32px)); max-height: min(70vh, 640px);
+  overflow-y: auto; background: var(--card); border: 1px solid var(--line2); border-radius: 14px; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); overscroll-behavior: contain; }
+.navfind-list[hidden] { display: none; }
+.topbar .nav { transition: opacity .18s var(--ease); }
+.topbar .wrap:has(.navfind.open) .nav { opacity: 0; pointer-events: none; }   /* the menu's words give way while searching */
+@media (prefers-reduced-motion: reduce) { .navfind.open .navfind-box { animation: none; } }
+@media (max-width: 760px) { .navfind { display: none; } }
+.fsearch, .finstall { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent); border: 0; border-radius: 10px; color: var(--ink2); font: 400 14px/1 var(--ui); cursor: pointer;
+  transition: background-color .18s var(--ease), color .18s var(--ease); }
+.fsearch:hover, .finstall:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.fsearch svg, .finstall svg { width: 15px; height: 15px; flex: none; }
+@media (max-width: 760px) { .fsearch, .finstall { min-height: 40px; } }
+.finstall[hidden] { display: none; }
+
+/* ============================================================== the menu, the phone menu and light/dark (Dec 1, 2026)
+   Added by shared/footer.js (siteNav). Each part of the site in the menu opens a sheet of its pages (.gn-sheet);
+   "More" holds the rest (since Dec 3, 2026 one sheet, .gn-sheet, below). Up to 900 px the menu's labels give way to one Menu button and its panel (.menudlg). The
+   trail above every page heading (.crumbs) replaced the Back link. */
+.topend { display: flex; align-items: center; gap: var(--sp2); margin-left: var(--sp2); }
+.topend .navsearch { margin-left: 0; }
+.themebtn, .menubtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 40px;
+  padding: 0 10px; background: none; border: 0; border-radius: 10px; color: var(--ink2); font: 400 14px/1 var(--ui); cursor: pointer;
+  transition: background-color .18s var(--ease), color .18s var(--ease); }
+.themebtn:hover, .menubtn:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.themebtn svg, .menubtn svg { width: 17px; height: 17px; flex: none; }
+.themebtn .t { display: none; }
+.menubtn { display: none; padding: 0 14px 0 12px; }
+@media (max-width: 900px) { .nav { display: none; } .menubtn { display: inline-flex; } }
+.navmore::after { content: ""; width: 5px; height: 5px; margin: -3px 0 0 7px; border: solid currentColor; border-width: 0 1.2px 1.2px 0; transform: rotate(45deg); opacity: .7; }
+.nav > a.open, .navmore.open { color: var(--ink); }
+.nav > a.open:not([aria-current])::after, .navmore.open:not(.on)::before { background: var(--line2); }
+/* The menu sheet (Dec 3, 2026; approved from a mock-up): one opaque sheet under the top bar for every part of the site,
+   its height gliding between sections; its items arrive one after another, 25 ms apart, from 6 px above; the page
+   behind is dimmed and blurred (.gn-curtain, outside the bar, so its blur works). */
+.gn-sheet { position: absolute; left: 0; right: 0; top: 100%; height: 0; overflow: hidden; background: var(--bg2); font-family: var(--ui);
+  border-bottom: 1px solid transparent; transition: height .34s cubic-bezier(.32, .72, 0, 1), border-color .2s; }
+.gn-sheet.open { border-bottom-color: var(--line); box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .5); }
+.gn-in { max-width: var(--max); margin: 0 auto; padding: var(--sp6) var(--gutter) var(--sp7); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: var(--sp6) var(--sp8); }
+.gn-name { margin: 0 0 var(--sp2); font: 600 28px/1.15 var(--ui); letter-spacing: -.01em; color: var(--ink); }
+.gn-line { margin: 0 0 var(--sp4); font: 400 15px/1.5 var(--ui); color: var(--ink2); }
+.gn-over { display: inline-flex; align-items: center; min-height: 40px; font: 500 15px/1 var(--ui); color: var(--brass-bright); text-decoration: none; }
+.gn-over::after { content: "›"; margin-left: 6px; }
+.gn-over:hover { color: var(--ink); }
+.gn-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px var(--sp5); align-content: start; }
+.gn-links a { display: block; margin: 0 calc(-1 * var(--sp3)); padding: 10px var(--sp3); border-radius: 10px; color: var(--ink); text-decoration: none; }
+.gn-links a strong { display: block; font: 500 17px/1.3 var(--ui); }
+.gn-links a span { display: block; margin-top: 3px; font: 400 13.5px/1.4 var(--ui); color: var(--muted); }
+.gn-links a:hover, .gn-links a:focus-visible { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.gn-links a[aria-current] strong, .gn-over[aria-current] { color: var(--brass-bright); }
+.gn-lead, .gn-links li { opacity: 0; transform: translateY(-6px); transition: opacity .24s ease, transform .3s cubic-bezier(.2, .8, .2, 1); }
+.gn-sheet.shown .gn-lead, .gn-sheet.shown .gn-links li { opacity: 1; transform: none; }
+@media (max-width: 1100px) { .gn-in { gap: var(--sp5) var(--sp6); } }
+.gn-curtain { position: fixed; inset: 0; z-index: 48; background: color-mix(in srgb, var(--bg) 45%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(120%); backdrop-filter: blur(14px) saturate(120%); opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }
+.gn-curtain.on { opacity: 1; visibility: visible; transition: opacity .2s ease; }
+@media (max-width: 900px) { .gn-sheet, .gn-curtain { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gn-sheet, .gn-curtain, .gn-lead, .gn-links li { transition: none !important; } }
+/* the bar gains its hairline once the page is scrolled (Dec 3, 2026) */
+.topbar:not(.scrolled) { border-bottom-color: transparent; }
+.topbar { transition: border-color .25s ease; }
+.md-list { list-style: none; margin: 0; padding: 0; }
+.md-list a { display: block; text-decoration: none; padding: 9px var(--sp3); border-radius: 9px; color: var(--ink); }
+.md-list a strong { display: block; font-weight: 500; font-size: 15px; }
+.md-list a span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.md-list a:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.md-list a:hover strong { color: var(--ink); }
+.md-list a[aria-current] strong { color: var(--brass); }
+.md-list a[aria-current] { background: color-mix(in srgb, var(--brass) 12%, transparent); }
+/* the phone menu: every part of the site, with search and light/dark at the top */
+/* (Dec 3, 2026) the whole screen, like the menu sheet on a computer: large names, one after another as it opens */
+dialog.dlg.menudlg { margin: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; border: 0; box-shadow: none; background: var(--bg2); font-family: var(--ui); }
+dialog.dlg.menudlg::backdrop { background: transparent; }
+.menudlg[open] .sbody > * { animation: mdIn .32s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 28ms); }
+@keyframes mdIn { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .menudlg[open] .sbody > * { animation: none; } }
+dialog.dlg.menudlg .sbody { padding: var(--sp3) var(--sp4) var(--sp6); }
+.menudlg a { text-decoration: none; }
+.md-tools { display: flex; gap: var(--sp2); margin-bottom: var(--sp3); }
+.md-search { flex: 1; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 var(--sp4);
+  background: none; border: 1px solid var(--line2); border-radius: 999px; color: var(--ink2); font: inherit; font-size: 15px; cursor: pointer; }
+.md-search svg { width: 16px; height: 16px; }
+.md-search:hover { color: var(--ink); border-color: var(--brass-dim); }
+.md-theme { display: flex; width: 100%; margin: 0 0 var(--sp3); }
+.md-theme button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; }
+.md-theme svg { width: 16px; height: 16px; flex: none; }
+.md-home { display: block; padding: 10px var(--sp3); margin: var(--sp2) 0 0; font-size: 17px; color: var(--ink); border-radius: var(--r-sm); }
+.md-home[aria-current] { color: var(--brass); box-shadow: inset 2px 0 0 var(--brass); }
+.md-sec { margin-top: var(--sp4); padding-top: var(--sp3); border-top: 1px solid var(--line); }
+.md-sec h3 { margin: 0 var(--sp3) var(--sp1); font: 600 13px/1.4 var(--ui); color: var(--muted); }
+.md-list a { padding: 8px var(--sp3); }
+.md-list a strong { font-size: 19px; font-weight: 600; }
+.md-list a span { display: none; }   /* names only, as the approved mock-up */
+/* the trail of pages above a page's heading: where this page is, each step a link (on phones the page itself, named by
+   its heading just below, is left out) */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp2); min-height: 56px; margin: 0; padding-top: var(--sp4);   /* padding, not margin: a margin would pass through to the page and move it */
+  font: 400 13.5px/1.4 var(--ui); color: var(--muted); }
+.crumbs a { display: inline-flex; align-items: center; min-height: 40px; color: var(--ink2); }
+.crumbs a:hover { color: var(--brass-bright); }
+.crumbs .sep { color: var(--brass-dim); }
+.crumbs .here { color: var(--muted); }
+@media (max-width: 760px) { .crumbs .here, .crumbs .sep:nth-last-child(2) { display: none; } .crumbs a:first-child::before { content: "‹"; margin-right: 6px; font-size: 20px; line-height: 1; color: var(--brass); } }
+.crumbs + .pagehead, .crumbs + .phead, .backlink + .pagehead { padding-top: var(--sp3); }   /* the same before and after the trail replaces the link, so nothing moves */
+/* One frame for every page (Dec 1, 2026): the trail, then the project's tab bar (on a page of a project with more than
+   one page), then the page head: its title, a lede of up to two lines, and one line of sources and the reload button.
+   Every page of a project starts the same way, so switching tabs moves nothing but the words. */
+:is(.crumbs, .backlink) + .tabs.bar { margin: var(--sp2) calc(-1 * var(--gutter)) 0; }
+.tabs.bar + .pagehead { padding-top: var(--sp6); }
+.pagehead.compact .meta { min-height: 32px; }
+@media (min-width: 761px) { .pagehead.compact .lede { min-height: 3em; max-width: 52em; } }
+/* a line of sources with its reload button: the button follows the last word, like text, instead of dropping to a line
+   of its own when the sentence wraps (Dec 1, 2026) */
+.pagehead .meta:not(.badges):not(.stack) { display: block; }
+.pagehead .meta:not(.badges):not(.stack) :is(.reloader, .reload) { vertical-align: middle; }   /* the same line height before and after the script wraps the button */
+.pagehead .meta.badges > .small:has(+ :is(.reload, .reloader)) { flex: 0 1 auto; min-width: 0; }   /* the text and its button share the last row */
+.pagehead .meta:not(.badges):not(.stack) > * + * { margin-left: var(--sp3); }   /* a badge, the text and the button keep their gaps */
+/* a live status line, filled in by a script with a sentence of one or two lines: on phones it keeps the room of two, so
+   the page does not move when it arrives (Dec 1, 2026: How the data is collected jumped 46 px on GitHub's check) */
+@media (max-width: 760px) { .pagehead .meta > .badge.live + .small { display: inline-block; vertical-align: top; min-height: 3em; max-width: calc(100% - 90px); } }
+.crumbs + .phead .eyebrow { margin-top: var(--sp4); }
+
+/* a key on the keyboard */
+kbd { display: inline-block; min-width: 1.7em; padding: 1px 6px; border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 5px;
+  background: var(--bg2); color: var(--ink2); font: 12px/1.5 var(--mono); text-align: center; }
+
+/* a panel over the page (the site search and the list of shortcuts): <dialog class="dlg"> */
+dialog.dlg { width: min(680px, calc(100vw - 24px)); max-height: min(80vh, 760px); margin: 9vh auto auto; padding: 0;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line2); border-radius: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); overflow: hidden; }
+dialog.dlg[open] { display: flex; flex-direction: column; }
+dialog.dlg::backdrop { background: rgba(8, 11, 17, .72); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.dlg .shead2 { display: flex; align-items: center; gap: var(--sp3); padding: var(--sp3) var(--sp4); border-bottom: 1px solid var(--line); }
+.dlg .shead2 h2 { font-size: 20px; flex: 1; }
+.dlg .shead2 input { flex: 1; min-width: 0; min-height: 48px; border: 0; background: none; color: var(--ink); font: 400 19px/1.2 var(--ui); outline: none; }
+.dlg .shead2 svg { width: 18px; height: 18px; color: var(--brass); flex: none; }
+.dlg .close { min-width: 40px; min-height: 40px; background: none; border: 1px solid transparent; border-radius: 50%; color: var(--ink2); font-size: 22px; line-height: 1; cursor: pointer; }
+.dlg .close:hover { color: var(--ink); border-color: var(--line2); }
+.dlg .sbody { overflow-y: auto; padding: var(--sp2) 0; overscroll-behavior: contain; }
+.dlg .sfoot { padding: var(--sp2) var(--sp4); border-top: 1px solid var(--line); font: 400 12.5px/1.6 var(--ui); color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px var(--sp4); }
+.hits { list-style: none; margin: 0; padding: 0; }
+.hits a { display: block; margin: 0 var(--sp2); padding: 9px var(--sp3); color: var(--ink); border-radius: 10px; text-decoration: none; }
+.dlg .shead2 input, .dlg .shead2 input:focus { border: 0; box-shadow: none; padding: 0; }
+.hits a:hover, .hits a[aria-selected="true"] { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.hits .ht { display: block; font: 400 15.5px/1.35 var(--ui); }
+.hits .hs { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; font: 400 13px/1.4 var(--ui); color: var(--muted); overflow-wrap: anywhere; }
+@media (hover: none) { .dlg .keyhint { display: none; } }
+.hits .hk { display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 6px; font: 500 11.5px/1.5 var(--ui); color: var(--brass-bright);
+  background: color-mix(in srgb, var(--brass) 14%, transparent); vertical-align: 1px; }
+.hits mark { background: none; color: var(--brass-bright); }
+.dlg .none { padding: var(--sp5) var(--sp4); color: var(--muted); font-style: italic; }
+.keylist { margin: 0; padding: var(--sp2) var(--sp4) var(--sp4); display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px var(--sp4); align-items: baseline; }
+.keylist dt { white-space: nowrap; }
+.keylist dd { margin: 0; color: var(--ink2); }
+.keylist .grouph { grid-column: 1 / -1; margin-top: var(--sp2); font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); }
+
+/* "Copy link to this section": a small link mark after each section heading (added by shared/footer.js) */
+.hlink { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: -10px -12px -10px 0;
+  vertical-align: middle; background: none; border: 0; color: var(--faint); cursor: pointer; opacity: .55; }
+.hlink svg { width: 16px; height: 16px; }
+.hlink:hover, .hlink:focus-visible { color: var(--brass); opacity: 1; }
+:is(h2, h3):hover > .hlink { opacity: 1; }
+@media print { .hlink { display: none; } }
+
+
+/* loading shapes matched to what is loading (in place of .loading's three lines): a chart, rows of a table, a number.
+   <div class="skel chart" aria-hidden="true"></div>, with the words for screen readers beside it */
+.skel { display: block; background: linear-gradient(100deg, var(--card) 30%, color-mix(in srgb, var(--brass) 22%, var(--card2)) 50%, var(--card) 70%) 0 0 / 220% 100%;
+  animation: shimmer 1.6s linear infinite; border-radius: 4px; }
+.skel.num { width: 4.2em; height: 1em; font-size: clamp(22px, 16cqi, 36px); margin: var(--sp2) 0 var(--sp1); }
+.skel.line { width: 70%; height: 12px; }
+.skel.rows { width: 100%; height: 200px;
+  -webkit-mask: repeating-linear-gradient(#000 0 14px, transparent 14px 40px); mask: repeating-linear-gradient(#000 0 14px, transparent 14px 40px); }
+.skel.chart { width: 100%; height: 240px;
+  -webkit-mask: linear-gradient(#000 0 0) 0 0 / 2px 100% no-repeat, linear-gradient(#000 0 0) 0 100% / 100% 2px no-repeat,
+    linear-gradient(#000 0 0) 8% 100% / 7% 45% no-repeat, linear-gradient(#000 0 0) 24% 100% / 7% 70% no-repeat,
+    linear-gradient(#000 0 0) 40% 100% / 7% 55% no-repeat, linear-gradient(#000 0 0) 56% 100% / 7% 85% no-repeat,
+    linear-gradient(#000 0 0) 72% 100% / 7% 60% no-repeat, linear-gradient(#000 0 0) 88% 100% / 7% 75% no-repeat;
+  mask: linear-gradient(#000 0 0) 0 0 / 2px 100% no-repeat, linear-gradient(#000 0 0) 0 100% / 100% 2px no-repeat,
+    linear-gradient(#000 0 0) 8% 100% / 7% 45% no-repeat, linear-gradient(#000 0 0) 24% 100% / 7% 70% no-repeat,
+    linear-gradient(#000 0 0) 40% 100% / 7% 55% no-repeat, linear-gradient(#000 0 0) 56% 100% / 7% 85% no-repeat,
+    linear-gradient(#000 0 0) 72% 100% / 7% 60% no-repeat, linear-gradient(#000 0 0) 88% 100% / 7% 75% no-repeat; }
+@media (max-width: 760px) { .skel.chart { height: 180px; } .skel.rows { height: 160px; } }
+
+/* buttons under a page head's lede (the Lost in space page, Nov 19, 2026) */
+.pagehead .actions { margin-top: var(--sp5); }
+
+/* ============================================================== light mode (Dec 1, 2026)
+   The sun and moon switch in the top bar (shared/footer.js, siteNav) sets html[data-theme="light"]; dark stays the
+   default. The light page is parchment and navy ink with a deeper brass, every text colour at least 4.5:1 against its
+   background. Maps, globes, charts and the diagrams drawn by the projects' scripts keep their dark night-sky panels in
+   both modes (their colours are drawn for a dark ground), so they read as lit instruments on the light page. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F3EEE3; --bg2: #FBF8F2; --card: #FBF8F1; --card2: #FFFFFF; --deep: #FFFDF8;
+  --line: #DED5C3; --line2: #CBBFA6;
+  --brass: #87652A; --brass-bright: #6A4E1C; --brass-dim: #B9A27A; --on-brass: #FFFDF8;
+  --ink: #1B2333; --ink2: #3B4352; --muted: #5A616D; --faint: #8D939C;
+  --green: #3A744A; --red: #A9443A; --amber: #8A6619; --blue: #3A6590;
+  --s1: #87652A; --s2: #3A6590; --s3: #3A744A; --s4: #A9552A; --s5: #73579A; --s6: #8A6619;
+}
+/* the dark panels: every map card, and every panel that holds a chart, a canvas or a diagram */
+html[data-theme="light"] :is(.mapcard, .mapframe, .panel:has(svg.chart, canvas, svg.orbit, .mapframe), .chartframe, .tip, .sc-card) {
+  color-scheme: dark;
+  --bg: #141B26; --bg2: #0F1520; --card: #1A2333; --card2: #1E2839; --deep: #0C1119;
+  --line: #2A3446; --line2: #3A465C;
+  --brass: #C0A062; --brass-bright: #E2C88E; --brass-dim: #7E6A45; --on-brass: #141B26;
+  --ink: #EDE6D3; --ink2: #B4AFA2; --muted: #98A0AB; --faint: #5E6775;
+  --green: #8FB996; --red: #C9675A; --amber: #D1A956; --blue: #8AA9C9;
+  --s1: #C0A062; --s2: #8AA9C9; --s3: #8FB996; --s4: #C9784A; --s5: #B79AC8; --s6: #D1A956;
+  color: var(--ink);
+}
+html[data-theme="light"] .panel:has(svg.chart, canvas, svg.orbit, .mapframe) { background: var(--deep); border-color: #2A3446; }
+html[data-theme="light"] .mapcard { background: #141B26; }
+html[data-theme="light"] body { background: radial-gradient(900px 460px at 50% -180px, rgba(135, 101, 42, .10), transparent 70%), var(--bg); }
+html[data-theme="light"] ::selection { background: rgba(135, 101, 42, .25); }
+html[data-theme="light"] .starfield { display: none; }
+
+html[data-theme="light"] .totop { background: rgba(251, 248, 242, .95); }
+html[data-theme="light"] :is(.seg button:hover, .seg a:hover, .seg > .chip:hover, .table tbody tr:hover, .job:hover) { background: rgba(27, 35, 51, .045); }
+html[data-theme="light"] .gn-sheet.open { box-shadow: 0 24px 40px -24px rgba(27, 35, 51, .2); }
+html[data-theme="light"] dialog.dlg { box-shadow: 0 24px 60px rgba(27, 35, 51, .25); }
+html[data-theme="light"] dialog.dlg::backdrop { background: rgba(27, 35, 51, .35); }
+html[data-theme="light"] .card:hover { box-shadow: 0 10px 28px rgba(27, 35, 51, .08); }
+html[data-theme="light"] .scrollbox { background:
+    linear-gradient(var(--deep) 40%, rgba(255, 253, 248, 0)) center top / 100% 36px no-repeat local,
+    linear-gradient(rgba(255, 253, 248, 0), var(--deep) 60%) center bottom / 100% 36px no-repeat local,
+    linear-gradient(rgba(27, 35, 51, .14), rgba(27, 35, 51, 0)) center top / 100% 14px no-repeat scroll,
+    linear-gradient(rgba(27, 35, 51, 0), rgba(27, 35, 51, .14)) center bottom / 100% 14px no-repeat scroll, var(--deep); }
+html[data-theme="light"] .badge.nasa, html[data-theme="light"] .agency { border-color: rgba(135, 101, 42, .5); }
+html[data-theme="light"] :is(.badge.esa, .agency.esa, .pill.info) { border-color: rgba(58, 101, 144, .5); }
+html[data-theme="light"] :is(.badge.live, .pill.good) { border-color: rgba(58, 116, 74, .5); }
+html[data-theme="light"] :is(.badge.warn, .pill.bad, .tag.bad, .tag.haz) { border-color: rgba(169, 68, 58, .5); }
+html[data-theme="light"] :is(.pill.warn, .tag.warn) { border-color: rgba(138, 102, 25, .5); }
+html[data-theme="light"] .notice { border-color: rgba(135, 101, 42, .32); background: rgba(135, 101, 42, .06); }
+html[data-theme="light"] .notice.warn { border-color: rgba(138, 102, 25, .38); background: rgba(138, 102, 25, .07); }
+html[data-theme="light"] :is(.notice.error, .notice.bad) { border-color: rgba(169, 68, 58, .38); background: rgba(169, 68, 58, .06); }
+/* switching: every colour moves together for a moment, then transitions return to normal */
+html.theming, html.theming *, html.theming *::before, html.theming *::after {
+  transition: background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), fill .35s var(--ease), stroke .35s var(--ease) !important; }
+@media (prefers-reduced-motion: reduce) { html.theming, html.theming * { transition: none !important; } }
+html[data-theme="light"] .need.n-eye { --c: #7A5A1C; } html[data-theme="light"] .need.n-bino { --c: #3A744A; }
+html[data-theme="light"] .need.n-small { --c: #3A6590; } html[data-theme="light"] .need.n-large { --c: #73579A; }
+html[data-theme="light"] .need.n-faint { --c: #5A616D; }
+
+/* ============================================================== Dec 2, 2026: Today in space, glossary words, downloads
+ * Today in space (home page): a card for each live figure, the whole card the link. Replaces nothing: the stats strip
+ * holds figures that are not links, and a feature card has a picture and no figure. .cards.today › a.card.now ›
+ * .kicker, .now-v (the figure, unit in small), p (one line about it), .foot (source badge, .go); .now-pic an optional
+ * small picture. Every part has its final height before the data arrives, so nothing moves. */
+.cards.today { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .cards.today { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cards.today { grid-template-columns: minmax(0, 1fr); } }
+a.card.now { gap: var(--sp1); min-height: 210px; }
+.card.now .now-v { min-height: 1.2em; margin: var(--sp1) 0 0; font-size: 32px; line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card.now .now-v small { margin-left: 5px; font-size: 15px; color: var(--ink2); }
+.card.now > p { min-height: 3.1em; font-size: 15px; line-height: 1.55; }
+.card.now .now-pic { position: absolute; top: var(--sp5); right: var(--sp5); width: 64px; height: 64px; object-fit: cover; border-radius: var(--r-sm);
+  border: 1px solid var(--line2); background: var(--deep); }
+.card.now:has(.now-pic) :is(.kicker, .now-v) { padding-right: 76px; }
+@container card (max-width: 300px) { .card.now .go { flex-basis: auto; } }
+@media (max-width: 760px) { a.card.now { min-height: 0; } .card.now .now-v { font-size: 28px; } }
+
+/* A word explained in the glossary (learn/glossary.html): a dotted line under it; on a computer, pointing at it or
+   moving to it with the keyboard shows the explanation (.termtip, from shared/footer.js); a click opens the glossary. */
+a.term { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--brass); text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px; cursor: help; }
+a.term:hover { color: var(--brass-bright); }
+.termtip { position: fixed; z-index: 70; max-width: min(340px, calc(100vw - 24px)); padding: var(--sp3) var(--sp4); background: var(--card);
+  border: 1px solid var(--brass-dim); border-radius: var(--r-sm); box-shadow: 0 10px 28px rgba(0, 0, 0, .35); font-size: 14.5px;
+  line-height: 1.5; color: var(--ink2); pointer-events: none; }
+.termtip b { display: block; margin-bottom: 2px; font-weight: 400; color: var(--ink); }
+.termtip .more { display: block; margin-top: var(--sp1); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+
+/* Download buttons (in a panel's head): a chart as a picture (PNG), a table as a spreadsheet file (CSV). Wired by
+   shared/footer.js, which loads shared/download.js when one is pressed. .dlbar › button.dl[data-dl="png" | "csv"]. */
+.panel > .ph .dlbar { margin-left: auto; }
+/* the buttons keep to the title's row: they sit in the head's top right corner, with room kept for them */
+.panel > .ph:has(> .dlbar) { position: relative; padding-right: calc(var(--sp5) + 88px); }
+.panel > .ph:has(> .dlbar .dl + .dl) { padding-right: calc(var(--sp5) + 170px); }
+.panel > .ph > .dlbar { position: absolute; top: calc(var(--sp4) - 4px); right: var(--sp5); }
+@media (max-width: 760px) { .panel > .ph > .dlbar { top: calc(var(--sp4) - 8px); right: var(--sp4); }
+  .panel > .ph:has(> .dlbar) { padding-right: calc(var(--sp4) + 88px); } .panel > .ph:has(> .dlbar .dl + .dl) { padding-right: calc(var(--sp4) + 170px); } }
+.dlbar { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+button.dl { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 11px 0 9px; font: 400 13px/1 var(--ui);
+  color: var(--ink2); background: color-mix(in srgb, var(--ink) 6%, transparent); border: 0; border-radius: 8px; cursor: pointer; }
+button.dl::before { content: ""; width: 13px; height: 13px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v8M4.5 6.8 8 10.3l3.5-3.5M3 13.5h10' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v8M4.5 6.8 8 10.3l3.5-3.5M3 13.5h10' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+button.dl:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 11%, transparent); }
+button.dl[aria-busy="true"] { opacity: .6; cursor: progress; }
+@media (max-width: 760px) { button.dl { min-height: 40px; } }
+
+/* ============================================================== Dec 3, 2026: the search engine's results and the home page's search
+ * One look for the results of shared/finder.js, in the search panel and under the home page's large search: groups
+ * (.fgroup, headed .fg-head) of links (.hits › a.hit), and NASA's pictures as a row of thumbnails (.fpics › a.fpic). */
+.fresults { padding: var(--sp2) 0 var(--sp3); }
+.fgroup + .fgroup { margin-top: var(--sp2); padding-top: var(--sp2); border-top: 1px solid var(--line); }
+.fg-head { margin: var(--sp2) var(--sp5) var(--sp1); font: 600 12px/1.4 var(--ui); color: var(--muted); }
+.fg-wait, .fg-none { margin: var(--sp1) var(--sp5) var(--sp2); font: 400 13.5px/1.5 var(--ui); color: var(--muted); }
+.fg-none { padding: var(--sp4) 0; }
+/* (Dec 4, 2026) the words searched for, when typing slips were put right ("wjere is the iss" → "where is the iss") */
+.fg-read { margin: var(--sp3) var(--sp5) 0; font: italic 400 13.5px/1.5 var(--ui); color: var(--muted); }
+/* the answer group: worked out from the site's data, in brass */
+.fgroup[aria-label="Answer"] .hk { color: var(--brass-bright); }
+.hits a.more .ht { color: var(--brass-bright); font-size: 14.5px; }
+.fpics { display: grid; grid-auto-flow: column; grid-auto-columns: 128px; gap: var(--sp2); overflow-x: auto; padding: var(--sp1) var(--sp5) var(--sp2);
+  scrollbar-width: thin; overscroll-behavior-x: contain; }
+.fpic { display: block; color: var(--ink2); text-decoration: none; border-radius: 10px; padding: 4px; }
+.fpic img { display: block; width: 120px; height: 90px; object-fit: cover; border-radius: 8px; background: var(--deep); }
+.fpic span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; font: 400 12px/1.35 var(--ui); }
+.fpic:hover, .fpic[aria-selected="true"] { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); }
+
+/* The home page's large search (.finder): a big box, ideas to try under it, and the results in a floating panel
+   (.finder-results) that does not move the page. */
+.section.finder-sec { margin-top: var(--sp6); scroll-margin-top: calc(var(--bar) + 16px); }
+.finder { position: relative; max-width: 760px; margin: 0 auto; }
+.finder-box { display: flex; align-items: center; gap: var(--sp3); min-height: 60px; padding: 0 var(--sp3) 0 var(--sp5); border-radius: 16px;
+  background: var(--card); border: 1px solid var(--line2); box-shadow: 0 10px 30px rgba(0, 0, 0, .18); transition: border-color .18s var(--ease), box-shadow .18s var(--ease); }
+.finder-box:focus-within { border-color: var(--brass-dim); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brass) 18%, transparent), 0 10px 30px rgba(0, 0, 0, .18); }
+.finder-box svg { width: 20px; height: 20px; flex: none; color: var(--muted); }
+.finder-box input { flex: 1; min-width: 0; min-height: 58px; border: 0; background: none; color: var(--ink); font: 400 19px/1.2 var(--ui); outline: none; padding: 0; box-shadow: none; }
+.finder-box input:focus { border: 0; box-shadow: none; }
+.finder-box input::placeholder { color: var(--faint); }
+.finder-box kbd { flex: none; }
+.finder-try { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp2); margin: var(--sp4) 0 0; font: 400 13.5px/1.4 var(--ui); color: var(--muted); }
+.finder-try .lbl { align-self: center; margin-right: var(--sp1); font: inherit; letter-spacing: 0; text-transform: none; }
+.finder-results { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 45; max-height: min(66vh, 620px); overflow-y: auto;
+  background: var(--card); border: 1px solid var(--line2); border-radius: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); overscroll-behavior: contain; }
+.finder:has(.finder-try) .finder-results { top: 68px; }
+.finder-results[hidden] { display: none; }
+.finder-results .fhint { display: flex; flex-wrap: wrap; gap: 4px var(--sp4); padding: var(--sp2) var(--sp5); border-top: 1px solid var(--line); font: 400 12.5px/1.6 var(--ui); color: var(--muted); }
+@media (hover: none) { .finder-results .fhint, .finder-box kbd { display: none; } }
+@media (max-width: 760px) { .finder-box { min-height: 54px; padding-left: var(--sp4); } .finder-box input { min-height: 52px; font-size: 17px; } .fg-head, .fg-wait { margin-left: var(--sp4); } .fpics { padding-left: var(--sp4); } }
+
+/* The latest photos from the space station (home page): a row of pictures that scrolls sideways, each opening large in
+   a panel (.photo-dlg). */
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: var(--sp4); overflow-x: auto; padding-bottom: var(--sp2);
+  scroll-snap-type: x mandatory; scrollbar-width: thin; }
+@media (min-width: 1100px) { .rail { grid-auto-columns: calc((100% - 3 * var(--sp4)) / 4); } }
+.rail > * { scroll-snap-align: start; }
+.shot { display: block; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: zoom-in; font: inherit; }
+.shot .pic { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; background: var(--deep); }
+.shot .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease), filter .3s var(--ease); }
+.shot:hover .pic img { transform: scale(1.03); filter: brightness(1.08); }
+.shot .pic img { opacity: 0; }
+.shot .pic img.ok { opacity: 1; transition: opacity .5s ease, transform .4s var(--ease), filter .3s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .shot .pic img.ok { transition: none; } }
+.shot .cap { display: block; margin-top: var(--sp2); font: 500 14.5px/1.35 var(--ui); color: var(--ink); }
+.shot .when { display: block; margin-top: 2px; font: 400 13px/1.4 var(--ui); color: var(--muted); }
+.shot.skel-shot { cursor: default; }
+.shot.skel-shot .ph { display: block; aspect-ratio: 4 / 3; border-radius: 14px; background: var(--card); }
+dialog.dlg.photo-dlg { width: min(1100px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); margin: auto; }
+.photo-dlg .pbody { overflow: auto; background: var(--deep); display: grid; place-items: center; }
+.photo-dlg .pbody img { display: block; max-width: 100%; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); object-fit: contain; }
+.photo-dlg .pfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp2) var(--sp4); padding: var(--sp3) var(--sp4);
+  border-top: 1px solid var(--line); font: 400 13.5px/1.5 var(--ui); color: var(--muted); }
+.photo-dlg .pfoot a { color: var(--brass-bright); }
+/* (Dec 4, 2026) the photo's facts, the link to the Earth map and the credit, in the panel's foot */
+.photo-dlg .pfoot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--sp3) var(--sp5); }
+.photo-dlg .pfacts { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 4px var(--sp4); margin: 0; }
+.photo-dlg .pfacts dt { color: var(--muted); }
+.photo-dlg .pfacts dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.photo-dlg .pcopy { margin-left: 10px; padding: 0; border: 0; background: none; color: var(--brass-bright); font: 500 13px/1.35 var(--ui); cursor: pointer; }
+.photo-dlg .pcopy:hover, .photo-dlg .pcopy:focus-visible { color: var(--ink); text-decoration: underline; }
+.photo-dlg .pmsg { margin-left: 8px; font-style: italic; color: var(--muted); }
+.photo-dlg .pact { display: flex; flex-direction: column; gap: var(--sp2); }
+.photo-dlg .pfoot .pact .btn { color: var(--on-brass); }
+.photo-dlg .pfoot .pact .btn.outline { color: var(--brass); }
+.photo-dlg .pcredit { grid-column: 1 / -1; margin: 0; font-size: 12.5px; }
+@media (max-width: 600px) { .photo-dlg .pfoot { grid-template-columns: minmax(0, 1fr); } .photo-dlg .pact { flex-direction: row; flex-wrap: wrap; }
+  .photo-dlg .pcopy { min-height: 40px; padding: 0 4px; } }
+
+/* Ways in (home page): four short columns of where to go, in plain words */
+.ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp6) var(--sp5); }
+.rail + .ways, .finder + .rail { margin-top: var(--sp6); }
+@media (max-width: 1000px) { .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .ways { grid-template-columns: minmax(0, 1fr); } }
+.ways .way h3 { margin: 0 0 var(--sp2); font-size: 20px; }
+.ways .way p { margin: 0 0 var(--sp3); color: var(--ink2); font-size: 15.5px; }
+.ways .way ul { list-style: none; margin: 0; padding: 0; font: 400 14.5px/1.5 var(--ui); }
+.ways .way li a { display: inline-flex; align-items: center; min-height: 32px; color: var(--brass-bright); }
+.ways .way li a::after { content: "›"; margin-left: 6px; }
+@media (max-width: 760px) { .ways .way li a { min-height: 40px; } }
+
+/* ===== proposed new shared components (added to shared/theme.css and the component page after approval) ===== */
+/* .tminus: the countdown. Tabular figures in a fixed box, so the digits never shift; labels under each group. */
+.tminus { display: inline-grid; grid-auto-flow: column; align-items: start; gap: 2px; font-family: var(--font);
+  font-variant-numeric: tabular-nums lining-nums; color: var(--ink); line-height: 1; }
+.tminus .tm-sign { font-size: clamp(30px, 7vw, 64px); color: var(--brass); padding-right: 6px; }
+.tminus .tm-g { display: grid; justify-items: center; gap: 8px; width: 2ch; font-size: clamp(34px, 8.6vw, 76px); }
+.tminus .tm-g > * { font-size: initial; }
+.tminus .tm-g > .tm-n { font-size: clamp(34px, 8.6vw, 76px); text-align: center; }
+.tminus .tm-c { font-size: clamp(30px, 7vw, 64px); color: var(--brass-dim); padding: 0 1px; }
+.tminus .tm-g > .tm-l { width: 0; display: flex; justify-content: center; white-space: nowrap; font: 400 10.5px/1 var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.tminus.net .tm-net { font-size: clamp(28px, 6vw, 52px); }
+/* .launchcard: the next launch, its countdown and facts, with the events coming up beside it */
+.launchboard { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0; border: 1px solid var(--line);
+  border-radius: var(--r); background: var(--card); overflow: hidden; }
+.launchboard > .lb-main { display: flex; flex-direction: column; justify-content: center; padding: var(--sp6); background: radial-gradient(120% 140% at 0% 0%, rgba(192,160,98,.09), transparent 55%); }
+.launchboard > .lb-side { padding: var(--sp5) var(--sp5) var(--sp4); border-left: 1px solid var(--line); background: var(--deep); }
+.lb-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp2) var(--sp3); margin-bottom: var(--sp4); }
+.lb-title { font-family: var(--font); font-size: 24px; line-height: 1.25; margin: var(--sp4) 0 var(--sp2); }
+.lb-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp3) var(--sp5); margin: var(--sp4) 0 var(--sp5); }
+.lb-facts dt { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.lb-facts dd { margin: 0; font-size: 15px; }
+.lb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 900px) { .launchboard { grid-template-columns: minmax(0, 1fr); } .launchboard > .lb-side { border-left: 0; border-top: 1px solid var(--line); } }
+@media (max-width: 600px) { .launchboard > .lb-main { padding: var(--sp5) var(--sp4); } .lb-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+/* .evlist: events in rows: the date and local time, the event, and a countdown or status on the right */
+.evlist { list-style: none; margin: 0; padding: 0; }
+.evlist > li { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: var(--sp4); padding: var(--sp4) 0; border-top: 1px solid var(--line); align-items: start; }
+.evlist > li:first-child { border-top: 0; }
+.evlist .ev-d { font-family: var(--font); line-height: 1.1; }
+.evlist .ev-d b { display: block; font-size: 26px; font-weight: 400; color: var(--ink); }
+.evlist .ev-d span { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.evlist .ev-d small { display: block; margin-top: 6px; font: 400 13px/1.2 var(--ui); color: var(--ink2); font-variant-numeric: tabular-nums; }
+.evlist h3 { font-size: 17.5px; line-height: 1.35; margin: 4px 0 4px; }
+.evlist .ev-k { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.evlist p { margin: 0 0 var(--sp2); color: var(--ink2); font-size: 15px; }
+.evlist .ev-l { display: flex; flex-wrap: wrap; gap: var(--sp1) var(--sp4); font-size: 14px; }
+.evlist .ev-r { text-align: right; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--ink2); white-space: nowrap; }
+.evlist .ev-r b { display: block; font-family: var(--font); font-weight: 400; font-size: 19px; color: var(--ink); }
+.evlist.compact > li { grid-template-columns: 58px minmax(0, 1fr); padding: var(--sp3) 0; gap: var(--sp3); }
+.evlist.compact .ev-d b { font-size: 21px; }
+.evlist.compact h3 { font-size: 15.5px; margin: 2px 0 0; }
+.evlist.compact p { font-size: 13.5px; margin: 0; }
+@media (max-width: 600px) { .evlist > li { grid-template-columns: 58px minmax(0, 1fr); } .evlist .ev-r { grid-column: 2; text-align: left; } .evlist .ev-r b { display: inline; margin-right: 8px; } }
+.monthhead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp3); margin: var(--sp6) 0 var(--sp2); padding-bottom: var(--sp2); border-bottom: 1px solid var(--line2); }
+.monthhead h2 { font-size: 25px; margin: 0; }
+/* .calgrid: a month as a grid, computers only (the list is the phone view) */
+.calgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
+.calgrid > div { min-height: 104px; padding: 6px 8px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 12.5px; background: var(--card); }
+.calgrid > .cg-h { min-height: 0; background: var(--deep); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); text-align: center; padding: 8px; }
+.calgrid > .cg-out { background: var(--bg); color: var(--faint); }
+.calgrid > .cg-today { box-shadow: inset 0 0 0 1px var(--brass-dim); }
+.calgrid .cg-n { font-family: var(--font); font-size: 15px; color: var(--ink2); }
+.calgrid .cg-e { display: block; margin-top: 4px; padding: 2px 6px; border-left: 2px solid var(--c, var(--brass)); color: var(--ink); line-height: 1.3; border-radius: 0 4px 4px 0; background: rgba(255,255,255,.03); text-decoration: none; }
+.cg-e.t-launch { --c: var(--brass); } .cg-e.t-pass { --c: var(--red); } .cg-e.t-sky { --c: var(--blue); } .cg-e.t-iss { --c: var(--green); }
+@media (max-width: 760px) { .calgrid { display: none; } }
+/* mock-up only: the frames and notes for the developer, not part of the site */
+.mk-note { margin: var(--sp5) 0; padding: var(--sp4) var(--sp5); border: 1px dashed var(--brass-dim); border-radius: var(--r); color: var(--ink2); font-size: 14.5px; background: rgba(192,160,98,.04); }
+.mk-note b { color: var(--brass); }
+.mk-sep { margin: var(--sp8) 0 0; padding: var(--sp3) 0; border-top: 3px double var(--brass-dim); font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--brass); text-align: center; }
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#" aria-label="NASA and ESA Data Projects, home"><span class="bname">NEDAP</span></a>
+      <nav class="nav" aria-label="Projects">
+        <a href="#">Asteroids</a><a href="#">Mars</a><a href="#">Images</a><a href="#">Space Watch</a><a href="#">Learn</a><a href="#">Map</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="mk-note"><b>Mock-up for the developer's approval, Dec 17, 2026.</b> Part 1 is the new section of the home
+      page; part 2 is the full calendar page (<code>events/</code>). Every event here is made up, as the sample file will
+      be. The clocks run. Narrow the window to see the phone layout (the month grid gives way to the list under 760 px).
+      New shared components, added to the style sheet and the component page only after approval: the countdown
+      (<code>.tminus</code>), the launch board (<code>.launchboard</code>), the event list (<code>.evlist</code>) and the
+      month grid (<code>.calgrid</code>). Everything else is from the site's style sheet as it is.</div>
+
+    <div class="mk-sep">Part 1 · The home page</div>
+    <header class="pagehead center">
+      <div class="kicker">Learn and explore with real data</div>
+      <h1>NASA and ESA Data Projects</h1>
+      <p class="lede">Explore space and the Earth with real data from NASA and ESA: asteroids, the Earth from orbit and the weather on Mars, and a set of tools that watch what is in orbit, on the Sun and beyond.</p>
+    </header>
+    <div class="mk-note"><b>Where it goes:</b> straight after the site search and before "Today in space", so the
+      countdown is the first live thing on the page. The rest of the home page stays as it is.</div>
+
+    <section class="section" aria-labelledby="hNext">
+      <div class="section-head">
+        <div><div class="kicker">Countdown</div><h2 id="hNext">Next launch</h2></div>
+        <a class="aside" href="#cal">Full calendar →</a>
+      </div>
+      <div class="launchboard">
+        <div class="lb-main">
+          <div class="lb-top"><span class="pill good">Go for launch</span><span class="badges"><span class="badge">SpaceX</span><span class="badge nasa">NASA</span></span></div>
+          <div class="tminus" aria-hidden="true" id="tm1">
+            <span class="tm-sign">T−</span>
+            <span class="tm-g"><span class="tm-n" data-u="d">02</span><span class="tm-l">days</span></span><span class="tm-c">:</span>
+            <span class="tm-g"><span class="tm-n" data-u="h">14</span><span class="tm-l">hours</span></span><span class="tm-c">:</span>
+            <span class="tm-g"><span class="tm-n" data-u="m">37</span><span class="tm-l">min</span></span><span class="tm-c">:</span>
+            <span class="tm-g"><span class="tm-n" data-u="s">09</span><span class="tm-l">sec</span></span>
+          </div>
+          <p class="lb-sr" aria-live="polite" id="tm1sr">Launch in 2 days, 14 hours and 37 minutes.</p>
+          <h3 class="lb-title">Falcon 9 · Example crew supply mission</h3>
+          <p class="small">Liftoff <b id="tm1local">Sun, Dec 20, 7:32 am</b> your time · <span id="tm1utc">14:32 UTC</span> · window until 16:00 UTC</p>
+          <dl class="lb-facts">
+            <div><dt>Rocket</dt><dd>Falcon 9 Block 5</dd></div>
+            <div><dt>Pad</dt><dd>SLC-40, Cape Canaveral</dd></div>
+            <div><dt>Mission</dt><dd>Cargo to the space station</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn" href="#">Watch the webcast</a>
+            <a class="btn outline" href="#">Add to calendar</a>
+            <a class="btn quiet" href="#">NASA's mission page</a>
+          </div>
+          <p class="srcline">Source: NASA · times may change until launch</p>
+        </div>
+        <div class="lb-side">
+          <div class="kicker">Coming up</div>
+          <ul class="evlist compact">
+            <li><div class="ev-d"><span>Dec</span><b>22</b></div><div><div class="ev-k"><span class="tag haz">Close pass</span></div><h3>Asteroid 2026 XY1 passes Earth</h3><p>0.42 Moon distances · 12–27 m</p></div></li>
+            <li><div class="ev-d"><span>Dec</span><b>23</b></div><div><div class="ev-k"><span class="tag">Spacewalk</span><span class="badge nasa">NASA</span></div><h3>US spacewalk 94</h3><p>About 6½ hours, from 12:00 UTC</p></div></li>
+            <li><div class="ev-d"><span>Jan</span><b>3</b></div><div><div class="ev-k"><span class="tag">Meteor shower</span></div><h3>Quadrantids peak</h3><p>Up to 110 an hour, northern sky</p></div></li>
+            <li><div class="ev-d"><span>Jan</span><b>14</b></div><div><div class="ev-k"><span class="tag">Launch</span><span class="badge esa">ESA</span></div><h3>Ariane 6 · Example Earth satellite</h3><p>No earlier than Jan 14</p></div></li>
+            <li><div class="ev-d"><span>Feb</span><b>17</b></div><div><div class="ev-k"><span class="tag">Eclipse</span></div><h3>Annular solar eclipse</h3><p>Antarctica; partial in southern Africa</p></div></li>
+          </ul>
+          <a class="btn outline small" href="#cal">Full calendar</a>
+        </div>
+      </div>
+      <div class="mk-note"><b>How the clock behaves.</b> It ticks only for a launch timed to the second or minute with the
+        status Go or To be confirmed. Any other launch reads "No earlier than" at its precision, never a ticking clock,
+        for example:
+        <span class="tminus net" style="display:block;margin-top:12px"><span class="tm-net">NET January 2027</span></span>
+        At T-0 it turns to "Liftoff window" and counts up (T+) until the next data update gives the outcome; a scrub or a
+        hold replaces the clock with the status in words. Screen readers hear the time once a minute, not every second,
+        and nothing moves with "Reduce motion".</div>
+    </section>
+
+    <div class="mk-sep" id="cal">Part 2 · The full calendar page (events/)</div>
+    <nav class="backlink crumbs" aria-label="You are here">Home / Space events</nav>
+    <header class="pagehead">
+      <h1>Space events</h1>
+      <p class="lede">Launches, close asteroid passes, eclipses, meteor showers, spacewalks and dockings, and the space station passing over you, in your own time.</p>
+      <div class="meta"><span class="small">Updated every few hours · <b>times shown in your time zone</b> · <a href="#">show UTC</a> · reload ⟳</span></div>
+    </header>
+
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Type">
+        <button type="button" aria-pressed="true">All</button><button type="button">Launches</button><button type="button">Close passes</button><button type="button">Eclipses</button><button type="button">Meteor showers</button><button type="button">Spacewalks and dockings</button><button type="button">ISS flyovers</button>
+      </div>
+      <div class="seg" role="group" aria-label="Agency">
+        <span class="lbl">Agency</span><button type="button" aria-pressed="true">All</button><button type="button">SpaceX</button><button type="button">NASA</button><button type="button">ESA</button><button type="button">Others</button>
+      </div>
+    </div>
+    <div class="toolbar" style="margin-top:12px">
+      <input class="field" type="search" placeholder="Search events, rockets, asteroids" aria-label="Search events">
+      <label class="small"><input type="checkbox"> Past 30 days</label>
+      <div class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true">List</button><button type="button">Month</button></div>
+      <a class="btn outline small" href="#">Add these to my calendar</a>
+    </div>
+    <div class="mk-note"><b>Filters</b> are kept in the address (<code>events/?type=launch&amp;agency=esa</code>), so a
+      filtered view can be shared. "Add these to my calendar" makes one calendar file of the events shown, in the
+      browser. The Month view is for computers; phones have the list only.</div>
+
+    <div class="monthhead"><h2>December 2026</h2><span class="small">6 events</span></div>
+    <ul class="evlist">
+      <li><div class="ev-d"><span>Sun</span><b>20</b><small id="tm2l">7:32 am</small></div>
+        <div><div class="ev-k"><span class="tag">Launch</span><span class="pill good">Go</span><span class="badge">SpaceX</span><span class="badge nasa">NASA</span></div>
+          <h3>Falcon 9 · Example crew supply mission</h3>
+          <p>Falcon 9 Block 5 from SLC-40, Cape Canaveral · <span id="tm2u">14:32 UTC</span>, window to 16:00 UTC · cargo to the space station.</p>
+          <div class="ev-l"><a href="#">Webcast</a><a href="#">NASA's mission page</a><a href="#">Add to calendar</a><span class="small">Source: NASA</span></div></div>
+        <div class="ev-r"><b id="tm2">T−2d 14:37:09</b>to liftoff</div></li>
+      <li><div class="ev-d"><span>Tue</span><b>22</b><small>8:10 pm</small></div>
+        <div><div class="ev-k"><span class="tag haz">Close pass</span><span class="badge nasa">NASA/JPL</span></div>
+          <h3>Asteroid 2026 XY1 passes Earth</h3>
+          <p><b>0.42 Moon distances</b> (161,000 km) · 12 to 27 m across · 9.8 km/s · closest at 03:10 UTC on Dec 23.</p>
+          <div class="ev-l"><a href="#">On the Asteroid Tracker</a><a href="#">On the map</a><a href="#">Add to calendar</a><span class="small">Source: NASA/JPL</span></div></div>
+        <div class="ev-r"><b>in 5 days</b>closest approach</div></li>
+      <li><div class="ev-d"><span>Wed</span><b>23</b><small>5:00 am</small></div>
+        <div><div class="ev-k"><span class="tag">Spacewalk</span><span class="badge nasa">NASA</span></div>
+          <h3>US spacewalk 94 · solar array work</h3>
+          <p>Two astronauts outside the space station for about 6½ hours, from 12:00 UTC.</p>
+          <div class="ev-l"><a href="#">Watch on NASA+</a><a href="#">NASA's blog</a><a href="#">Add to calendar</a><span class="small">Source: NASA</span></div></div>
+        <div class="ev-r"><b>in 5 days</b>planned start</div></li>
+      <li><div class="ev-d"><span>Sat</span><b>26</b><small>to be set</small></div>
+        <div><div class="ev-k"><span class="tag">Launch</span><span class="pill warn">To be confirmed</span><span class="badge">Others</span></div>
+          <h3>Long March 5 · Example lunar mission</h3>
+          <p>From Wenchang · the date is set, the hour is not yet known.</p>
+          <div class="ev-l"><a href="#">Launch details</a><a href="#">Add to calendar</a><span class="small">Source: The Space Devs, Launch Library 2</span></div></div>
+        <div class="ev-r"><b>NET Dec 26</b>no earlier than</div></li>
+      <li><div class="ev-d"><span>Mon</span><b>28</b><small>11:45 pm</small></div>
+        <div><div class="ev-k"><span class="tag">Docking</span><span class="badge">SpaceX</span><span class="badge nasa">NASA</span></div>
+          <h3>Dragon docks at the space station</h3>
+          <p>Docking to the forward port of Harmony at 06:45 UTC on Dec 29.</p>
+          <div class="ev-l"><a href="#">Watch on NASA+</a><a href="#">Add to calendar</a><span class="small">Source: NASA</span></div></div>
+        <div class="ev-r"><b>in 11 days</b>docking</div></li>
+      <li><div class="ev-d"><span>Wed</span><b>30</b><small>evening</small></div>
+        <div><div class="ev-k"><span class="tag">ISS flyover</span><span class="pill good">Visible</span></div>
+          <h3>The space station passes over Toronto (an example place)</h3>
+          <p>6:12 pm, for 5 minutes · up to 64° high · from the northwest to the east · bright.</p>
+          <div class="ev-l"><a href="#">Change the place</a><a href="#">Add to calendar</a><span class="small">Worked out in your browser from CelesTrak's orbit</span></div></div>
+        <div class="ev-r"><b>in 13 days</b>first pass shown</div></li>
+    </ul>
+    <div class="mk-note"><b>ISS flyovers</b> appear once a place is picked (a city, or the device's location after asking,
+      as Sky Finder does). They are worked out in the browser from the space station's orbit the site already keeps;
+      nothing about the place leaves the browser, and the Privacy page says so. Only passes you can see are listed: a
+      dark sky, the station in sunlight and above 10°.</div>
+
+    <div class="monthhead"><h2>January 2027</h2><span class="small">3 events</span></div>
+    <ul class="evlist">
+      <li><div class="ev-d"><span>Sun</span><b>3</b><small>night</small></div>
+        <div><div class="ev-k"><span class="tag">Meteor shower</span></div>
+          <h3>Quadrantids peak</h3>
+          <p>Up to about 110 meteors an hour under a dark sky at the peak, best after midnight from the Northern
+            Hemisphere; a bright Moon this year.</p>
+          <div class="ev-l"><a href="#">NASA's page</a><a href="#">Add to calendar</a><span class="small">Source: NASA</span></div></div>
+        <div class="ev-r"><b>Jan 3–4</b>peak night</div></li>
+      <li><div class="ev-d"><span>Thu</span><b>14</b><small>to be set</small></div>
+        <div><div class="ev-k"><span class="tag">Launch</span><span class="pill">To be determined</span><span class="badge esa">ESA</span></div>
+          <h3>Ariane 6 · Example Earth satellite</h3>
+          <p>From Kourou, French Guiana.</p>
+          <div class="ev-l"><a href="#">ESA's mission page</a><a href="#">Add to calendar</a><span class="small">Source: ESA</span></div></div>
+        <div class="ev-r"><b>NET Jan 14</b>no earlier than</div></li>
+      <li><div class="ev-d"><span>Jan</span><b>–</b><small>month</small></div>
+        <div><div class="ev-k"><span class="tag">Launch</span><span class="pill">To be determined</span><span class="badge nasa">NASA</span></div>
+          <h3>Example science mission</h3>
+          <p>Planned for January 2027.</p>
+          <div class="ev-l"><a href="#">NASA's mission page</a><span class="small">Source: NASA</span></div></div>
+        <div class="ev-r"><b>NET January</b>no earlier than</div></li>
+    </ul>
+
+    <div class="mk-sep">The month view on a computer (the Month button)</div>
+    <div class="monthhead"><h2>December 2026</h2><span class="small">‹ November · January ›</span></div>
+    <div class="calgrid" aria-label="December 2026">
+      <div class="cg-h">Sun</div><div class="cg-h">Mon</div><div class="cg-h">Tue</div><div class="cg-h">Wed</div><div class="cg-h">Thu</div><div class="cg-h">Fri</div><div class="cg-h">Sat</div>
+      <div class="cg-out"><span class="cg-n">29</span></div><div class="cg-out"><span class="cg-n">30</span></div>
+      <div><span class="cg-n">1</span></div><div><span class="cg-n">2</span></div><div><span class="cg-n">3</span><a class="cg-e t-launch" href="#">Falcon 9 · Starlink (success)</a></div><div><span class="cg-n">4</span></div><div><span class="cg-n">5</span></div>
+      <div><span class="cg-n">6</span></div><div><span class="cg-n">7</span></div><div><span class="cg-n">8</span></div><div><span class="cg-n">9</span></div><div><span class="cg-n">10</span></div><div><span class="cg-n">11</span><a class="cg-e t-launch" href="#">Electron (success)</a></div><div><span class="cg-n">12</span></div>
+      <div><span class="cg-n">13</span><a class="cg-e t-sky" href="#">Geminids peak</a></div><div><span class="cg-n">14</span></div><div><span class="cg-n">15</span></div><div><span class="cg-n">16</span></div><div class="cg-today"><span class="cg-n">17</span></div><div><span class="cg-n">18</span></div><div><span class="cg-n">19</span></div>
+      <div><span class="cg-n">20</span><a class="cg-e t-launch" href="#">7:32 am · Falcon 9</a></div><div><span class="cg-n">21</span></div><div><span class="cg-n">22</span><a class="cg-e t-pass" href="#">8:10 pm · 2026 XY1</a></div><div><span class="cg-n">23</span><a class="cg-e t-iss" href="#">Spacewalk 94</a></div><div><span class="cg-n">24</span></div><div><span class="cg-n">25</span></div><div><span class="cg-n">26</span><a class="cg-e t-launch" href="#">NET · Long March 5</a></div>
+      <div><span class="cg-n">27</span></div><div><span class="cg-n">28</span><a class="cg-e t-iss" href="#">11:45 pm · Dragon docks</a></div><div><span class="cg-n">29</span></div><div><span class="cg-n">30</span><a class="cg-e t-iss" href="#">6:12 pm · ISS over you</a></div><div><span class="cg-n">31</span></div><div class="cg-out"><span class="cg-n">1</span></div><div class="cg-out"><span class="cg-n">2</span></div>
+    </div>
+    <div class="mk-note"><b>States</b> (built as on every page): loading shows grey placeholder rows; "No events match
+      these filters" with a button to clear them; "The events could not be loaded just now"; and a notice when the file
+      is more than 12 hours old: "Times may have changed". The reload button and the live data status work as on the
+      other pages.</div>
+    <p class="srcline">Launch data: NASA, ESA and SpaceX; backup: The Space Devs, Launch Library 2 · Close passes: NASA/JPL · ISS flyovers: worked out in your browser from CelesTrak's orbit</p>
+    <p class="srcline">Data courtesy of NASA and ESA. This site is not endorsed by NASA or ESA.</p>
+  </main>
+<script>
+// mock-up only: the clocks run toward a launch 2 days 14 hours 37 minutes after the page opens
+const T0 = Date.now() + ((2 * 24 + 14) * 3600 + 37 * 60 + 9) * 1000;
+const p2 = (n) => String(n).padStart(2, '0');
+function tick() {
+  let s = Math.max(0, Math.round((T0 - Date.now()) / 1000));
+  const d = Math.floor(s / 86400); s -= d * 86400; const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60); s -= m * 60;
+  const u = { d: p2(d), h: p2(h), m: p2(m), s: p2(s) };
+  document.querySelectorAll('#tm1 .tm-n').forEach((e) => { e.textContent = u[e.dataset.u]; });
+  document.getElementById('tm2').textContent = `T−${d}d ${p2(h)}:${p2(m)}:${p2(s)}`;
+}
+tick(); setInterval(tick, 1000);
+const t = new Date(T0);
+document.getElementById('tm1local').textContent = t.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+document.getElementById('tm1utc').textContent = document.getElementById('tm2u').textContent = t.toISOString().slice(11, 16) + ' UTC';
+document.getElementById('tm2l').textContent = t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase();
+</script>
+</body>
+</html>
