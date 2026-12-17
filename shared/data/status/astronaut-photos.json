@@ -1,7 +1,7 @@
 {
  "job": "astronaut-photos",
  "workflow": ".github/workflows/astronaut-photos.yml",
- "last_data_change": "2026-12-16T07:48:43Z",
+ "last_data_change": "2026-12-17T07:43:45Z",
  "sources": {
   "astronaut-photos": {
    "state": "ok",
