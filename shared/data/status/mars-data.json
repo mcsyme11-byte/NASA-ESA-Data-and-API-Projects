@@ -4,9 +4,11 @@
  "last_data_change": "2026-12-14T09:35:46Z",
  "sources": {
   "archive": {
-   "state": "ok",
-   "since": "2026-11-15T02:42:39Z",
-   "note": ""
+   "state": "failed",
+   "since": "2026-12-17T09:28:56Z",
+   "note": "",
+   "run": "https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects/actions/runs/50019872562",
+   "fails": 1
   },
   "checks": {
    "state": "ok",
