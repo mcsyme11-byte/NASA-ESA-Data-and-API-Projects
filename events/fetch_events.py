@@ -246,13 +246,15 @@ def station_event(e):
 
 
 def ll2_list(path, params, pages=1):
-    rows, url = [], LL2 + path + '?' + urllib.parse.urlencode(params)
+    rows, url, count = [], LL2 + path + '?' + urllib.parse.urlencode(params), None
     for _ in range(pages):
         d = get_json(url)
+        count = d.get('count') if count is None else count
         rows += d.get('results') or []
         url = d.get('next')
         if not url:
             break
+    print(f'Launch Library 2 {path}: {len(rows)} read of {count}')
     return rows
 
 
@@ -427,7 +429,29 @@ def merge(out_dir):
     for e in kept:
         counts[e['type']] = counts.get(e['type'], 0) + 1
     print('events.json written: ' + ', '.join(f'{n} {k}' for k, n in sorted(counts.items())))
+    summary(kept)
     return 0
+
+
+def summary(events):
+    """A few lines for the run's log: what the pages will show next."""
+    now = iso(NOW)
+    tally = lambda key: ', '.join(f'{k} {n}' for k, n in sorted(
+        {v: sum(1 for e in events if e['type'] == 'launch' and (v in e.get(key, []) if key == 'agencies' else e.get(key) == v))
+         for v in {x for e in events if e['type'] == 'launch' for x in (e.get(key) if key == 'agencies' else [e.get(key)])}}.items(), key=str))
+    print('  launches by precision: ' + tally('precision'))
+    print('  launches by status: ' + tally('status'))
+    print('  launches by agency: ' + tally('agencies'))
+    print('  last launch date: ' + max((e['start'] for e in events if e['type'] == 'launch'), default='-'))
+    for e in [e for e in events if e['type'] == 'launch' and e['start'] >= now][:5]:
+        print(f"  next: {e['start']} {e['precision']} {e.get('status', '-')} | {e['title']} | {e.get('operator', '-')} | "
+              f"webcast {'yes' if (e.get('links') or {}).get('webcast') else 'no'}")
+    for e in [e for e in events if e['type'] not in ('launch', 'close-pass')][:12]:
+        print(f"  {e['type']}: {e['start']} | {e['title']}")
+    passes = [e for e in events if e['type'] == 'close-pass' and e['start'] >= now]
+    if passes:
+        e = min(passes, key=lambda x: x.get('distance_ld', 99))
+        print(f"  closest pass ahead: {e['title']} {e['start']} {e.get('distance_ld')} LD {e.get('size_m')} m")
 
 
 def main():
