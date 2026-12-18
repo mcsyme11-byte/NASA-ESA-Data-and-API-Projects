@@ -8,6 +8,8 @@
   … 22:41 UTC, every day), made as a copy of an existing timer so that the token carries over; 18 timers in all
   (`dev/data_jobs.json`, clock). The Mars data timer starts the job on Mondays only (renamed "NEDAP Mars data 09:23 UTC
   Mon"), matching the weekly schedule of Dec 10, 2026; the Thursday starts have ended. Roadmap item closed.
+- **Confirmed:** the new timer started `space-events-data.yml` at 19:41:13 UTC on Dec 18, 2026, on time, and the run
+  succeeded (GitHub's own schedule had started the 16:41 slot at 18:22). Roadmap item closed.
 
 ## December 17, 2026 — Space events: the data job is live
 

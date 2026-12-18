@@ -129,8 +129,6 @@ one GitHub issue labelled `data-health`.
 - [ ] Developer decision: add a step to the Spacecraft data job that runs `node dev/check_accuracy.mjs` before the
   data is saved and keeps the previous `positions.json` when it finds something not already known (the zero
   positions of Dec 9, 2026 were saved because the data guard does not look at positions).
-- [ ] Space events (since Dec 17, 2026): confirm the first runs of `space-events-data.yml` started by its outside-clock
-  timer (cron-job.org, "NEDAP Space events every 3 h from 01:41 UTC", added Dec 18, 2026; 01:41, 04:41, … 22:41 UTC).
 - [ ] General (for its chat; return handoff of Dec 17, 2026, marked done): the home page weighs about 2,486 kB
   with the real events file, against the page check's 2,500 kB budget.
 
