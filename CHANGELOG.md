@@ -2,6 +2,13 @@
 
 # Change log
 
+## December 18, 2026 — Data updates: the outside clock for Space events, and Mars data weekly there too
+
+- **cron-job.org:** a timer for `space-events-data.yml` ("NEDAP Space events every 3 h from 01:41 UTC"; 01:41, 04:41,
+  … 22:41 UTC, every day), made as a copy of an existing timer so that the token carries over; 18 timers in all
+  (`dev/data_jobs.json`, clock). The Mars data timer starts the job on Mondays only (renamed "NEDAP Mars data 09:23 UTC
+  Mon"), matching the weekly schedule of Dec 10, 2026; the Thursday starts have ended. Roadmap item closed.
+
 ## December 17, 2026 — Space events: the data job is live
 
 - **`space-events-data.yml`** (Data updates) writes `events/data/events.json` every three hours with

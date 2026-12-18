@@ -129,15 +129,10 @@ one GitHub issue labelled `data-health`.
 - [ ] Developer decision: add a step to the Spacecraft data job that runs `node dev/check_accuracy.mjs` before the
   data is saved and keeps the previous `positions.json` when it finds something not already known (the zero
   positions of Dec 9, 2026 were saved because the data guard does not look at positions).
-- [ ] Space events (since Dec 17, 2026): confirm the first scheduled runs of `space-events-data.yml` (every three
-  hours from 01:41 UTC), and add its outside-clock timer at cron-job.org (one timer, 01:41, 04:41, … 22:41 UTC; with
-  the developer's approval; then `"timers"` in `dev/data_jobs.json` becomes 18). Until then GitHub's own schedule,
-  often hours late, is the only clock.
+- [ ] Space events (since Dec 17, 2026): confirm the first runs of `space-events-data.yml` started by its outside-clock
+  timer (cron-job.org, "NEDAP Space events every 3 h from 01:41 UTC", added Dec 18, 2026; 01:41, 04:41, … 22:41 UTC).
 - [ ] General (for its chat; return handoff of Dec 17, 2026, marked done): the home page weighs about 2,486 kB
   with the real events file, against the page check's 2,500 kB budget.
-- [ ] Mars data is weekly since Dec 10, 2026 (Mondays 09:23 UTC; 14 of 14 runs since Nov 16 successful, no health
-  or alert issue): the outside clock's timer "NEDAP Mars data 09:23 UTC" at cron-job.org still starts it on Thursdays
-  too; untick Thursday in that timer's schedule (with the developer's approval), then remove this item.
 
 ## 5. Orbit & Space Watch (planned Nov 17, 2026; all four tools live since Nov 17)
 
