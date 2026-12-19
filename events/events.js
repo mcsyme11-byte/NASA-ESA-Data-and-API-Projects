@@ -35,6 +35,8 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 export const ms = (iso) => Date.parse(iso);
 export const exact = (e) => e.precision === 'second' || e.precision === 'minute';
 export const fmtInt = (n) => Number(n).toLocaleString('en-US');
+/** A pad as the data gives it, without Launch Library's "Unknown Pad, " before a known site. */
+export const cleanPad = (p) => String(p || '').replace(/^Unknown Pad,\s*/i, '');
 /** Whether an event is over: its end, else an hour after an exact time, else the end of its day (UTC), month or year. */
 export function past(e, now = Date.now()) {
   if (e.end && !e.window_end) return ms(e.end) < now;

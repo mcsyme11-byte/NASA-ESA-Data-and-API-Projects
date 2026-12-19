@@ -10,7 +10,7 @@
 // data may change is in SETTINGS below, so a later adjustment is made there and not inside the drawing code; each
 // section is one function, so one can be changed or reworked without touching the others.
 
-import { $, esc, url, dayOf, shortDay, hh, live, fadeIn, guard, viewer, getJSON } from './lib.js?v=2026121701';
+import { $, esc, url, dayOf, shortDay, hh, live, fadeIn, guard, viewer, getJSON } from './lib.js?v=2026121901';
 
 export const SETTINGS = {
   sky: {

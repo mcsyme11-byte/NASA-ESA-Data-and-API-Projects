@@ -7,10 +7,10 @@
 // Until the station uploads, the list is empty and every part says so. Nothing here, nor in the data, places the
 // station: Meteor and ISS times carry the date and hour only (NEDAP-NGS-Data docs/PRIVACY.md).
 
-import { reloadPage } from '../shared/reload.js?v=2026121701';
+import { reloadPage } from '../shared/reload.js?v=2026121901';
 
-import { DATA, $, esc, url, dayOf, shortDay, hhmm, HOUR, DAY, live, fadeIn, guard, viewer } from './lib.js?v=2026121701';
-import { skyAll, skyFailed } from './sky.js?v=2026121701';
+import { DATA, $, esc, url, dayOf, shortDay, hhmm, HOUR, DAY, live, fadeIn, guard, viewer } from './lib.js?v=2026121901';
+import { skyAll, skyFailed } from './sky.js?v=2026121901';
 
 // the GOES products published (NEDAP-NGS-Data docs/RETENTION.md), in the order of the buttons
 const PRODUCTS = [

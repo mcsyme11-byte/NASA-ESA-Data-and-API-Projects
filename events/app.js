@@ -7,10 +7,10 @@
 // event. ISS flyovers are worked out in this browser from CelesTrak's orbital elements for the space station
 // (spacecraft/data/tle.json, copied daily) and the visitor's place (shared/place.js); nothing about the place leaves the
 // browser (Privacy page).
-import { loadEvents, showSample, TYPES, GROUPS, AGENCIES, STALE_MS, esc, exact, past, whenText, timeText, netText, dayKey,
-  operatorText, agencyBadges, statusPill, typeTag, clockText, clockMode, icsEvent, fmtInt, safeUrl, nextLaunch } from './events.js';
+import { loadEvents, showSample, TYPES, GROUPS, AGENCIES, STALE_MS, esc, exact, past, whenText, timeText, dayText, netText, dayKey,
+  operatorText, agencyBadges, statusPill, typeTag, clockText, clockMode, icsEvent, fmtInt, safeUrl, nextLaunch, cleanPad } from './events.js';
 import { downloadIcs } from '../shared/ics.js';
-import { reloadPage } from '../shared/reload.js?v=2026121701';
+import { reloadPage } from '../shared/reload.js?v=2026121901';
 import { currentPlace, locate, searchPlaces, setPlace, forgetPlace, placeText } from '../shared/place.js';
 import { satrecOf, visiblePasses } from '../shared/sats.js';
 import { jdFromMs, observer, topocentric, sunVector, compass } from '../shared/sky.js';
@@ -42,12 +42,14 @@ const all = () => [...(data && (!data.sample || showSample()) ? data.events : []
 
 // ---------------------------------------------------------------- the filters
 const groupOf = (e) => (GROUPS.find((g) => g[2].includes(e.type)) || [''])[0];
-function shown() {
+// the month view shows the days already gone too (the file keeps the past 30 days), dimmed; the list shows them only
+// with "Past 30 days"
+function shown(view = S.view) {
   const now = Date.now(), q = S.q.trim().toLowerCase();
   return all().filter((e) => {
     if (S.type && groupOf(e) !== S.type) return false;
     if (S.agency && !e.agencies.includes(S.agency)) return false;
-    if (past(e, now) && (!S.past || e.t < now - 30 * DAY)) return false;
+    if (past(e, now) && (view !== 'month' && !S.past || e.t < now - 30 * DAY)) return false;
     if (q) {
       const text = [e.title, operatorText(e), e.rocket, e.pad, e.mission, e.details, e.designation, e.visible_from, TYPES[e.type]].join(' ').toLowerCase();
       if (!q.split(/\s+/).every((w) => text.includes(w))) return false;
@@ -64,7 +66,8 @@ function buildFilters() {
   $('evQ').value = S.q; $('evPast').checked = S.past;
   for (const b of $('evView').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.k === S.view));
   $('evUtc').textContent = S.utc ? 'Show my time' : 'Show in UTC';
-  $('evZone').textContent = S.utc ? 'times in UTC' : 'times in your time zone';
+  $('evZone').textContent = S.utc ? ' · times in UTC' : '';
+  $('evPastWrap').hidden = S.view !== 'list';
 }
 function onSeg(id, key) {
   $(id).addEventListener('click', (ev) => {
@@ -79,7 +82,7 @@ function onSeg(id, key) {
 // ---------------------------------------------------------------- one event, in full
 function details(e) {
   switch (e.type) {
-    case 'launch': return [e.rocket && esc(`${e.rocket}${e.pad ? ` from ${e.pad}` : ''}`), e.mission && esc(e.mission)].filter(Boolean).join(' · ');
+    case 'launch': return [e.rocket && esc(`${e.rocket}${padText(e) ? ` from ${padText(e)}` : ''}`), e.mission && esc(e.mission)].filter(Boolean).join(' · ');
     case 'close-pass': return [e.distance_ld != null && `<b>${esc(e.distance_ld)} Moon distances</b>${e.distance_km != null ? ` (${esc(fmtInt(e.distance_km))} km)` : ''}`,
       Array.isArray(e.size_m) && `${esc(e.size_m[0])} to ${esc(e.size_m.at(-1))} m across`, e.speed_kms && `${esc(e.speed_kms)} km/s`].filter(Boolean).join(' · ');
     case 'meteor-shower': return [e.peak_zhr && `<b>Up to about ${esc(e.peak_zhr)} meteors an hour</b> at the peak under a dark sky`, e.visible_from && esc(e.visible_from), e.details && esc(e.details)].filter(Boolean).join(' · ');
@@ -87,6 +90,8 @@ function details(e) {
     default: return esc(e.details || e.mission || '');
   }
 }
+// a pad as the data gives it, without Launch Library's "Unknown Pad, " before a known site
+const padText = (e) => cleanPad(e.pad);
 const STATUS_WORDS = { hold: 'On hold', scrubbed: 'Scrubbed', success: 'Success', failure: 'Failure', partial: 'Partial success', 'in-flight': 'In flight' };
 const typeWord = (e) => (e.type === 'iss' ? 'ISS flyover' : TYPES[e.type].toLowerCase());
 // calendar days from today to the event's day (its own day in the visitor's zone, or in UTC for a coarse date)
@@ -103,21 +108,22 @@ function rightSide(e, now) {
 }
 function evItem(e, now) {
   const d = new Date(e.t), coarse = !exact(e) && e.precision !== 'hour', z = S.utc || coarse ? { timeZone: 'UTC' } : {};
-  const wd = ['month', 'quarter', 'year'].includes(e.precision) ? new Date(e.t).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }) : d.toLocaleDateString('en-US', { weekday: 'short', ...z });
-  const dn = ['month', 'quarter', 'year'].includes(e.precision) ? '–' : d.toLocaleDateString('en-US', { day: 'numeric', ...z });
-  const tm = exact(e) || e.precision === 'hour' ? timeText(e.t, S.utc) : e.precision === 'day' ? 'time not set' : 'date not set';
+  const coarseDay = ['month', 'quarter', 'year'].includes(e.precision);
+  const wd = coarseDay ? new Date(e.t).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }) : d.toLocaleDateString('en-US', { weekday: 'short', ...z });
+  const dn = coarseDay ? String(d.getUTCFullYear()) : d.toLocaleDateString('en-US', { day: 'numeric', ...z });
+  const tm = exact(e) || e.precision === 'hour' ? timeText(e.t, S.utc) : e.precision === 'day' ? 'time not set' : 'day not set';
   const L = { webcast: safeUrl(e.links && e.links.webcast), official: safeUrl(e.links && e.links.official) }, src = e.source && safeUrl(e.source.url);
   const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
   const links = [L.webcast && ext(L.webcast, 'Webcast'), L.official && ext(L.official, 'Official page'),
     e.type === 'close-pass' && `<a href="../asteroid-tracker/tracker.html">On the Asteroid Tracker</a>`, e.type === 'close-pass' && '<a href="../map/#soon">On the map</a>',
     icsEvent(e) && !past(e, now) && `<button class="linkbtn" type="button" data-ics="${esc(e.id)}">Add to calendar</button>`,
     e.source && `<span class="small">Source: ${src ? ext(src, esc(e.source.name)) : esc(e.source.name)}</span>`].filter(Boolean).join('');
-  const both = exact(e) ? ` · ${esc(S.utc ? timeText(e.t, false) + ' your time' : timeText(e.t, true))}` : '';
+  const both = exact(e) ? ` · <span class="nw">${esc(S.utc ? timeText(e.t, false) + ' your time' : timeText(e.t, true))}</span>` : '';
   return `<li data-ev="${esc(e.id)}">
     <div class="ev-d"><span>${esc(wd)}</span><b>${esc(dn)}</b><small>${esc(tm)}</small></div>
     <div><div class="ev-k">${typeTag(e)}${statusPill(e)}${agencyBadges(e)}</div>
       <h3>${esc(e.title)}</h3>
-      <p><b>${esc(operatorText(e))}</b> · ${esc(whenText(e, S.utc, true))}${both}</p>
+      <p><b>${esc(operatorText(e))}</b> · <span class="nw">${esc(whenText(e, S.utc, true))}</span>${both}</p>
       ${details(e) ? `<p>${details(e)}</p>` : ''}
       <div class="ev-l">${links}</div></div>
     <div class="ev-r">${rightSide(e, now)}</div></li>`;
@@ -133,14 +139,16 @@ function curMonth() {
 function chipText(e) {
   const when = e.type === 'launch' && !exact(e) ? 'NET' : exact(e) || e.precision === 'hour' ? timeText(e.t, S.utc).replace(' UTC', '') : 'All day';
   const who = e.type === 'launch' || ['spacewalk', 'docking', 'landing'].includes(e.type) ? (e.operator || operatorText(e)) : e.type === 'iss' ? 'ISS' : TYPES[e.type];
-  return { when, who, what: e.title.replace(/^Asteroid /, '') };
+  // a launch's title is "Rocket · Mission": the day shows the mission (the rocket is in the details)
+  const what = e.type === 'launch' && e.title.includes(' · ') ? e.title.split(' · ').slice(1).join(' · ') : e.title.replace(/^Asteroid /, '').replace(/ passes (the )?Earth$/, '');
+  return { when, who, what };
 }
 function renderMonth(list, now) {
   const [y, m] = curMonth(), first = new Date(y, m, 1), start = new Date(y, m, 1 - first.getDay());
   $('calTitle').textContent = first.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
   const byDay = new Map(), coarse = [];
   for (const e of list) {
-    if (['month', 'quarter', 'year'].includes(e.precision)) {        // no day yet: listed above the grid in its months
+    if (['month', 'quarter', 'year'].includes(e.precision)) {        // no day yet: listed under the grid, in its months
       const d = new Date(e.t), ey = d.getUTCFullYear(), em = d.getUTCMonth();
       const span = e.precision === 'month' ? em === m : e.precision === 'quarter' ? Math.floor(em / 3) === Math.floor(m / 3) : true;
       if (ey === y && span) coarse.push(e);
@@ -177,7 +185,7 @@ function renderMonth(list, now) {
     const more = evs.length > 2 ? `<button class="linkbtn cg-more" type="button" data-day="${k}">+${evs.length - 2} more</button>` : '';
     const dots = evs.length ? `<span class="cg-dots" aria-hidden="true">${evs.slice(0, 6).map((e) => `<i class="t-${esc(e.type)}"></i>`).join('')}</span>` : '';
     const label = `${d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}${evs.length ? `, ${evs.length} event${evs.length === 1 ? '' : 's'}` : ''}`;
-    cells.push(`<div class="cg-d${out ? ' cg-out' : ''}${k === todayKey ? ' cg-today' : ''}${sel ? ' cg-sel' : ''}" data-day="${k}"><button class="cg-n" type="button" data-day="${k}" aria-label="${esc(label)}"${out ? ' tabindex="-1"' : ''}>${d.getDate()}</button>${dots}${chips}${more}</div>`);
+    cells.push(`<div class="cg-d${out ? ' cg-out' : ''}${k < todayKey ? ' cg-past' : ''}${k === todayKey ? ' cg-today' : ''}${sel ? ' cg-sel' : ''}" data-day="${k}"><button class="cg-n" type="button" data-day="${k}" aria-label="${esc(label)}"${out ? ' tabindex="-1"' : ''}>${d.getDate()}</button>${dots}${chips}${more}</div>`);
   }
   // the details of the open event (or day) under its week
   let openRow = -1, openHtml = '';
@@ -196,8 +204,27 @@ function renderMonth(list, now) {
   }
   cells.forEach((c, i) => { html += c; if (i % 7 === 6 && Math.floor(i / 7) === openRow) html += openHtml; });
   $('calGrid').innerHTML = html;
+  // on phones, the month's events as a list under the grid (the days show only dots there)
+  // (from today on; the days already gone keep their dots)
+  const inMonth = list.filter((e) => !coarse.includes(e) && !past(e, now) && dayKey(e, S.utc).slice(0, 7) === monthOf(y, m));
+  const gone = list.filter((e) => !coarse.includes(e) && past(e, now) && dayKey(e, S.utc).slice(0, 7) === monthOf(y, m)).length;
+  $('calAgenda').innerHTML = inMonth.length || gone ? `<div class="scrollbox evbox" tabindex="0"><div class="monthhead"><h3>${esc($('calTitle').textContent)}</h3>
+    <span class="small">${inMonth.length} to come${gone ? ` · ${gone} already past` : ''}</span></div>
+    ${inMonth.length ? `<ul class="evlist compact">${inMonth.map((e) => agendaItem(e, now)).join('')}</ul>` : '<p class="small">Nothing more this month; tap a day to see the events already past.</p>'}</div>` : '';
   $('calGrid').setAttribute('aria-label', $('calTitle').textContent);
   return shownHere + shownCoarse;
+}
+
+// one event in the phone's list under the month: its day and time, type and operator, and its title (which opens it)
+function agendaItem(e, now) {
+  const d = new Date(e.t), coarse = !exact(e) && e.precision !== 'hour', z = S.utc || coarse ? { timeZone: 'UTC' } : {};
+  const noDay = ['month', 'quarter', 'year'].includes(e.precision);
+  const wd = noDay ? 'Day' : d.toLocaleDateString('en-US', { weekday: 'short', ...z });
+  const dn = noDay ? '–' : d.toLocaleDateString('en-US', { day: 'numeric', ...z });
+  const tm = exact(e) || e.precision === 'hour' ? timeText(e.t, S.utc) : e.type === 'launch' ? netText(e) : 'all day';
+  return `<li${past(e, now) ? ' class="ev-past"' : ''}><div class="ev-d"><span>${esc(wd)}</span><b>${esc(dn)}</b></div><div>
+    <div class="ev-k">${typeTag(e)}<span class="small">${esc(operatorText(e) || TYPES[e.type])}</span></div>
+    <h3><button class="linkbtn" type="button" data-id="${esc(e.id)}">${esc(e.title)}</button></h3><p><span class="nw">${esc(tm)}</span></p></div></li>`;
 }
 
 // ---------------------------------------------------------------- the list
@@ -230,7 +257,8 @@ function render() {
   if (none) $('evEmpty').innerHTML = !filtered ? 'Nothing in the calendar this month. Try the next month.'
     : S.view === 'month' && list.length ? 'Nothing this month for these filters. Try the next month, or <button class="linkbtn" type="button" data-clear>clear the filters</button>.'
       : 'No events match these filters. <button class="linkbtn" type="button" data-clear>Clear the filters</button>';
-  $('evCount').textContent = waiting && !list.length ? '' : `${list.length} event${list.length === 1 ? '' : 's'}`;
+  const counted = S.view === 'month' ? shown('list').length : list.length;     // the same figure in both views
+  $('evCount').textContent = waiting && !list.length ? '' : `${counted} event${counted === 1 ? '' : 's'}`;
   $('evIcs').disabled = !list.some((e) => icsEvent(e) && !past(e, now));
 }
 $('evEmpty').addEventListener('click', (ev) => {
@@ -246,11 +274,18 @@ function openEvent(id, focus) {
   render();
   if (S.open && focus) { const d = $('calDetail') || (!$('calMoreDetail').hidden && $('calMoreDetail')); if (d) { d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }
   if (!S.open && was) {         // closed: the focus goes back to what opened it
-    const back = was.startsWith('d:') ? document.querySelector(`.cg-n[data-day="${was.slice(2)}"]`) : document.querySelector(`.cg-e[data-id="${CSS.escape(was)}"]`);
+    const seen = (el) => el && el.offsetParent !== null;
+    const id = CSS.escape(was), cands = was.startsWith('d:') ? [document.querySelector(`.cg-n[data-day="${was.slice(2)}"]`)]
+      : [document.querySelector(`.cg-e[data-id="${id}"]`), document.querySelector(`#calAgenda button[data-id="${id}"]`)];
+    const back = cands.find(seen);
     if (back) back.focus({ preventScroll: true });
   }
   saveState();
 }
+$('calAgenda').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button[data-id]');
+  if (b) { S.open = null; openEvent(b.dataset.id, true); }
+});
 for (const id of ['calMore', 'calMoreDetail']) {
   $(id).addEventListener('click', (ev) => {
     if (ev.target.closest('[data-close]')) { openEvent(S.open, false); return; }
@@ -309,7 +344,7 @@ function computeIss() {
   iss = passes.map((p) => {
     const mins = Math.max(1, Math.round((p.end.ms - p.start.ms) / 60000));
     return { id: `iss-${Math.round(p.start.ms / 300000)}`, type: 'iss', t: p.start.ms, start: new Date(p.start.ms).toISOString(), end: new Date(p.end.ms).toISOString(),
-      precision: 'minute', agencies: [], operator: 'Space station', title: `The space station passes over ${place.name}`,
+      precision: 'minute', agencies: [], operator: 'Space station', title: `The space station passes over ${/^your location$/i.test(place.name) ? 'your location' : place.name}`,
       details: `For ${mins} minute${mins === 1 ? '' : 's'} · up to ${Math.round(p.top.alt)}° high · from the ${compass(p.start.az)} to the ${compass(p.end.az)}`,
       source: { name: 'Worked out in your browser from CelesTrak\'s orbital elements', url: 'https://celestrak.org/' } };
   });
@@ -347,12 +382,12 @@ addEventListener('skyplace', () => { computeIss(); render(); });
 // ---------------------------------------------------------------- loading
 function notice() {
   const n = $('evNotice'), now = Date.now();
-  if (loadErr) { n.className = 'notice error'; n.innerHTML = '<span class="t">The calendar could not be loaded just now. Try the reload button in a moment; ISS flyovers still work.</span>'; n.hidden = false; return; }
-  if (data && data.sample && !showSample()) { n.className = 'notice'; n.innerHTML = '<span class="t"><b>The calendar starts soon.</b> Launches, close passes, eclipses, meteor showers, spacewalks and dockings appear here once the calendar\'s automatic update begins. ISS flyovers over your place work already.</span>'; n.hidden = false; return; }
-  if (data && data.sample) { n.className = 'notice warn'; n.innerHTML = '<span class="t"><b>Example events</b> (the page opened with ?sample): made up, for checking the page.</span>'; n.hidden = false; return; }
-  if (data && now - data.updated > STALE_MS) { n.className = 'notice warn'; n.innerHTML = `<span class="t"><b>Times may have changed.</b> The calendar was last updated ${Math.round((now - data.updated) / 3600e3)} hours ago.</span>`; n.hidden = false; return; }
+  if (loadErr) { n.className = 'notice evnote error'; n.innerHTML = '<span class="t">The calendar could not be loaded just now. Try the reload button in a moment; ISS flyovers still work.</span>'; n.hidden = false; return; }
+  if (data && data.sample && !showSample()) { n.className = 'notice evnote'; n.innerHTML = '<span class="t"><b>The calendar starts soon.</b> Launches, close passes, eclipses, meteor showers, spacewalks and dockings appear here once the calendar\'s automatic update begins. ISS flyovers over your place work already.</span>'; n.hidden = false; return; }
+  if (data && data.sample) { n.className = 'notice evnote warn'; n.innerHTML = '<span class="t"><b>Example events</b> (the page opened with ?sample): made up, for checking the page.</span>'; n.hidden = false; return; }
+  if (data && now - data.updated > STALE_MS) { n.className = 'notice evnote warn'; n.innerHTML = `<span class="t"><b>Times may have changed.</b> The calendar was last updated ${Math.round((now - data.updated) / 3600e3)} hours ago.</span>`; n.hidden = false; return; }
   const next = data && nextLaunch(data.events, now);
-  n.className = 'notice';
+  n.className = 'notice evnote';
   n.innerHTML = next ? `<span class="t"><b>Next launch:</b> ${esc(next.title)}, ${esc(exact(next) ? whenText(next, S.utc, true) : netText(next))}${next.operator ? ` · ${esc(next.operator)}` : ''}</span>`
     : '<span class="t">No launch is planned in the calendar just now.</span>';
 }
@@ -361,7 +396,7 @@ async function load() {
   try { data = await loadEvents(); loadErr = false; }
   catch { loadErr = true; ok = false; }
   $('evUpdated').textContent = data && Number.isFinite(data.updated) && !(data.sample && !showSample())
-    ? `Updated ${new Date(data.updated).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}` : 'Updated every few hours';
+    ? `Updated ${dayText(data.updated, S.utc, { weekday: undefined })}, ${timeText(data.updated, S.utc)}` : 'Updated every few hours';
   notice(); render();
   return ok;
 }

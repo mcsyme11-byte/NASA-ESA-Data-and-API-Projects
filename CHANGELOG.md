@@ -2,6 +2,19 @@
 
 # Change log
 
+## December 19, 2026 — Space events: the formatting check
+
+- The calendar (`events/`) shows the days already gone in the month, dimmed (the list keeps "Past 30 days"); a day
+  shows each launch's mission, not its rocket, and each close pass's asteroid; the events whose day is not set sit
+  under the grid, so nothing moves as the page loads.
+- On phones the month's events from today on are listed under the calendar, in a scrolling box; the List view scrolls
+  in a framed box with the month headings kept in view.
+- The place card (shared with "Visible from here"): on phones the "Use my location" button and the town search fill
+  the card; the button keeps its width while it searches.
+- The search box is wider with a short placeholder; the updated time reads "7:41 pm" like every other time;
+  Launch Library's "Unknown Pad, " is left out of pad names; "the space station passes over your location".
+- The home page's launch facts take one column under 420 px. Version tag 2026121901.
+
 ## December 18, 2026 — Data updates: the outside clock for Space events, and Mars data weekly there too
 
 - **cron-job.org:** a timer for `space-events-data.yml` ("NEDAP Space events every 3 h from 01:41 UTC"; 01:41, 04:41,

@@ -26,8 +26,8 @@
   <link rel="manifest" href="../site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="NEDAP">
   <meta name="application-name" content="NEDAP">
-  <link rel="stylesheet" href="../shared/theme.css?v=2026121701">
-  <script type="module" src="../shared/footer.js?v=2026121701"></script>
+  <link rel="stylesheet" href="../shared/theme.css?v=2026121901">
+  <script type="module" src="../shared/footer.js?v=2026121901"></script>
 </head>
 <body>
   <header class="topbar">
@@ -50,20 +50,20 @@
     <header class="pagehead compact">
       <h1>Space events</h1>
       <p class="lede">Launches, close asteroid passes, eclipses, meteor showers, spacewalks and dockings, and the space station passing over you, in your own time.</p>
-      <p class="meta"><span class="small"><span id="evUpdated">Updated every few hours</span> · <span id="evZone">times in your time zone</span> · <button class="linkbtn" type="button" id="evUtc">Show in UTC</button></span><button class="reload" type="button" id="evReload">Reload the calendar</button></p>
+      <p class="meta"><span class="small"><span id="evUpdated">Updated every few hours</span><span id="evZone"></span> · <button class="linkbtn" type="button" id="evUtc">Show in UTC</button></span><button class="reload" type="button" id="evReload">Reload the calendar</button></p>
     </header>
-    <div class="notice" id="evNotice" role="status"><span class="t">Loading the calendar…</span></div>
+    <div class="notice evnote" id="evNotice" role="status"><span class="t">Loading the calendar…</span></div>
 
     <div class="filters">
       <div class="seg" id="evType" role="group" aria-label="Type of event"><button type="button" data-k="" aria-pressed="true">All</button><button type="button" data-k="launch" aria-pressed="false">Launches</button><button type="button" data-k="close-pass" aria-pressed="false">Close passes</button><button type="button" data-k="eclipse" aria-pressed="false">Eclipses</button><button type="button" data-k="meteor-shower" aria-pressed="false">Meteor showers</button><button type="button" data-k="station" aria-pressed="false">Spacewalks and dockings</button><button type="button" data-k="iss" aria-pressed="false">ISS flyovers</button></div>
       <div class="seg" id="evAgency" role="group" aria-label="Agency"><span class="lbl">Agency</span><button type="button" data-k="" aria-pressed="true">All</button><button type="button" data-k="spacex" aria-pressed="false">SpaceX</button><button type="button" data-k="nasa" aria-pressed="false">NASA</button><button type="button" data-k="esa" aria-pressed="false">ESA</button><button type="button" data-k="other" aria-pressed="false">Others</button></div>
     </div>
-    <div class="toolbar">
-      <input type="search" id="evQ" placeholder="Search events, rockets, asteroids" aria-label="Search the events" autocomplete="off" spellcheck="false">
-      <label class="small"><input type="checkbox" id="evPast"> Past 30 days</label>
+    <div class="toolbar evtools">
+      <input type="search" id="evQ" placeholder="Search events" aria-label="Search the events, rockets and asteroids" autocomplete="off" spellcheck="false">
       <div class="seg" id="evView" role="group" aria-label="View"><button type="button" data-k="month" aria-pressed="true">Month</button><button type="button" data-k="list" aria-pressed="false">List</button></div>
+      <label class="small evpast" id="evPastWrap" hidden><input type="checkbox" id="evPast"> Past 30 days</label>
       <span class="grow"></span>
-      <span class="small" id="evCount"></span>
+      <span class="small" id="evCount">&#8199;</span>
       <button class="btn outline small" type="button" id="evIcs">Add these to my calendar</button>
     </div>
 
@@ -92,15 +92,16 @@
         <button class="btn quiet small" type="button" id="calToday">This month</button>
         <button class="btn outline small" type="button" id="calNext" aria-label="The month after">›</button>
       </div>
-      <div class="calmore" id="calMore" hidden></div>
-      <div class="caldetail" id="calMoreDetail" tabindex="-1" role="region" aria-label="Details" hidden></div>
       <div class="calgrid" id="calGrid" role="region" aria-label="Calendar">
         <div class="cg-h">Sun</div><div class="cg-h">Mon</div><div class="cg-h">Tue</div><div class="cg-h">Wed</div><div class="cg-h">Thu</div><div class="cg-h">Fri</div><div class="cg-h">Sat</div>
       </div>
-      <p class="caption">Tap an event to open it under its week, or a day to see all of it (on a phone, tap a day). The colour says the type: brass for launches, red for close passes, blue for eclipses and meteor showers, amber for spacewalks, dockings and landings, green for the space station over you.</p>
+      <div class="calmore" id="calMore" hidden></div>
+      <div class="caldetail" id="calMoreDetail" tabindex="-1" role="region" aria-label="Details" hidden></div>
+      <div class="calagenda" id="calAgenda" role="region" aria-label="This month's events"></div>
+      <p class="caption">Tap an event to open it under its week, or a day to see all of it (on a phone, the month's events are listed under the calendar, and a day opens when tapped). The colour says the type: brass for launches, red for close passes, blue for eclipses and meteor showers, amber for spacewalks, dockings and landings, green for the space station over you.</p>
     </section>
     <section id="evListBox" aria-label="The events, by month" hidden>
-      <div class="scrollbox" id="evList" tabindex="0"></div>
+      <div class="scrollbox evbox" id="evList" tabindex="0"></div>
     </section>
     <p class="empty" id="evEmpty" hidden></p>
 

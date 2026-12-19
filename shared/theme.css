@@ -1645,6 +1645,15 @@ dialog.dlg.photo-dlg { width: min(1100px, calc(100vw - 24px)); max-height: calc(
 .placehits button:last-child { border-bottom: 0; }
 .placehits button:hover, .placehits button[aria-selected="true"] { background: rgba(192, 160, 98, .1); color: var(--ink); }
 .placecard > .note { flex-basis: 100%; margin: 0; color: var(--amber); }
+/* the place card's actions keep their size while "Finding you…" shows, and the forget link sits on the button's line;
+   on phones the button and the town search fill the card (Dec 19, 2026) */
+.placeact > .btn { min-width: 11.5em; justify-content: center; }
+.placeact > .linkbtn { min-height: 44px; }
+@media (max-width: 600px) {
+  .placeact { flex-direction: column; align-items: stretch; width: 100%; }
+  .placeact > .btn, .placesearch input { width: 100%; }
+  .placeact > .linkbtn { align-self: flex-start; }
+}
 
 /* ============================================================== space events (Dec 17, 2026) */
 /* .tminus: the T-minus countdown. Tabular figures in groups of a fixed width, so the digits never shift; a label under
@@ -1677,6 +1686,7 @@ dialog.dlg.photo-dlg { width: min(1100px, calc(100vw - 24px)); max-height: calc(
   .launchboard > .lb-side { border-left: 0; border-top: 1px solid var(--line); } }
 @media (max-width: 600px) { .launchboard > .lb-main { padding: var(--sp5) var(--sp4); } .launchboard > .lb-side { padding: var(--sp4); }
   .lb-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 420px) { .lb-facts { grid-template-columns: minmax(0, 1fr); } }
 /* .evlist: events in rows (the day and local time, the event, a countdown or status on the right); .compact beside a
    launch board. Each event's type and operator are tags (.tag, .badge). */
 .evlist { list-style: none; margin: 0; padding: 0; }
@@ -1699,6 +1709,8 @@ dialog.dlg.photo-dlg { width: min(1100px, calc(100vw - 24px)); max-height: calc(
 .evlist.compact h3 { font-size: 15.5px; margin: 2px 0 0; }
 .evlist.compact h3 a { color: var(--ink); }
 .evlist.compact p { font-size: 13.5px; margin: 0; }
+.evlist.compact h3 .linkbtn { font: inherit; color: var(--ink); text-align: left; min-height: 40px; }
+.evlist > li.ev-past { opacity: .62; }
 @media (max-width: 600px) { .evlist > li { grid-template-columns: 58px minmax(0, 1fr); gap: var(--sp3); }
   .evlist .ev-r { grid-column: 2; text-align: left; } .evlist .ev-r b { display: inline; margin-right: 8px; font-size: 17px; }
   .evlist .ev-l .linkbtn, .evlist .ev-l a { min-height: 40px; } }
@@ -1713,11 +1725,12 @@ dialog.dlg.photo-dlg { width: min(1100px, calc(100vw - 24px)); max-height: calc(
 .calnav { display: flex; align-items: center; justify-content: space-between; gap: var(--sp3); margin: 0 0 var(--sp3); }
 .calnav h2 { font-size: 25px; margin: 0; text-align: center; flex: 1; }
 .calnav .btn { min-width: 44px; }
-/* .calmore: events of the month whose day is not set yet ("NET January"), above the grid */
+/* .calmore: events of the month whose day is not set yet ("NET January"), under the grid */
 .calmore { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp2); margin: 0 0 var(--sp3); }
 .calmore > .lbl { margin-right: var(--sp2); }
 .calmore .cg-e { width: auto; max-width: 300px; margin: 0; }
 .calmore + .caldetail { margin-bottom: var(--sp3); border: 1px solid var(--line); border-radius: var(--r-sm); }
+.calgrid ~ .calmore { margin-top: var(--sp4); }
 .calgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-left: 1px solid var(--line); border-top: 1px solid var(--line);
   border-radius: var(--r-sm); overflow: hidden; }
 .calgrid > .cg-h { padding: 8px; background: var(--deep); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -1725,6 +1738,8 @@ dialog.dlg.photo-dlg { width: min(1100px, calc(100vw - 24px)); max-height: calc(
 .calgrid > .cg-d { position: relative; min-width: 0; min-height: 132px; padding: 6px 8px 8px; border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line); background: var(--card); }
 .calgrid > .cg-out { background: var(--bg); }
+.calgrid > .cg-past .cg-e { opacity: .62; }
+.calgrid > .cg-past .cg-e:hover, .calgrid > .cg-past .cg-e[aria-expanded="true"] { opacity: 1; }
 .calgrid > .cg-today { box-shadow: inset 0 0 0 2px var(--brass-dim); }
 .calgrid > .cg-sel { background: var(--card2); box-shadow: inset 0 0 0 2px var(--brass); }
 .calgrid .cg-n { display: inline-flex; align-items: center; min-height: 26px; padding: 0 8px; margin: 0 -8px; border: 0; background: none;
@@ -1754,6 +1769,30 @@ dialog.dlg.photo-dlg { width: min(1100px, calc(100vw - 24px)); max-height: calc(
 .caldetail .cd-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp3); margin-bottom: var(--sp2); }
 .caldetail .cd-head h3 { margin: 0; font-size: 19px; }
 .caldetail .evlist > li { padding-top: var(--sp3); }
+#evMonth > .caption, .calgrid + .caption { margin-top: var(--sp3); }
+/* .calagenda: the month's events as a list under the grid, on phones only (the days there show dots) */
+.calagenda { display: none; }
+@media (max-width: 760px) { .calagenda { display: block; margin-top: var(--sp5); } }
+/* .evbox: a scrolling list of events by month (the calendar's List view), with the month headings kept in view */
+.scrollbox.evbox { padding: 0 var(--sp5) var(--sp3); border: 1px solid var(--line); border-radius: var(--r); }
+.evbox > .monthhead { position: sticky; top: 0; z-index: 2; margin: 0; padding: var(--sp4) 0 var(--sp2); background: var(--deep); }
+.evbox > .evlist + .monthhead { margin-top: var(--sp3); }
+@media (max-width: 600px) { .scrollbox.evbox { padding: 0 var(--sp3) var(--sp3); } }
+/* .evtools: the calendar's toolbar: a wide search, the view, the count and the calendar button; on phones the search
+   fills the line */
+.evtools > input[type="search"] { flex: 1 1 260px; max-width: 420px; }
+.evtools > .evpast { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
+.evtools > .evpast[hidden] { display: none; }
+.evtools > #evCount { min-width: 7.5em; text-align: right; }
+/* .evnote: the calendar's line above the filters ("Next launch: …"), with room kept for its text, so nothing moves when
+   it changes from "Loading the calendar…" */
+.notice.evnote { min-height: 60px; align-items: center; }
+@media (max-width: 1000px) { .notice.evnote { min-height: 84px; } }
+@media (max-width: 600px) { .notice.evnote { min-height: 108px; } }
+@media (max-width: 340px) { .notice.evnote { min-height: 132px; } }
+@media (max-width: 600px) { .evtools > input[type="search"] { flex-basis: 100%; max-width: none; } .evtools > .grow { display: none; } }
+/* a time that stays on one line ("6:38 am") */
+.evlist .nw { white-space: nowrap; }
 @media (min-width: 761px) and (max-width: 1100px) { .calgrid .cg-e > i { display: block; } .calgrid .cg-e > span { display: none; } }
 @media (max-width: 760px) {
   .calgrid > .cg-h { letter-spacing: 0; padding: 8px 2px; }
@@ -1762,7 +1801,8 @@ dialog.dlg.photo-dlg { width: min(1100px, calc(100vw - 24px)); max-height: calc(
   .calgrid .cg-e, .calgrid .cg-more { display: none; }
   .calgrid .cg-dots { position: absolute; left: 8px; right: 6px; bottom: 7px; display: flex; flex-wrap: wrap; gap: 3px; pointer-events: none; }
   .calgrid .cg-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
-  .calnav h2 { font-size: 20px; }
+  .calnav h2 { font-size: 19px; white-space: nowrap; }
+  .calnav { gap: var(--sp2); }
   .caldetail { padding: var(--sp4) var(--sp4); }
 }
 @media (prefers-reduced-motion: no-preference) { :is(.calgrid, .calmore) .cg-e { transition: background-color .15s var(--ease); } }

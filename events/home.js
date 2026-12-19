@@ -6,7 +6,7 @@
 // Data updates job runs) or cannot be read, and is replaced by the countdown once real events arrive. The figures change every second; screen readers hear one line
 // a minute (#nlSay, aria-live). Nothing moves with "Reduce motion": the figures change in place, with no animation.
 import { loadEvents, showSample, nextLaunch, clockMode, split, p2, clockWords, whenText, netText, operatorText,
-  agencyBadges, statusPill, typeTag, esc, icsEvent, exact, timeText, past, safeUrl, STALE_MS } from './events.js';
+  agencyBadges, statusPill, typeTag, esc, icsEvent, exact, timeText, past, safeUrl, cleanPad, STALE_MS } from './events.js';
 import { downloadIcs } from '../shared/ics.js';
 
 const $ = (id) => document.getElementById(id);
@@ -48,7 +48,7 @@ function render(data) {
   const links = { webcast: safeUrl(e.links && e.links.webcast), official: safeUrl(e.links && e.links.official) }, src = e.source && safeUrl(e.source.url);
   const when = exact(e) ? `Liftoff <b>${esc(whenText(e, false))}</b> your time · ${esc(timeText(e.t, true))}${e.window_end ? ` · window until ${esc(timeText(Date.parse(e.window_end), true))}` : ''}`
     : `No earlier than <b>${esc(whenText(e, true, true))}</b>`;
-  const facts = [['Rocket', e.rocket], ['Pad', e.pad], ['Operator', operatorText(e)]].filter((f) => f[1]);
+  const facts = [['Rocket', e.rocket], ['Pad', cleanPad(e.pad)], ['Operator', operatorText(e)]].filter((f) => f[1]);
   const stale = now - data.updated > STALE_MS ? '<p class="small">Times may have changed since the calendar was last updated.</p>' : '';
   $('nlBoard').innerHTML = `
     <div class="lb-main">
