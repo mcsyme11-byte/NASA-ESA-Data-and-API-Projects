@@ -10,7 +10,8 @@ How NASA and ESA Data Projects is built, the decisions made so far, and how to r
   the README road plan, `CORE-RULES.md`, `NO-AI-SLOP.md`). This repository's own rules win, except that CMGitR's
   safety, privacy, confidentiality and accuracy rules are the minimum. The Project Record's cover band is Deep indigo
   (`1E1B45`, `COVER` in `docs/record/build_record.js`), the colour CMGitR assigns to this project; the rest of the
-  record keeps the shared navy and brass.
+  record keeps the shared navy and brass. The page check also covers 600 and 820 px, and the wording check refuses
+  the AI-slop patterns of CMGitR's `NO-AI-SLOP.md` in pages and documents.
 - **Decided Nov 20, 2026 (documents):** every document made for the project or the developer is kept in the
   repository, in `docs/documents/` with its source, also once it is finished with (`docs/documents/README.md`).
 - **Decided Nov 19, 2026 (the credit and patch on every file):** every document and file of code in the repository

@@ -154,6 +154,9 @@ collisions, Cleaning up; see `orbit-watch/README.md`).
   three debris clouds published as groups, and the heights chart counts everything.
 - [ ] Spacecraft map (its owner): its Earth-orbit fleet switch to link to Orbit Watch. (CelesTrak's CSV, for
   six-digit catalogue numbers, is read since Nov 19, 2026.)
+- [ ] Close calls and collisions (`collisions.html`): a layout shift of 0.151 at 600 px, a width checked since
+  Dec 20, 2026: a panel shrinks from 317 to 278 px and the order buttons (`#owOrder`) move 61 px as the data
+  arrives (`dev/known_issues.json`; handoff of Dec 20, 2026).
 - [ ] Possible later: "Can I see it tonight?" for any object (Sky Finder predicts passes of the space stations only).
 
 **5b. Space Weather (`space-weather/`)**: live since Nov 17, 2026

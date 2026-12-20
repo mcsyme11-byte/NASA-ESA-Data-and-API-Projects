@@ -7,6 +7,13 @@
       "owner": "Planetary Maps",
       "since": "2026-12-11",
       "why": "At 375 px the stats (#pmStats) grow from 265 to 291 px and a panel shrinks as the data arrives (layout shift 0.128). It is on main before the NGS change of Dec 11, 2026 and is handed to the Planetary Maps chat (docs/handoffs/2026-12-11 - Data and Publishing - Planetary Maps - layout shift on phones.md)."
+    },
+    {
+      "page": "orbit-watch/collisions.html",
+      "check": "layout-shift",
+      "owner": "Orbit Watch",
+      "since": "2026-12-20",
+      "why": "At 600 px (a width the page check covers since Dec 20, 2026) a panel shrinks from 317 to 278 px and the order buttons (#owOrder) move 61 px as the data arrives (layout shift 0.151); 820 px and the other widths pass. Handed to the Orbit Watch chat (docs/handoffs/2026-12-20 - General - Orbit Watch - layout shift at 600 px.md)."
     }
   ]
 }

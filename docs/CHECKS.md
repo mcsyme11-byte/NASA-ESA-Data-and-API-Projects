@@ -46,7 +46,7 @@ All five pass with no problems (GitHub runs them after every push; run them by h
 ```
 python3 dev/check_html.py       # the structure of every page's HTML: no link or button inside another, no misnested
                                 # or unclosed tag, no id used twice, alt text on every picture (since Dec 3, 2026)
-python3 dev/check_wording.py    # professional wording, no personal details, no keys
+python3 dev/check_wording.py    # professional wording, no AI slop, no personal details, no keys
 python3 dev/check_styles.py     # shared components only, no page styles, one version tag, project tab bars
 python3 dev/check_docs.py       # every place below names every live project; roadmap shape; links between documents;
                                 # every page's preview card tags (dev/build_social.py --check); the credit and patch
@@ -82,7 +82,7 @@ wording, the descriptions and the dates are read by hand in all of them.
 
 ## Step 3. The page check
 
-`dev/check_pages.py` opens every page and view in a real browser at 320, 375, 390, 768, 1024, 1280 and 1440 px, with
+`dev/check_pages.py` opens every page and view in a real browser at 320, 375, 390, 600, 768, 820, 1024, 1280 and 1440 px, with
 other sites out of reach, and reports pages wider than the screen, text cut off or running off the screen, chart
 labels cut off, text on top of text, small tap targets on phones, missing names and labels, script errors and missing
 files. It writes a screenshot of every page.

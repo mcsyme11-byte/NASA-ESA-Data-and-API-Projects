@@ -8,7 +8,7 @@ instructions below name every live project and tool.
 
 ## Setting up the project
 
-1. In Claude, the project is named **NASA/ESA Data and API Projects (NEDAP)**.
+1. In Claude, the project is named **NEDAP** (the short name, since Dec 20, 2026; earlier "NASA/ESA Data and API Projects (NEDAP)").
 2. Paste the description and the instructions below into the project's settings.
 3. One chat per area, each with this GitHub repository attached:
    - **General:** general questions, the home page, navigation, the footer, the shared look (`shared/`), the Learn
@@ -27,7 +27,7 @@ instructions below name every live project and tool.
 ## Project name and description
 
 ```
-NASA/ESA Data and API Projects (NEDAP)
+NEDAP
 ```
 
 ```

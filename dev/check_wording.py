@@ -2,7 +2,7 @@
 # NASA and ESA Data Projects · the wording and secrets check · © 2026 Malcolm Syme · mcsyme11@gmail.com
 #
 # Checks the repository against CLAUDE.md's rules: neutral wording ("the developer", never a first name on its own),
-# no chat narrating its own work, no chat tone, no personal paths or user names, and no NASA API key in any file (the repository is
+# no chat narrating its own work, no chat tone, no AI slop in pages and documents, no personal paths or user names, and no NASA API key in any file (the repository is
 # public). Run by GitHub after every push (.github/workflows/checks.yml) and by hand:
 #   python3 dev/check_wording.py        (exit 1 lists every problem)
 # Left out on purpose: docs/CLAUDE-PROJECT-SETUP.md (the Claude project's instructions, kept word for word).
@@ -11,6 +11,7 @@ import os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEXT = ('.md', '.txt', '.py', '.js', '.mjs', '.html', '.css', '.yml', '.yaml', '.sh', '.json', '.csv', '.svg',
         '.ipynb', '.example', '.gitignore')
+SLOP_TEXT = ('.md', '.html', '.txt')   # the AI-slop rule reads pages and documents only
 SKIP_DIRS = ('node_modules/', '.git/', 'shared/vendor/')   # vendor: third-party libraries, copied unchanged
 SKIP_FILES = {'dev/check_wording.py',            # it names the patterns it looks for
               'docs/record/build.sh',            # the record's own personal-details check names the same patterns
@@ -29,6 +30,12 @@ RULES = [
                              r"hope this helps|let me know|sounds good)\b|^\s*(hi|hey|hello)\b"), {'CLAUDE.md'}),
     # personal paths and user names
     ('personal path', re.compile(r'(?i)\bmcsym\b|C:\\Users\\(?!Pilot\\|User\\)|/Users/(?!user/)|/home/(?!claude/|user/)'), set()),
+    # AI slop in pages and documents (decided Dec 20, 2026; the banned patterns of CMGitR's NO-AI-SLOP.md, section 2)
+    ('AI slop', re.compile(r"(?i)\b(pivotal|a testament to|plays an? (vital|crucial|key|pivotal) role|lasting impact|"
+                           r"breathtaking|seamless(ly)?|cutting-edge|state-of-the-art|game-chang(ing|er)|nestled|"
+                           r"rich heritage|robust|it'?s worth noting|it is worth noting|experts say|studies show|"
+                           r"widely regarded|in conclusion|as an ai)\b|(^|[.!?]\s+|^\s*[-*]\s+)(moreover|furthermore|"
+                           r"additionally|overall),|\bcertainly!"), set()),
     # a NASA API key (a long letters-and-digits value given to api_key / NASA_API_KEY); DEMO_KEY is fine
     ('API key', re.compile(r'(?i)(api_key|nasa_api_key|apikey)\s*["\']?\s*[=:]\s*["\']?(?!DEMO_KEY|your_key_here)[A-Za-z0-9]{30,}'), set()),
 ]
@@ -55,6 +62,8 @@ def main():
             for name, rx, allowed in RULES:
                 # data files hold real names (a place called Malcolm Island); only keys are checked in them
                 if f in allowed or ('/data/' in '/' + f and name != 'API key'):
+                    continue
+                if name == 'AI slop' and not f.endswith(SLOP_TEXT):
                     continue
                 if rx.search(line):
                     shown = line.strip()[:140] if name != 'API key' else '(value hidden)'

@@ -9,6 +9,12 @@
   everything else.
 - The Project Record's cover band is Deep indigo (`1E1B45`), the project's colour in CMGitR; the rest of the record
   is unchanged.
+- The page check (`dev/check_pages.py`) also opens every page at 600 and 820 px, the widths in CMGitR's format checks;
+  the first run found one layout shift, on Orbit Watch's Close calls and collisions page at 600 px, handed to that
+  chat and listed in `dev/known_issues.json`.
+- The wording check (`dev/check_wording.py`) refuses the AI-slop patterns of CMGitR's `NO-AI-SLOP.md` in pages and
+  documents (inflated or advert words, filler transitions, vague sources); none were found.
+- The Claude project is named "NEDAP" in `docs/CLAUDE-PROJECT-SETUP.md`, as it is in Claude.
 
 ## December 19, 2026 — Space events: the formatting check
 

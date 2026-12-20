@@ -250,7 +250,8 @@ colours, type and buttons.
 
 ## 8. Screen sizes
 
-Everything must look right at 320, 375, 390 (phones), 768, 1024 (tablets), 1280 and 1440 (computers).
+Everything must look right at 320, 375, 390 (phones), 600 (large phones), 768, 820, 1024 (tablets), 1280 and 1440
+(computers). 600 and 820 px were added on Dec 20, 2026, to match CMGitR's format checks.
 
 ## 9. Accessibility
 

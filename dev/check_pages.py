@@ -38,7 +38,7 @@
 # FAILDATA=404 the site's own data files fail too. Screenshots of every page land in the output folder.
 #
 #   pip install playwright && python3 -m playwright install chromium     (once)
-#   python3 dev/check_pages.py                         every page at 320, 375, 390, 768, 1024, 1280 and 1440 px
+#   python3 dev/check_pages.py                         every page at 320, 375, 390, 600, 768, 820, 1024, 1280 and 1440 px
 #   python3 dev/check_pages.py --widths 320,1280       chosen widths
 #   python3 dev/check_pages.py --only orbit-watch      pages whose address contains the text (several: a,b; the home page: home)
 #   python3 dev/check_pages.py --out /tmp/pages        where the screenshots and report.json go (default /tmp/nedap-pages)
@@ -51,7 +51,7 @@ from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHANGED = False
-WIDTHS = [320, 375, 390, 768, 1024, 1280, 1440]
+WIDTHS = [320, 375, 390, 600, 768, 820, 1024, 1280, 1440]   # 600 and 820 since Dec 20, 2026 (CMGitR's format checks)
 LIGHT_WIDTHS = (375, 1280)          # light mode (Dec 1, 2026) is checked at a phone and a computer width
 THEMES = "both"
 # budgets (Nov 18, 2026): layout shift as a page loads (Google's "good" limit is 0.1), and what a page loads on
