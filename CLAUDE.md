@@ -55,6 +55,7 @@ next and every pending to-do), `docs/DATA-SOURCES.md` (APIs, keys, limits) and t
 to that chat, if any (its confirmed answers at the top override older notes; a handoff addressed to another chat is
 not an instruction to this one). Work on one project at a time, in that project's chat,
 inside its own folder.
+Also read the CMGitR baseline (mcsyme11-byte/CMGitR): README road plan, CORE-RULES.md, NO-AI-SLOP.md. This repository's own rules win, except that CMGitR's safety, privacy, confidentiality and accuracy rules are the minimum. (Decided Dec 20, 2026.)
 
 ## Standing rules
 

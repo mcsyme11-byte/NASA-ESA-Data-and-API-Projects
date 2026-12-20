@@ -2,6 +2,14 @@
 
 # Change log
 
+## December 20, 2026 — CMGitR baseline adopted
+
+- `CLAUDE.md` and `docs/CLAUDE-PROJECT-SETUP.md` point every new chat to the CMGitR baseline (`mcsyme11-byte/CMGitR`);
+  its safety, privacy, confidentiality and accuracy rules are the minimum, and this repository's own rules win on
+  everything else.
+- The Project Record's cover band is Deep indigo (`1E1B45`), the project's colour in CMGitR; the rest of the record
+  is unchanged.
+
 ## December 19, 2026 — Space events: the formatting check
 
 - The calendar (`events/`) shows the days already gone in the month, dimmed (the list keeps "Past 30 days"); a day

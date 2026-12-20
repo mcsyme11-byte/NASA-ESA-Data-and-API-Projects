@@ -90,6 +90,7 @@ const LEFT_OUT = [
 
 // ------------------------------------------------------------------------------------------------ look
 const NAVY = '141B26', NAVY2 = '24314A', BRASS = '9A7A3C', BRASS_SOFT = 'E8DDC4', INK = '1D222B', MUTED = '5E6775', ZEBRA = 'F7F4EC', CODEBG = 'F3F1EA', RULE = 'C8B58A';
+const COVER = '1E1B45';   // the cover band: Deep indigo, NEDAP's colour in CMGitR's modules/project-record/COLOURS.md (decided Dec 20, 2026)
 const SERIF = 'Georgia', MONO = 'Consolas';
 const PAGE_W = 12240, PAGE_H = 15840, MARGIN = 1300, CONTENT_W = PAGE_W - 2 * MARGIN;
 
@@ -351,12 +352,12 @@ function longDate(iso) {
 }
 
 function cover() {
-  const band = (text, opts) => new D.Paragraph({ shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' }, indent: { left: -MARGIN, right: -MARGIN }, ...opts,
+  const band = (text, opts) => new D.Paragraph({ shading: { type: D.ShadingType.CLEAR, fill: COVER, color: 'auto' }, indent: { left: -MARGIN, right: -MARGIN }, ...opts,
     children: text ? [new D.TextRun(text)] : [] });
   const p = (children, opts = {}) => new D.Paragraph({ ...opts, children });
   return [
     band('', { spacing: { before: 0, after: 0, line: 240, lineRule: D.LineRuleType.AUTO } }),
-    new D.Paragraph({ shading: { type: D.ShadingType.CLEAR, fill: NAVY, color: 'auto' }, indent: { left: -MARGIN, right: -MARGIN }, spacing: { before: 0, after: 0 },
+    new D.Paragraph({ shading: { type: D.ShadingType.CLEAR, fill: COVER, color: 'auto' }, indent: { left: -MARGIN, right: -MARGIN }, spacing: { before: 0, after: 0 },
       children: [new D.TextRun({ text: '      NASA AND ESA DATA PROJECTS', color: 'C0A062', size: 22, characterSpacing: 120, font: SERIF })] }),
     band('', { spacing: { before: 0, after: 0, line: 900, lineRule: D.LineRuleType.AUTO } }),
     // the NEDAP mission patch (brand/patch/, since Nov 17, 2026)

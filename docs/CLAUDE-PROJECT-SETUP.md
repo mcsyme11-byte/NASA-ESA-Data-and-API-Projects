@@ -82,6 +82,9 @@ docs/ROADMAP.md, docs/DATA-SOURCES.md, docs/DESIGN.md, docs/DATA-UPDATES.md
 and the latest file in docs/handoffs/ addressed to that chat. The repo is the source of truth for
 code, decisions and the to-do list. A repo-wide or site-wide check follows
 docs/CHECKS.md step by step.
+Also read the CMGitR baseline (mcsyme11-byte/CMGitR): README road plan,
+CORE-RULES.md, NO-AI-SLOP.md. This repository's own rules win, except that
+CMGitR's safety, privacy, confidentiality and accuracy rules are the minimum.
 
 Standing rules:
 - When Malcolm asks a question ("why...", "what do you think?"), answer it only.
