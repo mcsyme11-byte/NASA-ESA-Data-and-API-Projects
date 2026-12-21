@@ -2,6 +2,15 @@
 
 # Handoff, Dec 20, 2026: General to Orbit Watch — layout shift at 600 px
 
+Received 2026-12-20 (Orbit Watch).
+
+Done 2026-12-20 (Orbit Watch): the cause was the shared scripts, not the data. At 600 px the heading's link button
+(added by `shared/footer.js`) left no room beside the heading for the order buttons, which wrapped to a second line,
+and `shared/reload.js` turned the panel's reload button into its small form, 14 px shorter. The order buttons now sit
+in a `.toolbar` row of their own under the heading, and the reload button is written in its final form in the HTML.
+The page is laid out the same with and without its scripts; the page check passes at every width (11 views, three runs
+at 600 and 820 px). The known issue and the roadmap item are removed.
+
 ## Confirmed
 - Dec 20, 2026: the page check (`dev/check_pages.py`) covers 600 and 820 px as well, to match CMGitR's format
   checks (`docs/CHECKS.md`, step 3; `docs/DESIGN.md`, section 8).

@@ -61,14 +61,18 @@
     </header>
 
     <section class="section" aria-labelledby="hClose">
-      <div class="section-head sub"><div><div class="kicker">The next seven days</div><h2 id="hClose">The closest predicted passes</h2></div>
+      <div class="section-head sub"><div><div class="kicker">The next seven days</div><h2 id="hClose">The closest predicted passes</h2></div></div>
+      <!-- the order buttons sit in their own row, so the heading's link button (added by shared/footer.js) never pushes them to a second line as the page starts (Dec 20, 2026) -->
+      <div class="toolbar">
+        <span class="lbl">Order</span>
         <div class="seg" role="group" aria-label="Order" id="owOrder">
           <button type="button" data-o="byRange" aria-pressed="true">Closest</button>
           <button type="button" data-o="byProb" aria-pressed="false">Most likely to hit</button>
         </div>
       </div>
       <div class="panel">
-        <div class="ph"><h3 id="owCloseTitle">The 15 closest passes</h3><button class="reload small" type="button" id="owCloseReload">Reload the close approaches</button><span class="aside" id="owCloseAside">passes within 5 km · predictions, copied twice a day</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
+        <!-- the reload button is written in the form shared/reload.js gives it, so the panel head keeps its height -->
+        <div class="ph"><span class="phtitle"><h3 id="owCloseTitle">The 15 closest passes</h3><span class="reloader"><button class="reload small" type="button" id="owCloseReload" title="Reload the close approaches"><span class="sr">Reload the close approaches</span></button></span></span><span class="aside" id="owCloseAside">passes within 5 km · predictions, copied twice a day</span><span class="dlbar" role="group" aria-label="Download"><button class="dl" type="button" data-dl="csv">CSV</button></span></div>
         <div class="pb flush scrollbox" id="owClose" aria-busy="true">
           <!-- placeholder of the same size as the list (15 rows, as in fetch_orbits.py), so the page does not jump when it arrives -->
           <table class="table stack"><thead><tr><th>When</th><th>Object 1</th><th>Object 2</th><th class="r">Miss distance</th><th class="r">Speed between them</th><th class="r">Chance of hitting</th><th><span class="sr">Watch on the globe</span></th></tr></thead><tbody>

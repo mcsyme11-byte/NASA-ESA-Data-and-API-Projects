@@ -2,6 +2,14 @@
 
 # Change log
 
+## December 20, 2026 — Close calls no longer jumps at 600 px
+
+- Close calls and collisions (`orbit-watch/collisions.html`): the order buttons ("Closest", "Most likely to hit") sit
+  in a row of their own (`.toolbar`) under the heading, and the panel's reload button is written in the form
+  `shared/reload.js` gives it. At 600 px the shared scripts used to push the order buttons to a second line and
+  shorten the panel head as the page started (a layout shift of 0.151). The page is now laid out the same with and
+  without its scripts, and passes the page check at every width. The entry is removed from `dev/known_issues.json`.
+
 ## December 20, 2026 — CMGitR baseline adopted
 
 - `CLAUDE.md` and `docs/CLAUDE-PROJECT-SETUP.md` point every new chat to the CMGitR baseline (`mcsyme11-byte/CMGitR`);
