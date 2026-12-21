@@ -325,6 +325,10 @@ class CelesTrakDown(Exception):
     pass
 
 
+NOT_CARRIED_MAX = 4   # this many craft answered with 404 in one run: CelesTrak itself is taken as failing
+NAMES = {}            # catalogue key: name, for the log (filled in main)
+
+
 def celestrak(params):
     """One request; anything but HTTP 200 (or no answer) raises CelesTrakDown."""
     full = CELESTRAK + '?' + urllib.parse.urlencode(params)
@@ -401,9 +405,12 @@ def tles(wanted, src=None, old=None):
     catalogue number ("#43435"). `old`: the previous tle.json's entries by key. When CelesTrak stops answering, what
     was read in this run is kept, and the previous entry is used for each craft not reached (changed Nov 19, 2026:
     CelesTrak answers 404 for TESS, which it does not carry, and the whole file had been kept unchanged on every run).
-    Craft never found before (not in `old`) are asked for last, so such an answer comes after every other lookup."""
+    Craft never found before (not in `old`) are asked for last. Since Dec 21, 2026 an HTTP 404 for one craft's lookup
+    means only that CelesTrak no longer carries that craft (Suomi NPP after its reentry): it is logged by name, its
+    previous entry is kept, and the next craft is asked for. A 403, a timeout or any other error, or a 404 for
+    NOT_CARRIED_MAX craft in one run, is taken as CelesTrak failing, and no further request is made in the run."""
     old = old or {}
-    by_name, by_id, found, asking = {}, {}, {}, None
+    by_name, by_id, found, gone = {}, {}, {}, []
 
     def add(rows):
         for o in rows:
@@ -436,24 +443,32 @@ def tles(wanted, src=None, old=None):
             time.sleep(2)
         # not in any group: ask by name or by catalogue number, craft found in earlier runs first
         for key in sorted(wanted, key=lambda k: k not in old):
-            names, asking = wanted[key], key
+            names, missed = wanted[key], 0
             for n in names:
                 if key in found:
                     break
                 q = {'CATNR': n[1:]} if n.startswith('#') else {'NAME': n}
-                rows = omm_rows(celestrak({**q, 'FORMAT': 'csv'}))
+                try:
+                    rows = omm_rows(celestrak({**q, 'FORMAT': 'csv'}))
+                except CelesTrakDown as e:
+                    if str(e) != 'HTTP 404':
+                        raise
+                    missed += 1                                # this name or number only: try the craft's next one
+                    rows = []
                 exact = [o for o in rows if n.startswith('#') or o['OBJECT_NAME'].upper() == n.upper()]
                 if exact or len(rows) == 1:
                     found[key] = (exact or rows)[0]
                 time.sleep(2)
+            if key not in found and missed == len(names):
+                gone.append(key)
+                print('  %s (%s): not found at CelesTrak (HTTP 404), taken as no longer carried%s; the next craft is asked for'
+                      % (NAMES.get(key, key), key, '; its previous elements are kept' if key in old else ''))
+                if len(gone) >= NOT_CARRIED_MAX:
+                    raise CelesTrakDown('HTTP 404 for %d craft' % len(gone))
     except CelesTrakDown as e:
         kept = [k for k in wanted if k not in found and k in old]
-        if str(e) == 'HTTP 404' and asking and asking not in old and all(k in found or k not in old for k in wanted):
-            # a craft CelesTrak has never carried (TESS), asked after every other: not a failure of the source
-            print('  %s: not carried by CelesTrak (HTTP 404); lookups end here' % asking)
-        else:
-            print('  not found: CelesTrak stopped answering (%s); no further CelesTrak request this run; %d craft read, %d kept '
-                  'from the previous file' % (e, len(found), len(kept)))
+        print('  not found: CelesTrak stopped answering (%s); no further CelesTrak request this run; %d craft read, %d kept '
+              'from the previous file' % (e, len(found), len(kept)))
     out = {}
     for key, o in found.items():
         rec = {'name': o['OBJECT_NAME'], 'norad': o['NORAD_CAT_ID'], 'epoch': epoch_of(o).strftime('%Y-%m-%d %H:%M'), 'omm': o}
@@ -569,6 +584,7 @@ def main():
 
     print('CelesTrak:')
     wanted = {c['key']: c['src']['tle'] for c in cat if 'tle' in c['src']}
+    NAMES.update({c['key']: c['name'] for c in cat})
     try:
         try:
             with open(os.path.join(DATA, 'tle.json')) as fh:

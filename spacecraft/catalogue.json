@@ -2523,30 +2523,6 @@
    }
   },
   {
-   "key": "snpp",
-   "name": "Suomi NPP",
-   "agencies": [
-    "NASA",
-    "NOAA"
-   ],
-   "kind": "earth",
-   "launch": "2011-10-28",
-   "vehicle": "Delta II, Vandenberg",
-   "about": "A weather and climate satellite; its night-time camera shows city lights and fires.",
-   "timeline": [],
-   "links": [
-    {
-     "label": "NASA: Suomi NPP",
-     "url": "https://science.nasa.gov/mission/suomi-npp/"
-    }
-   ],
-   "src": {
-    "tle": [
-     "SUOMI NPP"
-    ]
-   }
-  },
-  {
    "key": "noaa20",
    "name": "NOAA-20",
    "agencies": [

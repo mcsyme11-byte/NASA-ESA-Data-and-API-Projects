@@ -5,6 +5,10 @@
 **For the General chat** (the solar system map, `spacecraft/catalogue.json` and `spacecraft/fetch_spacecraft.py`).
 When done, mark this file "Received and done" with the date.
 
+Received and done 2026-12-21 (General). Suomi NPP moved to `spacecraft/past.json` (reentered Dec 12, 2026,
+per NOAA NESDIS); a 404 for one craft is logged by name and the run goes on; the next Spacecraft data run checked
+(see the reply to the Data updates chat).
+
 ## The finding
 
 - The daily Data health check of Dec 21, 2026 (issue #11, "0 problems, 1 to review") lists the Spacecraft data log

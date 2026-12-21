@@ -1544,6 +1544,46 @@
    "rest": null,
    "size": "big",
    "crewed": true
+  },
+  {
+   "key": "snpp",
+   "name": "Suomi NPP",
+   "agencies": [
+    "NASA",
+    "NOAA"
+   ],
+   "kind": "earth",
+   "launch": "2011-10-28",
+   "vehicle": "Delta II, Vandenberg",
+   "ended": "2026-12-12",
+   "end_word": "reentered over the South Pacific",
+   "about": "A weather and climate satellite; its night-time camera showed city lights and fires.",
+   "end": "NOAA stopped sending out its data on November 2, 2026. From December 1 its orbit was lowered by about 600 km in ten engine burns, and on December 12, 2026 it reentered the atmosphere over a remote part of the South Pacific.",
+   "timeline": [
+    [
+     "2011-10",
+     "Launched"
+    ],
+    [
+     "2026-11",
+     "Its data stops being sent out"
+    ],
+    [
+     "2026-12",
+     "Lowered and reentered over the South Pacific"
+    ]
+   ],
+   "links": [
+    {
+     "label": "NOAA: Suomi NPP",
+     "url": "https://www.nesdis.noaa.gov/suomi-national-polar-orbiting-partnership-suomi-npp-satellite"
+    },
+    {
+     "label": "NASA: Suomi NPP",
+     "url": "https://science.nasa.gov/mission/suomi-npp/"
+    }
+   ],
+   "rest": null
   }
  ]
 }

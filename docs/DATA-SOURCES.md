@@ -805,8 +805,9 @@ archives to the Picture library. Checked with requests from GitHub's servers and
 
 ### Past missions' routes (Horizons), added Nov 14, 2026
 
-- `spacecraft/past.json` lists 35 past missions with Horizons ids, checked against the Horizons list of spacecraft
-  (`COMMAND='MB'`) on Nov 14, 2026. For each, the job asks Horizons once for the route from launch (or `route.from`)
+- `spacecraft/past.json` lists the past missions (36 since Dec 21, 2026), with Horizons ids checked against the
+  Horizons list of spacecraft (`COMMAND='MB'`) on Nov 14, 2026; an entry without `route` (Chandrayaan-1, and Suomi
+  NPP, which reentered on Dec 12, 2026 and was never followed by Horizons) has no route on the map. For each, the job asks Horizons once for the route from launch (or `route.from`)
   to the end (or `route.to`, the landing for the Mars landers and the arrival for orbiters whose orbits would only be
   a tangle at this scale), `STEP_SIZE='600'` (600 equal steps), relative to the Sun or, for missions near Earth and
   the Moon, to Earth; written to `spacecraft/data/routes.json` and kept while the mission's entry is unchanged.
@@ -839,6 +840,10 @@ archives to the Picture library. Checked with requests from GitHub's servers and
   for all 65 craft on Nov 19, 2026), for copies of `shared/sats.js` saved in browsers before the change. Each request
   is made once, with a 60-second limit; the first answer other than HTTP 200, or no answer, stops every further
   CelesTrak request in the run and `tle.json` keeps its previous copy (CelesTrak's usage policy, May 22, 2026).
+  **Changed Dec 21, 2026** (hand-off from the Data updates chat): an HTTP 404 for one craft's lookup means only that
+  CelesTrak no longer carries that craft (Suomi NPP, after its reentry on Dec 12, 2026). The log names the craft
+  ("not found at CelesTrak (HTTP 404), taken as no longer carried"), its previous entry is kept, and the next craft is
+  asked for; a 404 for four craft in one run, a 403, a timeout or any other error still stops the run's requests.
   `--from DIR` reads `DIR/active.csv` (saved by `orbit-watch/fetch_orbits.py --keep DIR`) instead of asking for the
   groups, so the active list is downloaded once per run of both scripts.
   Positions are worked out in the browser with SGP4 (satellite.js 7.2.0); low-orbit positions drift by kilometres a

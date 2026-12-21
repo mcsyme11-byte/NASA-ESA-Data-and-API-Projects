@@ -2,6 +2,14 @@
 
 # Change log
 
+## December 21, 2026 — Suomi NPP among the past missions
+
+- Suomi NPP moved from the live spacecraft (`spacecraft/catalogue.json`) to the past missions (`spacecraft/past.json`):
+  NOAA lowered it from Dec 1 and it reentered over the South Pacific on Dec 12, 2026 (NOAA NESDIS).
+- `spacecraft/fetch_spacecraft.py`: an HTTP 404 for one craft's CelesTrak lookup is logged by name as "no longer
+  carried" and the next craft is asked for; a 403, a timeout, another error or a 404 for four craft in one run still
+  stops the run's CelesTrak requests (hand-off from the Data updates chat, Dec 21, 2026).
+
 ## December 21, 2026 — Suomi NPP handed to General
 
 - The Data health check of Dec 21, 2026 listed a CelesTrak 404 in the Spacecraft data log. It is Suomi NPP, which
