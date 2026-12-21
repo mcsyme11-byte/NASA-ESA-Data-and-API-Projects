@@ -53,6 +53,7 @@ MU = 398600.8                                # km^3/s^2, WGS-72
 BIN, TOP = 50, 2000                          # height bands in low Earth orbit: 50 km wide, up to 2,000 km
 GEO_LO, GEO_HI = 35586, 35986                # the geostationary band: 35,786 km ± 200 km (mean height)
 KEEP_CLOSE = 15                              # rows kept in each SOCRATES list
+TOGETHER_KMS = 0.01                          # pairs closer in speed than 10 m/s move together (docked or in formation): left out
 
 
 class SourceError(Exception):
@@ -217,7 +218,7 @@ def read_elements(args, cat):
 # ---------------------------------------------------------------- close approaches
 def read_close(args, cat, made, on_globe):
     text = get(SOCRATES, 'sort-minRange.csv', args)
-    passes = []
+    passes, together = [], 0
     now = dt.datetime.now(dt.timezone.utc)
     for r in rows(text):
         a, b = (r.get('NORAD_CAT_ID_1') or '').strip(), (r.get('NORAD_CAT_ID_2') or '').strip()
@@ -228,6 +229,9 @@ def read_close(args, cat, made, on_globe):
         ms = epoch_ms(tca)
         if ms is None or ms < now.timestamp() * 1000 - 3600e3:
             continue                          # already past
+        if spd < TOGETHER_KMS:
+            together += 1                     # one craft docked to another (Soyuz at the ISS), or flying in formation:
+            continue                          # SOCRATES lists them at 0 m and 0 km/s, but they are not close calls
         one = lambda c, nm: {'id': int(c), 'name': nm.strip(), 'kind': kind_of(cat[int(c)]) if cat and int(c) in cat else ''}
         passes.append({'a': one(a, r.get('OBJECT_NAME_1') or ''), 'b': one(b, r.get('OBJECT_NAME_2') or ''),
                        'tca': ms, 'km': round(rng, 3), 'kms': round(spd, 3), 'p': prob,
@@ -236,10 +240,12 @@ def read_close(args, cat, made, on_globe):
         raise SourceError('sort-minRange.csv: no passes still to come')
     by_range = sorted(passes, key=lambda p: (p['km'], p['tca']))[:KEEP_CLOSE]
     by_prob = sorted((p for p in passes if p['p'] > 0), key=lambda p: (-p['p'], p['tca']))[:KEEP_CLOSE]
-    print(f'  close approaches: {len(passes):,} still to come; kept {len(by_range)} by distance, {len(by_prob)} by chance')
-    return {'source': 'CelesTrak SOCRATES Plus, celestrak.org', 'made': made, 'screened': len(passes),
+    print(f'  close approaches: {len(passes):,} still to come ({together} pairs moving together left out); '
+          f'kept {len(by_range)} by distance, {len(by_prob)} by chance')
+    return {'source': 'CelesTrak SOCRATES Plus, celestrak.org', 'made': made, 'screened': len(passes), 'together': together,
             'byRange': by_range, 'byProb': by_prob,
-            'note': 'Predicted closest approaches within 5 km over the next seven days, from published orbital elements.'}
+            'note': 'Predicted closest approaches within 5 km over the next seven days, from published orbital elements; '
+                    'pairs moving together (docked or in formation, under 10 m/s apart) are left out.'}
 
 
 def main():

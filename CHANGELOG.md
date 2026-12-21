@@ -2,6 +2,14 @@
 
 # Change log
 
+## December 20, 2026 — Close calls leaves out docked spacecraft
+
+- `orbit-watch/fetch_orbits.py` leaves out the pairs SOCRATES Plus lists that move together, less than 10 m/s apart:
+  spacecraft docked to each other (Soyuz, Progress and Crew Dragon at the ISS) or flying in formation. SOCRATES gives
+  them a miss of 0 m and a chance of 1 in 1, and on Dec 20, 2026 they filled every row of both lists on Close calls.
+  They are counted in `close.json` as `together`. The page's "How to read this" says so, and `docs/DATA-SOURCES.md`
+  records it.
+
 ## December 20, 2026 — Close calls no longer jumps at 600 px
 
 - Close calls and collisions (`orbit-watch/collisions.html`): the order buttons ("Closest", "Most likely to hit") sit

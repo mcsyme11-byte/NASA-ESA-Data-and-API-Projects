@@ -907,6 +907,10 @@ this site's files, apart from NASA GIBS for the Earth's picture on the globe.
   `MAX_PROB` (the largest collision probability the prediction allows), `DILUTION` (km).
 - **Written to** `orbit-watch/data/close.json`: the 15 closest passes still to come and the 15 with the largest
   `MAX_PROB`, with each object's kind and whether both are on the globe (for the replay link).
+- **Pairs moving together (found Dec 20, 2026):** SOCRATES lists spacecraft docked to each other (for example Soyuz,
+  Progress and Crew Dragon at the ISS's Nauka module) as passes at 0 km and 0 km/s with `MAX_PROB` 1, and they can fill
+  both lists. `fetch_orbits.py` leaves out every pair with a relative speed under 0.01 km/s (10 m/s; docked or flying in
+  formation) and counts them in `together`; `screened` counts the rest.
 - **Credit:** "CelesTrak SOCRATES Plus".
 
 ### NASA Orbital Debris Program Office, checked Nov 17, 2026
