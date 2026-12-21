@@ -2,6 +2,13 @@
 
 # Change log
 
+## December 21, 2026 — Suomi NPP handed to General
+
+- The Data health check of Dec 21, 2026 listed a CelesTrak 404 in the Spacecraft data log. It is Suomi NPP, which
+  NOAA brought down for reentry in December 2026; the 404 also ended the run's later CelesTrak lookups. Handed to
+  General (`docs/handoffs/2026-12-21 - Data updates - General - Suomi NPP reentered.md`) and listed in
+  `docs/ROADMAP.md`, section 4.
+
 ## December 20, 2026 — Close calls leaves out docked spacecraft
 
 - `orbit-watch/fetch_orbits.py` leaves out the pairs SOCRATES Plus lists that move together, less than 10 m/s apart:

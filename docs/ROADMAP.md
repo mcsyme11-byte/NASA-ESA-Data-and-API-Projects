@@ -129,6 +129,10 @@ one GitHub issue labelled `data-health`.
 - [ ] Developer decision: add a step to the Spacecraft data job that runs `node dev/check_accuracy.mjs` before the
   data is saved and keeps the previous `positions.json` when it finds something not already known (the zero
   positions of Dec 9, 2026 were saved because the data guard does not look at positions).
+- [ ] General (for its chat; handoff of Dec 21, 2026, "Suomi NPP reentered"): Suomi NPP reentered in December 2026
+  and CelesTrak answers 404 for it; the map still draws it from elements of Dec 13, 2026, and the 404 ends every
+  later CelesTrak lookup of the Spacecraft data run (TDRS 10 kept from the previous file). Remove the craft from the
+  live catalogue and log a 404 for one craft as "no longer carried" instead of stopping.
 - [ ] General (for its chat; return handoff of Dec 17, 2026, marked done): the home page weighs about 2,486 kB
   with the real events file, against the page check's 2,500 kB budget.
 
