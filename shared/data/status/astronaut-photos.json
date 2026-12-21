@@ -4,11 +4,9 @@
  "last_data_change": "2026-12-17T07:43:45Z",
  "sources": {
   "astronaut-photos": {
-   "state": "failed",
-   "since": "2026-12-21T07:51:32Z",
-   "note": "",
-   "run": "https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects/actions/runs/50753329556",
-   "fails": 1
+   "state": "ok",
+   "since": "2026-12-21T17:13:32Z",
+   "note": ""
   },
   "checks": {
    "state": "ok",
