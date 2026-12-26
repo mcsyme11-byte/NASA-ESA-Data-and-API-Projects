@@ -1,7 +1,7 @@
 {
  "job": "space-events-data",
  "workflow": ".github/workflows/space-events-data.yml",
- "last_data_change": "2026-12-26T16:41:42Z",
+ "last_data_change": "2026-12-26T19:41:41Z",
  "sources": {
   "checks": {
    "state": "ok",
