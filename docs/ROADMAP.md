@@ -227,8 +227,8 @@ places and pays for every order.
 - [ ] NGS: the sky check confirmed at aiming (the developer's review of the site photos on Dec 6, 2026 found at least
   one GOES satellite in view; the site details are not published), and the cable route measured on installation day.
 - [ ] NGS: the order (the developer orders and pays), from `ground-station/BUDGET.md` (priced Dec 4, 2026; about
-  CA$3,630–3,710 with the mini PC, the furnace-room shelf, the USB cables and the larger conduit of Dec 7, 2026, and the
-  prices of Dec 11, 2026, or about CA$3,340–3,420 with savings option A; the shelf is bought locally; the mini PC's price is confirmed on the day of ordering): replace each estimate with a confirmed price;
+  CA$3,600–3,680 with the mini PC, the furnace-room shelf, the USB cables and the larger conduit of Dec 7, 2026, and the
+  prices of Dec 11, 2026 and Halibut's 10% discount of Dec 27, or about CA$3,320–3,400 with savings option A; the shelf is bought locally; the mini PC's price is confirmed on the day of ordering): replace each estimate with a confirmed price;
   the reply of Uputronics (which preamp, stock,
   shipping), asked Dec 4, 2026 (Nooelec answered on the SAWbird temperature on Dec 7, Halibut Electronics on the EggNOGS
   on Dec 11: USD, ships to Canada); order the dish once the

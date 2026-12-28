@@ -2,6 +2,11 @@
 
 # Change log
 
+## December 27, 2026 — NGS: Halibut's student discount
+
+- `ground-station/BUDGET.md` and `docs/ROADMAP.md` (section 7): the two EggNOGS kits 10% off (Halibut Electronics,
+  Dec 27, 2026), CA$114.06 each; first order about CA$3,600–3,680 (about CA$3,320–3,400 with option A).
+
 ## December 21, 2026 — Suomi NPP among the past missions
 
 - Suomi NPP moved from the live spacecraft (`spacecraft/catalogue.json`) to the past missions (`spacecraft/past.json`):

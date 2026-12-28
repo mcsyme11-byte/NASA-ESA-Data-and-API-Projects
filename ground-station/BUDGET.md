@@ -15,14 +15,14 @@ not decide choices.
 | Discovery Dish (dish and mount) | Mouser Canada | 392-DISCOVERY-DISH01 | CA$185.76 | 185.76 | 101 in stock |
 | L-band weather feed (with 6 m of LMR-240-equivalent coax) | Mouser Canada | 392-DISCOVERY-LBAND1 | CA$166.32 | 166.32 | Out of stock; 143 expected Dec 11, 2026 |
 | Diamond DP-KE137 QFH antenna (127–139 MHz) | Ham Radio Outlet (US) | DPKE137 | US$310.95 | 442.79 | A Canadian seller to be checked, to save shipping and duty |
-| EggNOGS kit, 145.9 MHz phasing board, Type-F connector (ISS) | Halibut Electronics | EggNOGS | US$79.00 + US$10.00 | 126.74 | Confirmed by Halibut on Dec 11, 2026: prices in USD; ships to Canada (about one to two weeks; cost shown at checkout; import taxes paid by the buyer); a refund if a kit fails from the cold |
-| EggNOGS kit, 436.5 MHz phasing board, Type-F connector (SatNOGS) | Halibut Electronics | EggNOGS | US$79.00 + US$10.00 | 126.74 | As above |
+| EggNOGS kit, 145.9 MHz phasing board, Type-F connector (ISS) | Halibut Electronics | EggNOGS | US$79.00 + US$10.00, less 10% | 114.06 | 10% off with a coupon from Halibut (Dec 27, 2026; was CA$126.74). Confirmed by Halibut on Dec 11, 2026: prices in USD; ships to Canada (about one to two weeks; cost shown at checkout; import taxes paid by the buyer); a refund if a kit fails from the cold |
+| EggNOGS kit, 436.5 MHz phasing board, Type-F connector (SatNOGS) | Halibut Electronics | EggNOGS | US$79.00 + US$10.00, less 10% | 114.06 | As above |
 | RTL-SDR Blog V4L, dongle only, ×4 | rtl-sdr.com | V4L | 4 × US$37.95 | 216.16 | Ships from China; 2–4 weeks or more; the buyer pays any duties |
 | Nooelec SAWbird NOAA (137 MHz LNA, 20 dB, about 80 mA) | Nooelec | 100852 | US$49.95 | 71.13 | Ships to Canada; price checked Dec 11, 2026 (was US$39.95) |
 | RTL-SDR Blog Wideband LNA V2 (100 MHz–6 GHz, noise figure under 1 dB, 3–5 V bias-tee powered) | rtl-sdr.com | Wideband-LNA-V2 | US$19.95 | 28.41 | The ISS amplifier (decided Dec 11, 2026), in place of the Nooelec SAWbird+ 2m, no longer sold; ordered with the radios; in its own case, inside an IP65 box. Checked Dec 11, 2026 |
 | GPIO Labs 144–148 MHz bandpass filter (SMA, about 2.8 dB loss; 45 dB down at 88 MHz, 28 dB at 108 MHz) | GPIO Labs (Toronto, via Tindie) | 144–148 MHz BPF | US$48.00 | 68.35 | Between the antenna and the LNA, so FM broadcast, airband and pager signals cannot overload it; covers all of 144–148 MHz (SSTV and APRS); ships from Canada. Checked Dec 11, 2026 |
 | RG6 quad-shield coax, 1,000 ft, 18 AWG solid bare copper, outdoor, PE jacket, black | Amazon.ca (trueCABLE) | ASIN B094STH648 | To be read on the day | 326.08 | Four runs of about 42 m (168 m). Chosen over TygerWire (CA$149.99, Staples.ca), whose listing does not state a PE jacket, which winter needs. trueCABLE ships within the US only (Dec 10, 2026). Decided Dec 11, 2026: bought on Amazon.ca if the delivered price is about CA$330 or less; otherwise from trueCABLE (US$228.99 less a 5% code) and collected in the US. The CAD shown is trueCABLE's price until Amazon.ca's is read |
-| **Confirmed subtotal** | | | | **1,758.48** | |
+| **Confirmed subtotal** | | | | **1,733.12** | |
 
 ## Estimates (to be priced before ordering)
 
@@ -67,7 +67,7 @@ not decide choices.
 
 ## Total
 
-**About CA$3,630–3,710** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
+**About CA$3,600–3,680** (the confirmed subtotal, the estimates and shipping), after the savings already applied below. Each estimate is replaced by a confirmed
 price, with its date, before the order is placed.
 
 ## Additions (planned Dec 7, 2026; priced separately)
@@ -124,14 +124,14 @@ For the developer's choice (each trades something):
 | Option | Saving (CAD) | What changes |
 |---|---|---|
 | A. An EggNOGS kit with the 137.5 MHz board (Type-F) for Meteor, in place of the Diamond DP-KE137 | About 286, plus the shipping and duty of a separate US order | The same design as the other two antennas, also circularly polarized and omnidirectional, made for weather satellites; assembled by the developer and sealed for winter, where the Diamond comes finished and weather-rated |
-| With option A | | Total about CA$3,340–3,420. (Option B, a smaller Raspberry Pi, was withdrawn on Dec 7, 2026, when the station computer became a mini PC.) |
+| With option A | | Total about CA$3,320–3,400. (Option B, a smaller Raspberry Pi, was withdrawn on Dec 7, 2026, when the station computer became a mini PC.) |
 
 ## Checked on Dec 4, 2026 (evening), with a fallback for each
 
 | Question | Finding | Plan, then fallback |
 |---|---|---|
 | Uputronics 435 MHz preamp (SatNOGS) | The US distributor (Wegmatt) shows the 434 MHz "HABAmp/CubeSAT" and 440 MHz "CubeSAT" variants sold out; Uputronics (UK) sells them directly; the passband of each variant is in Uputronics' datasheet, which could not be read online | 1. Ask Uputronics which variant covers 435–438 MHz, its stock, shipping to Canada and its temperature range, and buy direct. 2. Fallback: GPIO Labs' 433 MHz filtered LNA, 20 dB (made in Toronto, ships from Canada), which covers 430–436 MHz, so most but not all of the SatNOGS band. 3. Second fallback: a wideband LNA followed by a 70 cm bandpass filter (for example Nooelec's LaNA and Ham Filter Bank), to be checked before choosing |
-| EggNOGS: currency and shipping to Canada | Answered by Halibut Electronics on Dec 11, 2026: prices in USD; ships to Canada, cost shown at checkout; expected to work in the cold, not tested by the maker, with a refund offered if a kit fails from the cold | Settled: bought directly, shipped to Canada |
+| EggNOGS: currency and shipping to Canada | Answered by Halibut Electronics on Dec 11, 2026: prices in USD; ships to Canada, cost shown at checkout; expected to work in the cold, not tested by the maker, with a refund offered if a kit fails from the cold; a 10% student discount by coupon (Dec 27, 2026) | Settled: bought directly, shipped to Canada |
 | A Canadian seller of the Diamond DP-KE137 | None found (Ham Radio Outlet in the US, WiMo in Germany, UK dealers) | Option A (EggNOGS 137.5 MHz) removes the need; otherwise Ham Radio Outlet, with duty and shipping |
 | SAWbird operating temperature | Answered by Nooelec on Dec 7, 2026: rated 0 to 70 °C; expected to work from −40 to 85 °C, but not warrantied outside the rated range | 1. Settled: the plan stands. 2. Each amplifier sits in a sealed IP65 box where its own heat (under 1 W) keeps it a little above the outside air, and the first winter is watched through the station's status (a failing amplifier shows as missing passes) |
 | SAWbird NOAA current | Nooelec's product page gives about 80 mA (its support table says 30 mA) | Still within the radio's 180 mA bias tee; about 0.14 V lost in 42 m |
