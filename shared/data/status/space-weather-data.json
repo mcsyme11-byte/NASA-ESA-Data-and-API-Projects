@@ -1,14 +1,14 @@
 {
  "job": "space-weather-data",
  "workflow": ".github/workflows/space-weather-data.yml",
- "last_data_change": "2027-01-01T00:37:34Z",
+ "last_data_change": "2027-01-01T12:37:41Z",
  "sources": {
   "archive": {
-   "last_ok": "2026-12-25T12:37:32Z",
+   "last_ok": "2027-01-01T12:37:41Z",
    "state": "ok",
    "since": "2026-11-18T22:00:21Z",
    "note": "",
-   "last_run": "2026-12-25T12:37:32Z"
+   "last_run": "2027-01-01T12:37:41Z"
   },
   "checks": {
    "state": "ok",
