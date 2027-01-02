@@ -1,7 +1,7 @@
 {
  "job": "space-events-data",
  "workflow": ".github/workflows/space-events-data.yml",
- "last_data_change": "2027-01-02T16:41:39Z",
+ "last_data_change": "2027-01-02T19:07:30Z",
  "sources": {
   "checks": {
    "state": "ok",
@@ -14,11 +14,9 @@
    "note": ""
   },
   "passes": {
-   "state": "failed",
-   "since": "2027-01-02T16:41:39Z",
-   "note": "",
-   "run": "https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects/actions/runs/53326336605",
-   "fails": 1
+   "state": "ok",
+   "since": "2027-01-02T19:07:30Z",
+   "note": ""
   },
   "sky": {
    "state": "ok",
@@ -31,7 +29,5 @@
    "note": ""
   }
  },
- "notes": [
-  "not found: passes (502 HTTP Error 502: Bad Gateway); the previous copy is kept"
- ]
+ "notes": []
 }
